@@ -50,6 +50,9 @@ _BLOCK_TAGS = frozenset(
 )
 _SKIP_TAGS = frozenset({"script", "style", "noscript", "template"})
 _WS_RE = re.compile(r"[ \t\r\f\v]+")
+_ATTR_RE = re.compile(r"""\[([a-zA-Z_][\w-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\]]*)))?\]""")
+_TAG_RE = re.compile(r"^([a-zA-Z_*][\w-]*)")
+_MODIFIER_RE = re.compile(r"([#.])([a-zA-Z_][\w-]*)")
 
 
 def parse_html(text: str) -> HtmlElement:
@@ -147,20 +150,98 @@ def element_has_classes(element: HtmlElement, *classes: str) -> bool:
     return all(cls in present for cls in classes)
 
 
-def find_by_tag_and_classes(root: HtmlElement, selector: str) -> list[HtmlElement]:
-    """Match a simple 'tag.cls1.cls2' CSS selector without requiring cssselect."""
-    parts = [part for part in selector.strip().split(".") if part]
-    if not parts:
-        return []
-    if selector.strip().startswith("."):
-        tag = "*"
-        classes = parts
+def _xpath_literal(value: str) -> str:
+    if "'" not in value:
+        return f"'{value}'"
+    if '"' not in value:
+        return f'"{value}"'
+    parts = value.split("'")
+    joined = ', "\'", '.join(f"'{p}'" for p in parts)
+    return f"concat({joined})"
+
+
+def _compound_css_to_xpath_step(segment: str) -> str:
+    remaining = segment.strip()
+    if not remaining:
+        raise ValueError("Empty CSS selector segment")
+
+    predicates: list[str] = []
+
+    def _collect_attr(match: re.Match[str]) -> str:
+        attr_name = match.group(1)
+        val = match.group(2) if match.group(2) is not None else match.group(3)
+        if val is None and match.group(4) is not None:
+            val = match.group(4).strip()
+        if val is None:
+            predicates.append(f"@{attr_name}")
+        else:
+            predicates.append(f"@{attr_name}={_xpath_literal(val)}")
+        return ""
+
+    without_attrs = _ATTR_RE.sub(_collect_attr, remaining)
+    tag_match = _TAG_RE.match(without_attrs)
+    if tag_match:
+        tag = tag_match.group(1)
+        tail = without_attrs[tag_match.end() :]
     else:
-        tag = parts[0]
-        classes = parts[1:]
-    candidates = root.iter() if tag == "*" else root.iter(tag)
-    return [
-        el
-        for el in candidates
-        if isinstance(el.tag, str) and (not classes or element_has_classes(el, *classes))
-    ]
+        tag = "*"
+        tail = without_attrs
+
+    pos = 0
+    for mod in _MODIFIER_RE.finditer(tail):
+        if mod.start() != pos:
+            raise ValueError(f"Unsupported CSS selector syntax in {segment!r}")
+        kind, ident = mod.group(1), mod.group(2)
+        if kind == "#":
+            predicates.append(f"@id={_xpath_literal(ident)}")
+        else:
+            predicates.append(f"contains(concat(' ', normalize-space(@class), ' '), ' {ident} ')")
+        pos = mod.end()
+
+    if pos != len(tail):
+        raise ValueError(f"Unsupported CSS selector syntax in {segment!r}")
+
+    if predicates:
+        return f"{tag}[{' and '.join(predicates)}]"
+    return tag
+
+
+def css_to_xpath(selector: str) -> str:
+    """Convert a supported CSS selector subset into a descendant XPath expression."""
+    branches = [part.strip() for part in selector.split(",") if part.strip()]
+    if not branches:
+        raise ValueError(f"Empty CSS selector: {selector!r}")
+
+    xpath_branches: list[str] = []
+    for branch in branches:
+        tokens = branch.replace(">", " > ").split()
+        parts: list[str] = []
+        axis = "descendant-or-self::"
+        for tok in tokens:
+            if tok == ">":
+                if not parts:
+                    raise ValueError(f"Unexpected leading '>' in selector {selector!r}")
+                axis = "/"
+                continue
+            step = _compound_css_to_xpath_step(tok)
+            parts.append(f"{axis}{step}")
+            axis = "//"
+        if axis == "/" or not parts:
+            raise ValueError(f"Unexpected trailing '>' in selector {selector!r}")
+        xpath_branches.append("".join(parts))
+
+    return " | ".join(xpath_branches)
+
+
+def select_elements(root: HtmlElement, selector: str) -> list[HtmlElement]:
+    """Query HtmlElement descendants using a CSS selector subset without cssselect."""
+    xpath_expr = css_to_xpath(selector)
+    matched = root.xpath(xpath_expr)
+    if not isinstance(matched, list):
+        return []
+    return [el for el in matched if isinstance(el, HtmlElement)]
+
+
+def find_by_tag_and_classes(root: HtmlElement, selector: str) -> list[HtmlElement]:
+    """Match a simple or nested CSS selector without requiring cssselect."""
+    return select_elements(root, selector)

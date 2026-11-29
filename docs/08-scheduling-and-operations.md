@@ -91,20 +91,23 @@
 
 ## 6. Self-healing ротація (нормативно)
 
+`last_rollover_date` у `status/rollover.json` фіксує **календарну добу `today`, на яку ротацію вже виконано**.
+
 ```text
-for d in (last_rollover_date+1 .. today-1):
-    archive(d)      # зліпок доби → data/archive/<dataset>/YYYY-MM-DD.json
-    advance(d)      # tomorrow → today; rebuild tomorrow from upcoming (starts_at ∈ d+2)
-                    # keep upcoming (d+3..d+8); gpv/tomorrow = waiting; emergency/tomorrow = empty(d+2)
+for step_date in (last_rollover_date+1 .. today):
+    archive(step_date - 1)  # зліпок доби → data/archive/<dataset>/YYYY-MM-DD.json
+    advance(step_date)      # tomorrow → today; rebuild tomorrow(step_date+1) from upcoming
+                            # keep upcoming (step_date+2..step_date+7); gpv/tomorrow = waiting;
+                            # emergency/tomorrow = status:"ok", events:[] (окрім перехідних)
 prune(operational, 10); prune(archive, 30)
-write rollover status
+write rollover status (last_rollover_date = today)
 ```
 
-- Ідемпотентність: повторний запуск не дублює архів і не губить дані.
+- Ідемпотентність: повторний запуск для тієї ж доби `today` не дублює архів і не перезаписує вітрини.
 - `--date YYYY-MM-DD` — для backfill.
-- Будь-який runner на старті:
+- Будь-який runner на старті (`ensure_rollover()`):
   ```text
-  if last_rollover_date < today-1: run_rollover()
+  if last_rollover_date < today: run_rollover()
   ```
 
 ---

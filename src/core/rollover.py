@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import shutil
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
@@ -17,7 +18,6 @@ from src.core.storage import (
     atomic_write_json,
     read_json,
     refresh_manifest,
-    write_gzip_json,
 )
 
 SUBQUEUE_IDS: tuple[str, ...] = (
@@ -34,7 +34,7 @@ SUBQUEUE_IDS: tuple[str, ...] = (
     "6.1",
     "6.2",
 )
-ZERO_GRID_48 = "0" * 48
+ALL_LIGHT_GRID_48 = "1" * 48
 
 
 @dataclass(frozen=True, slots=True)
@@ -99,7 +99,7 @@ def build_empty_gpv_slice(
     schema_version: str = "1.0",
     status: str = "waiting",
 ) -> dict[str, Any]:
-    """Construct a schema-valid empty GPV slice with 12 zeroed 48-slot subqueues."""
+    """Construct a schema-valid empty GPV slice with 12 all-light 48-slot subqueues."""
     return {
         "schema_version": schema_version,
         "dataset": "gpv",
@@ -109,7 +109,7 @@ def build_empty_gpv_slice(
         "revision": 0,
         "generated_at": format_iso(generated_at),
         "source_url": source_url,
-        "subqueues": {sq: {"intervals": [], "grid_48": ZERO_GRID_48} for sq in SUBQUEUE_IDS},
+        "subqueues": {sq: {"intervals": [], "grid_48": ALL_LIGHT_GRID_48} for sq in SUBQUEUE_IDS},
     }
 
 
@@ -210,21 +210,33 @@ def prune_retention(
     operational_days: int,
     operational_dir: Path | None = None,
 ) -> list[str]:
-    """Delete archive .json.gz and operational .jsonl files older than retention window."""
+    """Delete archive .json and operational raw/revisions/runs older than retention window."""
     pruned: list[str] = []
     archive_cutoff = target_date - timedelta(days=archive_days)
     for dataset in ("emergency", "planned", "gpv"):
         ds_dir = data_dir / "archive" / dataset
         if not ds_dir.is_dir():
             continue
-        for item in sorted(ds_dir.glob("*.json.gz")):
-            stem_date = _parse_iso_date_stem(item.name.removesuffix(".json.gz"))
+        for item in sorted(ds_dir.glob("*.json")):
+            stem_date = _parse_iso_date_stem(item.stem)
             if stem_date is not None and stem_date < archive_cutoff:
                 item.unlink()
                 pruned.append(item.relative_to(data_dir).as_posix())
 
+    op_cutoff = target_date - timedelta(days=operational_days)
+    for bucket in ("raw", "revisions"):
+        bucket_dir = data_dir / "operational" / bucket
+        if not bucket_dir.is_dir():
+            continue
+        for subdir in sorted(bucket_dir.iterdir()):
+            if not subdir.is_dir():
+                continue
+            dir_date = _parse_iso_date_stem(subdir.name)
+            if dir_date is not None and dir_date < op_cutoff:
+                shutil.rmtree(subdir)
+                pruned.append(subdir.relative_to(data_dir).as_posix())
+
     if operational_dir is not None and operational_dir.is_dir():
-        op_cutoff = target_date - timedelta(days=operational_days)
         for item in sorted(operational_dir.glob("*.jsonl")):
             stem_date = _parse_iso_date_stem(item.stem)
             if stem_date is not None and stem_date < op_cutoff:
@@ -246,9 +258,9 @@ def _archive_today_slice(
     raw_date = payload.get("date")
     slice_date = _parse_iso_date_stem(raw_date) if isinstance(raw_date, str) else None
     archive_date = slice_date or fallback_date
-    archive_path = data_dir / "archive" / dataset / f"{archive_date.isoformat()}.json.gz"
+    archive_path = data_dir / "archive" / dataset / f"{archive_date.isoformat()}.json"
     if not archive_path.is_file():
-        write_gzip_json(archive_path, dict(payload))
+        atomic_write_json(archive_path, dict(payload))
         archived_paths.append(archive_path.relative_to(data_dir).as_posix())
 
 
@@ -338,7 +350,7 @@ def _advance_address_dataset(
 
     # Build new tomorrow slice (D+1 relative to step_date).
     tomorrow_candidates: list[dict[str, Any]] = []
-    tomorrow_status = "waiting"
+    tomorrow_status = "ok" if dataset == "emergency" else "waiting"
     tomorrow_source_url = source_url
     if isinstance(old_upcoming, Mapping):
         up_events = old_upcoming.get("events", [])
@@ -500,6 +512,7 @@ def _initialize_showcase(
                 generated_at=now,
                 source_url=config.sources.shutdown_page,
                 schema_version=schema_version,
+                status="ok",
             ),
         ),
         (

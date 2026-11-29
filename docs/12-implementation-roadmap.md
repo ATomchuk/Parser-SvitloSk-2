@@ -1,25 +1,26 @@
 # 12. План реалізації (Фаза B)
 
-> Статус: v1.0 · Оновлено: 2026-11-28 · Джерело істини: цей документ для порядку робіт
+> Статус: v1.1 (ревізія після Етапу 3) · Оновлено: 2026-11-29 · Джерело істини: цей документ для порядку робіт
 
-Порядок виконання після затвердження документації. **Фаза A (docs + schemas) і етап A.5 (термінологія) вже виконані.**
+Порядок виконання після затвердження документації. **Фаза A (docs + schemas), етап A.5 (термінологія) та Етапи 0–3.5 уже виконані.**
 
 ---
 
 ## 1. Огляд етапів
 
-| Етап | Зміст | Оцінка | Залежність |
-|---|---|---|---|
-| 0 | Source Spike | 1–2 дн | — |
-| 1 | Контракти, конфіг, CI-каркас | 2 дн | 0 |
-| 2 | Довідники й нормалізатор | 4–6 дн | 1 |
-| 3 | Ядро (HTTP, storage, status, rollover) | 3–4 дн | 2 |
-| 4 | ГПВ-двигун + два контури | 5–7 дн | 3 |
-| 5 | Адресні парсери | 4–6 дн | 3 |
-| 6 | Операції (workflows, watchdog, панель) | 3 дн | 4, 5 |
-| 7 | Hardening і приймання | 2–3 дн | 6 |
+| Етап | Зміст | Оцінка | Залежність | Стан |
+|---|---|---|---|---|
+| 0 | Source Spike | 1–2 дн | — | виконано |
+| 1 | Контракти, конфіг, CI-каркас | 2 дн | 0 | виконано |
+| 2 | Довідники й нормалізатор | 4–6 дн | 1 | виконано |
+| 3 | Спільне ядро й rollover (`clock`, `config`, `http`, `html`, `storage`, `status`, `rollover`) | 3–4 дн | 2 | виконано |
+| 3.5 | Ревізія й вирівнювання (rollover `.json`, `grid_48`, XPath-селектори, docs) | 0.5 дн | 3 | виконано |
+| 4 | Адресні парсери (`run_emergency`, `run_planned`) | 4–6 дн | 3.5 | наступний |
+| 5 | ГПВ-двигун + два контури (`run_gpv_today`, `run_gpv_tomorrow`) | 5–7 дн | 3.5 | заплановано |
+| 6 | Операції (workflows, гілка `data`, watchdog, Pages-панель) | 3 дн | 4, 5 | заплановано |
+| 7 | Hardening і приймання | 2–3 дн | 6 | заплановано |
 
-Етапи 4 і 5 виконуються паралельно після 3.
+Етапи 4 і 5 незалежні після 3.5; стартуємо з **Етапу 4 (Адресні парсери)**, оскільки вже маємо живий знімок 112 подій РЕМ №12 та верифікований профіль 67 н.п., а паралельно/на Етапі 5 наповнюємо `tests/fixtures/gpv/`.
 
 > Етап A.5 (реєстр термінології, `docs/14`, правила найменування) виконано до Етапу 0.
 > Він не входить у таблицю етапів реалізації, але є передумовою для `term_lint` на Етапі 1.
@@ -36,69 +37,76 @@
 
 ---
 
-## 3. Етап 1 — Контракти, конфіг, CI-каркас
+## 3. Етап 1 — Контракти, конфіг, CI-каркас (виконано 2026-11-29)
 
-**Задачі:** `config.yaml` (RemId, community_id, tz, горизонт D+7, пороги, селектори);
-`requirements.txt` (піновані); каркас `tests/`; `ci.yml` (ruff + pytest + валідація схем + `term_lint`);
-генератор `manifest.json`.
+**Задачі:** `config.yaml` (`rem_id`, `community_id`, `timezone`, горизонт `D+7`, пороги, селектори);
+піновані залежності (`pyproject.toml`, `uv.lock`, `requirements.txt`); `src/core/manifest.py`;
+каркас `tests/`; `.github/workflows/ci.yml` (`ruff`, `mypy`, `pytest`, `validate_schemas.py`, `term_lint.py`, `term_render.py --check`, `check_links.py`).
 
-**Критерій:** приклади з `docs/07` проходять схеми; CI зелений.
-
----
-
-## 4. Етап 2 — Довідники й нормалізатор
-
-**Задачі:** `tools/profile_builder` (КАТОТТГ, НАІС, міськрада, OSM, РЕМ); `community-profile.json`
-(мінімальний зріз → повні 67 н.п.); `address-rules.json`; `exclusions.json`; `SOURCES.md`;
-`src/core/community_index.py`; `src/core/address_normalizer.py`.
-
-**Критерій:** 100% відсікання чужих громад; тести замін/нормалізації.
+**Критерій:** приклади з `docs/07` і `docs/03` проходять схеми; CI зелений.
 
 ---
 
-## 5. Етап 3 — Ядро
+## 4. Етап 2 — Довідники й нормалізатор (виконано 2026-11-29)
 
-**Задачі:** `http_client` (timeout/retry/gzip/стани); `storage` (атомарний запис, зліпок доби);
-`status` (суверенні файли, `unrecognized-addresses`); `run_daily_rollover` (ідемпотентний,
-self-healing, `--date`); інтеграція `rollover` у старт runner-ів.
+**Задачі:** `tools/profile_builder/build_profile.py` (КАТОТТГ, НАІС, міськрада, OSM-полігони без збереження геометрії, РЕМ);
+`community-profile.json` (усі 67 н.п., 889 вулиць); `address-rules.json`; `exclusions.json`; `SOURCES.md`;
+`src/core/community.py`; `src/core/normalize.py`.
 
-**Критерій:** збій сайту не руйнує дані; повторна ротація ідемпотентна.
-
----
-
-## 6. Етап 4 — ГПВ
-
-**Задачі:** `gpv_engine` (сегментація, граматика, `bind_date`, 4 режими, інваріанти);
-`run_gpv_today`; `run_gpv_tomorrow`; `revisions_summary`; replay з `raw`.
-
-**Критерій:** усі фікстури ГПВ (9–28 листопада + живі) розбираються; `grid_48` = 48.
+**Критерій:** 100% відсікання чужих громад; тести замін/нормалізації; 0 геометрії в профілі.
 
 ---
 
-## 7. Етап 5 — Адресні парсери
+## 5. Етап 3 і 3.5 — Спільне ядро, rollover та ревізія (виконано 2026-11-29)
 
-**Задачі:** `run_emergency` (зліпок, `is_overdue`, `restored`); `run_planned`
-(`today/tomorrow/upcoming`, пагінація, `DateRange=D..D+7`); event identity; `changes`;
-мульти-н.п. через `group_id`.
+**Задачі:** `src/core/clock.py`; `src/core/config.py`; `src/core/http.py` (timeout/retry/`Retry-After`/детект блокувань/класифікація `eventlist`);
+`src/core/html.py` (очищення тексту, `split_by_hr`, `select_elements` через XPath без `cssselect`);
+`src/core/storage.py` (атомарний запис, `.json` архів, `.gz` для `operational/*`, `refresh_manifest`);
+`src/core/status.py` (суверенні файли статусів, `unrecognized-addresses.json`);
+`src/core/rollover.py` + `src/runners/run_daily_rollover.py` (ідемпотентний, self-healing, `--date`, `ensure_rollover()`, `grid_48 = "1"*48`, `emergency/tomorrow` `status="ok"`).
 
-**Критерій:** живі прогони дають лише громаду; валідні JSON.
+**Критерій:** збій сайту не руйнує дані; повторна ротація ідемпотентна; усі схеми й CI зелені.
+
+---
+
+## 6. Етап 4 — Адресні парсери (Emergency + Planned)
+
+**Задачі:** `src/core/eventlist.py` (розбір таблиці `POST /shutdown/eventlist` із обов'язковим непорожнім `DateRange` для обох `TypeId`, пагінація, дедуплікація, `unrecognized-addresses.json`, `operational/raw/*.html.gz`, Event Identity Resolution, `changes[]`, мульти-н.п. через `group_id`);
+`src/runners/run_emergency.py` (зліпок доби, `is_overdue`, `restored`/`completed`);
+`src/runners/run_planned.py` (`today`/`tomorrow`/`upcoming`, горизонт `D..D+7`);
+golden та integration тести на живій фікстурі РЕМ №12 (`112` подій) і синтетичних крайових випадках.
+
+**Критерій:** живі прогони на фікстурах дають лише громаду `UA68040390000011141`; 100% вихідних JSON валідні за `address-slice.schema.json`.
+
+---
+
+## 7. Етап 5 — ГПВ-двигун + два контури
+
+**Задачі:** зібрати еталонний корпус фікстур `tests/fixtures/gpv/` і `tests/fixtures/news/` за чеклістом `docs/09` §3 (сирі приклади + архів/новини `hoe.com.ua` за наявності + синтетичні крайові випадки);
+`src/core/gpv_engine.py` (сегментація, формальна граматика, `bind_date`, 4 режими, інваріанти `grid_48 = 48`);
+`src/runners/run_gpv_today.py`; `src/runners/run_gpv_tomorrow.py`; `revisions_summary`;
+property-тести (`intervals ↔ grid_48`, `base + delta`, зацементоване минуле) і replay із `operational/raw` / `revisions`.
+
+**Критерій:** усі фікстури ГПВ із `tests/fixtures/gpv/` і живі знімки розбираються без помилок; усі виходи валідні за `gpv-slice.schema.json`.
 
 ---
 
 ## 8. Етап 6 — Операції
 
-**Задачі:** `ci.yml`, `daily-rollover.yml`, `gpv-today.yml`, `gpv-tomorrow.yml`,
-`emergency.yml`, `planned.yml`, `watchdog.yml`; єдина `concurrency.group: data-main`;
-Pages artifact deploy; панель `status/index.html`; `status.md`.
+**Задачі:** ініціалізувати orphan-гілку **`data`** та налаштувати **GitHub Pages**;
+додати workflows: `daily-rollover.yml`, `gpv-today.yml`, `gpv-tomorrow.yml`, `emergency.yml`, `planned.yml`, `watchdog.yml`, `panel.yml`;
+єдина `concurrency.group: data-branch` для записів у гілку `data` і `concurrency: pages` для `panel.yml`;
+`src/runners/run_watchdog.py`; генератор панелі `status/index.html` (build-артефакт Pages без коміту в git);
+налаштування fine-grained PAT (`Actions: write`) і зовнішнього крону (`cron-job.org`, `Europe/Kyiv`).
 
-**Критерій:** автономна робота; свіжа панель без коміт-шуму; watchdog створює Issue.
+**Критерій:** автономна робота; свіжа панель на Pages без коміт-шуму; watchdog створює й закриває Issue.
 
 ---
 
 ## 9. Етап 7 — Hardening і приймання
 
 **Задачі:** replay, метрики якості (`% unparsed`, `% unverified`, `is_overdue` ratio),
-контрактні тести, `NOTICE`, фінальний прогін критеріїв приймання з `docs/13` §9.
+контрактні тести, аудит `NOTICE` / `SOURCES.md`, фінальний прогін критеріїв приймання з `docs/13` §9.
 
 **Критерій:** усі критерії приймання виконані.
 
@@ -108,11 +116,11 @@ Pages artifact deploy; панель `status/index.html`; `status.md`.
 
 | Ризик | Пом'якшення |
 |---|---|
-| POST заблоковано | Spike, fallback (`/shutdown/queue`, архів) |
+| POST заблоковано | Spike пройдено (GO), fallback (`/shutdown/queue`, архів) |
 | Зміна верстки | `layout_changed`, фікстури, алерт |
 | Неоднозначні дати ГПВ | `unparsed_notice`, звірка з новиною, replay |
 | Дублі/втрати подій | Event Identity Resolution |
-| Пропущений rollover | self-healing |
+| Пропущений rollover | self-healing (`ensure_rollover()`) |
 | PAT/крон | watchdog + резервний `schedule` |
 
 ---
@@ -124,3 +132,4 @@ Pages artifact deploy; панель `status/index.html`; `status.md`.
 | 1.0 | 2026-11-28 | Початкова специфікація, ТЗ, план, схеми |
 | 1.0+A.5 | 2026-11-29 | Реєстр термінології, правила найменування, `docs/14`; усунено дрейф назв |
 | 1.0+assessment | 2026-11-29 | Оцінка готовності, блокери та пропозиції — `docs/15` |
+| 1.1 | 2026-11-29 | Ревізія після Етапу 3 (Етап 3.5): виправлення rollover, XPath-селектори без `cssselect`, чистий `.json` архів, порядок **Етап 4 (Адресні) → Етап 5 (ГПВ)** |

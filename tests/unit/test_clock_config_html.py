@@ -23,6 +23,7 @@ from src.core.html import (
     find_by_tag_and_classes,
     parse_html,
     segment_text_lines,
+    select_elements,
     split_by_hr,
 )
 
@@ -135,3 +136,50 @@ def test_html_extraction_and_gpv_fixture_split() -> None:
 
     with pytest.raises(ValueError, match="empty"):
         parse_html("   ")
+
+
+def test_select_elements_covers_all_config_selectors_on_real_fixtures() -> None:
+    cfg = load_config(ROOT / "config.yaml")
+
+    planned_doc = parse_html(
+        (
+            ROOT
+            / "tests"
+            / "fixtures"
+            / "raw"
+            / "eventlist_planned_rem12_current"
+            / "response.html"
+        ).read_text(encoding="utf-8")
+    )
+    ev_sel = cfg.selectors.eventlist
+    assert len(select_elements(planned_doc, ev_sel.wrapper)) >= 1
+    assert len(select_elements(planned_doc, ev_sel.table)) == 1
+    assert len(select_elements(planned_doc, ev_sel.tbody_rows)) > 10
+    assert len(select_elements(planned_doc, ev_sel.city)) > 10
+    assert len(select_elements(planned_doc, ev_sel.stime)) > 10
+    assert len(select_elements(planned_doc, ev_sel.street_item)) > 10
+    assert len(select_elements(planned_doc, ev_sel.street_name)) > 10
+    assert len(select_elements(planned_doc, ev_sel.street_houses)) > 10
+
+    pag_doc = parse_html('<div class="pagination"><a data-page="2" href="#">2</a></div>')
+    assert len(select_elements(pag_doc, ev_sel.pagination_links)) == 1
+
+    news_list_doc = parse_html(
+        (ROOT / "tests" / "fixtures" / "raw" / "news_list" / "response.html").read_text(
+            encoding="utf-8"
+        )
+    )
+    news_sel = cfg.selectors.news
+    cards = select_elements(news_list_doc, news_sel.item_card)
+    assert len(cards) >= 1
+    assert len(select_elements(cards[0], news_sel.item_link)) >= 1
+    assert len(select_elements(cards[0], news_sel.item_date)) >= 1
+
+    news_detail_doc = parse_html(
+        (ROOT / "tests" / "fixtures" / "raw" / "news_gpv_item" / "response.html").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert len(select_elements(news_detail_doc, news_sel.detail_date)) >= 1
+    assert len(select_elements(news_detail_doc, news_sel.detail_title)) == 1
+    assert len(select_elements(news_detail_doc, news_sel.detail_body)) >= 1

@@ -28,7 +28,7 @@
 | ID | Вимога |
 |---|---|
 | **FR-01** | HTTP-клієнт із timeout, retry/backoff, підтримкою gzip; розрізняє стани `ok/empty/blocked/layout_changed/http_error`. |
-| **FR-02** | Emergency: `POST /shutdown/eventlist`, `TypeId=1`, `RemId=12`, `PageNumber`; формує повний зліпок доби та `is_overdue`. |
+| **FR-02** | Emergency: stateless `POST /shutdown/eventlist`, `TypeId=1`, `RemId=12`, непорожній `DateRange = D … D+1`, `PageNumber`; формує повний зліпок доби та `is_overdue`. |
 | **FR-03** | Planned: `POST /shutdown/eventlist`, `TypeId=2`, `DateRange = D … D+7`, пагінація; формує `today`, `tomorrow`, `upcoming`. |
 | **FR-04** | Територіальний фільтр за КАТОТТГ; канонізація населеного пункту й старостинського округу. |
 | **FR-05** | Застосування `exclusions.json` (regex з межами слів) та `address-rules.json` (`rename`, `move_to_settlement`). |

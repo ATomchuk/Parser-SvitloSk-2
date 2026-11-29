@@ -14,7 +14,7 @@ import requests
 
 from src.core.clock import Clock, SystemClock
 from src.core.config import EventlistSelectorsConfig, HttpConfig
-from src.core.html import find_by_tag_and_classes, parse_html
+from src.core.html import parse_html, select_elements
 
 SourceState = Literal["ok", "empty", "blocked", "layout_changed", "http_error"]
 
@@ -327,7 +327,7 @@ def classify_eventlist_html(html_text: str, selectors: EventlistSelectorsConfig)
     except ValueError:
         return "layout_changed"
 
-    tables = find_by_tag_and_classes(doc, selectors.table)
+    tables = select_elements(doc, selectors.table)
     if tables:
         return "ok"
     return "layout_changed"

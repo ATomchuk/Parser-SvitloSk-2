@@ -21,8 +21,9 @@
 
 ## 2. Параметри запитів
 
-- Emergency: `POST /shutdown/eventlist`, `TypeId=1`, `RemId=12`, `PageNumber=1..N`.
-- Planned: `POST /shutdown/eventlist`, `TypeId=2`, `RemId=12`, `DateRange = D … D+7`, `PageNumber=1..N`.
+- Обидва запити до `POST /shutdown/eventlist` є **stateless** (попередній `GET /shutdown/all` для cookie чи CSRF не потрібен) і **обов'язково** передають непорожній `DateRange` (інакше сервер повертає `not_selected`):
+  - Emergency: `TypeId=1`, `RemId=12`, `DateRange = D … D+1` (формат `DD.MM.YYYY - DD.MM.YYYY`), `PageNumber=1..N`.
+  - Planned: `TypeId=2`, `RemId=12`, `DateRange = D … D+7`, `PageNumber=1..N`.
 
 ---
 

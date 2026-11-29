@@ -52,7 +52,7 @@
 
 - **Рішення:**
   - Код, документація, тести та схеми живуть у `main`.
-  - Автоматичні дані, статуси, архіви та `.gz`-ревізії/сирі знімки пушаться ботом у гілку **`data`** під єдиною `concurrency.group: data-branch`.
+  - Автоматичні дані (`data/{emergency,planned,gpv,status}/*`, `data/manifest.json`) та історичні архіви (`data/archive/<dataset>/YYYY-MM-DD.json` у чистому `.json` для прямого доступу споживачів) пушаться ботом у гілку **`data`** під єдиною `concurrency.group: data-branch`; проміжні `.gz`-знімки зберігаються лише в `operational/raw/*.html.gz` та `operational/revisions/*.jsonl.gz`.
   - Логи `operational/runs/*.jsonl` зберігаються як GitHub Actions Artifacts (10 днів).
   - Панель контролю `status/index.html` — build-артефакт (не комітиться), деплоїться окремим workflow `panel.yml` на GitHub Pages із обмеженням частоти (15–30 хв).
 - **Причина:** захищає `main` від конфліктів із branch protection, усуває commit-шум і не перевищує ліміти деплоїв GitHub Pages.

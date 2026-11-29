@@ -157,7 +157,7 @@ def test_contour_status_transitions_and_unrecognized_addresses(tmp_path: Path) -
 
     obs1 = [
         UnrecognizedObservation(
-            settlement_id="UA68040390010000001",
+            settlement_id="UA68040390010084208",
             settlement="м. Старокостянтинів",
             raw_street="пров. Невідомий",
             houses=("1", "3"),
@@ -169,7 +169,7 @@ def test_contour_status_transitions_and_unrecognized_addresses(tmp_path: Path) -
 
     obs2 = [
         UnrecognizedObservation(
-            settlement_id="UA68040390010000001",
+            settlement_id="UA68040390010084208",
             settlement="м. Старокостянтинів",
             raw_street="пров. Невідомий",
             houses=("3", "5"),

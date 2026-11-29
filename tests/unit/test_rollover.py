@@ -14,13 +14,14 @@ from jsonschema import Draft202012Validator, FormatChecker
 from src.core.clock import KYIV_TZ, FixedClock
 from src.core.config import load_config
 from src.core.rollover import (
+    ALL_LIGHT_GRID_48,
     SUBQUEUE_IDS,
     build_empty_address_slice,
     build_empty_gpv_slice,
     ensure_rollover,
     run_rollover,
 )
-from src.core.storage import atomic_write_json, read_gzip_json, read_json, write_gzip_json
+from src.core.storage import atomic_write_json, read_json
 from src.runners import run_daily_rollover
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -58,8 +59,8 @@ def _validate_all_outputs(data_dir: Path) -> None:
     ):
         arch_dir = data_dir / "archive" / ds
         if arch_dir.is_dir():
-            for gz in arch_dir.glob("*.json.gz"):
-                archived = read_gzip_json(gz)
+            for arch_file in arch_dir.glob("*.json"):
+                archived = read_json(arch_file)
                 assert archived is not None
                 _validate(schema_name, archived)
 
@@ -70,7 +71,7 @@ def _sample_event(
     starts_at: str,
     ends_at: str,
     *,
-    settlement_id: str = "UA68040390010000001",
+    settlement_id: str = "UA68040390010084208",
     settlement: str = "м. Старокостянтинів",
 ) -> dict[str, Any]:
     return {
@@ -111,6 +112,10 @@ def test_cold_start_initializes_all_valid_showcase_slices(tmp_path: Path) -> Non
     assert res.target_date == date(2026, 11, 29)
     assert res.archived == ()
     assert len(res.advanced) == 7
+    em_tm = read_json(tmp_path / "emergency" / "tomorrow.json")
+    gpv_tm = read_json(tmp_path / "gpv" / "tomorrow.json")
+    assert em_tm is not None and em_tm["status"] == "ok"
+    assert gpv_tm is not None and gpv_tm["subqueues"]["1.1"]["grid_48"] == ALL_LIGHT_GRID_48
     _validate_all_outputs(tmp_path)
 
 
@@ -217,7 +222,7 @@ def test_daily_rollover_archives_promotes_and_filters_horizon(tmp_path: Path) ->
     gpv_tomorrow["revision"] = 1
     gpv_tomorrow["subqueues"]["1.1"] = {
         "intervals": [{"from": "00:00", "to": "02:00"}],
-        "grid_48": "1111" + "0" * 44,
+        "grid_48": "0000" + "1" * 44,
     }
     atomic_write_json(tmp_path / "gpv" / "today.json", gpv_today)
     atomic_write_json(tmp_path / "gpv" / "tomorrow.json", gpv_tomorrow)
@@ -227,16 +232,18 @@ def test_daily_rollover_archives_promotes_and_filters_horizon(tmp_path: Path) ->
     res = run_rollover(tmp_path, cfg, clock=clock_d1)
     assert res.rolled_over is True
     assert set(res.archived) == {
-        "archive/emergency/2026-11-29.json.gz",
-        "archive/planned/2026-11-29.json.gz",
-        "archive/gpv/2026-11-29.json.gz",
+        "archive/emergency/2026-11-29.json",
+        "archive/planned/2026-11-29.json",
+        "archive/gpv/2026-11-29.json",
     }
 
     _validate_all_outputs(tmp_path)
 
     new_em_today = read_json(tmp_path / "emergency" / "today.json")
+    new_em_tm = read_json(tmp_path / "emergency" / "tomorrow.json")
     assert new_em_today is not None
     assert [e["event_id"] for e in new_em_today["events"]] == ["em-cross"]
+    assert new_em_tm is not None and new_em_tm["status"] == "ok"
 
     new_pl_today = read_json(tmp_path / "planned" / "today.json")
     new_pl_tm = read_json(tmp_path / "planned" / "tomorrow.json")
@@ -254,10 +261,11 @@ def test_daily_rollover_archives_promotes_and_filters_horizon(tmp_path: Path) ->
     new_gpv_tm = read_json(tmp_path / "gpv" / "tomorrow.json")
     assert new_gpv_today is not None
     assert new_gpv_today["status"] == "initial"
-    assert new_gpv_today["subqueues"]["1.1"]["grid_48"].startswith("1111")
+    assert new_gpv_today["subqueues"]["1.1"]["grid_48"].startswith("0000")
     assert new_gpv_tm is not None
     assert new_gpv_tm["status"] == "waiting"
     assert set(new_gpv_tm["subqueues"]) == set(SUBQUEUE_IDS)
+    assert new_gpv_tm["subqueues"]["1.1"]["grid_48"] == ALL_LIGHT_GRID_48
 
 
 def test_multi_day_catchup_and_retention_pruning(tmp_path: Path) -> None:
@@ -268,14 +276,14 @@ def test_multi_day_catchup_and_retention_pruning(tmp_path: Path) -> None:
         clock=FixedClock(datetime(2026, 11, 20, 0, 3, tzinfo=KYIV_TZ)),
     )
 
-    # Plant old and boundary archive + operational files.
+    # Plant old and boundary archive + operational raw/revisions/runs files.
     op_dir = tmp_path.parent / "op_runs"
     op_dir.mkdir(parents=True, exist_ok=True)
-    old_arch = tmp_path / "archive" / "emergency" / "2026-10-01.json.gz"
-    keep_arch = tmp_path / "archive" / "emergency" / "2026-10-25.json.gz"
+    old_arch = tmp_path / "archive" / "emergency" / "2026-10-01.json"
+    keep_arch = tmp_path / "archive" / "emergency" / "2026-10-25.json"
     old_arch.parent.mkdir(parents=True, exist_ok=True)
-    old_arch.write_bytes(b"placeholder")
-    write_gzip_json(
+    old_arch.write_text("{}", encoding="utf-8")
+    atomic_write_json(
         keep_arch,
         build_empty_address_slice(
             "emergency",
@@ -287,6 +295,14 @@ def test_multi_day_catchup_and_retention_pruning(tmp_path: Path) -> None:
             status="ok",
         ),
     )
+
+    old_raw_dir = tmp_path / "operational" / "raw" / "2026-11-01"
+    keep_raw_dir = tmp_path / "operational" / "raw" / "2026-11-18"
+    old_rev_dir = tmp_path / "operational" / "revisions" / "2026-11-01"
+    keep_rev_dir = tmp_path / "operational" / "revisions" / "2026-11-18"
+    for folder in (old_raw_dir, keep_raw_dir, old_rev_dir, keep_rev_dir):
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "marker.txt").write_text("ok\n", encoding="utf-8")
 
     old_op = op_dir / "2026-11-01.jsonl"
     keep_op = op_dir / "2026-11-18.jsonl"
@@ -301,10 +317,14 @@ def test_multi_day_catchup_and_retention_pruning(tmp_path: Path) -> None:
         operational_dir=op_dir,
     )
     assert res.rolled_over is True
-    assert "archive/emergency/2026-11-20.json.gz" in res.archived
-    assert "archive/emergency/2026-11-22.json.gz" in res.archived
+    assert "archive/emergency/2026-11-20.json" in res.archived
+    assert "archive/emergency/2026-11-22.json" in res.archived
     assert not old_arch.exists()
     assert keep_arch.exists()
+    assert not old_raw_dir.exists()
+    assert keep_raw_dir.exists()
+    assert not old_rev_dir.exists()
+    assert keep_rev_dir.exists()
     assert not old_op.exists()
     assert keep_op.exists()
 
