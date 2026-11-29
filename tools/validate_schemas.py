@@ -108,6 +108,50 @@ def main() -> int:
         print(f"ERROR: config.yaml missing required keys: {missing}", file=sys.stderr)
         return 1
     print(f"OK: config.yaml valid ({len(config_obj)} top-level sections)")
+
+    # Reference dictionaries (data/reference/*.json)
+    ref_checks = [
+        ("data/reference/community-profile.json", "community-profile.schema.json"),
+        ("data/reference/address-rules.json", "address-rules.schema.json"),
+        ("data/reference/exclusions.json", "exclusions.schema.json"),
+    ]
+    for rel_path, schema_name in ref_checks:
+        ref_path = ROOT / rel_path
+        if not ref_path.exists():
+            print(f"ERROR: Missing reference file {rel_path}", file=sys.stderr)
+            return 1
+        ref_obj = load_json(ref_path)
+        Draft202012Validator(schemas[schema_name], format_checker=FormatChecker()).validate(ref_obj)
+        print(f"OK: {rel_path} valid against {schema_name}")
+
+    profile_obj = load_json(ROOT / "data" / "reference" / "community-profile.json")
+    village_count = sum(len(ok["settlements"]) for ok in profile_obj.get("starostynski_okruhy", []))
+    total_settlements = 1 + village_count
+    if total_settlements != 67:
+        print(
+            f"ERROR: Expected 67 settlements in community-profile.json, got {total_settlements}",
+            file=sys.stderr,
+        )
+        return 1
+
+    forbidden_geo_keys = {"lat", "lon", "geometry", "coordinates", "polygon"}
+
+    def _has_geo_keys(node: Any) -> bool:
+        if isinstance(node, dict):
+            if any(str(k).lower() in forbidden_geo_keys for k in node):
+                return True
+            return any(_has_geo_keys(v) for v in node.values())
+        if isinstance(node, list):
+            return any(_has_geo_keys(v) for v in node)
+        return False
+
+    if _has_geo_keys(profile_obj):
+        print(
+            "ERROR: Forbidden coordinate/polygon fields found in community-profile.json",
+            file=sys.stderr,
+        )
+        return 1
+    print("OK: community-profile.json has 67 settlements and 0 geometry fields")
     return 0
 
 
