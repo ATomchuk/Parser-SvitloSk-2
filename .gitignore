@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Heavy raw external dumps (Forge inputs per docs/03 §4.1)
+*.osm.pbf
+*.xml.zip
+26-EX_XML_ATU.xml
+
+# Build artifacts (Pages)
+data/status/index.html
+*.tmp

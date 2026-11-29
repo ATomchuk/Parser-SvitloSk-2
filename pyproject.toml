@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parser-svitlosk2"
+version = "0.1.0"
+description = "Open-data parsers for Khmelnytskoblenergo outage & GPV publications (Starokostiantyniv UTC)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "LICENSE-DATA"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "requests>=2.32,<3",
+  "lxml>=5.3,<7",
+  "PyYAML>=6.0,<7",
+  "tzdata>=2024.2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "pytest-cov>=6.0",
+  "hypothesis>=6.115",
+  "jsonschema[format-nongpl]>=4.23",
+  "ruff>=0.8",
+  "mypy>=1.13",
+  "types-PyYAML",
+  "types-requests",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+
+[[tool.mypy.overrides]]
+module = ["lxml.*"]
+ignore_missing_imports = true
+
+[tool.setuptools.packages.find]
+where = ["src"]

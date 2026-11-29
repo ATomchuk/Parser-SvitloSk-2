@@ -1,0 +1,846 @@
+schema_version: "1.0"
+updated_at: "2026-11-29"
+
+# Канонічний реєстр термінології Parser-SvitloSk 2.
+# id — незмінний ASCII-ключ; uk/en — лише відображення.
+# Деталі правил: terminology/naming-rules.md
+
+terms:
+  # ────────────────────────────── Домен ──────────────────────────────
+  - id: term.gpv
+    kind: domain
+    uk: ГПВ
+    en: hourly outage schedule
+    abbr: GPV
+    definition_uk: Графік погодинних відключень для 12 підчерг; не містить адрес.
+    definition_en: Hourly outage schedule for 12 subqueues; contains no addresses.
+    aliases_uk: [графік погодинних відключень, погодинні відключення]
+    aliases_en: [hourly outage schedule, GPV schedule]
+    code_refs: [src/core/gpv_engine.py]
+    data_paths: [data/gpv/today.json, data/gpv/tomorrow.json]
+    status: canonical
+    since: "1.0"
+
+  - id: term.subqueue
+    kind: domain
+    uk: підчерга
+    en: subqueue
+    definition_uk: Одна з 12 одиниць ГПВ з ідентифікатором від 1.1 до 6.2.
+    definition_en: One of 12 GPV units identified from 1.1 to 6.2.
+    aliases_uk: [черга]
+    aliases_en: [queue]
+    status: canonical
+    since: "1.0"
+
+  - id: term.capsule
+    kind: domain
+    uk: капсула
+    en: capsule
+    definition_uk: 30-хвилинний слот доби; доба містить рівно 48 капсул.
+    definition_en: A 30-minute slot of the day; a day contains exactly 48 capsules.
+    aliases_uk: [слот, півгодинний слот]
+    aliases_en: [slot, half-hour slot]
+    status: canonical
+    since: "1.0"
+
+  - id: term.grid_48
+    kind: domain
+    uk: сітка 48 капсул
+    en: 48-capsule grid
+    definition_uk: Рядок із 48 символів 0/1, де 1 — світло є, 0 — відключення.
+    definition_en: A 48-character 0/1 string where 1 means power on and 0 means outage.
+    aliases_uk: [grid_48]
+    aliases_en: [grid_48]
+    data_paths: [data/gpv/today.json, data/gpv/tomorrow.json]
+    status: canonical
+    since: "1.0"
+
+  - id: term.interval
+    kind: domain
+    uk: інтервал
+    en: interval
+    definition_uk: Пара часів початку й завершення відключення в межах доби.
+    definition_en: A start/end time pair of an outage within a day.
+    status: canonical
+    since: "1.0"
+
+  - id: term.emergency_outage
+    kind: domain
+    uk: аварійне знеструмлення
+    en: emergency outage
+    definition_uk: Незаплановане відключення, що з'являється на табло РЕМ у будь-який час.
+    definition_en: An unplanned outage that appears on the REM board at any time.
+    aliases_uk: [аварійні, аварійні відключення]
+    aliases_en: [emergency, emergency outages]
+    code_refs: [src/runners/run_emergency.py]
+    data_paths: [data/emergency/today.json, data/emergency/tomorrow.json]
+    status: canonical
+    since: "1.0"
+
+  - id: term.planned_outage
+    kind: domain
+    uk: планове знеструмлення
+    en: planned outage
+    definition_uk: Заплановані ремонтні роботи, опубліковані заздалегідь.
+    definition_en: Scheduled repair work published in advance.
+    aliases_uk: [планові, планові роботи]
+    aliases_en: [planned, planned works]
+    code_refs: [src/runners/run_planned.py]
+    data_paths: [data/planned/today.json, data/planned/tomorrow.json, data/planned/upcoming.json]
+    status: canonical
+    since: "1.0"
+
+  - id: term.community
+    kind: domain
+    uk: громада
+    en: community
+    definition_uk: Старокостянтинівська міська територіальна громада, код UA68040390000011141.
+    definition_en: Starokostiantyniv urban territorial community, code UA68040390000011141.
+    aliases_uk: [територіальна громада, ТГ]
+    aliases_en: [territorial community]
+    status: canonical
+    since: "1.0"
+
+  - id: term.settlement
+    kind: domain
+    uk: населений пункт
+    en: settlement
+    definition_uk: Місто або село громади з кодом КАТОТТГ.
+    definition_en: A city or village of the community with a KATOTTG code.
+    aliases_uk: [н.п.]
+    aliases_en: [locality]
+    status: canonical
+    since: "1.0"
+
+  - id: term.starostynskyi_okrug
+    kind: domain
+    uk: старостинський округ
+    en: starostynskyi okrug
+    definition_uk: Адміністративна одиниця громади, що об'єднує села.
+    definition_en: An administrative unit of the community that groups villages.
+    aliases_uk: [округ]
+    aliases_en: [okrug, district]
+    status: canonical
+    since: "1.0"
+
+  - id: term.administrative_center
+    kind: domain
+    uk: адміністративний центр
+    en: administrative center
+    definition_uk: Головний населений пункт громади — м. Старокостянтинів.
+    definition_en: The main settlement of the community — the city of Starokostiantyniv.
+    status: canonical
+    since: "1.0"
+
+  - id: term.rem
+    kind: domain
+    uk: РЕМ
+    en: district of electrical networks
+    abbr: REM
+    definition_uk: Район електричних мереж; RemId=12 — Старокостянтинівський РЕМ.
+    definition_en: District of electrical networks; RemId=12 is the Starokostiantyniv REM.
+    aliases_uk: [район електричних мереж]
+    aliases_en: [REM]
+    status: canonical
+    since: "1.0"
+
+  - id: term.oblenergo
+    kind: domain
+    uk: обленерго
+    en: distribution system operator
+    abbr: DSO
+    definition_uk: АТ «Хмельницькобленерго» — першоджерело даних.
+    definition_en: JSC Khmelnytskoblenergo — the primary data source.
+    aliases_uk: [Хмельницькобленерго]
+    aliases_en: [Khmelnytskoblenergo]
+    status: canonical
+    since: "1.0"
+
+  - id: term.primary_source
+    kind: domain
+    uk: першоджерело
+    en: primary source
+    definition_uk: Офіційна публікація обленерго на hoe.com.ua.
+    definition_en: An official oblenergo publication on hoe.com.ua.
+    aliases_uk: [джерело]
+    aliases_en: [source]
+    status: canonical
+    since: "1.0"
+
+  - id: term.daily_snapshot
+    kind: domain
+    uk: зліпок доби
+    en: daily snapshot
+    definition_uk: Накопичувальний today.json, у якому події живуть до 24:00.
+    definition_en: An accumulating today.json where events live until 24:00.
+    aliases_uk: [повний зліпок]
+    aliases_en: [full snapshot]
+    status: canonical
+    since: "1.0"
+
+  - id: term.cemented_past
+    kind: domain
+    uk: зацементоване минуле
+    en: cemented past
+    definition_uk: Правило, за яким денне оновлення не змінює капсули до часу набуття чинності.
+    definition_en: A rule that an intraday update never changes capsules before its effective time.
+    aliases_uk: [правило зацементованого минулого]
+    aliases_en: [cemented-past rule]
+    status: canonical
+    since: "1.0"
+
+  - id: term.horizon
+    kind: domain
+    uk: горизонт
+    en: horizon
+    definition_uk: Вікно майбутніх планових подій D+2…D+7.
+    definition_en: The window of future planned events D+2…D+7.
+    status: canonical
+    since: "1.0"
+
+  - id: term.slice
+    kind: domain
+    uk: зріз
+    en: slice
+    definition_uk: "Набір даних на конкретну добу: today, tomorrow або upcoming."
+    definition_en: "A dataset for a specific day: today, tomorrow, or upcoming."
+    aliases_uk: [добовий зріз]
+    aliases_en: [dataset slice]
+    status: canonical
+    since: "1.0"
+
+  - id: term.rollover
+    kind: domain
+    uk: естафета доби
+    en: daily rollover
+    definition_uk: Ротація о 00:03 — архівування D-1, tomorrow → today, upcoming → tomorrow.
+    definition_en: The 00:03 rotation — archive D-1, tomorrow → today, upcoming → tomorrow.
+    aliases_uk: [естафета, ротація, опівнічна естафета]
+    aliases_en: [rollover, rotation]
+    code_refs: [src/runners/run_daily_rollover.py]
+    status: canonical
+    since: "1.0"
+
+  - id: term.contour
+    kind: domain
+    uk: контур
+    en: contour
+    definition_uk: Незалежний виконавець зі своїм кроном, статусом і файлами.
+    definition_en: An independent executor with its own cron, status, and files.
+    aliases_uk: [виконавчий контур]
+    aliases_en: [runner, pipeline]
+    status: canonical
+    since: "1.0"
+
+  - id: term.watchdog
+    kind: domain
+    uk: watchdog
+    en: watchdog
+    definition_uk: Годинна перевірка свіжості статусів, що створює Issue при застаріванні.
+    definition_en: An hourly freshness check that opens an Issue when data goes stale.
+    aliases_uk: [сторож, вартовий]
+    aliases_en: [freshness monitor]
+    code_refs: [src/runners/run_watchdog.py]
+    status: canonical
+    since: "1.0"
+
+  - id: term.provenance
+    kind: domain
+    uk: походження адреси
+    en: address provenance
+    definition_uk: Сирий текст першоджерела плюс застосовані правила перетворення.
+    definition_en: The raw source text plus the applied transformation rules.
+    aliases_uk: [provenance]
+    aliases_en: [provenance]
+    status: canonical
+    since: "1.0"
+
+  - id: term.replay
+    kind: domain
+    uk: повторний прогін
+    en: replay
+    definition_uk: Перерахунок доби зі збережених сирих ревізій без мережі.
+    definition_en: Recomputing a day from stored raw revisions without network access.
+    aliases_uk: [replay]
+    aliases_en: [replay]
+    status: canonical
+    since: "1.0"
+
+  - id: term.fixture
+    kind: domain
+    uk: фікстура
+    en: fixture
+    definition_uk: Заморожений знімок першоджерела для детермінованих тестів.
+    definition_en: A frozen source snapshot for deterministic tests.
+    status: canonical
+    since: "1.0"
+
+  - id: term.unparsed_notice
+    kind: domain
+    uk: нерозпізнане повідомлення
+    en: unparsed notice
+    definition_uk: Текст ГПВ, який не розклався однозначно; зберігається без зміни графіка.
+    definition_en: GPV text that could not be parsed unambiguously; stored without changing the schedule.
+    aliases_uk: [unparsed_notice]
+    aliases_en: [unparsed_notice]
+    status: canonical
+    since: "1.0"
+
+  - id: term.event
+    kind: domain
+    uk: подія
+    en: event
+    definition_uk: Один запис про знеструмлення з адресами, часом і станом.
+    definition_en: A single outage record with addresses, time, and state.
+    status: canonical
+    since: "1.0"
+
+  - id: term.address
+    kind: domain
+    uk: адреса
+    en: address
+    definition_uk: Вулиця з переліком будинків у межах одного населеного пункту.
+    definition_en: A street with a list of houses within one settlement.
+    status: canonical
+    since: "1.0"
+
+  - id: term.manifest
+    kind: domain
+    uk: маніфест
+    en: manifest
+    definition_uk: Службовий файл із хешами, часом і версіями всіх наборів.
+    definition_en: A service file with hashes, timestamps, and versions of all datasets.
+    data_paths: [data/manifest.json]
+    status: canonical
+    since: "1.0"
+
+  # ────────────────────────────── Поля ──────────────────────────────
+  - id: field.schema_version
+    kind: field
+    uk: версія схеми
+    en: schema version
+    definition_uk: Версія контракту у форматі MAJOR.MINOR; поточна — 1.0.
+    definition_en: Contract version in MAJOR.MINOR form; the current one is 1.0.
+    status: canonical
+    since: "1.0"
+
+  - id: field.event_id
+    kind: field
+    uk: канонічний ідентифікатор події
+    en: canonical event ID
+    definition_uk: Поточний публічний ідентифікатор; змінюється лише при об'єднанні/розділенні, старе значення йде в previous_ids.
+    definition_en: The current public identifier; changes only on merge/split, with the old value kept in previous_ids.
+    aliases_uk: [event_id]
+    aliases_en: [event_id]
+    status: canonical
+    since: "1.0"
+
+  - id: field.event_uid
+    kind: field
+    uk: первинний ідентифікатор події
+    en: primary event UID
+    definition_uk: Незмінний ідентифікатор, присвоєний при першому спостереженні; зберігається назавжди.
+    definition_en: An immutable identifier assigned at first observation; kept forever.
+    aliases_uk: [event_uid]
+    aliases_en: [event_uid]
+    status: canonical
+    since: "1.0"
+
+  - id: field.previous_ids
+    kind: field
+    uk: попередні ідентифікатори
+    en: previous IDs
+    definition_uk: Історія технічних ключів події для аудиту перейменувань.
+    definition_en: A history of the event's technical keys for rename auditing.
+    status: canonical
+    since: "1.0"
+
+  - id: field.is_overdue
+    kind: field
+    uk: прострочено
+    en: is overdue
+    definition_uk: Ознака, що active-подія триває понад прогноз, але ще є на табло.
+    definition_en: A flag that an active event exceeds its estimate but is still on the board.
+    status: canonical
+    since: "1.0"
+
+  - id: field.group_id
+    kind: field
+    uk: ідентифікатор групи
+    en: group ID
+    definition_uk: Спільний ключ для подій, розділених з одного багатолокаційного рядка.
+    definition_en: A shared key for events split from one multi-location source row.
+    status: canonical
+    since: "1.0"
+
+  - id: field.street
+    kind: field
+    uk: вулиця
+    en: street
+    definition_uk: Повна назва вулиці з типом (напр. «вул. Острозького»); дорівнює full_name профілю.
+    definition_en: The full street name including type (e.g. "Ostrozkoho St"); equals the profile full_name.
+    status: canonical
+    since: "1.0"
+
+  - id: field.full_name
+    kind: field
+    uk: повна назва
+    en: full name
+    definition_uk: У профілі — назва вулиці з типом; у виході відповідає полю street.
+    definition_en: In the profile, the street name with type; in output it maps to the street field.
+    status: canonical
+    since: "1.0"
+
+  - id: field.houses
+    kind: field
+    uk: будинки
+    en: houses
+    definition_uk: Перелік номерів будинків у нормалізованому вигляді.
+    definition_en: A list of house numbers in normalized form.
+    status: canonical
+    since: "1.0"
+
+  - id: field.date
+    kind: field
+    uk: дата зрізу
+    en: slice date
+    definition_uk: Календарна доба YYYY-MM-DD; для upcoming дорівнює null.
+    definition_en: The calendar day YYYY-MM-DD; null for upcoming.
+    aliases_uk: [target_date, schedule_date]
+    aliases_en: [target_date, schedule_date]
+    status: canonical
+    since: "1.0"
+    notes: Застарілі назви target_date і schedule_date не використовуються.
+
+  - id: field.generated_at
+    kind: field
+    uk: час формування
+    en: generated at
+    definition_uk: Час останньої реальної зміни вмісту файлу.
+    definition_en: The time of the last real content change of the file.
+    status: canonical
+    since: "1.0"
+
+  - id: field.last_checked_at
+    kind: field
+    uk: час останньої перевірки
+    en: last checked at
+    definition_uk: Час останньої перевірки джерела; лише у status/*.json.
+    definition_en: The last source check time; only in status/*.json.
+    status: canonical
+    since: "1.0"
+
+  - id: field.source_checked_at
+    kind: field
+    uk: час перевірки джерела
+    en: source checked at
+    definition_uk: Синонім last_checked_at для сумісності; лише у status/*.json.
+    definition_en: A compatibility synonym of last_checked_at; only in status/*.json.
+    status: deprecated
+    since: "1.0"
+    replaced_by: field.last_checked_at
+    notes: Використовуйте last_checked_at.
+
+  - id: field.revision
+    kind: field
+    uk: редакція
+    en: revision
+    definition_uk: Монотонний номер редакції ГПВ у межах доби.
+    definition_en: A monotonic GPV revision number within a day.
+    status: canonical
+    since: "1.0"
+
+  - id: field.revisions_summary
+    kind: field
+    uk: зведення редакцій
+    en: revisions summary
+    definition_uk: Коротка історія редакцій ГПВ із режимом і зміненими підчергами.
+    definition_en: A short GPV revision history with mode and changed subqueues.
+    status: canonical
+    since: "1.0"
+
+  - id: field.changed_subqueues
+    kind: field
+    uk: змінені підчерги
+    en: changed subqueues
+    definition_uk: Перелік підчерг, які змінилися останньою редакцією.
+    definition_en: The subqueues changed by the latest revision.
+    status: canonical
+    since: "1.0"
+
+  - id: field.status
+    kind: field
+    uk: стан
+    en: status
+    definition_uk: Узагальнений стан зрізу або контуру.
+    definition_en: The aggregate state of a slice or contour.
+    status: canonical
+    since: "1.0"
+
+  - id: field.contour
+    kind: field
+    uk: контур
+    en: contour
+    definition_uk: Ідентифікатор контуру, якому належить статус.
+    definition_en: The identifier of the contour that owns the status.
+    status: canonical
+    since: "1.0"
+
+  - id: field.sha256
+    kind: field
+    uk: хеш SHA-256
+    en: SHA-256 hash
+    definition_uk: Хеш канонічного JSON-подання файлу (не байтів із пробілами).
+    definition_en: The hash of the file's canonical JSON form (not whitespace-formatted bytes).
+    status: canonical
+    since: "1.0"
+
+  # ────────────────────────────── Enum-набори ──────────────────────────────
+  - id: enum.event.state
+    kind: enum_set
+    uk: стан події
+    en: event state
+    definition_uk: Життєвий цикл адресної події.
+    definition_en: The lifecycle of an address event.
+    values:
+      - value: upcoming
+        uk: заплановано
+        en: upcoming
+      - value: active
+        uk: триває
+        en: active
+      - value: completed
+        uk: завершено
+        en: completed
+      - value: restored
+        uk: відновлено достроково
+        en: restored
+      - value: canceled
+        uk: скасовано
+        en: canceled
+    status: canonical
+    since: "1.0"
+
+  - id: enum.slice.status
+    kind: enum_set
+    uk: стан зрізу
+    en: slice status
+    definition_uk: Стан добового зрізу адресних даних.
+    definition_en: The state of an address dataset slice.
+    values:
+      - value: ok
+        uk: успішно
+        en: ok
+      - value: waiting
+        uk: очікується
+        en: waiting
+      - value: stale
+        uk: застаріло
+        en: stale
+      - value: canceled
+        uk: скасовано
+        en: canceled
+      - value: error
+        uk: помилка
+        en: error
+    status: canonical
+    since: "1.0"
+
+  - id: enum.contour.status
+    kind: enum_set
+    uk: стан контуру
+    en: contour status
+    definition_uk: Узагальнений стан виконавчого контуру.
+    definition_en: The aggregate state of an execution contour.
+    values:
+      - value: ok
+        uk: норма
+        en: ok
+      - value: degraded
+        uk: затримка
+        en: degraded
+      - value: attention
+        uk: увага
+        en: attention
+      - value: error
+        uk: помилка
+        en: error
+    status: canonical
+    since: "1.0"
+
+  - id: enum.source_state
+    kind: enum_set
+    uk: стан джерела
+    en: source state
+    definition_uk: Результат останнього звернення до першоджерела.
+    definition_en: The result of the latest primary-source request.
+    values:
+      - value: ok
+        uk: успішно
+        en: ok
+      - value: empty
+        uk: порожньо
+        en: empty
+      - value: blocked
+        uk: заблоковано
+        en: blocked
+      - value: layout_changed
+        uk: змінено верстку
+        en: layout changed
+      - value: http_error
+        uk: помилка HTTP
+        en: HTTP error
+    status: canonical
+    since: "1.0"
+
+  - id: enum.gpv.status
+    kind: enum_set
+    uk: стан ГПВ
+    en: GPV status
+    definition_uk: Стан публікації графіка на цільову добу.
+    definition_en: The publication state of the schedule for the target day.
+    values:
+      - value: waiting
+        uk: очікується
+        en: waiting
+      - value: initial
+        uk: початковий
+        en: initial
+      - value: updated
+        uk: оновлено
+        en: updated
+      - value: canceled
+        uk: скасовано
+        en: canceled
+      - value: expired
+        uk: прострочено
+        en: expired
+    status: canonical
+    since: "1.0"
+
+  - id: enum.address_status
+    kind: enum_set
+    uk: стан адреси
+    en: address status
+    definition_uk: Рівень довіри до нормалізованої адреси.
+    definition_en: The confidence level of a normalized address.
+    values:
+      - value: verified
+        uk: підтверджено
+        en: verified
+      - value: unverified_street
+        uk: непідтверджена вулиця
+        en: unverified street
+      - value: ambiguous_range
+        uk: неоднозначний діапазон
+        en: ambiguous range
+      - value: moved
+        uk: перенесено
+        en: moved
+    status: canonical
+    since: "1.0"
+
+  - id: enum.change_type
+    kind: enum_set
+    uk: тип зміни
+    en: change type
+    definition_uk: Класифікація змін у межах події.
+    definition_en: A classification of changes within an event.
+    values:
+      - value: added
+        uk: додано
+        en: added
+      - value: time_changed
+        uk: змінено час
+        en: time changed
+      - value: addresses_changed
+        uk: змінено адреси
+        en: addresses changed
+      - value: state_changed
+        uk: змінено стан
+        en: state changed
+      - value: restored
+        uk: відновлено
+        en: restored
+      - value: canceled
+        uk: скасовано
+        en: canceled
+      - value: rescheduled
+        uk: перенесено
+        en: rescheduled
+    status: canonical
+    since: "1.0"
+
+  - id: enum.gpv.mode
+    kind: enum_set
+    uk: режим обробки ГПВ
+    en: GPV processing mode
+    definition_uk: Режим застосування текстового блоку ГПВ до добової сітки.
+    definition_en: The mode in which a GPV text block is applied to the daily grid.
+    values:
+      - value: base_schedule
+        uk: базовий графік
+        en: base schedule
+      - value: delta_addition
+        uk: додаткові години
+        en: delta addition
+      - value: intraday_override
+        uk: оперативне оновлення
+        en: intraday override
+      - value: text_command
+        uk: текстова команда
+        en: text command
+    status: canonical
+    since: "1.0"
+
+  # ────────────────────────────── Набори даних ──────────────────────────────
+  - id: dataset.emergency
+    kind: dataset
+    uk: аварійні знеструмлення
+    en: emergency outages
+    definition_uk: Адресний набір аварійних подій.
+    definition_en: The address dataset of emergency events.
+    data_paths: [data/emergency/today.json, data/emergency/tomorrow.json]
+    status: canonical
+    since: "1.0"
+
+  - id: dataset.planned
+    kind: dataset
+    uk: планові знеструмлення
+    en: planned outages
+    definition_uk: Адресний набір планових робіт.
+    definition_en: The address dataset of planned works.
+    data_paths: [data/planned/today.json, data/planned/tomorrow.json, data/planned/upcoming.json]
+    status: canonical
+    since: "1.0"
+
+  - id: dataset.gpv
+    kind: dataset
+    uk: ГПВ
+    en: GPV dataset
+    definition_uk: Набір графіків для 12 підчерг.
+    definition_en: The schedule dataset for 12 subqueues.
+    data_paths: [data/gpv/today.json, data/gpv/tomorrow.json]
+    status: canonical
+    since: "1.0"
+
+  - id: dataset.status
+    kind: dataset
+    uk: статуси контурів
+    en: contour statuses
+    definition_uk: Суверенні файли стану кожного контуру.
+    definition_en: Sovereign status files for each contour.
+    data_paths: [data/status/]
+    status: canonical
+    since: "1.0"
+
+  - id: dataset.manifest
+    kind: dataset
+    uk: маніфест
+    en: manifest
+    definition_uk: Зведений індекс наборів із хешами.
+    definition_en: The aggregate dataset index with hashes.
+    data_paths: [data/manifest.json]
+    status: canonical
+    since: "1.0"
+
+  - id: dataset.reference
+    kind: dataset
+    uk: довідники
+    en: reference data
+    definition_uk: Профіль громади, правила адрес і виключення.
+    definition_en: Community profile, address rules, and exclusions.
+    data_paths: [data/reference/]
+    status: canonical
+    since: "1.0"
+
+  - id: dataset.operational
+    kind: dataset
+    uk: оперативний журнал
+    en: operational log
+    definition_uk: Прогони, ревізії та сирі знімки за 10 днів.
+    definition_en: Runs, revisions, and raw snapshots kept for 10 days.
+    data_paths: [data/operational/]
+    status: canonical
+    since: "1.0"
+
+  - id: dataset.archive
+    kind: dataset
+    uk: архів
+    en: archive
+    definition_uk: Добові зліпки наборів за 30 днів.
+    definition_en: Daily dataset snapshots kept for 30 days.
+    data_paths: [data/archive/]
+    status: canonical
+    since: "1.0"
+
+  # ────────────────────────────── Процеси ──────────────────────────────
+  - id: process.emergency
+    kind: process
+    uk: контур аварійних
+    en: emergency contour
+    definition_uk: Збирає аварійні події кожні 30 хв удень і вночі за розкладом.
+    definition_en: Collects emergency events every 30 minutes by day and on a night schedule.
+    code_refs: [src/runners/run_emergency.py]
+    data_paths: [data/emergency/]
+    status: canonical
+    since: "1.0"
+
+  - id: process.planned
+    kind: process
+    uk: контур планових
+    en: planned contour
+    definition_uk: Чотири рази на добу оновлює upcoming, tomorrow і today.
+    definition_en: Updates upcoming, tomorrow, and today four times a day.
+    code_refs: [src/runners/run_planned.py]
+    data_paths: [data/planned/]
+    status: canonical
+    since: "1.0"
+
+  - id: process.gpv_today
+    kind: process
+    uk: контур ГПВ «Сьогодні»
+    en: GPV today contour
+    definition_uk: Веде поточну добу із зацементованим минулим.
+    definition_en: Maintains the current day with the cemented-past rule.
+    code_refs: [src/runners/run_gpv_today.py]
+    data_paths: [data/gpv/today.json]
+    status: canonical
+    since: "1.0"
+    notes: Зовнішній ID — gpv-today; код — run_gpv_today.
+
+  - id: process.gpv_tomorrow
+    kind: process
+    uk: контур ГПВ «Завтра»
+    en: GPV tomorrow contour
+    definition_uk: Веде наступну добу; активний переважно ввечері.
+    definition_en: Maintains the next day; mostly active in the evening.
+    code_refs: [src/runners/run_gpv_tomorrow.py]
+    data_paths: [data/gpv/tomorrow.json]
+    status: canonical
+    since: "1.0"
+    notes: Зовнішній ID — gpv-tomorrow; код — run_gpv_tomorrow.
+
+  - id: process.rollover
+    kind: process
+    uk: естафета доби
+    en: daily rollover
+    definition_uk: О 00:03 архівує D-1, зсуває зрізи та чистить 10/30 днів.
+    definition_en: At 00:03 archives D-1, shifts slices, and prunes 10/30 days.
+    aliases_uk: [естафета, ротація]
+    aliases_en: [rollover, rotation]
+    code_refs: [src/runners/run_daily_rollover.py]
+    data_paths: [data/archive/]
+    status: canonical
+    since: "1.0"
+    notes: Зовнішній ID — rollover; код — run_daily_rollover.
+
+  - id: process.watchdog
+    kind: process
+    uk: watchdog
+    en: watchdog
+    definition_uk: Щогодини перевіряє свіжість статусів і відкриває Issue.
+    definition_en: Checks status freshness hourly and opens an Issue.
+    code_refs: [src/runners/run_watchdog.py]
+    status: canonical
+    since: "1.0"

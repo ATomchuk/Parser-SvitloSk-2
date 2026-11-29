@@ -1,0 +1,345 @@
+# 07. Контракти даних
+
+> Статус: v1.0 · Оновлено: 2026-11-28 · Джерело істини: цей документ + `schemas/*.schema.json`
+
+Власний формат даних `schema_version: "1.0"`. Без зворотної сумісності зі старим SvitloSk.
+
+---
+
+## 1. Каталог файлів
+
+```text
+data/
+  manifest.json
+  reference/
+    community-profile.json
+    address-rules.json
+    exclusions.json
+  emergency/
+    today.json
+    tomorrow.json
+  planned/
+    today.json
+    tomorrow.json
+    upcoming.json
+  gpv/
+    today.json
+    tomorrow.json
+  status/
+    emergency.json
+    planned.json
+    gpv-today.json
+    gpv-tomorrow.json
+    rollover.json
+    unrecognized-addresses.json
+  operational/
+    revisions/YYYY-MM-DD/*.jsonl.gz
+    raw/YYYY-MM-DD/*.html.gz
+  archive/
+    emergency/YYYY-MM-DD.json
+    planned/YYYY-MM-DD.json
+    gpv/YYYY-MM-DD.json
+```
+
+> Примітка: файл вітрини `status/index.html` формується як build-артефакт для GitHub Pages і не комітиться у гілку даних; оперативні логи `operational/runs/YYYY-MM-DD.jsonl` зберігаються як артефакти GitHub Actions (10 днів).
+
+---
+
+## 2. Загальні правила
+
+- UTF-8 без екранування кирилиці, відступ 2 пробіли.
+- Час — `Europe/Kyiv`, ISO 8601 зі зміщенням: `2026-11-28T21:15:00+02:00`.
+- Дата — `YYYY-MM-DD`.
+- Поле часу за класом файлу:
+
+| Клас файлу | Поле часу | Призначення |
+|---|---|---|
+| Файли даних (`emergency/*`, `planned/*`, `gpv/*`) | `generated_at` | Час останньої **реальної** зміни змісту |
+| Маніфест (`manifest.json`) | `generated_at` | Час складання маніфесту та кожного набору |
+| Довідники та сигнальний файл (`reference/*`, `unrecognized-addresses.json`) | `updated_at` | Час останнього оновлення довідника/сигналу |
+| Статуси контурів (`status/*.json`) | `last_checked_at` | Час останньої перевірки джерела |
+- Перезапис лише за реальної зміни змісту.
+- **Канонічний JSON** (для хешу): UTF-8, `sort_keys=True`, `separators=(",", ":")`, `ensure_ascii=False`, без завершального переводу рядка.
+  `sha256` у `manifest.json` обчислюється від канонічного подання, а не від файлу з відступами.
+- Формат файлів на диску — з відступами 2 пробіли; хеш від цього не залежить.
+
+---
+
+## 3. Єдині enum-и
+
+| Поле | Значення |
+|---|---|
+| `contour.status` | `ok · degraded · attention · error` |
+| `slice.status` | `ok · waiting · stale · canceled · error` |
+| `event.state` | `upcoming · active · completed · restored · canceled` |
+| `address_status` | `verified · unverified_street · ambiguous_range · moved` |
+| `gpv.status` | `waiting · initial · updated · canceled · expired` |
+| `gpv.mode` | `base_schedule · delta_addition · intraday_override · text_command` |
+| `changes[].type` | `added · time_changed · addresses_changed · state_changed · restored · canceled · rescheduled` |
+| `source_state` | `ok · empty · blocked · layout_changed · http_error` |
+
+---
+
+## 4. Матриця полів
+
+| Поле | emergency | planned | gpv |
+|---|---|---|---|
+| `date` | так | так | так |
+| `slice` | today/tomorrow | today/tomorrow/upcoming | today/tomorrow |
+| `events[]` | так | так | — |
+| `subqueues` | — | — | так |
+| `is_overdue` | так (`true` лише для `active`, інакше `false`) | так (`true` лише для `active`, інакше `false`) | — |
+| `resolved_at` | `completed/restored/canceled` | `completed/restored/canceled` | — |
+| `revisions_summary` | — | — | так |
+| `group_id` | за потреби | за потреби | — |
+
+---
+
+## 5. Адресний зріз (`emergency/*`, `planned/*`)
+
+Поля події: `event_id`, `event_uid`, `previous_ids[]`, `kind`, `state`, `is_overdue`,
+`created_at_source`, `starts_at`, `ends_at` (nullable), `resolved_at`, `first_seen_at`,
+`last_seen_at`, `territory`, `addresses[]`, `changes[]`, `group_id` (optional).
+
+```json
+{
+  "schema_version": "1.0",
+  "dataset": "planned",
+  "slice": "tomorrow",
+  "date": "2026-11-28",
+  "generated_at": "2026-11-27T17:10:05+02:00",
+  "source_url": "https://hoe.com.ua/shutdown/all",
+  "status": "ok",
+  "events": [
+    {
+      "event_id": "pl-UA68040390130030445-20261128T0900-1a2b3c",
+      "event_uid": "pl-UA68040390130030445-20261128T0900-1a2b3c",
+      "previous_ids": [],
+      "kind": "planned",
+      "state": "upcoming",
+      "is_overdue": false,
+      "created_at_source": "20.11.2026",
+      "starts_at": "2026-11-28T09:00:00+02:00",
+      "ends_at": "2026-11-28T17:00:00+02:00",
+      "resolved_at": null,
+      "first_seen_at": "2026-11-27T17:10:05+02:00",
+      "last_seen_at": "2026-11-27T17:10:05+02:00",
+      "territory": {
+        "community_id": "UA68040390000011141",
+        "unit_type": "starostynskyi_okrug",
+        "okrug_id": "voronkovetskyi",
+        "okrug_name": "Воронковецький старостинський округ",
+        "settlement_id": "UA68040390130030445",
+        "settlement": "с. Воронківці"
+      },
+      "addresses": [
+        {
+          "street": "вул. Незалежності",
+          "houses": ["61"],
+          "houses_display": "61",
+          "address_status": "verified",
+          "raw_street": "Незалежності",
+          "transformations": []
+        }
+      ],
+      "changes": [
+        {"at": "2026-11-27T17:10:05+02:00", "type": "added"}
+      ]
+    }
+  ],
+  "summary": {
+    "total_events": 1,
+    "active_or_upcoming": 1,
+    "affected_settlements": 1
+  }
+}
+```
+
+Для `upcoming` поле `date` = `null`, а `horizon` = `{"from":"…","to":"…"}`.
+
+Уточнення полів:
+- `event_uid` — незмінний первинний ID; `event_id` — поточний канонічний (у нормі дорівнює `event_uid`; змінюється лише при merge/split, старі значення — в `previous_ids`).
+- `street` — повна назва з типом (`вул. Острозького`); дорівнює `full_name` профілю громади.
+
+---
+
+## 6. ГПВ-зріз (`gpv/*`)
+
+```json
+{
+  "schema_version": "1.0",
+  "dataset": "gpv",
+  "slice": "today",
+  "date": "2026-11-28",
+  "status": "updated",
+  "revision": 2,
+  "generated_at": "2026-11-28T00:03:10+02:00",
+  "source_url": "https://hoe.com.ua/page/pogodinni-vidkljuchennja",
+  "changed_subqueues": ["1.1", "5.1"],
+  "unparsed_notice": null,
+  "revisions_summary": [
+    {
+      "revision": 1,
+      "at": "2026-11-27T19:45:00+02:00",
+      "mode": "base_schedule",
+      "changed_subqueues": ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"],
+      "evidence_text": "Години відсутності електроенергії на 28 листопада",
+      "block_hash": "9f2c41"
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-27T23:50:00+02:00",
+      "mode": "delta_addition",
+      "changed_subqueues": ["1.1", "5.1"],
+      "evidence_text": "Додаткові години відсутності: 1.1, 5.1 — 00:00–01:00",
+      "block_hash": "c7ab08"
+    }
+  ],
+  "subqueues": {
+    "1.1": {
+      "intervals": [{"from": "00:00", "to": "01:00"}, {"from": "12:00", "to": "16:00"}],
+      "grid_48": "001111111111111111111111000000001111111111111111"
+    },
+    "1.2": {
+      "intervals": [{"from": "08:00", "to": "12:00"}, {"from": "15:00", "to": "18:00"}],
+      "grid_48": "111111111111111100000000111111000000111111111111"
+    },
+    "2.1": {
+      "intervals": [{"from": "06:00", "to": "08:00"}, {"from": "12:00", "to": "15:00"}, {"from": "18:00", "to": "20:00"}],
+      "grid_48": "111111111111000011111111000000111111000011111111"
+    },
+    "2.2": {
+      "intervals": [{"from": "08:00", "to": "12:00"}, {"from": "16:00", "to": "19:00"}],
+      "grid_48": "111111111111111100000000111111110000001111111111"
+    },
+    "3.1": {
+      "intervals": [{"from": "12:00", "to": "16:00"}, {"from": "19:00", "to": "21:00"}],
+      "grid_48": "111111111111111111111111000000001111110000111111"
+    },
+    "3.2": {
+      "intervals": [{"from": "06:00", "to": "08:00"}, {"from": "16:00", "to": "18:00"}, {"from": "22:00", "to": "24:00"}],
+      "grid_48": "111111111111000011111111111111110000111111110000"
+    },
+    "4.1": {
+      "intervals": [{"from": "09:00", "to": "12:00"}, {"from": "16:00", "to": "19:00"}],
+      "grid_48": "111111111111111111000000111111110000001111111111"
+    },
+    "4.2": {
+      "intervals": [{"from": "16:00", "to": "19:00"}, {"from": "22:00", "to": "24:00"}],
+      "grid_48": "111111111111111111111111111111110000001111110000"
+    },
+    "5.1": {
+      "intervals": [{"from": "00:00", "to": "01:00"}],
+      "grid_48": "001111111111111111111111111111111111111111111111"
+    },
+    "5.2": {
+      "intervals": [{"from": "08:00", "to": "12:00"}, {"from": "18:00", "to": "22:00"}],
+      "grid_48": "111111111111111100000000111111111111000000001111"
+    },
+    "6.1": {
+      "intervals": [{"from": "08:00", "to": "12:00"}, {"from": "16:00", "to": "19:00"}],
+      "grid_48": "111111111111111100000000111111110000001111111111"
+    },
+    "6.2": {
+      "intervals": [{"from": "12:00", "to": "16:00"}, {"from": "19:00", "to": "22:00"}],
+      "grid_48": "111111111111111111111111000000001111110000001111"
+    }
+  }
+}
+```
+
+- `grid_48` — рівно 48 символів `[01]`.
+- Відсутні підчерги все одно присутні з `intervals: []` і `grid_48` з 48 одиниць.
+
+---
+
+## 7. Статус контуру (`status/*.json`)
+
+```json
+{
+  "schema_version": "1.0",
+  "contour": "gpv-today",
+  "status": "ok",
+  "last_checked_at": "2026-11-28T06:35:12+02:00",
+  "last_success_at": "2026-11-28T06:35:12+02:00",
+  "last_data_change_at": "2026-11-28T00:03:10+02:00",
+  "source_state": "ok",
+  "consecutive_failures": 0,
+  "last_error": null,
+  "details": {}
+}
+```
+
+`rollover.json` додатково містить `last_rollover_date`, `archived[]`, `advanced[]`.
+
+---
+
+## 8. Маніфест (`manifest.json`)
+
+```json
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-28T06:35:15+02:00",
+  "datasets": {
+    "emergency/today": {
+      "path": "data/emergency/today.json",
+      "schema_version": "1.0",
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "generated_at": "2026-11-28T06:30:00+02:00",
+      "date": "2026-11-28",
+      "status": "ok"
+    }
+  }
+}
+```
+
+---
+
+## 9. Сигнальний файл (`status/unrecognized-addresses.json`)
+
+Схема: `schemas/unrecognized-addresses.schema.json`.
+
+```json
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-11-28T06:30:00+02:00",
+  "items": [
+    {
+      "settlement_id": "UA68040390130030445",
+      "settlement": "с. Воронківці",
+      "raw_street": "вул. Невідома",
+      "example_houses": ["5"],
+      "first_seen_at": "2026-11-20T10:00:00+02:00",
+      "last_seen_at": "2026-11-28T06:30:00+02:00",
+      "occurrences": 7
+    }
+  ]
+}
+```
+
+---
+
+## 10. Версіонування
+
+- `schema_version` — SemVer-подібний (`MAJOR.MINOR`).
+- `MAJOR` — несумісні зміни; `MINOR` — сумісні доповнення.
+- Зміни контракту супроводжуються оновленням `schemas/` і записом у `docs/12` (changelog).
+- Схеми з `additionalProperties: false` є контрактом **виробника** (строга валідація на виході парсера); споживач має ігнорувати невідомі поля для forward-compatibility при `MINOR`-оновленнях.
+
+---
+
+## 11. Retention (деталі — `docs/08`)
+
+| Рівень | Шлях | Строк |
+|---|---|---|
+| Вітрина | `emergency/`, `planned/`, `gpv/`, `status/` | постійно |
+| Контроль | `operational/` | 10 днів |
+| Архів | `archive/` | 30 днів |
+| Довідники | `reference/` | безстроково |
+
+---
+
+## 12. Валідація
+
+Усі вихідні файли проходять валідацію за відповідною схемою з `schemas/` (`docs/09`).
+Схеми — нормативні; при розбіжності docs і схеми пріоритет має схема.

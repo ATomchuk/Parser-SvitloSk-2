@@ -1,0 +1,35 @@
+Parser-SvitloSk 2
+=================
+
+Independent open-data parser complex for Starokostiantyniv Urban Territorial Community
+(KATOTTG: UA68040390000011141).
+
+Source Code License: MIT (see LICENSE)
+Published Data License: CC BY 4.0 (see LICENSE-DATA)
+
+Third-Party Data Sources & Attributions
+---------------------------------------
+1. JSC "Khmelnytskoblenergo" (АТ «Хмельницькобленерго»)
+   - URL: https://hoe.com.ua
+   - Role: Official primary source for emergency outages, planned outages, and GPV schedules.
+   - Note: Parser-SvitloSk 2 is not affiliated with or endorsed by JSC "Khmelnytskoblenergo".
+
+2. OpenStreetMap
+   - Attribution: © OpenStreetMap contributors (https://www.openstreetmap.org/copyright)
+   - License: Open Database License (ODbL) 1.0
+   - Role: Offline spatial cross-verification of settlement boundaries during profile building.
+     No OSM geometry or coordinates are stored in published files.
+
+3. NAIS Registry of Streets & Settlements (Реєстр №26 Мін'юсту України)
+   - Role: Official Ukrainian street names and settlement metadata (open data).
+
+4. KATOTTG (Кодифікатор адміністративно-територіальних одиниць та територій територіальних громад)
+   - Role: Canonical settlement and community codes (open data).
+
+5. Starokostiantyniv City Council Decisions
+   - Role: Official street renamings and starostynskyi okrug structure.
+
+Disclaimer
+----------
+All outputs are provided "AS IS" without warranty of any kind. Always verify critical
+information against official publications of JSC "Khmelnytskoblenergo".

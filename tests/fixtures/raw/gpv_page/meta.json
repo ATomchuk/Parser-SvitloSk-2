@@ -1,0 +1,15 @@
+{
+  "url": "https://hoe.com.ua/page/pogodinni-vidkljuchennja",
+  "method": "GET",
+  "params": {},
+  "headers_sent": {
+    "User-Agent": "Parser-SvitloSk2-Spike/0.1 (+https://github.com/starokostiantyniv-open-data; researching public outage schedules)",
+    "Accept-Language": "uk-UA,uk;q=0.9,en;q=0.8"
+  },
+  "http_status": 200,
+  "fetched_at": "2026-11-29T12:42:24+02:00",
+  "sha256": "31e8d0aac2f80d17c84d02a090ab90c2f1f312dd9a8bce61ce5dfa5703dc7928",
+  "byte_length": 50360,
+  "detected_state": "ok",
+  "notes": ""
+}

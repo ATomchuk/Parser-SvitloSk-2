@@ -1,0 +1,22 @@
+{
+  "url": "https://hoe.com.ua/shutdown/eventlist",
+  "method": "POST",
+  "params": {
+    "TypeId": "2",
+    "RemId": "12",
+    "DateRange": "29.11.2026 - 06.12.2026",
+    "PageNumber": "1"
+  },
+  "headers_sent": {
+    "X-Requested-With": "XMLHttpRequest",
+    "Referer": "https://hoe.com.ua/shutdown/all",
+    "Origin": "https://hoe.com.ua",
+    "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+  },
+  "http_status": 200,
+  "fetched_at": "2026-11-29T12:42:20+02:00",
+  "sha256": "898764b39a68dbeb3e0191d3513e037c9b274cec7ee909ee2ee227174b73d97a",
+  "byte_length": 545622,
+  "detected_state": "table",
+  "notes": ""
+}

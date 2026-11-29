@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://parser-svitlosk2.local/schemas/unrecognized-addresses.schema.json",
+  "title": "Unrecognized addresses signal file",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "updated_at", "items"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/item" }
+    }
+  },
+  "$defs": {
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "settlement_id",
+        "settlement",
+        "raw_street",
+        "example_houses",
+        "first_seen_at",
+        "last_seen_at",
+        "occurrences"
+      ],
+      "properties": {
+        "settlement_id": { "type": "string", "minLength": 1 },
+        "settlement": { "type": "string", "minLength": 1 },
+        "raw_street": { "type": "string", "minLength": 1 },
+        "example_houses": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "first_seen_at": { "type": "string", "format": "date-time" },
+        "last_seen_at": { "type": "string", "format": "date-time" },
+        "occurrences": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

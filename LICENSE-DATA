@@ -1,0 +1,14 @@
+# Data License — CC BY 4.0
+
+Published structured datasets and reference files in this project (`data/`),
+excluding third-party primary source rights where applicable, are made available
+under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license.
+
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+## Attribution & Disclaimer
+- Primary source of outage and GPV publications: JSC "Khmelnytskoblenergo" (`https://hoe.com.ua`).
+- Additional attributions and source notices are documented in `NOTICE` and `SOURCES.md`.
+- Data are provided "as is", without warranty of completeness, timeliness, or accuracy.
+  This project is an independent open-data initiative and is not an official service of
+  JSC "Khmelnytskoblenergo".
