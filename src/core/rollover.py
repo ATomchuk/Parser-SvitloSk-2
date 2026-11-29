@@ -1,0 +1,759 @@
+"""Idempotent, self-healing daily rollover for showcase slices and retention pruning."""
+
+from __future__ import annotations
+
+import copy
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from typing import Any, Literal
+from zoneinfo import ZoneInfo
+
+from src.core.clock import KYIV_TZ, Clock, SystemClock, day_bounds, ensure_aware, format_iso
+from src.core.config import AppConfig
+from src.core.status import update_contour_status
+from src.core.storage import (
+    atomic_write_json,
+    read_json,
+    refresh_manifest,
+    write_gzip_json,
+)
+
+SUBQUEUE_IDS: tuple[str, ...] = (
+    "1.1",
+    "1.2",
+    "2.1",
+    "2.2",
+    "3.1",
+    "3.2",
+    "4.1",
+    "4.2",
+    "5.1",
+    "5.2",
+    "6.1",
+    "6.2",
+)
+ZERO_GRID_48 = "0" * 48
+
+
+@dataclass(frozen=True, slots=True)
+class RolloverResult:
+    """Summary of a rollover or ensure_rollover invocation."""
+
+    target_date: date
+    rolled_over: bool
+    archived: tuple[str, ...]
+    advanced: tuple[str, ...]
+    pruned: tuple[str, ...]
+
+
+def build_empty_address_slice(
+    dataset: Literal["emergency", "planned"],
+    slice_name: Literal["today", "tomorrow", "upcoming"],
+    *,
+    target_date: date | None,
+    horizon: tuple[date, date] | None,
+    generated_at: datetime,
+    source_url: str,
+    schema_version: str = "1.0",
+    status: str = "waiting",
+) -> dict[str, Any]:
+    """Construct a schema-valid empty emergency or planned address slice."""
+    payload: dict[str, Any] = {
+        "schema_version": schema_version,
+        "dataset": dataset,
+        "slice": slice_name,
+        "date": None
+        if slice_name == "upcoming"
+        else (target_date.isoformat() if target_date else None),
+        "generated_at": format_iso(generated_at),
+        "source_url": source_url,
+        "status": status,
+        "events": [],
+        "summary": {
+            "total_events": 0,
+            "active_or_upcoming": 0,
+            "affected_settlements": 0,
+        },
+    }
+    if slice_name == "upcoming":
+        if horizon is None:
+            raise ValueError("upcoming slice requires horizon=(from_date, to_date)")
+        payload["date"] = None
+        payload["horizon"] = {
+            "from": horizon[0].isoformat(),
+            "to": horizon[1].isoformat(),
+        }
+    elif target_date is None:
+        raise ValueError(f"{slice_name} slice requires target_date")
+    return payload
+
+
+def build_empty_gpv_slice(
+    slice_name: Literal["today", "tomorrow"],
+    *,
+    target_date: date,
+    generated_at: datetime,
+    source_url: str,
+    schema_version: str = "1.0",
+    status: str = "waiting",
+) -> dict[str, Any]:
+    """Construct a schema-valid empty GPV slice with 12 zeroed 48-slot subqueues."""
+    return {
+        "schema_version": schema_version,
+        "dataset": "gpv",
+        "slice": slice_name,
+        "date": target_date.isoformat(),
+        "status": status,
+        "revision": 0,
+        "generated_at": format_iso(generated_at),
+        "source_url": source_url,
+        "subqueues": {sq: {"intervals": [], "grid_48": ZERO_GRID_48} for sq in SUBQUEUE_IDS},
+    }
+
+
+def compute_address_summary(events: Sequence[Mapping[str, Any]]) -> dict[str, int]:
+    """Compute address-slice summary counts matching address-slice.schema.json."""
+    active_or_upcoming = 0
+    settlements: set[str] = set()
+    for event in events:
+        if event.get("state") in {"active", "upcoming"}:
+            active_or_upcoming += 1
+        territory = event.get("territory")
+        if isinstance(territory, Mapping):
+            settlement_id = territory.get("settlement_id")
+            if isinstance(settlement_id, str) and settlement_id:
+                settlements.add(settlement_id)
+    return {
+        "total_events": len(events),
+        "active_or_upcoming": active_or_upcoming,
+        "affected_settlements": len(settlements),
+    }
+
+
+def _event_bounds(
+    event: Mapping[str, Any], tz: ZoneInfo
+) -> tuple[datetime, datetime | None] | None:
+    raw_start = event.get("starts_at")
+    if not isinstance(raw_start, str) or not raw_start:
+        return None
+    starts_at = ensure_aware(datetime.fromisoformat(raw_start), tz)
+    raw_end = event.get("ends_at")
+    ends_at: datetime | None = None
+    if isinstance(raw_end, str) and raw_end:
+        ends_at = ensure_aware(datetime.fromisoformat(raw_end), tz)
+    return starts_at, ends_at
+
+
+def _event_intersects_window(
+    event: Mapping[str, Any],
+    window_start: datetime,
+    window_end: datetime,
+    tz: ZoneInfo,
+) -> bool:
+    bounds = _event_bounds(event, tz)
+    if bounds is None:
+        return False
+    starts_at, ends_at = bounds
+    if ends_at is None:
+        return starts_at < window_end
+    if ends_at <= starts_at:
+        return window_start <= starts_at < window_end
+    return starts_at < window_end and ends_at > window_start
+
+
+def filter_events_for_day(
+    events: Sequence[Mapping[str, Any]],
+    target_date: date,
+    tz: ZoneInfo = KYIV_TZ,
+) -> list[dict[str, Any]]:
+    """Return deep copies of events whose interval intersects target_date in tz."""
+    day_start, day_end = day_bounds(target_date, tz)
+    return [
+        copy.deepcopy(dict(ev))
+        for ev in events
+        if _event_intersects_window(ev, day_start, day_end, tz)
+    ]
+
+
+def filter_events_for_horizon(
+    events: Sequence[Mapping[str, Any]],
+    horizon_from: date,
+    horizon_to: date,
+    tz: ZoneInfo = KYIV_TZ,
+) -> list[dict[str, Any]]:
+    """Return deep copies of events intersecting [horizon_from, horizon_to] in tz."""
+    if horizon_to < horizon_from:
+        return []
+    win_start, _ = day_bounds(horizon_from, tz)
+    _, win_end = day_bounds(horizon_to, tz)
+    return [
+        copy.deepcopy(dict(ev))
+        for ev in events
+        if _event_intersects_window(ev, win_start, win_end, tz)
+    ]
+
+
+def _parse_iso_date_stem(stem: str) -> date | None:
+    try:
+        return date.fromisoformat(stem)
+    except ValueError:
+        return None
+
+
+def prune_retention(
+    data_dir: Path,
+    target_date: date,
+    *,
+    archive_days: int,
+    operational_days: int,
+    operational_dir: Path | None = None,
+) -> list[str]:
+    """Delete archive .json.gz and operational .jsonl files older than retention window."""
+    pruned: list[str] = []
+    archive_cutoff = target_date - timedelta(days=archive_days)
+    for dataset in ("emergency", "planned", "gpv"):
+        ds_dir = data_dir / "archive" / dataset
+        if not ds_dir.is_dir():
+            continue
+        for item in sorted(ds_dir.glob("*.json.gz")):
+            stem_date = _parse_iso_date_stem(item.name.removesuffix(".json.gz"))
+            if stem_date is not None and stem_date < archive_cutoff:
+                item.unlink()
+                pruned.append(item.relative_to(data_dir).as_posix())
+
+    if operational_dir is not None and operational_dir.is_dir():
+        op_cutoff = target_date - timedelta(days=operational_days)
+        for item in sorted(operational_dir.glob("*.jsonl")):
+            stem_date = _parse_iso_date_stem(item.stem)
+            if stem_date is not None and stem_date < op_cutoff:
+                item.unlink()
+                pruned.append(item.as_posix())
+
+    return pruned
+
+
+def _archive_today_slice(
+    data_dir: Path,
+    dataset: Literal["emergency", "planned", "gpv"],
+    payload: Mapping[str, Any] | None,
+    fallback_date: date,
+    archived_paths: list[str],
+) -> None:
+    if not isinstance(payload, Mapping):
+        return
+    raw_date = payload.get("date")
+    slice_date = _parse_iso_date_stem(raw_date) if isinstance(raw_date, str) else None
+    archive_date = slice_date or fallback_date
+    archive_path = data_dir / "archive" / dataset / f"{archive_date.isoformat()}.json.gz"
+    if not archive_path.is_file():
+        write_gzip_json(archive_path, dict(payload))
+        archived_paths.append(archive_path.relative_to(data_dir).as_posix())
+
+
+def _dedupe_events(events: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    seen_ids: set[str] = set()
+    result: list[dict[str, Any]] = []
+    for ev in events:
+        ev_id = ev.get("event_id")
+        if isinstance(ev_id, str) and ev_id:
+            if ev_id in seen_ids:
+                continue
+            seen_ids.add(ev_id)
+        result.append(copy.deepcopy(dict(ev)))
+    return result
+
+
+def _advance_address_dataset(
+    data_dir: Path,
+    dataset: Literal["emergency", "planned"],
+    step_date: date,
+    *,
+    now: datetime,
+    config: AppConfig,
+    tz: ZoneInfo,
+    archived_paths: list[str],
+) -> list[str]:
+    ds_dir = data_dir / dataset
+    today_path = ds_dir / "today.json"
+    tomorrow_path = ds_dir / "tomorrow.json"
+    upcoming_path = ds_dir / "upcoming.json"
+    source_url = config.sources.shutdown_page
+    schema_version = config.project.schema_version
+
+    old_today = read_json(today_path)
+    old_tomorrow = read_json(tomorrow_path)
+    old_upcoming = read_json(upcoming_path) if dataset == "planned" else None
+
+    _archive_today_slice(
+        data_dir,
+        dataset,
+        old_today if isinstance(old_today, Mapping) else None,
+        step_date - timedelta(days=1),
+        archived_paths,
+    )
+
+    now_iso = format_iso(now, tz)
+    next_day = step_date + timedelta(days=1)
+
+    # Promote old tomorrow (if matching step_date) + carry-over intersecting events from old today.
+    today_candidates: list[dict[str, Any]] = []
+    today_status = "waiting"
+    today_source_url = source_url
+
+    if isinstance(old_tomorrow, Mapping) and old_tomorrow.get("date") == step_date.isoformat():
+        raw_events = old_tomorrow.get("events", [])
+        if isinstance(raw_events, list):
+            today_candidates.extend(filter_events_for_day(raw_events, step_date, tz))
+        if isinstance(old_tomorrow.get("status"), str):
+            today_status = str(old_tomorrow["status"])
+        if isinstance(old_tomorrow.get("source_url"), str):
+            today_source_url = str(old_tomorrow["source_url"])
+
+    if isinstance(old_today, Mapping):
+        old_today_events = old_today.get("events", [])
+        if isinstance(old_today_events, list):
+            carry = filter_events_for_day(old_today_events, step_date, tz)
+            today_candidates.extend(carry)
+            if carry and today_status == "waiting":
+                today_status = "ok"
+
+    new_today_events = _dedupe_events(today_candidates)
+    new_today = build_empty_address_slice(
+        dataset,
+        "today",
+        target_date=step_date,
+        horizon=None,
+        generated_at=now,
+        source_url=today_source_url,
+        schema_version=schema_version,
+        status=today_status,
+    )
+    new_today["events"] = new_today_events
+    new_today["summary"] = compute_address_summary(new_today_events)
+    new_today["generated_at"] = now_iso
+    atomic_write_json(today_path, new_today)
+    advanced = [today_path.relative_to(data_dir).as_posix()]
+
+    # Build new tomorrow slice (D+1 relative to step_date).
+    tomorrow_candidates: list[dict[str, Any]] = []
+    tomorrow_status = "waiting"
+    tomorrow_source_url = source_url
+    if isinstance(old_upcoming, Mapping):
+        up_events = old_upcoming.get("events", [])
+        if isinstance(up_events, list):
+            tomorrow_candidates.extend(filter_events_for_day(up_events, next_day, tz))
+        if isinstance(old_upcoming.get("status"), str) and tomorrow_candidates:
+            tomorrow_status = str(old_upcoming["status"])
+        if isinstance(old_upcoming.get("source_url"), str):
+            tomorrow_source_url = str(old_upcoming["source_url"])
+
+    if isinstance(old_tomorrow, Mapping) and old_tomorrow.get("date") == next_day.isoformat():
+        # Already matches next_day (should not happen in normal step, kept defensive).
+        raw_tm = old_tomorrow.get("events", [])
+        if isinstance(raw_tm, list):
+            tomorrow_candidates.extend(filter_events_for_day(raw_tm, next_day, tz))
+
+    new_tomorrow_events = _dedupe_events(tomorrow_candidates)
+    new_tomorrow = build_empty_address_slice(
+        dataset,
+        "tomorrow",
+        target_date=next_day,
+        horizon=None,
+        generated_at=now,
+        source_url=tomorrow_source_url,
+        schema_version=schema_version,
+        status=tomorrow_status,
+    )
+    new_tomorrow["events"] = new_tomorrow_events
+    new_tomorrow["summary"] = compute_address_summary(new_tomorrow_events)
+    new_tomorrow["generated_at"] = now_iso
+    atomic_write_json(tomorrow_path, new_tomorrow)
+    advanced.append(tomorrow_path.relative_to(data_dir).as_posix())
+
+    if dataset == "planned":
+        horizon_from = step_date + timedelta(days=2)
+        horizon_to = step_date + timedelta(days=config.outages.planned_horizon_days)
+        up_candidates: list[dict[str, Any]] = []
+        up_status = "waiting"
+        up_source_url = source_url
+        if isinstance(old_upcoming, Mapping):
+            raw_up = old_upcoming.get("events", [])
+            if isinstance(raw_up, list):
+                up_candidates = filter_events_for_horizon(raw_up, horizon_from, horizon_to, tz)
+            if isinstance(old_upcoming.get("status"), str) and up_candidates:
+                up_status = str(old_upcoming["status"])
+            if isinstance(old_upcoming.get("source_url"), str):
+                up_source_url = str(old_upcoming["source_url"])
+
+        new_upcoming = build_empty_address_slice(
+            "planned",
+            "upcoming",
+            target_date=None,
+            horizon=(horizon_from, horizon_to),
+            generated_at=now,
+            source_url=up_source_url,
+            schema_version=schema_version,
+            status=up_status,
+        )
+        new_upcoming["events"] = _dedupe_events(up_candidates)
+        new_upcoming["summary"] = compute_address_summary(new_upcoming["events"])
+        new_upcoming["generated_at"] = now_iso
+        atomic_write_json(upcoming_path, new_upcoming)
+        advanced.append(upcoming_path.relative_to(data_dir).as_posix())
+
+    return advanced
+
+
+def _advance_gpv_dataset(
+    data_dir: Path,
+    step_date: date,
+    *,
+    now: datetime,
+    config: AppConfig,
+    tz: ZoneInfo,
+    archived_paths: list[str],
+) -> list[str]:
+    gpv_dir = data_dir / "gpv"
+    today_path = gpv_dir / "today.json"
+    tomorrow_path = gpv_dir / "tomorrow.json"
+    source_url = config.sources.gpv_page
+    schema_version = config.project.schema_version
+
+    old_today = read_json(today_path)
+    old_tomorrow = read_json(tomorrow_path)
+
+    _archive_today_slice(
+        data_dir,
+        "gpv",
+        old_today if isinstance(old_today, Mapping) else None,
+        step_date - timedelta(days=1),
+        archived_paths,
+    )
+
+    now_iso = format_iso(now, tz)
+    if isinstance(old_tomorrow, Mapping) and old_tomorrow.get("date") == step_date.isoformat():
+        new_today = copy.deepcopy(dict(old_tomorrow))
+        new_today["slice"] = "today"
+        new_today["generated_at"] = now_iso
+    else:
+        new_today = build_empty_gpv_slice(
+            "today",
+            target_date=step_date,
+            generated_at=now,
+            source_url=source_url,
+            schema_version=schema_version,
+            status="waiting",
+        )
+    atomic_write_json(today_path, new_today)
+
+    new_tomorrow = build_empty_gpv_slice(
+        "tomorrow",
+        target_date=step_date + timedelta(days=1),
+        generated_at=now,
+        source_url=source_url,
+        schema_version=schema_version,
+        status="waiting",
+    )
+    atomic_write_json(tomorrow_path, new_tomorrow)
+    return [
+        today_path.relative_to(data_dir).as_posix(),
+        tomorrow_path.relative_to(data_dir).as_posix(),
+    ]
+
+
+def _initialize_showcase(
+    data_dir: Path,
+    target_date: date,
+    *,
+    now: datetime,
+    config: AppConfig,
+) -> list[str]:
+    schema_version = config.project.schema_version
+    tomorrow_date = target_date + timedelta(days=1)
+    horizon = (
+        target_date + timedelta(days=2),
+        target_date + timedelta(days=config.outages.planned_horizon_days),
+    )
+
+    targets: list[tuple[Path, dict[str, Any]]] = [
+        (
+            data_dir / "emergency" / "today.json",
+            build_empty_address_slice(
+                "emergency",
+                "today",
+                target_date=target_date,
+                horizon=None,
+                generated_at=now,
+                source_url=config.sources.shutdown_page,
+                schema_version=schema_version,
+            ),
+        ),
+        (
+            data_dir / "emergency" / "tomorrow.json",
+            build_empty_address_slice(
+                "emergency",
+                "tomorrow",
+                target_date=tomorrow_date,
+                horizon=None,
+                generated_at=now,
+                source_url=config.sources.shutdown_page,
+                schema_version=schema_version,
+            ),
+        ),
+        (
+            data_dir / "planned" / "today.json",
+            build_empty_address_slice(
+                "planned",
+                "today",
+                target_date=target_date,
+                horizon=None,
+                generated_at=now,
+                source_url=config.sources.shutdown_page,
+                schema_version=schema_version,
+            ),
+        ),
+        (
+            data_dir / "planned" / "tomorrow.json",
+            build_empty_address_slice(
+                "planned",
+                "tomorrow",
+                target_date=tomorrow_date,
+                horizon=None,
+                generated_at=now,
+                source_url=config.sources.shutdown_page,
+                schema_version=schema_version,
+            ),
+        ),
+        (
+            data_dir / "planned" / "upcoming.json",
+            build_empty_address_slice(
+                "planned",
+                "upcoming",
+                target_date=None,
+                horizon=horizon,
+                generated_at=now,
+                source_url=config.sources.shutdown_page,
+                schema_version=schema_version,
+            ),
+        ),
+        (
+            data_dir / "gpv" / "today.json",
+            build_empty_gpv_slice(
+                "today",
+                target_date=target_date,
+                generated_at=now,
+                source_url=config.sources.gpv_page,
+                schema_version=schema_version,
+            ),
+        ),
+        (
+            data_dir / "gpv" / "tomorrow.json",
+            build_empty_gpv_slice(
+                "tomorrow",
+                target_date=tomorrow_date,
+                generated_at=now,
+                source_url=config.sources.gpv_page,
+                schema_version=schema_version,
+            ),
+        ),
+    ]
+
+    advanced: list[str] = []
+    for file_path, payload in targets:
+        atomic_write_json(file_path, payload)
+        advanced.append(file_path.relative_to(data_dir).as_posix())
+    return advanced
+
+
+def _infer_existing_today_date(data_dir: Path) -> date | None:
+    dates: list[date] = []
+    for rel in (
+        ("emergency", "today.json"),
+        ("planned", "today.json"),
+        ("gpv", "today.json"),
+    ):
+        payload = read_json(data_dir.joinpath(*rel))
+        if isinstance(payload, Mapping) and isinstance(payload.get("date"), str):
+            parsed = _parse_iso_date_stem(str(payload["date"]))
+            if parsed is not None:
+                dates.append(parsed)
+    return min(dates) if dates else None
+
+
+def _all_showcase_present(data_dir: Path) -> bool:
+    required_paths = (
+        data_dir / "emergency" / "today.json",
+        data_dir / "emergency" / "tomorrow.json",
+        data_dir / "planned" / "today.json",
+        data_dir / "planned" / "tomorrow.json",
+        data_dir / "planned" / "upcoming.json",
+        data_dir / "gpv" / "today.json",
+        data_dir / "gpv" / "tomorrow.json",
+        data_dir / "manifest.json",
+    )
+    return all(path.is_file() for path in required_paths)
+
+
+def run_rollover(
+    data_dir: Path,
+    config: AppConfig,
+    *,
+    clock: Clock | None = None,
+    target_date: date | None = None,
+    operational_dir: Path | None = None,
+) -> RolloverResult:
+    """Execute idempotent daily rollover and multi-day catch-up up to target_date."""
+    tz = ZoneInfo(config.project.timezone)
+    active_clock = clock or SystemClock(tz=tz)
+    now = ensure_aware(active_clock.now(), tz)
+    effective_date = target_date or now.date()
+
+    status_path = data_dir / "status" / "rollover.json"
+    prev_status = read_json(status_path)
+    last_rollover_date: date | None = None
+    if isinstance(prev_status, Mapping):
+        raw_last = prev_status.get("last_rollover_date")
+        if isinstance(raw_last, str):
+            last_rollover_date = _parse_iso_date_stem(raw_last)
+
+    if last_rollover_date is None:
+        last_rollover_date = _infer_existing_today_date(data_dir)
+
+    if last_rollover_date == effective_date and _all_showcase_present(data_dir):
+        update_contour_status(
+            data_dir,
+            "rollover",
+            schema_version=config.project.schema_version,
+            status="ok",
+            source_state=None,
+            checked_at=now,
+            data_changed=False,
+            last_rollover_date=effective_date,
+            archived=[],
+            advanced=[],
+        )
+        return RolloverResult(
+            target_date=effective_date,
+            rolled_over=False,
+            archived=(),
+            advanced=(),
+            pruned=(),
+        )
+
+    if last_rollover_date is not None and last_rollover_date > effective_date:
+        update_contour_status(
+            data_dir,
+            "rollover",
+            schema_version=config.project.schema_version,
+            status="attention",
+            source_state=None,
+            checked_at=now,
+            data_changed=False,
+            error=(
+                f"Target date {effective_date.isoformat()} precedes "
+                f"last_rollover_date {last_rollover_date.isoformat()}"
+            ),
+            last_rollover_date=last_rollover_date,
+            archived=[],
+            advanced=[],
+        )
+        return RolloverResult(
+            target_date=effective_date,
+            rolled_over=False,
+            archived=(),
+            advanced=(),
+            pruned=(),
+        )
+
+    archived_paths: list[str] = []
+    advanced_paths: list[str] = []
+
+    if last_rollover_date is None:
+        advanced_paths = _initialize_showcase(data_dir, effective_date, now=now, config=config)
+    else:
+        gap_days = (effective_date - last_rollover_date).days
+        for offset in range(1, gap_days + 1):
+            step_date = last_rollover_date + timedelta(days=offset)
+            step_advanced: list[str] = []
+            step_advanced.extend(
+                _advance_address_dataset(
+                    data_dir,
+                    "emergency",
+                    step_date,
+                    now=now,
+                    config=config,
+                    tz=tz,
+                    archived_paths=archived_paths,
+                )
+            )
+            step_advanced.extend(
+                _advance_address_dataset(
+                    data_dir,
+                    "planned",
+                    step_date,
+                    now=now,
+                    config=config,
+                    tz=tz,
+                    archived_paths=archived_paths,
+                )
+            )
+            step_advanced.extend(
+                _advance_gpv_dataset(
+                    data_dir,
+                    step_date,
+                    now=now,
+                    config=config,
+                    tz=tz,
+                    archived_paths=archived_paths,
+                )
+            )
+            if offset == gap_days:
+                advanced_paths = step_advanced
+
+    pruned_paths = prune_retention(
+        data_dir,
+        effective_date,
+        archive_days=config.retention.archive_days,
+        operational_days=config.retention.operational_days,
+        operational_dir=operational_dir,
+    )
+    refresh_manifest(data_dir, now)
+
+    update_contour_status(
+        data_dir,
+        "rollover",
+        schema_version=config.project.schema_version,
+        status="ok",
+        source_state=None,
+        checked_at=now,
+        data_changed=bool(archived_paths or advanced_paths or pruned_paths),
+        last_rollover_date=effective_date,
+        archived=archived_paths,
+        advanced=advanced_paths,
+    )
+    return RolloverResult(
+        target_date=effective_date,
+        rolled_over=True,
+        archived=tuple(archived_paths),
+        advanced=tuple(advanced_paths),
+        pruned=tuple(pruned_paths),
+    )
+
+
+def ensure_rollover(
+    data_dir: Path,
+    config: AppConfig,
+    *,
+    clock: Clock | None = None,
+    operational_dir: Path | None = None,
+) -> RolloverResult:
+    """Run catch-up rollover if current Kyiv date has not yet rolled over."""
+    return run_rollover(
+        data_dir,
+        config,
+        clock=clock,
+        target_date=None,
+        operational_dir=operational_dir,
+    )

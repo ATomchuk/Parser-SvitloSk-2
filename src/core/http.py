@@ -1,0 +1,333 @@
+"""Polite, injectable HTTP client and source-state classifier for hoe.com.ua."""
+
+from __future__ import annotations
+
+import random
+import time
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from email.utils import parsedate_to_datetime
+from typing import Any, Literal, Protocol
+
+import requests
+
+from src.core.clock import Clock, SystemClock
+from src.core.config import EventlistSelectorsConfig, HttpConfig
+from src.core.html import find_by_tag_and_classes, parse_html
+
+SourceState = Literal["ok", "empty", "blocked", "layout_changed", "http_error"]
+
+_RETRYABLE_STATUS_CODES = frozenset({429, 500, 502, 503, 504})
+
+_BLOCK_BODY_MARKERS = (
+    "cf-turnstile",
+    "challenges.cloudflare.com",
+    "just a moment...",
+    "attention required! | cloudflare",
+    "g-recaptcha",
+    "hcaptcha",
+    "verify you are human",
+    "checking your browser before accessing",
+    "підтвердьте, що ви не робот",
+)
+
+
+class TransportError(OSError):
+    """Raised when the underlying HTTP transport fails."""
+
+
+@dataclass(frozen=True, slots=True)
+class HttpResponse:
+    """Normalized HTTP response returned by an HttpTransport."""
+
+    status_code: int
+    text: str
+    headers: Mapping[str, str]
+    url: str
+    content: bytes = b""
+
+
+@dataclass(frozen=True, slots=True)
+class FetchResult:
+    """Outcome of a single logical HTTP fetch with retries and block detection."""
+
+    state: SourceState
+    response: HttpResponse | None = None
+    error: str | None = None
+    attempts: int = 1
+    blocked_reason: str | None = None
+
+
+class HttpTransport(Protocol):
+    """Injectable transport abstraction for unit testing without network calls."""
+
+    def request(
+        self,
+        method: str,
+        url: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        data: Mapping[str, Any] | None = None,
+        params: Mapping[str, Any] | None = None,
+        timeout: int = 20,
+    ) -> HttpResponse:
+        """Perform a synchronous HTTP request and return an HttpResponse."""
+
+
+class RequestsTransport:
+    """Production HTTP transport backed by requests.Session."""
+
+    def __init__(self, session: requests.Session | None = None) -> None:
+        self._session = session or requests.Session()
+
+    def request(
+        self,
+        method: str,
+        url: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        data: Mapping[str, Any] | None = None,
+        params: Mapping[str, Any] | None = None,
+        timeout: int = 20,
+    ) -> HttpResponse:
+        try:
+            resp = self._session.request(
+                method=method,
+                url=url,
+                headers=headers,
+                data=data,
+                params=params,
+                timeout=timeout,
+            )
+        except requests.RequestException as exc:
+            raise TransportError(str(exc)) from exc
+
+        resp.encoding = resp.encoding or "utf-8"
+        return HttpResponse(
+            status_code=resp.status_code,
+            text=resp.text,
+            headers={k.lower(): v for k, v in resp.headers.items()},
+            url=str(resp.url),
+            content=resp.content,
+        )
+
+
+def parse_retry_after(header_value: str | None, *, now: datetime | None = None) -> float | None:
+    """Parse HTTP Retry-After header (seconds or HTTP-date) into non-negative seconds."""
+    if not header_value:
+        return None
+    stripped = header_value.strip()
+    if not stripped:
+        return None
+    if stripped.lstrip("+-").isdigit():
+        seconds = int(stripped)
+        return float(max(0, seconds))
+    try:
+        target = parsedate_to_datetime(stripped)
+    except (TypeError, ValueError, IndexError):
+        return None
+    if target.tzinfo is None:
+        target = target.replace(tzinfo=UTC)
+    ref = now if now is not None else datetime.now(UTC)
+    if ref.tzinfo is None:
+        ref = ref.replace(tzinfo=UTC)
+    delta = (target - ref).total_seconds()
+    return max(0.0, delta)
+
+
+def detect_block_reason(
+    status_code: int,
+    text: str,
+    headers: Mapping[str, str],
+) -> str | None:
+    """Detect WAF, CAPTCHA, or Turnstile blocks without ever attempting bypass."""
+    lower_headers = {k.lower(): v.lower() for k, v in headers.items()}
+    if "cf-mitigated" in lower_headers and "challenge" in lower_headers["cf-mitigated"]:
+        return "cf_mitigated_challenge"
+
+    lowered = text.lower()
+    for marker in _BLOCK_BODY_MARKERS:
+        if marker in lowered:
+            return f"challenge_marker:{marker}"
+
+    if status_code == 403:
+        return "http_403"
+    return None
+
+
+class HttpClient:
+    """Polite HTTP client implementing retries, backoff, Retry-After, and block detection."""
+
+    def __init__(
+        self,
+        config: HttpConfig,
+        *,
+        transport: HttpTransport | None = None,
+        clock: Clock | None = None,
+        sleep_fn: Callable[[float], None] = time.sleep,
+        rng: random.Random | None = None,
+    ) -> None:
+        self._config = config
+        self._transport: HttpTransport = transport or RequestsTransport()
+        self._clock: Clock = clock or SystemClock()
+        self._sleep = sleep_fn
+        self._rng = rng or random.Random()
+
+    def default_headers(self, extra: Mapping[str, str] | None = None) -> dict[str, str]:
+        """Build polite default headers with identifying User-Agent."""
+        headers = {
+            "User-Agent": self._config.user_agent,
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "uk,uk-UA;q=0.9,en;q=0.8",
+        }
+        if extra:
+            headers.update(extra)
+        return headers
+
+    def polite_pause(self) -> float:
+        """Sleep for a jittered interval within config.request_delay_ms and return seconds."""
+        low_ms, high_ms = self._config.request_delay_ms
+        delay_sec = self._rng.uniform(low_ms / 1000.0, high_ms / 1000.0)
+        if delay_sec > 0:
+            self._sleep(delay_sec)
+        return delay_sec
+
+    def _compute_backoff(self, attempt_index: int, retry_after_header: str | None = None) -> float:
+        parsed_ra = parse_retry_after(retry_after_header, now=self._clock.now())
+        if parsed_ra is not None:
+            return parsed_ra
+        return float(self._config.backoff_factor * (2**attempt_index))
+
+    def fetch(
+        self,
+        method: str,
+        url: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        data: Mapping[str, Any] | None = None,
+        params: Mapping[str, Any] | None = None,
+    ) -> FetchResult:
+        """Execute an HTTP request with retry/backoff and immediate stop on blocks."""
+        req_headers = self.default_headers(headers)
+        max_attempts = 1 + self._config.retries
+        last_error: str | None = None
+        last_response: HttpResponse | None = None
+
+        for attempt in range(max_attempts):
+            try:
+                response = self._transport.request(
+                    method,
+                    url,
+                    headers=req_headers,
+                    data=data,
+                    params=params,
+                    timeout=self._config.timeout_seconds,
+                )
+            except OSError as exc:
+                last_error = f"transport_error: {exc}"
+                if attempt + 1 < max_attempts:
+                    delay = self._compute_backoff(attempt)
+                    if delay > 0:
+                        self._sleep(delay)
+                    continue
+                return FetchResult(
+                    state="http_error",
+                    response=None,
+                    error=last_error,
+                    attempts=attempt + 1,
+                )
+
+            last_response = response
+            block_reason = detect_block_reason(
+                response.status_code,
+                response.text,
+                response.headers,
+            )
+            if block_reason is not None:
+                return FetchResult(
+                    state="blocked",
+                    response=response,
+                    error=f"Blocked by remote source ({block_reason})",
+                    attempts=attempt + 1,
+                    blocked_reason=block_reason,
+                )
+
+            if 200 <= response.status_code < 300:
+                return FetchResult(
+                    state="ok",
+                    response=response,
+                    error=None,
+                    attempts=attempt + 1,
+                )
+
+            last_error = f"http_status_{response.status_code}"
+            if response.status_code in _RETRYABLE_STATUS_CODES and attempt + 1 < max_attempts:
+                retry_after = response.headers.get("retry-after") or response.headers.get(
+                    "Retry-After"
+                )
+                delay = self._compute_backoff(attempt, retry_after_header=retry_after)
+                if delay > 0:
+                    self._sleep(delay)
+                continue
+
+            return FetchResult(
+                state="http_error",
+                response=response,
+                error=last_error,
+                attempts=attempt + 1,
+            )
+
+        return FetchResult(
+            state="http_error",
+            response=last_response,
+            error=last_error or "max_attempts_exhausted",
+            attempts=max_attempts,
+        )
+
+    def get(
+        self,
+        url: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        params: Mapping[str, Any] | None = None,
+    ) -> FetchResult:
+        """Perform a GET request."""
+        return self.fetch("GET", url, headers=headers, params=params)
+
+    def post(
+        self,
+        url: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        data: Mapping[str, Any] | None = None,
+    ) -> FetchResult:
+        """Perform a POST request."""
+        return self.fetch("POST", url, headers=headers, data=data)
+
+
+def classify_eventlist_html(html_text: str, selectors: EventlistSelectorsConfig) -> SourceState:
+    """Classify HTML returned by POST /shutdown/eventlist.
+
+    Explicitly distinguishes:
+    - not_selected_marker ("виберіть потрібний РЕМ") -> layout_changed
+    - no_events_marker ("Відключень не знайдено") -> empty
+    - expected shutdown table / rows -> ok
+    - missing table/markers -> layout_changed
+    """
+    if not html_text or not html_text.strip():
+        return "layout_changed"
+    if selectors.not_selected_marker in html_text:
+        return "layout_changed"
+    if selectors.no_events_marker in html_text:
+        return "empty"
+
+    try:
+        doc = parse_html(html_text)
+    except ValueError:
+        return "layout_changed"
+
+    tables = find_by_tag_and_classes(doc, selectors.table)
+    if tables:
+        return "ok"
+    return "layout_changed"
