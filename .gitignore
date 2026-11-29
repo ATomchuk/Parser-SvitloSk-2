@@ -30,3 +30,4 @@ Thumbs.db
 # Build artifacts (Pages)
 data/status/index.html
 *.tmp
+tmp/

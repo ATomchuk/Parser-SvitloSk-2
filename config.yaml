@@ -1,0 +1,88 @@
+project:
+  schema_version: "1.0"
+  timezone: "Europe/Kyiv"
+
+community:
+  community_id: "UA68040390000011141"
+  name: "Старокостянтинівська міська територіальна громада"
+  rem_id: 12
+  community_tag: "Старокостянтинівська громада"
+
+http:
+  user_agent: "Parser-SvitloSk2/1.0 (+https://github.com/ATomchuk/Parser-SvitloSk-2)"
+  timeout_seconds: 20
+  retries: 3
+  backoff_factor: 1.0
+  request_delay_ms: [350, 800]
+  max_pages: 50
+
+sources:
+  base_url: "https://hoe.com.ua"
+  shutdown_page: "https://hoe.com.ua/shutdown/all"
+  eventlist_endpoint: "https://hoe.com.ua/shutdown/eventlist"
+  gpv_page: "https://hoe.com.ua/page/pogodinni-vidkljuchennja"
+  news_list: "https://hoe.com.ua/post/novini-kompaniji"
+  type_ids:
+    emergency: 1
+    planned: 2
+
+selectors:
+  eventlist:
+    wrapper: ".events-wrapper"
+    table: "table.table-post-list.table-shutdowns"
+    tbody_rows: "table.table-post-list.table-shutdowns tbody tr"
+    street_row_class: "street"
+    city: "p.city"
+    stime: ".stime"
+    street_item: "td p"
+    street_name: "strong"
+    street_houses: "span.house"
+    pagination_links: ".pagination a[data-page]"
+    not_selected_marker: "виберіть потрібний РЕМ"
+    no_events_marker: "Відключень не знайдено"
+  gpv:
+    post_container: "div.post"
+    segment_separator: "hr"
+    valid_markers: ["Підчерга", "Додаткові години"]
+  news:
+    item_card: "article.item"
+    item_link: ".heading a"
+    item_date: ".item-footer"
+    detail_date: ".page-top .data-item"
+    detail_title: ".page-heading h1"
+    detail_body: "div.post"
+
+outages:
+  planned_horizon_days: 7
+  overdue_grace_minutes: 30
+  identity:
+    jaccard_threshold: 0.6
+    start_delta_minutes: 120
+
+retention:
+  operational_days: 10
+  archive_days: 30
+
+watchdog:
+  emergency:
+    day_window: ["06:00", "23:00"]
+    day_interval_minutes: 30
+    day_grace_minutes: 20
+    night_runs: ["01:00", "04:00"]
+    night_grace_minutes: 30
+  planned:
+    scheduled_runs: ["06:20", "11:20", "16:20", "21:20"]
+    grace_minutes: 30
+  gpv-today:
+    window: ["01:05", "22:35"]
+    interval_minutes: 30
+    grace_minutes: 20
+  gpv-tomorrow:
+    early_window: ["18:00", "19:30"]
+    early_interval_minutes: 30
+    late_window: ["19:45", "23:55"]
+    late_interval_minutes: 15
+    grace_minutes: 20
+  rollover:
+    scheduled_run: "00:03"
+    grace_minutes: 120

@@ -1,0 +1,38 @@
+name: Source Spike Probe (hoe.com.ua)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Install runtime dependencies
+        run: uv sync --frozen --no-dev
+
+      - name: Probe hoe.com.ua from GitHub runner
+        run: |
+          uv run python tools/spike_hoe.py \
+            --no-save-raw \
+            --report tmp/spike_report.json \
+            --summary-md "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload spike report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hoe-spike-report
+          path: tmp/spike_report.json
+          retention-days: 7

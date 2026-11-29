@@ -38,6 +38,7 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-q"
 
 [tool.mypy]
@@ -46,8 +47,9 @@ strict = true
 warn_unused_configs = true
 
 [[tool.mypy.overrides]]
-module = ["lxml.*"]
+module = ["lxml.*", "jsonschema.*"]
 ignore_missing_imports = true
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["."]
+include = ["src*"]

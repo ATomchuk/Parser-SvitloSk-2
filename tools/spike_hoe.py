@@ -5,11 +5,12 @@ Polite diagnostic script for Stage 0 (does not bypass any CAPTCHA/WAF).
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import random
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 from urllib.parse import urljoin
@@ -24,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "tests" / "fixtures" / "raw"
 
 USER_AGENT = (
-    "Parser-SvitloSk2-Spike/0.1 (+https://github.com/starokostiantyniv-open-data; "
+    "Parser-SvitloSk2-Spike/0.1 (+https://github.com/ATomchuk/Parser-SvitloSk-2; "
     "researching public outage schedules)"
 )
 
@@ -50,12 +51,8 @@ def save_fixture(
     params: dict[str, Any] | None = None,
     headers_sent: dict[str, str] | None = None,
     notes: str = "",
-) -> Path:
-    target_dir = RAW_DIR / name
-    target_dir.mkdir(parents=True, exist_ok=True)
-    payload_path = target_dir / f"response.{ext}"
-    payload_path.write_bytes(payload)
-
+    save_raw: bool = True,
+) -> dict[str, Any]:
     meta = {
         "url": url,
         "method": method,
@@ -68,13 +65,18 @@ def save_fixture(
         "detected_state": detected_state,
         "notes": notes,
     }
-    meta_path = target_dir / "meta.json"
-    meta_path.write_text(
-        json.dumps(meta, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-        newline="\n",
-    )
-    return payload_path
+    if save_raw:
+        target_dir = RAW_DIR / name
+        target_dir.mkdir(parents=True, exist_ok=True)
+        payload_path = target_dir / f"response.{ext}"
+        payload_path.write_bytes(payload)
+        meta_path = target_dir / "meta.json"
+        meta_path.write_text(
+            json.dumps(meta, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+    return meta
 
 
 def classify_eventlist_response(status_code: int, text: str) -> str:
@@ -260,9 +262,17 @@ def inspect_news_list(html_bytes: bytes) -> dict[str, Any]:
     }
 
 
-def run_spike() -> dict[str, Any]:
+def run_spike(*, save_raw: bool = True) -> dict[str, Any]:
+    now_kyiv = datetime.now(KYIV_TZ)
+    today = now_kyiv.date()
+    em_range = f"{today:%d.%m.%Y} - {(today + timedelta(days=1)):%d.%m.%Y}"
+    pl_range = f"{today:%d.%m.%Y} - {(today + timedelta(days=7)):%d.%m.%Y}"
+    pl_wide_range = (
+        f"{(today - timedelta(days=9)):%d.%m.%Y} - {(today + timedelta(days=7)):%d.%m.%Y}"
+    )
+
     report: dict[str, Any] = {
-        "ran_at": datetime.now(KYIV_TZ).isoformat(timespec="seconds"),
+        "ran_at": now_kyiv.isoformat(timespec="seconds"),
         "probes": {},
     }
     base_headers = {
@@ -275,7 +285,7 @@ def run_spike() -> dict[str, Any]:
     # 1. robots.txt
     url = f"{BASE_URL}/robots.txt"
     resp = session.get(url, timeout=15)
-    save_fixture(
+    meta = save_fixture(
         "robots_txt",
         url=url,
         method="GET",
@@ -284,9 +294,13 @@ def run_spike() -> dict[str, Any]:
         detected_state="ok" if resp.status_code == 200 else f"http_{resp.status_code}",
         http_status=resp.status_code,
         headers_sent=dict(base_headers),
+        save_raw=save_raw,
     )
     report["probes"]["robots_txt"] = {
         "status": resp.status_code,
+        "state": meta["detected_state"],
+        "bytes": meta["byte_length"],
+        "sha256": meta["sha256"],
         "body": resp.text[:2000],
     }
     polite_delay()
@@ -295,7 +309,7 @@ def run_spike() -> dict[str, Any]:
     shutdown_url = f"{BASE_URL}/shutdown/all"
     resp = session.get(shutdown_url, timeout=20)
     shutdown_state = classify_page_response(resp.status_code, resp.text, "eventlist")
-    save_fixture(
+    meta = save_fixture(
         "shutdown_page",
         url=shutdown_url,
         method="GET",
@@ -304,11 +318,14 @@ def run_spike() -> dict[str, Any]:
         detected_state=shutdown_state,
         http_status=resp.status_code,
         headers_sent=dict(base_headers),
+        save_raw=save_raw,
     )
     shutdown_info = inspect_shutdown_page(resp.content) if resp.status_code == 200 else {}
     report["probes"]["shutdown_page"] = {
         "status": resp.status_code,
         "state": shutdown_state,
+        "bytes": meta["byte_length"],
+        "sha256": meta["sha256"],
         "cookies_received": session.cookies.get_dict(),
         "info": shutdown_info,
     }
@@ -316,7 +333,6 @@ def run_spike() -> dict[str, Any]:
         return report
     polite_delay()
 
-    # Check if there is any custom local script referenced on /shutdown/all
     eventlist_url = f"{BASE_URL}/shutdown/eventlist"
     ajax_headers = {
         "X-Requested-With": "XMLHttpRequest",
@@ -329,7 +345,7 @@ def run_spike() -> dict[str, Any]:
     stateless_params = {
         "TypeId": "1",
         "RemId": "12",
-        "DateRange": "29.11.2026 - 30.11.2026",
+        "DateRange": em_range,
         "PageNumber": "1",
     }
     stateless_headers = {**base_headers, "Referer": shutdown_url}
@@ -337,7 +353,7 @@ def run_spike() -> dict[str, Any]:
         eventlist_url, data=stateless_params, headers=stateless_headers, timeout=20
     )
     st_stateless = classify_eventlist_response(r_stateless.status_code, r_stateless.text)
-    save_fixture(
+    meta = save_fixture(
         "eventlist_stateless_no_xhr",
         url=eventlist_url,
         method="POST",
@@ -348,11 +364,13 @@ def run_spike() -> dict[str, Any]:
         params=stateless_params,
         headers_sent=stateless_headers,
         notes="Fresh requests.post without cookies and without X-Requested-With",
+        save_raw=save_raw,
     )
     report["probes"]["eventlist_stateless_no_xhr"] = {
         "status": r_stateless.status_code,
         "state": st_stateless,
-        "bytes": len(r_stateless.content),
+        "bytes": meta["byte_length"],
+        "sha256": meta["sha256"],
         "has_html_shell": "<html" in r_stateless.text.lower(),
     }
     if st_stateless == "blocked":
@@ -363,7 +381,7 @@ def run_spike() -> dict[str, Any]:
     ns_params = {"TypeId": "1", "RemId": "", "PageNumber": "1"}
     r_ns = session.post(eventlist_url, data=ns_params, headers=ajax_headers, timeout=20)
     st_ns = classify_eventlist_response(r_ns.status_code, r_ns.text)
-    save_fixture(
+    meta = save_fixture(
         "eventlist_not_selected",
         url=eventlist_url,
         method="POST",
@@ -373,21 +391,24 @@ def run_spike() -> dict[str, Any]:
         http_status=r_ns.status_code,
         params=ns_params,
         headers_sent=ajax_headers,
+        save_raw=save_raw,
     )
     report["probes"]["eventlist_not_selected"] = {
         "status": r_ns.status_code,
         "state": st_ns,
+        "bytes": meta["byte_length"],
+        "sha256": meta["sha256"],
         "preview": r_ns.text.strip()[:300],
     }
     if st_ns == "blocked":
         return report
     polite_delay()
 
-    # 5. Emergency TypeId=1, RemId=12 (no DateRange vs default DateRange vs current DateRange)
+    # 5. Emergency TypeId=1, RemId=12 (no DateRange vs current DateRange)
     em_no_dr_params = {"TypeId": "1", "RemId": "12", "PageNumber": "1"}
     r_em_no_dr = session.post(eventlist_url, data=em_no_dr_params, headers=ajax_headers, timeout=20)
     st_em_no_dr = classify_eventlist_response(r_em_no_dr.status_code, r_em_no_dr.text)
-    save_fixture(
+    meta = save_fixture(
         "eventlist_emergency_rem12_no_daterange",
         url=eventlist_url,
         method="POST",
@@ -397,10 +418,13 @@ def run_spike() -> dict[str, Any]:
         http_status=r_em_no_dr.status_code,
         params=em_no_dr_params,
         headers_sent=ajax_headers,
+        save_raw=save_raw,
     )
     report["probes"]["eventlist_emergency_rem12_no_daterange"] = {
         "status": r_em_no_dr.status_code,
         "state": st_em_no_dr,
+        "bytes": meta["byte_length"],
+        "sha256": meta["sha256"],
         "table_info": inspect_eventlist_table(r_em_no_dr.content)
         if st_em_no_dr == "table"
         else None,
@@ -412,12 +436,12 @@ def run_spike() -> dict[str, Any]:
     em_cur_params = {
         "TypeId": "1",
         "RemId": "12",
-        "DateRange": "29.11.2026 - 30.11.2026",
+        "DateRange": em_range,
         "PageNumber": "1",
     }
     r_em_cur = session.post(eventlist_url, data=em_cur_params, headers=ajax_headers, timeout=20)
     st_em_cur = classify_eventlist_response(r_em_cur.status_code, r_em_cur.text)
-    save_fixture(
+    meta = save_fixture(
         "eventlist_emergency_rem12_current",
         url=eventlist_url,
         method="POST",
@@ -427,10 +451,13 @@ def run_spike() -> dict[str, Any]:
         http_status=r_em_cur.status_code,
         params=em_cur_params,
         headers_sent=ajax_headers,
+        save_raw=save_raw,
     )
     report["probes"]["eventlist_emergency_rem12_current"] = {
         "status": r_em_cur.status_code,
         "state": st_em_cur,
+        "bytes": meta["byte_length"],
+        "sha256": meta["sha256"],
         "table_info": inspect_eventlist_table(r_em_cur.content) if st_em_cur == "table" else None,
     }
     if st_em_cur == "blocked":
@@ -451,13 +478,13 @@ def run_spike() -> dict[str, Any]:
             p = {
                 "TypeId": "1",
                 "RemId": rem_val,
-                "DateRange": "29.11.2026 - 30.11.2026",
+                "DateRange": em_range,
                 "PageNumber": "1",
             }
             r_other = session.post(eventlist_url, data=p, headers=ajax_headers, timeout=20)
             st_other = classify_eventlist_response(r_other.status_code, r_other.text)
             if st_other == "blocked":
-                save_fixture(
+                meta = save_fixture(
                     f"eventlist_emergency_rem{rem_val}_blocked",
                     url=eventlist_url,
                     method="POST",
@@ -467,10 +494,17 @@ def run_spike() -> dict[str, Any]:
                     http_status=r_other.status_code,
                     params=p,
                     headers_sent=ajax_headers,
+                    save_raw=save_raw,
                 )
+                report["probes"][f"eventlist_emergency_rem{rem_val}_blocked"] = {
+                    "status": r_other.status_code,
+                    "state": "blocked",
+                    "bytes": meta["byte_length"],
+                    "sha256": meta["sha256"],
+                }
                 return report
             if st_other == "table":
-                save_fixture(
+                meta = save_fixture(
                     "eventlist_emergency_sample_table",
                     url=eventlist_url,
                     method="POST",
@@ -481,26 +515,29 @@ def run_spike() -> dict[str, Any]:
                     params=p,
                     headers_sent=ajax_headers,
                     notes=f"Sample TypeId=1 table captured from RemId={rem_val}",
+                    save_raw=save_raw,
                 )
                 report["probes"]["eventlist_emergency_sample_table"] = {
                     "rem_id": rem_val,
                     "status": r_other.status_code,
                     "state": st_other,
+                    "bytes": meta["byte_length"],
+                    "sha256": meta["sha256"],
                     "table_info": inspect_eventlist_table(r_other.content),
                 }
                 break
             polite_delay()
 
-    # 6. Planned TypeId=2, RemId=12 (current D..D+7 and wider window for multi-page table)
+    # 6. Planned TypeId=2, RemId=12 (current D..D+7)
     pl_cur_params = {
         "TypeId": "2",
         "RemId": "12",
-        "DateRange": "29.11.2026 - 06.12.2026",
+        "DateRange": pl_range,
         "PageNumber": "1",
     }
     r_pl_cur = session.post(eventlist_url, data=pl_cur_params, headers=ajax_headers, timeout=20)
     st_pl_cur = classify_eventlist_response(r_pl_cur.status_code, r_pl_cur.text)
-    save_fixture(
+    meta = save_fixture(
         "eventlist_planned_rem12_current",
         url=eventlist_url,
         method="POST",
@@ -510,75 +547,45 @@ def run_spike() -> dict[str, Any]:
         http_status=r_pl_cur.status_code,
         params=pl_cur_params,
         headers_sent=ajax_headers,
+        save_raw=save_raw,
     )
     pl_cur_info = inspect_eventlist_table(r_pl_cur.content) if st_pl_cur == "table" else None
     report["probes"]["eventlist_planned_rem12_current"] = {
         "status": r_pl_cur.status_code,
         "state": st_pl_cur,
+        "bytes": meta["byte_length"],
+        "sha256": meta["sha256"],
         "table_info": pl_cur_info,
     }
     if st_pl_cur == "blocked":
         return report
     polite_delay()
 
+    # Wide window probe (reported in memory only, not saved as duplicate fixture)
     pl_wide_params = {
         "TypeId": "2",
         "RemId": "12",
-        "DateRange": "20.11.2026 - 06.12.2026",
+        "DateRange": pl_wide_range,
         "PageNumber": "1",
     }
     r_pl_wide = session.post(eventlist_url, data=pl_wide_params, headers=ajax_headers, timeout=20)
     st_pl_wide = classify_eventlist_response(r_pl_wide.status_code, r_pl_wide.text)
-    save_fixture(
-        "eventlist_planned_rem12_wide",
-        url=eventlist_url,
-        method="POST",
-        payload=r_pl_wide.content,
-        ext="html",
-        detected_state=st_pl_wide,
-        http_status=r_pl_wide.status_code,
-        params=pl_wide_params,
-        headers_sent=ajax_headers,
-    )
-    pl_wide_info = inspect_eventlist_table(r_pl_wide.content) if st_pl_wide == "table" else None
     report["probes"]["eventlist_planned_rem12_wide"] = {
         "status": r_pl_wide.status_code,
         "state": st_pl_wide,
-        "table_info": pl_wide_info,
+        "bytes": len(r_pl_wide.content),
+        "sha256": sha256_bytes(r_pl_wide.content),
+        "same_as_current": sha256_bytes(r_pl_wide.content) == meta["sha256"],
     }
     if st_pl_wide == "blocked":
         return report
     polite_delay()
 
-    # Check page 2 and out-of-range page 99 on wide planned query if it returned a table
-    if st_pl_wide == "table":
-        for page_num in ("2", "99"):
-            p_pg = {**pl_wide_params, "PageNumber": page_num}
-            r_pg = session.post(eventlist_url, data=p_pg, headers=ajax_headers, timeout=20)
-            st_pg = classify_eventlist_response(r_pg.status_code, r_pg.text)
-            save_fixture(
-                f"eventlist_planned_rem12_page{page_num}",
-                url=eventlist_url,
-                method="POST",
-                payload=r_pg.content,
-                ext="html",
-                detected_state=st_pg,
-                http_status=r_pg.status_code,
-                params=p_pg,
-                headers_sent=ajax_headers,
-            )
-            report["probes"][f"eventlist_planned_rem12_page{page_num}"] = {
-                "status": r_pg.status_code,
-                "state": st_pg,
-                "table_info": inspect_eventlist_table(r_pg.content) if st_pg == "table" else None,
-            }
-            polite_delay()
-
     # 7. GET /page/pogodinni-vidkljuchennja
     gpv_url = f"{BASE_URL}/page/pogodinni-vidkljuchennja"
     r_gpv = session.get(gpv_url, timeout=20)
     st_gpv = classify_page_response(r_gpv.status_code, r_gpv.text, "Підчерга")
-    save_fixture(
+    meta = save_fixture(
         "gpv_page",
         url=gpv_url,
         method="GET",
@@ -587,19 +594,24 @@ def run_spike() -> dict[str, Any]:
         detected_state=st_gpv,
         http_status=r_gpv.status_code,
         headers_sent=dict(base_headers),
+        save_raw=save_raw,
     )
     report["probes"]["gpv_page"] = {
         "status": r_gpv.status_code,
         "state": st_gpv,
+        "bytes": meta["byte_length"],
+        "sha256": meta["sha256"],
         "info": inspect_gpv_page(r_gpv.content) if r_gpv.status_code == 200 else None,
     }
+    if st_gpv == "blocked":
+        return report
     polite_delay()
 
     # 8. GET /post/novini-kompaniji + latest GPV news detail
     news_url = f"{BASE_URL}/post/novini-kompaniji"
     r_news = session.get(news_url, timeout=20)
     st_news = classify_page_response(r_news.status_code, r_news.text, "новини")
-    save_fixture(
+    meta = save_fixture(
         "news_list",
         url=news_url,
         method="GET",
@@ -608,20 +620,23 @@ def run_spike() -> dict[str, Any]:
         detected_state=st_news,
         http_status=r_news.status_code,
         headers_sent=dict(base_headers),
+        save_raw=save_raw,
     )
     news_info = inspect_news_list(r_news.content) if r_news.status_code == 200 else {}
     report["probes"]["news_list"] = {
         "status": r_news.status_code,
         "state": st_news,
+        "bytes": meta["byte_length"],
+        "sha256": meta["sha256"],
         "info": news_info,
     }
     gpv_news = news_info.get("gpv_news_top5") or []
-    if gpv_news:
+    if gpv_news and st_news != "blocked":
         polite_delay()
         item_url = gpv_news[0]["href"]
         r_item = session.get(item_url, timeout=20)
         st_item = classify_page_response(r_item.status_code, r_item.text, "Підчерга")
-        save_fixture(
+        meta = save_fixture(
             "news_gpv_item",
             url=item_url,
             method="GET",
@@ -631,34 +646,103 @@ def run_spike() -> dict[str, Any]:
             http_status=r_item.status_code,
             headers_sent=dict(base_headers),
             notes=gpv_news[0]["text"],
+            save_raw=save_raw,
         )
         report["probes"]["news_gpv_item"] = {
             "url": item_url,
             "title": gpv_news[0]["text"],
             "status": r_item.status_code,
             "state": st_item,
+            "bytes": meta["byte_length"],
+            "sha256": meta["sha256"],
             "info": inspect_gpv_page(r_item.content) if r_item.status_code == 200 else None,
         }
 
     return report
 
 
-def main() -> None:
-    report = run_spike()
-    report_path = (
-        Path(
-            r"C:\Users\ATom\.gemini\antigravity\brain\05d315b8-5c8a-41bb-b779-434dfc2f2e95\scratch"
-        )
-        / "spike_report.json"
+def format_summary_markdown(report: dict[str, Any]) -> str:
+    lines = [
+        "## hoe.com.ua Source Spike Summary",
+        "",
+        f"- **Ran at (`Europe/Kyiv`):** `{report['ran_at']}`",
+        "",
+        "| Probe | HTTP | State | Bytes | SHA-256 |",
+        "|---|---:|---|---:|---|",
+    ]
+    for name, info in report["probes"].items():
+        status = info.get("status", "—")
+        state = info.get("state", "—")
+        size = info.get("bytes", "—")
+        sha = str(info.get("sha256", ""))[:12] or "—"
+        lines.append(f"| `{name}` | {status} | `{state}` | {size} | `{sha}` |")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def evaluate_exit_code(report: dict[str, Any]) -> int:
+    probes = report.get("probes", {})
+    for info in probes.values():
+        if info.get("state") == "blocked":
+            return 2
+
+    required_eventlist = (
+        "eventlist_emergency_rem12_current",
+        "eventlist_planned_rem12_current",
     )
-    report_path.parent.mkdir(parents=True, exist_ok=True)
-    report_path.write_text(
+    for name in required_eventlist:
+        p = probes.get(name)
+        if not p or p.get("status") != 200 or p.get("state") not in ("table", "no_events"):
+            return 2
+
+    for name in ("gpv_page", "news_list"):
+        p = probes.get(name)
+        if not p or p.get("status") != 200 or p.get("state") != "ok":
+            return 2
+
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Live Source Spike against hoe.com.ua")
+    parser.add_argument(
+        "--report",
+        type=Path,
+        default=Path("tmp/spike_report.json"),
+        help="Where to write the JSON report (default: tmp/spike_report.json)",
+    )
+    parser.add_argument(
+        "--summary-md",
+        type=Path,
+        default=None,
+        help="Optional path to append/write Markdown summary (e.g. $GITHUB_STEP_SUMMARY)",
+    )
+    parser.add_argument(
+        "--no-save-raw",
+        action="store_true",
+        help="Do not write raw HTML snapshots under tests/fixtures/raw/",
+    )
+    args = parser.parse_args()
+
+    report = run_spike(save_raw=not args.no_save_raw)
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.report.write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
         newline="\n",
     )
-    print(f"Spike finished. Report saved to {report_path}")
+
+    summary_md = format_summary_markdown(report)
+    print(summary_md)
+    print(f"Spike report saved to {args.report}")
+
+    if args.summary_md is not None:
+        args.summary_md.parent.mkdir(parents=True, exist_ok=True)
+        with args.summary_md.open("a", encoding="utf-8", newline="\n") as fh:
+            fh.write(summary_md + "\n")
+
+    return evaluate_exit_code(report)
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

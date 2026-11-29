@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: uv sync --frozen --extra dev
+
+      - name: Lint with ruff
+        run: uv run ruff check src tools tests
+
+      - name: Check formatting with ruff
+        run: uv run ruff format --check src tools tests
+
+      - name: Type-check with mypy
+        run: uv run mypy src tools
+
+      - name: Run pytest
+        run: uv run pytest
+
+      - name: Validate schemas and config
+        run: uv run python tools/validate_schemas.py
+
+      - name: Lint terminology
+        run: uv run python tools/term_lint.py
+
+      - name: Check rendered terminology guide
+        run: uv run python tools/term_render.py --check
+
+      - name: Check Markdown relative links
+        run: uv run python tools/check_links.py
