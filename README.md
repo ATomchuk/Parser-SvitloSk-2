@@ -1,6 +1,6 @@
 # Parser-SvitloSk 2
 
-> Статус: v1.0 (специфікація) · Оновлено: 2026-11-29 · Джерело істини: `docs/` + `schemas/` + `terminology/`
+> Статус: v1.0.0 (реалізовано Етапи 0–7) · Оновлено: 2026-11-30 · Джерело істини: `schemas/` + `terminology/` + `docs/`
 
 Незалежний відкритий комплекс із **трьох парсерів**, що перетворює офіційні публікації
 АТ «Хмельницькобленерго» на чисті, версіоновані JSON-дані про електропостачання у
@@ -77,15 +77,32 @@ flowchart LR
 | [`docs/13-technical-requirements.md`](docs/13-technical-requirements.md) | Технічне завдання (ТЗ) |
 | [`docs/14-terminology.md`](docs/14-terminology.md) | Термінологія та правила найменування |
 | [`docs/15-readiness-assessment.md`](docs/15-readiness-assessment.md) | Готовність до реалізації: зауваження та пропозиції |
+| [`docs/16-implementation-review.md`](docs/16-implementation-review.md) | Ревізія реалізації та узгодження контрактів |
 | [`schemas/`](schemas/) | Нормативні JSON Schema контрактів (8 файлів) |
 | [`terminology/`](terminology/) | Машинний реєстр термінів (`terms.yaml`) і правила найменування |
 
 ---
 
+## Швидкий старт
+
+```bash
+uv sync --extra dev
+python -m src.runners.run_daily_rollover --config config.yaml --data-dir data
+python -m src.runners.run_emergency --config config.yaml --data-dir data
+python -m src.runners.run_planned --config config.yaml --data-dir data
+python -m src.runners.run_gpv_today --config config.yaml --data-dir data
+python -m src.runners.run_gpv_tomorrow --config config.yaml --data-dir data
+python tools/quality_metrics.py --data-dir data
+```
+
+Див. також [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), [`CHANGELOG.md`](CHANGELOG.md), [`NOTICE`](NOTICE) і [`SOURCES.md`](SOURCES.md).
+
+---
+
 ## Поточний статус
 
-Фаза A та A.5 завершені; Етап -1 (узгодження специфікацій, P1-уточнень, ADR) і локальна частина
-Етапу 0 (Git/Python 3.12 `uv` bootstrap + живий Source Spike `hoe.com.ua` із сирими фікстурами у
-`tests/fixtures/raw/`) виконані (`GO` підтверджено локально).
-Наступний крок за [`docs/12-implementation-roadmap.md`](docs/12-implementation-roadmap.md) — Етап 1
-(контракти, конфіг, CI-каркас і перевірка доступу до `hoe.com.ua` з GitHub Actions runner).
+Усі етапи плану реалізації (**Етапи 0–7**) виконано та покрито автоматичними тестами й приймальним набором:
+спільне ядро й `run_daily_rollover`, адресні парсери (`run_emergency`, `run_planned`),
+ГПВ-двигун 12×48 (`run_gpv_today`, `run_gpv_tomorrow`), віконний `watchdog`, статична панель GitHub Pages,
+інструменти `tools/quality_metrics.py` та `tools/replay_day.py`.
+Деталі див. у [`docs/12-implementation-roadmap.md`](docs/12-implementation-roadmap.md).
