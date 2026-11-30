@@ -2,21 +2,13 @@
   "schema_version": "1.0",
   "contour": "rollover",
   "status": "ok",
-  "last_checked_at": "2026-11-30T00:03:00+02:00",
-  "last_success_at": "2026-11-30T00:03:00+02:00",
+  "last_checked_at": "2026-11-30T15:37:06+02:00",
+  "last_success_at": "2026-11-30T15:37:06+02:00",
   "last_data_change_at": "2026-11-30T00:03:00+02:00",
   "source_state": null,
   "consecutive_failures": 0,
   "last_error": null,
   "last_rollover_date": "2026-11-30",
   "archived": [],
-  "advanced": [
-    "emergency/today.json",
-    "emergency/tomorrow.json",
-    "planned/today.json",
-    "planned/tomorrow.json",
-    "planned/upcoming.json",
-    "gpv/today.json",
-    "gpv/tomorrow.json"
-  ]
+  "advanced": []
 }
