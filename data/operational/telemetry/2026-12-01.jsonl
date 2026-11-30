@@ -1,1 +1,2 @@
 {"at":"2026-12-01T00:03:24+02:00","contour":"rollover","data_changed":true,"details":{},"error":null,"source_state":null,"status":"ok"}
+{"at":"2026-12-01T01:01:00+02:00","contour":"emergency","data_changed":false,"details":{"events_count":0,"pages_fetched":1,"unrecognized_count":0},"error":null,"source_state":"empty","status":"ok"}
