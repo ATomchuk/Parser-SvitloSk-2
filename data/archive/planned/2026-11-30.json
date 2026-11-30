@@ -1,0 +1,278 @@
+{
+  "schema_version": "1.0",
+  "dataset": "planned",
+  "slice": "today",
+  "date": "2026-11-30",
+  "generated_at": "2026-11-30T17:49:32+02:00",
+  "source_url": "https://hoe.com.ua/shutdown/all",
+  "status": "ok",
+  "events": [
+    {
+      "event_id": "pl-UA68040390010084208-20261130T0900-858df8",
+      "event_uid": "pl-UA68040390010084208-20261130T0900-858df8",
+      "previous_ids": [],
+      "kind": "planned",
+      "state": "completed",
+      "is_overdue": false,
+      "created_at_source": "25.11.2026",
+      "starts_at": "2026-11-30T09:00:00+02:00",
+      "ends_at": "2026-11-30T17:00:00+02:00",
+      "resolved_at": "2026-11-30T17:49:32+02:00",
+      "first_seen_at": "2026-11-30T15:42:33+02:00",
+      "last_seen_at": "2026-11-30T15:42:33+02:00",
+      "territory": {
+        "community_id": "UA68040390000011141",
+        "unit_type": "administrative_center",
+        "okrug_id": null,
+        "okrug_name": null,
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів"
+      },
+      "addresses": [
+        {
+          "street": "вул. Юридика",
+          "houses": [
+            "1",
+            "51",
+            "53",
+            "55",
+            "57",
+            "59",
+            "61",
+            "63",
+            "65",
+            "67",
+            "69",
+            "71",
+            "73",
+            "75",
+            "77",
+            "79",
+            "82",
+            "83",
+            "84",
+            "85/2",
+            "86",
+            "88",
+            "92",
+            "94",
+            "96",
+            "98",
+            "100",
+            "104",
+            "106",
+            "110",
+            "112",
+            "114",
+            "116",
+            "118",
+            "120",
+            "122"
+          ],
+          "houses_display": "1, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 82, 83, 84, 85/2, 86, 88, 92, 94, 96, 98, 100, 104, 106, 110, 112, 114, 116, 118, 120, 122",
+          "address_status": "verified",
+          "raw_street": null,
+          "transformations": []
+        }
+      ],
+      "changes": [
+        {
+          "at": "2026-11-30T15:42:33+02:00",
+          "type": "added"
+        },
+        {
+          "at": "2026-11-30T17:49:32+02:00",
+          "type": "state_changed",
+          "note": "completed"
+        }
+      ],
+      "work_type_label": "Планові"
+    },
+    {
+      "event_id": "pl-UA68040390010084208-20261130T1200-58d26f",
+      "event_uid": "pl-UA68040390010084208-20261130T1200-58d26f",
+      "previous_ids": [],
+      "kind": "planned",
+      "state": "completed",
+      "is_overdue": false,
+      "created_at_source": "30.11.2026",
+      "starts_at": "2026-11-30T12:00:00+02:00",
+      "ends_at": "2026-11-30T17:00:00+02:00",
+      "resolved_at": "2026-11-30T17:49:32+02:00",
+      "first_seen_at": "2026-11-30T15:42:33+02:00",
+      "last_seen_at": "2026-11-30T15:42:33+02:00",
+      "territory": {
+        "community_id": "UA68040390000011141",
+        "unit_type": "administrative_center",
+        "okrug_id": null,
+        "okrug_name": null,
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів"
+      },
+      "addresses": [
+        {
+          "street": "вул. Ессенська",
+          "houses": [
+            "1/2",
+            "6",
+            "8",
+            "10"
+          ],
+          "houses_display": "1/2, 6, 8, 10",
+          "address_status": "verified",
+          "raw_street": null,
+          "transformations": []
+        },
+        {
+          "street": "вул. Софійська",
+          "houses": [
+            "13",
+            "15",
+            "15/1",
+            "17",
+            "19",
+            "20",
+            "21",
+            "23"
+          ],
+          "houses_display": "13, 15, 15/1, 17, 19, 20, 21, 23",
+          "address_status": "verified",
+          "raw_street": null,
+          "transformations": []
+        },
+        {
+          "street": "вул. алея Хохтіф",
+          "houses": [
+            "14/1"
+          ],
+          "houses_display": "14/1",
+          "address_status": "verified",
+          "raw_street": "алея Хохтіф",
+          "transformations": []
+        }
+      ],
+      "changes": [
+        {
+          "at": "2026-11-30T15:42:33+02:00",
+          "type": "added"
+        },
+        {
+          "at": "2026-11-30T17:49:32+02:00",
+          "type": "state_changed",
+          "note": "completed"
+        }
+      ],
+      "work_type_label": "Планові"
+    },
+    {
+      "event_id": "pl-UA68040390130030445-20261130T0900-9d5131",
+      "event_uid": "pl-UA68040390130030445-20261130T0900-9d5131",
+      "previous_ids": [],
+      "kind": "planned",
+      "state": "completed",
+      "is_overdue": false,
+      "created_at_source": "20.11.2026",
+      "starts_at": "2026-11-30T09:00:00+02:00",
+      "ends_at": "2026-11-30T17:00:00+02:00",
+      "resolved_at": "2026-11-30T17:49:32+02:00",
+      "first_seen_at": "2026-11-30T15:42:33+02:00",
+      "last_seen_at": "2026-11-30T15:42:33+02:00",
+      "territory": {
+        "community_id": "UA68040390000011141",
+        "unit_type": "starostynskyi_okrug",
+        "okrug_id": "voronkovetskyi",
+        "okrug_name": "Воронковецький старостинський округ",
+        "settlement_id": "UA68040390130030445",
+        "settlement": "с. Воронківці"
+      },
+      "addresses": [
+        {
+          "street": "вул. Незалежності",
+          "houses": [
+            "61"
+          ],
+          "houses_display": "61",
+          "address_status": "verified",
+          "raw_street": null,
+          "transformations": []
+        },
+        {
+          "street": "вул. Польова",
+          "houses": [
+            "6А"
+          ],
+          "houses_display": "6А",
+          "address_status": "verified",
+          "raw_street": null,
+          "transformations": []
+        }
+      ],
+      "changes": [
+        {
+          "at": "2026-11-30T15:42:33+02:00",
+          "type": "added"
+        },
+        {
+          "at": "2026-11-30T17:49:32+02:00",
+          "type": "state_changed",
+          "note": "completed"
+        }
+      ],
+      "work_type_label": "Планові"
+    },
+    {
+      "event_id": "pl-UA68040390540018842-20261130T1000-0e159b",
+      "event_uid": "pl-UA68040390540018842-20261130T1000-0e159b",
+      "previous_ids": [],
+      "kind": "planned",
+      "state": "completed",
+      "is_overdue": false,
+      "created_at_source": "30.11.2026",
+      "starts_at": "2026-11-30T10:00:00+02:00",
+      "ends_at": "2026-11-30T17:00:00+02:00",
+      "resolved_at": "2026-11-30T17:49:32+02:00",
+      "first_seen_at": "2026-11-30T15:42:33+02:00",
+      "last_seen_at": "2026-11-30T15:42:33+02:00",
+      "territory": {
+        "community_id": "UA68040390000011141",
+        "unit_type": "starostynskyi_okrug",
+        "okrug_id": "pashkovetskyi",
+        "okrug_name": "Пашковецький старостинський округ",
+        "settlement_id": "UA68040390540018842",
+        "settlement": "с. Попівці"
+      },
+      "addresses": [
+        {
+          "street": "вул. Центральна",
+          "houses": [
+            "1",
+            "25",
+            "68",
+            "70"
+          ],
+          "houses_display": "1, 25, 68, 70",
+          "address_status": "verified",
+          "raw_street": null,
+          "transformations": []
+        }
+      ],
+      "changes": [
+        {
+          "at": "2026-11-30T15:42:33+02:00",
+          "type": "added"
+        },
+        {
+          "at": "2026-11-30T17:49:32+02:00",
+          "type": "state_changed",
+          "note": "completed"
+        }
+      ],
+      "work_type_label": "Планові"
+    }
+  ],
+  "summary": {
+    "total_events": 4,
+    "active_or_upcoming": 0,
+    "affected_settlements": 3
+  }
+}
