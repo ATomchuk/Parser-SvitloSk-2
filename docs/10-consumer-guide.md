@@ -8,6 +8,10 @@
 
 ## 1. Що доступно
 
+Живі JSON-файли публікуються в гілці **`data`** і на **GitHub Pages**:
+- **GitHub Pages (рекомендовано):** `https://atomchuk.github.io/Parser-SvitloSk-2/data/` (напр. `https://atomchuk.github.io/Parser-SvitloSk-2/data/manifest.json`)
+- **GitHub Raw (гілка `data`):** `https://raw.githubusercontent.com/ATomchuk/Parser-SvitloSk-2/data/data/`
+
 | Набір | Файли | Призначення |
 |---|---|---|
 | Аварійні | `data/emergency/today.json`, `tomorrow.json` | Адреси аварій громади |

@@ -1,17 +1,19 @@
 # Parser-SvitloSk 2
 
-> Статус: v1.0.0 (у роботі) · Оновлено: 2026-11-30 · Джерело істини: `schemas/` + `terminology/` + `docs/`
+[![CI](https://github.com/ATomchuk/Parser-SvitloSk-2/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ATomchuk/Parser-SvitloSk-2/actions/workflows/ci.yml)
+
+> Статус: `v1.0.0` (працює в production) · Оновлено: 2026-11-30 · Python 3.12 · GitHub Actions · GitHub Pages
 
 Незалежний відкритий комплекс із **трьох парсерів**, що перетворює офіційні публікації
 АТ «Хмельницькобленерго» на чисті, версіоновані JSON-дані про електропостачання у
 **Старокостянтинівській міській територіальній громаді** (1 місто + 22 старостинські округи + 66 сіл = 67 н.п.).
 
 Проєкт створено як надійне джерело структурованих даних для веб-застосунку **SvitloSk**,
-але він є **повністю самостійним**: формує універсальні, задокументовані JSON-файли у
-відкритій гілці даних (`data`) та на GitHub Pages, придатні для будь-якого громадського сервісу.
+але він є **повністю самостійним**: формує універсальні, задокументовані JSON-файли для будь-якого громадського сервісу.
 
 - **Жива панель моніторингу:** https://atomchuk.github.io/Parser-SvitloSk-2/status/
-- **Публічний маніфест даних (`manifest.json`):** https://atomchuk.github.io/Parser-SvitloSk-2/data/manifest.json
+- **Маніфест даних (`manifest.json`):** https://atomchuk.github.io/Parser-SvitloSk-2/data/manifest.json
+- **Гілки репозиторію:** `main` — код, схеми, довідники `data/reference/`, тести та документація; `data` — автоматично оновлювані JSON-зрізи, статуси, сирі захоплення й архіви (для споживачів див. [`docs/10-consumer-guide.md`](docs/10-consumer-guide.md) та [`docs/07-data-contracts.md`](docs/07-data-contracts.md)).
 
 ---
 
@@ -28,7 +30,7 @@
 1. **Emergency** — кожні 30 хв удень + нічні перевірки.
 2. **Planned** — 4 рази на добу (повний конвеєр `upcoming → tomorrow → today`).
 3. **ГПВ — Сьогодні** — 01:05, 06:05, далі о `:05`/`:35` до 22:35.
-4. **ГПВ — Завтра** — 18:00–19:30 (кожні 30 хв), 19:45–23:55 (кожні 15 хв).
+4. **ГПВ — Завтра** — 18:00, 18:30; далі 19:00–23:45 (кожні 15 хв).
 
 Плюс **естафета доби** (`00:03`): ротація `tomorrow → today`, архів, `upcoming → tomorrow`, очищення 10/30 днів.
 
@@ -86,12 +88,12 @@ flowchart LR
 
 ```bash
 uv sync --extra dev
-python -m src.runners.run_daily_rollover --config config.yaml --data-dir data
-python -m src.runners.run_emergency --config config.yaml --data-dir data
-python -m src.runners.run_planned --config config.yaml --data-dir data
-python -m src.runners.run_gpv_today --config config.yaml --data-dir data
-python -m src.runners.run_gpv_tomorrow --config config.yaml --data-dir data
-python tools/quality_metrics.py --data-dir data
+uv run python -m src.runners.run_daily_rollover --config config.yaml --data-dir data
+uv run python -m src.runners.run_emergency --config config.yaml --data-dir data
+uv run python -m src.runners.run_planned --config config.yaml --data-dir data
+uv run python -m src.runners.run_gpv_today --config config.yaml --data-dir data
+uv run python -m src.runners.run_gpv_tomorrow --config config.yaml --data-dir data
+uv run python tools/quality_metrics.py --data-dir data
 ```
 
 Див. також [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), [`CHANGELOG.md`](CHANGELOG.md), [`NOTICE`](NOTICE) і [`SOURCES.md`](SOURCES.md).
