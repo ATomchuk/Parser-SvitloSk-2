@@ -3,3 +3,4 @@
 {"at":"2026-11-30T20:35:31+02:00","contour":"gpv-today","data_changed":false,"details":{"revision":1,"slice_status":"initial","target_date":"2026-11-30"},"error":null,"source_state":"ok","status":"ok"}
 {"at":"2026-11-30T20:45:41+02:00","contour":"gpv-tomorrow","data_changed":true,"details":{"revision":1,"slice_status":"initial","target_date":"2026-12-01"},"error":null,"source_state":"ok","status":"ok"}
 {"at":"2026-11-30T21:01:05+02:00","contour":"gpv-tomorrow","data_changed":false,"details":{"revision":1,"slice_status":"initial","target_date":"2026-12-01"},"error":null,"source_state":"ok","status":"ok"}
+{"at":"2026-11-30T21:02:28+02:00","contour":"emergency","data_changed":false,"details":{"events_count":0,"pages_fetched":1,"unrecognized_count":0},"error":null,"source_state":"empty","status":"ok"}
