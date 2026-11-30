@@ -1,8 +1,8 @@
 # 12. План реалізації (Фаза B)
 
-> Статус: v1.1+review (актуалізовано за підсумками ревізії `docs/16`) · Оновлено: 2026-11-30 · Джерело істини: цей документ для порядку робіт і структури коду
+> Статус: v1.2 (реалізовано Етапи 0–6) · Оновлено: 2026-11-30 · Джерело істини: цей документ для порядку робіт і структури коду
 
-Порядок виконання після затвердження документації. **Фаза A (docs + schemas), етап A.5 (термінологія) та Етапи 0–3.5 уже виконані.**
+Порядок виконання після затвердження документації. **Фаза A (docs + schemas), етап A.5 (термінологія) та Етапи 0–6 уже виконані.**
 
 ---
 
@@ -15,10 +15,10 @@
 | 2 | Довідники й нормалізатор | 4–6 дн | 1 | виконано |
 | 3 | Спільне ядро й rollover (`clock`, `config`, `http`, `html`, `storage`, `status`, `rollover`) | 3–4 дн | 2 | виконано |
 | 3.5 | Ревізія й вирівнювання (rollover `.json`, `grid_48`, XPath-селектори, `manifest.path`, docs) | 0.5 дн | 3 | виконано |
-| 4 | Адресні парсери (`eventlist`, `identity`, `run_emergency`, `run_planned`) | 4–6 дн | 3.5 | наступний |
-| 5 | ГПВ-двигун (`src/core/gpv/`) + два контури (`run_gpv_today`, `run_gpv_tomorrow`) | 5–7 дн | 3.5 | заплановано |
-| 6 | Операції (workflows, гілка `data`, watchdog, Pages-панель) | 3 дн | 4, 5 | заплановано |
-| 7 | Hardening, службові файли й приймання | 2–3 дн | 6 | заплановано |
+| 4 | Адресні парсери (`eventlist`, `identity`, `run_emergency`, `run_planned`) | 4–6 дн | 3.5 | виконано |
+| 5 | ГПВ-двигун (`src/core/gpv/`) + два контури (`run_gpv_today`, `run_gpv_tomorrow`) | 5–7 дн | 3.5 | виконано |
+| 6 | Операції (workflows, гілка `data`, watchdog, Pages-панель) | 3 дн | 4, 5 | виконано |
+| 7 | Hardening, службові файли й приймання | 2–3 дн | 6 | наступний |
 
 Етапи 4 і 5 незалежні після 3.5; стартуємо з **Етапу 4 (Адресні парсери)**, оскільки вже маємо живий знімок 112 подій РЕМ №12 та верифікований профіль 67 н.п., а паралельно/на Етапі 5 наповнюємо `tests/fixtures/gpv/`.
 
@@ -98,13 +98,13 @@ property-тести (`intervals ↔ grid_48`, `base + delta`, зацементо
 
 ---
 
-## 8. Етап 6 — Операції
+## 8. Етап 6 — Операції (виконано 2026-11-30; ручний фініш GitHub Pages + PAT/крону власником)
 
-**Задачі:** ініціалізувати orphan-гілку **`data`** та налаштувати **GitHub Pages**;
-додати workflows: `daily-rollover.yml`, `gpv-today.yml`, `gpv-tomorrow.yml`, `emergency.yml`, `planned.yml`, `watchdog.yml`, `panel.yml`;
+**Задачі:** ініціалізовано orphan-гілку **`data`** із базовою вітриною;
+додано workflows: `daily-rollover.yml`, `gpv-today.yml`, `gpv-tomorrow.yml`, `emergency.yml`, `planned.yml`, `watchdog.yml`, `panel.yml`;
 єдина `concurrency.group: data-branch` для записів у гілку `data` і `concurrency: pages` для `panel.yml`;
-`src/runners/run_watchdog.py`; генератор панелі `status/index.html` (build-артефакт Pages без коміту в git);
-налаштування fine-grained PAT (`Actions: write`) і зовнішнього крону (`cron-job.org`, `Europe/Kyiv`).
+`src/core/watchdog.py` + `src/runners/run_watchdog.py`; `src/core/panel.py` + `src/runners/build_panel.py` (генератор панелі `status/index.html` без коміту в git);
+у налаштуваннях репозиторію власнику лишається увімкнути Pages = `GitHub Actions`, створити fine-grained PAT (`Actions: write`) і підключити `cron-job.org` (`Europe/Kyiv`).
 
 **Критерій:** автономна робота; свіжа панель на Pages без коміт-шуму; watchdog створює й закриває Issue.
 
@@ -141,3 +141,4 @@ property-тести (`intervals ↔ grid_48`, `base + delta`, зацементо
 | 1.0+assessment | 2026-11-29 | Оцінка готовності, блокери та пропозиції — `docs/15` |
 | 1.1 | 2026-11-29 | Ревізія після Етапу 3 (Етап 3.5): виправлення rollover, XPath-селектори без `cssselect`, чистий `.json` архів, порядок **Етап 4 (Адресні) → Етап 5 (ГПВ)** |
 | 1.1+review | 2026-11-30 | Закрито D-1 (`manifest.path`), зафіксовано структуру `identity.py` + `gpv/` + окремі runner-и + консолідований ADR + службові файли на Етапі 7 (`docs/16`) |
+| 1.2 | 2026-11-30 | Виконано Етапи 4 (адресні), 5 (ГПВ) і 6 (7 workflows, `watchdog.py`, `panel.py`, orphan-гілка `data`) |

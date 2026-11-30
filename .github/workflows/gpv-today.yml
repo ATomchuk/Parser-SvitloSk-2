@@ -1,0 +1,79 @@
+name: GPV Today
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "5,35 4-20 * * *"
+    - cron: "5 23 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-branch
+  cancel-in-progress: false
+
+jobs:
+  gpv-today:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code (main)
+        uses: actions/checkout@v4
+
+      - name: Checkout data branch
+        uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data_branch
+          fetch-depth: 1
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Install runtime dependencies
+        run: uv sync --frozen --no-dev
+
+      - name: Sync reference dictionaries to data branch
+        run: |
+          mkdir -p data_branch/data/reference
+          cp -f data/reference/*.json data_branch/data/reference/
+
+      - name: Run GPV Today parser
+        run: |
+          mkdir -p tmp/runs
+          RUN_DATE="$(TZ=Europe/Kyiv date +%Y-%m-%d)"
+          uv run python -m src.runners.run_gpv_today \
+            --config config.yaml \
+            --data-dir data_branch/data | tee -a "tmp/runs/${RUN_DATE}.jsonl"
+
+      - name: Upload operational run log artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: run-log-gpv-today
+          path: tmp/runs/*.jsonl
+          retention-days: 10
+          if-no-files-found: ignore
+
+      - name: Commit and push data changes
+        run: |
+          cd data_branch
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+            exit 0
+          fi
+          RUN_DATE="$(TZ=Europe/Kyiv date +%Y-%m-%d)"
+          git commit -m "data: gpv ${RUN_DATE} today schedule update"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin data && git push origin data; then
+              exit 0
+            fi
+            sleep $((attempt * 3))
+          done
+          exit 1

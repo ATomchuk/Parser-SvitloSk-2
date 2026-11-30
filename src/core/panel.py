@@ -1,0 +1,503 @@
+"""Static HTML control panel generator for GitHub Pages (status/index.html)."""
+
+from __future__ import annotations
+
+import html
+import shutil
+from collections.abc import Mapping, Sequence
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+from zoneinfo import ZoneInfo
+
+from src.core.clock import SystemClock, ensure_aware, format_iso
+from src.core.config import load_config
+from src.core.gpv.grammar import ALL_LIGHT_GRID_48, SUBQUEUE_IDS
+from src.core.storage import atomic_write_bytes, read_json
+
+_CONTOUR_ORDER: tuple[str, ...] = (
+    "gpv-today",
+    "gpv-tomorrow",
+    "emergency",
+    "planned",
+    "rollover",
+)
+
+_STATUS_LABELS: dict[str, tuple[str, str]] = {
+    "ok": ("OK", "badge-ok"),
+    "degraded": ("Затримка", "badge-warn"),
+    "attention": ("Увага", "badge-attn"),
+    "error": ("Помилка джерела", "badge-err"),
+}
+
+_GPV_STATUS_LABELS: dict[str, str] = {
+    "waiting": "Очікується",
+    "initial": "Опубліковано",
+    "updated": "Оновлено",
+    "canceled": "Скасовано",
+    "expired": "Архівовано",
+}
+
+_COPY_DIRS: tuple[str, ...] = (
+    "emergency",
+    "planned",
+    "gpv",
+    "status",
+    "reference",
+    "archive",
+)
+
+
+def _esc(val: Any) -> str:
+    return html.escape(str(val), quote=True)
+
+
+def _read_mapping(path: Path) -> Mapping[str, Any]:
+    raw = read_json(path)
+    return raw if isinstance(raw, Mapping) else {}
+
+
+def _render_traffic_lights(data_dir: Path) -> str:
+    cards: list[str] = []
+    for contour in _CONTOUR_ORDER:
+        st = _read_mapping(data_dir / "status" / f"{contour}.json")
+        raw_status = str(st.get("status", "attention"))
+        label, badge_cls = _STATUS_LABELS.get(raw_status, (raw_status, "badge-warn"))
+        checked = _esc(st.get("last_checked_at") or "—")
+        changed = _esc(st.get("last_data_change_at") or "—")
+        src_state = _esc(st.get("source_state") or "—")
+        failures = int(st.get("consecutive_failures") or 0)
+        err = st.get("last_error")
+        err_html = f'<div class="meta err">{_esc(err)}</div>' if err else ""
+        cards.append(
+            '<article class="card">'
+            f'<div class="card-head"><strong>{_esc(contour)}</strong>'
+            f'<span class="badge {badge_cls}">{_esc(label)}</span></div>'
+            f'<div class="meta">Перевірка: <code>{checked}</code></div>'
+            f'<div class="meta">Зміна даних: <code>{changed}</code></div>'
+            f'<div class="meta">Джерело: <code>{src_state}</code> · Відмов: <b>{failures}</b></div>'
+            f"{err_html}"
+            "</article>"
+        )
+    return (
+        '<section><h2>1. Світлофор контурів</h2><div class="grid-5">'
+        + "".join(cards)
+        + "</div></section>"
+    )
+
+
+def _render_capsules(grid_48: str) -> str:
+    safe_grid = grid_48 if len(grid_48) == 48 else ALL_LIGHT_GRID_48
+    bits: list[str] = []
+    for idx, ch in enumerate(safe_grid):
+        hour = idx // 2
+        minute = "00" if idx % 2 == 0 else "30"
+        cls = "c-on" if ch == "1" else "c-off"
+        title = f"{hour:02d}:{minute} — {'Світло є' if ch == '1' else 'Відключення'}"
+        bits.append(f'<span class="cap {cls}" title="{_esc(title)}"></span>')
+    return '<div class="caps">' + "".join(bits) + "</div>"
+
+
+def _render_gpv_section(data_dir: Path) -> str:
+    gpv_today = _read_mapping(data_dir / "gpv" / "today.json")
+    gpv_tm = _read_mapping(data_dir / "gpv" / "tomorrow.json")
+
+    today_date = _esc(gpv_today.get("date") or "—")
+    today_status = str(gpv_today.get("status", "waiting"))
+    today_rev = int(gpv_today.get("revision") or 0)
+    changed_today = {str(x) for x in gpv_today.get("changed_subqueues", []) if isinstance(x, str)}
+
+    rows: list[str] = []
+    sq_map = gpv_today.get("subqueues")
+    sq_dict = sq_map if isinstance(sq_map, Mapping) else {}
+    for sq in SUBQUEUE_IDS:
+        entry = sq_dict.get(sq)
+        entry_map = entry if isinstance(entry, Mapping) else {}
+        grid_48 = str(entry_map.get("grid_48") or ALL_LIGHT_GRID_48)
+        intervals = entry_map.get("intervals") or []
+        iv_txt = (
+            ", ".join(
+                f"{_esc(it['from'])}–{_esc(it['to'])}"
+                for it in intervals
+                if isinstance(it, Mapping)
+            )
+            or "Без відключень"
+        )
+        mark = ' <span class="badge badge-attn">змінено</span>' if sq in changed_today else ""
+        rows.append(
+            f"<tr><td><b>{_esc(sq)}</b>{mark}</td>"
+            f"<td>{_render_capsules(grid_48)}</td>"
+            f"<td><code>{iv_txt}</code></td></tr>"
+        )
+
+    tm_status_raw = str(gpv_tm.get("status", "waiting"))
+    tm_rev = int(gpv_tm.get("revision") or 0)
+    tm_date = _esc(gpv_tm.get("date") or "—")
+    tm_label_status = _GPV_STATUS_LABELS.get(tm_status_raw, tm_status_raw)
+    tm_label = (
+        f"Очікується ({tm_date})"
+        if tm_status_raw == "waiting"
+        else f"Знайдено, редакція №{tm_rev} ({tm_label_status}, {tm_date})"
+    )
+    tm_changed = [str(x) for x in gpv_tm.get("changed_subqueues", []) if isinstance(x, str)]
+    tm_changed_txt = ", ".join(_esc(x) for x in tm_changed) if tm_changed else "—"
+    td_label = _esc(_GPV_STATUS_LABELS.get(today_status, today_status))
+
+    return (
+        "<section>"
+        "<h2>2. Стан ГПВ (12 × 48 капсул)</h2>"
+        f'<p class="meta">Сьогодні (<code>{today_date}</code>): '
+        f"<b>{td_label}</b>, редакція №{today_rev} · "
+        f"Завтра: <b>{_esc(tm_label)}</b> (змінені підчерги: <code>{tm_changed_txt}</code>)</p>"
+        '<div class="table-wrap"><table>'
+        "<thead><tr><th>Підчерга</th><th>Шкала 00:00–24:00 (зелений = світло)</th>"
+        "<th>Інтервали відсутності</th></tr></thead>"
+        f"<tbody>{''.join(rows)}</tbody>"
+        "</table></div>"
+        "</section>"
+    )
+
+
+def _render_outages_section(data_dir: Path) -> str:
+    slice_specs = (
+        ("emergency", "today", "Аварійні — Сьогодні"),
+        ("emergency", "tomorrow", "Аварійні — Завтра"),
+        ("planned", "today", "Планові — Сьогодні"),
+        ("planned", "tomorrow", "Планові — Завтра"),
+        ("planned", "upcoming", "Планові — D+2..D+7"),
+    )
+    summary_cards: list[str] = []
+    group_counts: dict[tuple[str, str], int] = {}
+    overdue_count = 0
+
+    for ds, sl, title in slice_specs:
+        payload = _read_mapping(data_dir / ds / f"{sl}.json")
+        summary = payload.get("summary")
+        sm = summary if isinstance(summary, Mapping) else {}
+        total = int(sm.get("total_events") or 0)
+        active = int(sm.get("active_or_upcoming") or 0)
+        settlements = int(sm.get("affected_settlements") or 0)
+        summary_cards.append(
+            '<article class="card">'
+            f"<strong>{_esc(title)}</strong>"
+            f'<div class="meta">Усього: <b>{total}</b> · Активні/майбутні: <b>{active}</b></div>'
+            f'<div class="meta">Населених пунктів: <b>{settlements}</b></div>'
+            "</article>"
+        )
+        for ev in payload.get("events", []) if isinstance(payload.get("events"), Sequence) else []:
+            if not isinstance(ev, Mapping):
+                continue
+            if ev.get("is_overdue"):
+                overdue_count += 1
+            terr = ev.get("territory")
+            if isinstance(terr, Mapping):
+                unit_label = (
+                    "Адміністративний центр"
+                    if terr.get("unit_type") == "administrative_center"
+                    else str(terr.get("okrug_name") or "Старостинський округ")
+                )
+                settlement_name = str(terr.get("settlement") or "—")
+                group_counts[(unit_label, settlement_name)] = (
+                    group_counts.get((unit_label, settlement_name), 0) + 1
+                )
+
+    group_rows = [
+        f"<tr><td>{_esc(unit)}</td><td>{_esc(settlement)}</td><td><b>{cnt}</b></td></tr>"
+        for (unit, settlement), cnt in sorted(group_counts.items())
+    ]
+    group_html = (
+        '<div class="table-wrap"><table><thead><tr><th>Округ / Центр</th>'
+        "<th>Населений пункт</th><th>Подій</th></tr></thead>"
+        f"<tbody>{''.join(group_rows)}</tbody></table></div>"
+        if group_rows
+        else '<p class="meta">Активних або запланованих подій у громаді наразі не зафіксовано.</p>'
+    )
+    overdue_note = (
+        f'<p class="err">Прострочених активних подій (is_overdue): <b>{overdue_count}</b></p>'
+        if overdue_count
+        else ""
+    )
+    return (
+        "<section>"
+        "<h2>3. Зведення адресних подій</h2>"
+        f'<div class="grid-5">{"".join(summary_cards)}</div>'
+        f"{overdue_note}"
+        f"{group_html}"
+        "</section>"
+    )
+
+
+def _render_editor_attention(data_dir: Path) -> str:
+    items_html: list[str] = []
+
+    for sl in ("today", "tomorrow"):
+        gpv_payload = _read_mapping(data_dir / "gpv" / f"{sl}.json")
+        notice = gpv_payload.get("unparsed_notice")
+        if notice:
+            items_html.append(f"<li><b>GPV ({_esc(sl)}) unparsed_notice:</b> {_esc(notice)}</li>")
+
+    for ds, sl in (
+        ("emergency", "today"),
+        ("planned", "today"),
+        ("planned", "tomorrow"),
+        ("planned", "upcoming"),
+    ):
+        payload = _read_mapping(data_dir / ds / f"{sl}.json")
+        for ev in payload.get("events", []) if isinstance(payload.get("events"), Sequence) else []:
+            if not isinstance(ev, Mapping):
+                continue
+            terr = ev.get("territory")
+            stl = terr.get("settlement", "—") if isinstance(terr, Mapping) else "—"
+            for addr in (
+                ev.get("addresses", []) if isinstance(ev.get("addresses"), Sequence) else []
+            ):
+                if not isinstance(addr, Mapping):
+                    continue
+                status = str(addr.get("address_status", ""))
+                if status in {"unverified_street", "ambiguous_range"}:
+                    street_escaped = _esc(addr.get("street", ""))
+                    houses_escaped = _esc(addr.get("houses_display", ""))
+                    items_html.append(
+                        f"<li><b>{_esc(status)}</b> ({_esc(stl)}): "
+                        f"<code>{street_escaped}</code> — {houses_escaped}</li>"
+                    )
+
+    unrec = _read_mapping(data_dir / "status" / "unrecognized-addresses.json")
+    for row in unrec.get("items", []) if isinstance(unrec.get("items"), Sequence) else []:
+        if not isinstance(row, Mapping):
+            continue
+        houses = ", ".join(str(h) for h in row.get("example_houses", []))
+        items_html.append(
+            f"<li><b>Невідома вулиця</b> ({_esc(row.get('settlement', ''))}): "
+            f"<code>{_esc(row.get('raw_street', ''))}</code> "
+            f"(буд. {_esc(houses or '—')}, повторень: {int(row.get('occurrences') or 1)})</li>"
+        )
+
+    body = (
+        "<ul>" + "".join(items_html[:40]) + "</ul>"
+        if items_html
+        else '<p class="meta">Нерозпізнаних вулиць, діапазонів чи помилок ГПВ немає.</p>'
+    )
+    return f"<section><h2>4. Блок уваги редактора</h2>{body}</section>"
+
+
+def _render_changelog_and_links(data_dir: Path, *, data_prefix: str) -> str:
+    entries: list[tuple[str, str]] = []
+    for sl in ("today", "tomorrow"):
+        gpv_payload = _read_mapping(data_dir / "gpv" / f"{sl}.json")
+        for rev in (
+            gpv_payload.get("revisions_summary", [])
+            if isinstance(gpv_payload.get("revisions_summary"), Sequence)
+            else []
+        ):
+            if isinstance(rev, Mapping):
+                at = str(rev.get("at", ""))
+                desc = f"[gpv/{sl}] ред. №{rev.get('revision')} ({rev.get('mode')})"
+                entries.append((at, desc))
+
+    for ds, sl in (("emergency", "today"), ("planned", "today"), ("planned", "tomorrow")):
+        payload = _read_mapping(data_dir / ds / f"{sl}.json")
+        for ev in payload.get("events", []) if isinstance(payload.get("events"), Sequence) else []:
+            if not isinstance(ev, Mapping):
+                continue
+            terr = ev.get("territory")
+            stl = str(terr.get("settlement", "")) if isinstance(terr, Mapping) else ""
+            for ch in ev.get("changes", []) if isinstance(ev.get("changes"), Sequence) else []:
+                if isinstance(ch, Mapping):
+                    at = str(ch.get("at", ""))
+                    desc = f"[{ds}/{sl}] {stl}: {ch.get('type')} ({ev.get('event_id', '')})"
+                    entries.append((at, desc))
+
+    entries.sort(key=lambda pair: pair[0], reverse=True)
+    log_html = (
+        "<ul>"
+        + "".join(f"<li><code>{_esc(at)}</code> — {_esc(desc)}</li>" for at, desc in entries[:20])
+        + "</ul>"
+        if entries
+        else '<p class="meta">Змін у поточних вітринах поки не зафіксовано.</p>'
+    )
+
+    links = (
+        ("manifest.json", f"{data_prefix}/manifest.json"),
+        ("gpv/today.json", f"{data_prefix}/gpv/today.json"),
+        ("gpv/tomorrow.json", f"{data_prefix}/gpv/tomorrow.json"),
+        ("emergency/today.json", f"{data_prefix}/emergency/today.json"),
+        ("planned/today.json", f"{data_prefix}/planned/today.json"),
+        ("planned/tomorrow.json", f"{data_prefix}/planned/tomorrow.json"),
+        ("planned/upcoming.json", f"{data_prefix}/planned/upcoming.json"),
+        ("reference/community-profile.json", f"{data_prefix}/reference/community-profile.json"),
+    )
+    links_html = " · ".join(
+        f'<a href="{_esc(href)}"><code>{_esc(label)}</code></a>' for label, href in links
+    )
+    return (
+        "<section>"
+        "<h2>5. Журнал останніх змін і JSON-контракти</h2>"
+        f"{log_html}"
+        f'<p class="meta">Прямі посилання на JSON: {links_html}</p>'
+        "</section>"
+    )
+
+
+def render_panel_html(
+    data_dir: Path,
+    *,
+    generated_at: datetime,
+    data_prefix: str = "../data",
+) -> str:
+    """Render standalone Ukrainian status panel HTML5 document for GitHub Pages."""
+    aware_now = ensure_aware(generated_at)
+    gen_iso = format_iso(aware_now)
+    manifest = _read_mapping(data_dir / "manifest.json")
+    manifest_iso = _esc(manifest.get("generated_at") or gen_iso)
+
+    sections = "\n".join(
+        [
+            _render_traffic_lights(data_dir),
+            _render_gpv_section(data_dir),
+            _render_outages_section(data_dir),
+            _render_editor_attention(data_dir),
+            _render_changelog_and_links(data_dir, data_prefix=data_prefix),
+        ]
+    )
+
+    return f"""<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parser-SvitloSk 2 — Панель моніторингу та стану даних</title>
+  <style>
+    :root {{
+      --bg: #0f172a; --card: #1e293b; --fg: #e2e8f0; --muted: #94a3b8; --border: #334155;
+      --ok: #16a34a; --warn: #ca8a04; --attn: #ea580c; --err: #dc2626; --accent: #38bdf8;
+    }}
+    * {{ box-sizing: border-box; }}
+    body {{
+      margin: 0; font: 14px/1.5 system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--fg);
+    }}
+    main {{ max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }}
+    h1 {{ margin: 0 0 6px; font-size: 1.5rem; }}
+    h2 {{
+      margin: 28px 0 12px; font-size: 1.15rem;
+      border-bottom: 1px solid var(--border); padding-bottom: 6px;
+    }}
+    a {{ color: var(--accent); text-decoration: none; }}
+    a:hover {{ text-decoration: underline; }}
+    code {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }}
+    .meta {{ color: var(--muted); font-size: 0.9em; margin: 4px 0; }}
+    .err {{ color: #fca5a5; }}
+    .grid-5 {{
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;
+    }}
+    .card {{
+      background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px;
+    }}
+    .card-head {{
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px; gap: 8px;
+    }}
+    .badge {{
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 0.78em; font-weight: 600; color: #fff;
+    }}
+    .badge-ok {{ background: var(--ok); }}
+    .badge-warn {{ background: var(--warn); }}
+    .badge-attn {{ background: var(--attn); }}
+    .badge-err {{ background: var(--err); }}
+    .table-wrap {{ overflow-x: auto; }}
+    table {{
+      width: 100%; border-collapse: collapse; background: var(--card);
+      border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+    }}
+    th, td {{
+      text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }}
+    th {{ background: #162032; font-weight: 600; color: var(--muted); }}
+    .caps {{
+      display: grid; grid-template-columns: repeat(48, minmax(4px, 1fr));
+      gap: 1px; min-width: 240px;
+    }}
+    .cap {{ height: 14px; border-radius: 2px; }}
+    .c-on {{ background: #22c55e; }}
+    .c-off {{ background: #f97316; }}
+    footer {{
+      margin-top: 32px; padding-top: 12px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.85em;
+    }}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Parser-SvitloSk 2 — Старокостянтинівська громада</h1>
+    <p class="meta">
+      Згенеровано: <code>{_esc(gen_iso)}</code> · Маніфест: <code>{manifest_iso}</code>
+    </p>
+  </header>
+  {sections}
+  <footer>
+    Джерела: АТ «Хмельницькобленерго» (hoe.com.ua), КАТОТТГ, НАІС, OpenStreetMap (ODbL).
+    Дані публікуються на умовах CC BY 4.0 «як є»; код — MIT.
+  </footer>
+</main>
+</body>
+</html>
+"""
+
+
+def build_pages_site(
+    data_dir: Path,
+    output_dir: Path,
+    *,
+    generated_at: datetime,
+) -> Path:
+    """Build static GitHub Pages output directory with status/index.html and JSON showcase."""
+    aware_now = ensure_aware(generated_at)
+    if output_dir.exists():
+        shutil.rmtree(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    atomic_write_bytes(output_dir / ".nojekyll", b"")
+    status_html = render_panel_html(data_dir, generated_at=aware_now, data_prefix="../data").encode(
+        "utf-8"
+    )
+    root_html = render_panel_html(data_dir, generated_at=aware_now, data_prefix="data").encode(
+        "utf-8"
+    )
+
+    atomic_write_bytes(output_dir / "status" / "index.html", status_html)
+    atomic_write_bytes(output_dir / "index.html", root_html)
+
+    site_data = output_dir / "data"
+    site_data.mkdir(parents=True, exist_ok=True)
+    manifest_src = data_dir / "manifest.json"
+    if manifest_src.is_file():
+        shutil.copy2(manifest_src, site_data / "manifest.json")
+
+    for subdir in _COPY_DIRS:
+        src_path = data_dir / subdir
+        if src_path.is_dir():
+            shutil.copytree(src_path, site_data / subdir, dirs_exist_ok=True)
+
+    return output_dir / "status" / "index.html"
+
+
+def execute_panel_build_from_paths(
+    config_path: Path,
+    data_dir: Path,
+    output_dir: Path,
+) -> dict[str, Any]:
+    """Load config timezone, build static Pages site, and return metadata summary."""
+    config = load_config(config_path)
+    tz = ZoneInfo(config.project.timezone)
+    now = SystemClock(tz=tz).now()
+    status_page = build_pages_site(data_dir, output_dir, generated_at=now)
+    return {
+        "generated_at": format_iso(now, tz),
+        "output_dir": output_dir.as_posix(),
+        "status_page": status_page.as_posix(),
+        "has_manifest": (output_dir / "data" / "manifest.json").is_file(),
+    }
