@@ -144,7 +144,7 @@ flowchart TD
 ```text
 src/
   core/       clock, community, config, html, http, manifest, normalize, rollover, status, storage
-              (+ eventlist, gpv_engine на Етапах 4–5)
+              (+ eventlist, identity на Етапі 4; пакет gpv/{grammar,modes,engine} на Етапі 5)
   runners/    run_emergency, run_planned, run_gpv_today, run_gpv_tomorrow, run_daily_rollover, run_watchdog
 tools/profile_builder/
 schemas/

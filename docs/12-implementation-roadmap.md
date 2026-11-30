@@ -1,6 +1,6 @@
 # 12. План реалізації (Фаза B)
 
-> Статус: v1.1 (ревізія після Етапу 3) · Оновлено: 2026-11-29 · Джерело істини: цей документ для порядку робіт
+> Статус: v1.1+review (актуалізовано за підсумками ревізії `docs/16`) · Оновлено: 2026-11-30 · Джерело істини: цей документ для порядку робіт і структури коду
 
 Порядок виконання після затвердження документації. **Фаза A (docs + schemas), етап A.5 (термінологія) та Етапи 0–3.5 уже виконані.**
 
@@ -14,13 +14,19 @@
 | 1 | Контракти, конфіг, CI-каркас | 2 дн | 0 | виконано |
 | 2 | Довідники й нормалізатор | 4–6 дн | 1 | виконано |
 | 3 | Спільне ядро й rollover (`clock`, `config`, `http`, `html`, `storage`, `status`, `rollover`) | 3–4 дн | 2 | виконано |
-| 3.5 | Ревізія й вирівнювання (rollover `.json`, `grid_48`, XPath-селектори, docs) | 0.5 дн | 3 | виконано |
-| 4 | Адресні парсери (`run_emergency`, `run_planned`) | 4–6 дн | 3.5 | наступний |
-| 5 | ГПВ-двигун + два контури (`run_gpv_today`, `run_gpv_tomorrow`) | 5–7 дн | 3.5 | заплановано |
+| 3.5 | Ревізія й вирівнювання (rollover `.json`, `grid_48`, XPath-селектори, `manifest.path`, docs) | 0.5 дн | 3 | виконано |
+| 4 | Адресні парсери (`eventlist`, `identity`, `run_emergency`, `run_planned`) | 4–6 дн | 3.5 | наступний |
+| 5 | ГПВ-двигун (`src/core/gpv/`) + два контури (`run_gpv_today`, `run_gpv_tomorrow`) | 5–7 дн | 3.5 | заплановано |
 | 6 | Операції (workflows, гілка `data`, watchdog, Pages-панель) | 3 дн | 4, 5 | заплановано |
-| 7 | Hardening і приймання | 2–3 дн | 6 | заплановано |
+| 7 | Hardening, службові файли й приймання | 2–3 дн | 6 | заплановано |
 
 Етапи 4 і 5 незалежні після 3.5; стартуємо з **Етапу 4 (Адресні парсери)**, оскільки вже маємо живий знімок 112 подій РЕМ №12 та верифікований профіль 67 н.п., а паралельно/на Етапі 5 наповнюємо `tests/fixtures/gpv/`.
+
+Зафіксовані архітектурні рішення структури (`docs/16` §7):
+- Runner-и лишаються самодостатніми скриптами з `argparse` без окремого `cli.py`.
+- ADR-рішення зберігаються консолідовано у [`docs/adr/0001-architecture-and-owner-decisions.md`](adr/0001-architecture-and-owner-decisions.md).
+- Службові документи репозиторію (`SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`) додаються на Етапі 7 (Hardening).
+- `docs/12` є єдиним актуальним джерелом структури коду (архівний скелет у `docs/15` §5.2 не є нормативним).
 
 > Етап A.5 (реєстр термінології, `docs/14`, правила найменування) виконано до Етапу 0.
 > Він не входить у таблицю етапів реалізації, але є передумовою для `term_lint` на Етапі 1.
@@ -71,10 +77,11 @@
 
 ## 6. Етап 4 — Адресні парсери (Emergency + Planned)
 
-**Задачі:** `src/core/eventlist.py` (розбір таблиці `POST /shutdown/eventlist` із обов'язковим непорожнім `DateRange` для обох `TypeId`, пагінація, дедуплікація, `unrecognized-addresses.json`, `operational/raw/*.html.gz`, Event Identity Resolution, `changes[]`, мульти-н.п. через `group_id`);
+**Задачі:** `src/core/eventlist.py` (розбір таблиці `POST /shutdown/eventlist` із обов'язковим непорожнім `DateRange` для обох `TypeId`, пагінація, дедуплікація, `unrecognized-addresses.json`, `operational/raw/*.html.gz`);
+`src/core/identity.py` (Event Identity Resolution за ADR-003: `event_uid`, `event_id`, `previous_ids[]`, `group_id` для мульти-н.п., обчислення `is_overdue` за ADR-005 і журналу `changes[]`);
 `src/runners/run_emergency.py` (зліпок доби, `is_overdue`, `restored`/`completed`);
 `src/runners/run_planned.py` (`today`/`tomorrow`/`upcoming`, горизонт `D..D+7`);
-golden та integration тести на живій фікстурі РЕМ №12 (`112` подій) і синтетичних крайових випадках.
+golden та integration тести на живій фікстурі РЕМ №12 (`112` подій), property-тести identity і replay.
 
 **Критерій:** живі прогони на фікстурах дають лише громаду `UA68040390000011141`; 100% вихідних JSON валідні за `address-slice.schema.json`.
 
@@ -83,9 +90,9 @@ golden та integration тести на живій фікстурі РЕМ №12
 ## 7. Етап 5 — ГПВ-двигун + два контури
 
 **Задачі:** зібрати еталонний корпус фікстур `tests/fixtures/gpv/` і `tests/fixtures/news/` за чеклістом `docs/09` §3 (сирі приклади + архів/новини `hoe.com.ua` за наявності + синтетичні крайові випадки);
-`src/core/gpv_engine.py` (сегментація, формальна граматика, `bind_date`, 4 режими, інваріанти `grid_48 = 48`);
+пакет `src/core/gpv/` (`grammar.py`, `modes.py`, `engine.py` — сегментація, формальна граматика, `bind_date`, 4 режими, інваріанти `grid_48 = 48`);
 `src/runners/run_gpv_today.py`; `src/runners/run_gpv_tomorrow.py`; `revisions_summary`;
-property-тести (`intervals ↔ grid_48`, `base + delta`, зацементоване минуле) і replay із `operational/raw` / `revisions`.
+property-тести (`intervals ↔ grid_48`, `base + delta`, зацементоване минуле), golden-тест просування ГПВ-доби з ненульовим `revision` і replay із `operational/raw` / `revisions`.
 
 **Критерій:** усі фікстури ГПВ із `tests/fixtures/gpv/` і живі знімки розбираються без помилок; усі виходи валідні за `gpv-slice.schema.json`.
 
@@ -106,7 +113,7 @@ property-тести (`intervals ↔ grid_48`, `base + delta`, зацементо
 ## 9. Етап 7 — Hardening і приймання
 
 **Задачі:** replay, метрики якості (`% unparsed`, `% unverified`, `is_overdue` ratio),
-контрактні тести, аудит `NOTICE` / `SOURCES.md`, фінальний прогін критеріїв приймання з `docs/13` §9.
+контрактні тести, аудит `NOTICE` / `SOURCES.md`, додавання службових файлів репозиторію (`SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`), фінальний прогін критеріїв приймання з `docs/13` §9.
 
 **Критерій:** усі критерії приймання виконані.
 
@@ -133,3 +140,4 @@ property-тести (`intervals ↔ grid_48`, `base + delta`, зацементо
 | 1.0+A.5 | 2026-11-29 | Реєстр термінології, правила найменування, `docs/14`; усунено дрейф назв |
 | 1.0+assessment | 2026-11-29 | Оцінка готовності, блокери та пропозиції — `docs/15` |
 | 1.1 | 2026-11-29 | Ревізія після Етапу 3 (Етап 3.5): виправлення rollover, XPath-селектори без `cssselect`, чистий `.json` архів, порядок **Етап 4 (Адресні) → Етап 5 (ГПВ)** |
+| 1.1+review | 2026-11-30 | Закрито D-1 (`manifest.path`), зафіксовано структуру `identity.py` + `gpv/` + окремі runner-и + консолідований ADR + службові файли на Етапі 7 (`docs/16`) |

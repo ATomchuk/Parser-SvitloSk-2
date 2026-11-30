@@ -47,6 +47,8 @@ def _validate_all_outputs(data_dir: Path) -> None:
     manifest = read_json(data_dir / "manifest.json")
     assert manifest is not None
     _validate("manifest.schema.json", manifest)
+    for ds_key, ds_entry in manifest["datasets"].items():
+        assert ds_entry["path"] == f"data/{ds_key}.json"
 
     rollover_status = read_json(data_dir / "status" / "rollover.json")
     assert rollover_status is not None

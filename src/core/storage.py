@@ -110,11 +110,11 @@ def refresh_manifest(data_dir: Path, generated_at: datetime) -> dict[str, Any]:
     """Rebuild data/manifest.json from present showcase JSON files."""
     aware_now = ensure_aware(generated_at)
     datasets: dict[str, tuple[str, Mapping[str, Any]]] = {}
-    for key, dataset_kind, rel_parts in SHOWCASE_DATASETS:
+    for key, _dataset_kind, rel_parts in SHOWCASE_DATASETS:
         file_path = data_dir.joinpath(*rel_parts)
         payload = read_json(file_path)
         if isinstance(payload, Mapping):
-            datasets[key] = (dataset_kind, payload)
+            datasets[key] = (f"data/{'/'.join(rel_parts)}", payload)
 
     manifest = build_manifest(datasets, aware_now)
     manifest_path = data_dir / "manifest.json"

@@ -97,6 +97,7 @@ def test_gzip_deterministic_roundtrip_and_manifest_refresh(tmp_path: Path) -> No
     manifest = refresh_manifest(tmp_path, datetime(2026, 11, 29, 12, 5, tzinfo=KYIV_TZ))
     _validate("manifest.schema.json", manifest)
     assert "emergency/today" in manifest["datasets"]
+    assert manifest["datasets"]["emergency/today"]["path"] == "data/emergency/today.json"
 
 
 def test_contour_status_transitions_and_unrecognized_addresses(tmp_path: Path) -> None:
