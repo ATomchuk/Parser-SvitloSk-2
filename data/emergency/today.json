@@ -3,9 +3,9 @@
   "dataset": "emergency",
   "slice": "today",
   "date": "2026-11-30",
-  "generated_at": "2026-11-30T00:03:00+02:00",
+  "generated_at": "2026-11-30T15:41:54+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
-  "status": "waiting",
+  "status": "ok",
   "events": [],
   "summary": {
     "total_events": 0,
