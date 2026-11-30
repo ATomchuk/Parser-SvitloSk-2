@@ -383,6 +383,7 @@ def run_gpv_contour(
             checked_at=now,
             data_changed=False,
             error=gpv_fetch.error,
+            record_telemetry=True,
         )
         existing_slice = read_json(data_dir / "gpv" / f"{slice_name}.json")
         return GpvRunResult(
@@ -417,6 +418,7 @@ def run_gpv_contour(
             checked_at=now,
             data_changed=False,
             error=err_msg,
+            record_telemetry=True,
         )
         existing_slice = read_json(data_dir / "gpv" / f"{slice_name}.json")
         return GpvRunResult(
@@ -554,6 +556,7 @@ def run_gpv_contour(
             "revision": updated_slice["revision"],
             "slice_status": updated_slice["status"],
         },
+        record_telemetry=True,
     )
 
     return GpvRunResult(

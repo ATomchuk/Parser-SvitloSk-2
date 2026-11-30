@@ -2,15 +2,16 @@
 
 from __future__ import annotations
 
+import json
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Literal
 
-from src.core.clock import format_iso
+from src.core.clock import ensure_aware, format_iso
 from src.core.http import SourceState
-from src.core.storage import atomic_write_json, read_json
+from src.core.storage import atomic_write_bytes, atomic_write_json, read_json
 
 ContourName = Literal["emergency", "planned", "gpv-today", "gpv-tomorrow", "rollover"]
 StatusLevel = Literal["ok", "degraded", "attention", "error"]
@@ -34,6 +35,39 @@ class UnrecognizedObservation:
     houses: tuple[str, ...] = ()
 
 
+def append_run_telemetry(
+    data_dir: Path,
+    contour: ContourName,
+    *,
+    status: StatusLevel,
+    source_state: SourceState | None,
+    checked_at: datetime,
+    data_changed: bool,
+    details: Mapping[str, Any] | None = None,
+    error: str | None = None,
+) -> Path:
+    """Append one compact UTF-8 LF JSON line to data/operational/telemetry/YYYY-MM-DD.jsonl."""
+    aware = ensure_aware(checked_at)
+    target = data_dir / "operational" / "telemetry" / f"{aware.date().isoformat()}.jsonl"
+    record: dict[str, Any] = {
+        "at": format_iso(aware),
+        "contour": contour,
+        "status": status,
+        "source_state": source_state,
+        "data_changed": data_changed,
+        "details": dict(details) if details is not None else {},
+        "error": error,
+    }
+    line = (
+        json.dumps(record, sort_keys=True, separators=(",", ":"), ensure_ascii=False) + "\n"
+    ).encode("utf-8")
+    existing = target.read_bytes() if target.is_file() else b""
+    if existing and not existing.endswith(b"\n"):
+        existing += b"\n"
+    atomic_write_bytes(target, existing + line)
+    return target
+
+
 def update_contour_status(
     data_dir: Path,
     contour: ContourName,
@@ -48,6 +82,7 @@ def update_contour_status(
     archived: Sequence[str] | None = None,
     advanced: Sequence[str] | None = None,
     details: Mapping[str, Any] | None = None,
+    record_telemetry: bool = False,
 ) -> dict[str, Any]:
     """Update data/status/<contour>.json preserving failure history and success timestamps."""
     if contour not in ALLOWED_CONTOURS:
@@ -105,6 +140,17 @@ def update_contour_status(
         payload["details"] = dict(details)
 
     atomic_write_json(status_path, payload)
+    if record_telemetry:
+        append_run_telemetry(
+            data_dir,
+            contour,
+            status=status,
+            source_state=source_state,
+            checked_at=checked_at,
+            data_changed=data_changed,
+            details=details,
+            error=error,
+        )
     return payload
 
 

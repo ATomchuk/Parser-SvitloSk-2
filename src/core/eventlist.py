@@ -467,6 +467,7 @@ def run_outages_contour(
             data_changed=False,
             error=outcome.error,
             details={"pages_fetched": outcome.pages_fetched},
+            record_telemetry=True,
         )
         return ContourRunResult(
             contour=kind,
@@ -581,6 +582,7 @@ def run_outages_contour(
             "events_count": len(observed_events),
             "unrecognized_count": len(unrecognized),
         },
+        record_telemetry=True,
     )
 
     return ContourRunResult(

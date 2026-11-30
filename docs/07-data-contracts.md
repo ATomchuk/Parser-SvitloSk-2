@@ -35,6 +35,7 @@ data/
   operational/
     revisions/YYYY-MM-DD/*.jsonl.gz
     raw/YYYY-MM-DD/*.html.gz
+    telemetry/YYYY-MM-DD.jsonl
   archive/
     emergency/YYYY-MM-DD.json
     planned/YYYY-MM-DD.json

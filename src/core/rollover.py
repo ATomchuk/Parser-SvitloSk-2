@@ -236,6 +236,14 @@ def prune_retention(
                 shutil.rmtree(subdir)
                 pruned.append(subdir.relative_to(data_dir).as_posix())
 
+    telemetry_dir = data_dir / "operational" / "telemetry"
+    if telemetry_dir.is_dir():
+        for item in sorted(telemetry_dir.glob("*.jsonl")):
+            stem_date = _parse_iso_date_stem(item.stem)
+            if stem_date is not None and stem_date < archive_cutoff:
+                item.unlink()
+                pruned.append(item.relative_to(data_dir).as_posix())
+
     if operational_dir is not None and operational_dir.is_dir():
         for item in sorted(operational_dir.glob("*.jsonl")):
             stem_date = _parse_iso_date_stem(item.stem)
@@ -745,6 +753,7 @@ def run_rollover(
         last_rollover_date=effective_date,
         archived=archived_paths,
         advanced=advanced_paths,
+        record_telemetry=True,
     )
     return RolloverResult(
         target_date=effective_date,
