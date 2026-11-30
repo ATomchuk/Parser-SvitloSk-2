@@ -1,14 +1,17 @@
 # Parser-SvitloSk 2
 
-> Статус: v1.0.0 (реалізовано Етапи 0–7) · Оновлено: 2026-11-30 · Джерело істини: `schemas/` + `terminology/` + `docs/`
+> Статус: v1.0.0 (у роботі) · Оновлено: 2026-11-30 · Джерело істини: `schemas/` + `terminology/` + `docs/`
 
 Незалежний відкритий комплекс із **трьох парсерів**, що перетворює офіційні публікації
 АТ «Хмельницькобленерго» на чисті, версіоновані JSON-дані про електропостачання у
 **Старокостянтинівській міській територіальній громаді** (1 місто + 22 старостинські округи + 66 сіл = 67 н.п.).
 
-Проєкт створюється насамперед як надійне джерело структурованих даних для майбутньої версії
-веб-застосунку **SvitloSk**, але є **повністю самостійним**: формує універсальні, задокументовані
-JSON-файли у відкритому репозиторії, придатні для будь-якого громадського сервісу.
+Проєкт створено як надійне джерело структурованих даних для веб-застосунку **SvitloSk**,
+але він є **повністю самостійним**: формує універсальні, задокументовані JSON-файли у
+відкритій гілці даних (`data`) та на GitHub Pages, придатні для будь-якого громадського сервісу.
+
+- **Жива панель моніторингу:** https://atomchuk.github.io/Parser-SvitloSk-2/status/
+- **Публічний маніфест даних (`manifest.json`):** https://atomchuk.github.io/Parser-SvitloSk-2/data/manifest.json
 
 ---
 
@@ -73,11 +76,7 @@ flowchart LR
 | [`docs/09-testing-and-quality.md`](docs/09-testing-and-quality.md) | Тестування та контроль якості |
 | [`docs/10-consumer-guide.md`](docs/10-consumer-guide.md) | Як читати дані (для SvitloSk) |
 | [`docs/11-security-licensing-ethics.md`](docs/11-security-licensing-ethics.md) | Безпека, ліцензії, етика |
-| [`docs/12-implementation-roadmap.md`](docs/12-implementation-roadmap.md) | План реалізації (етапи 0–7) |
-| [`docs/13-technical-requirements.md`](docs/13-technical-requirements.md) | Технічне завдання (ТЗ) |
 | [`docs/14-terminology.md`](docs/14-terminology.md) | Термінологія та правила найменування |
-| [`docs/15-readiness-assessment.md`](docs/15-readiness-assessment.md) | Готовність до реалізації: зауваження та пропозиції |
-| [`docs/16-implementation-review.md`](docs/16-implementation-review.md) | Ревізія реалізації та узгодження контрактів |
 | [`schemas/`](schemas/) | Нормативні JSON Schema контрактів (8 файлів) |
 | [`terminology/`](terminology/) | Машинний реєстр термінів (`terms.yaml`) і правила найменування |
 
@@ -101,8 +100,8 @@ python tools/quality_metrics.py --data-dir data
 
 ## Поточний статус
 
-Усі етапи плану реалізації (**Етапи 0–7**) виконано та покрито автоматичними тестами й приймальним набором:
+Система працює в автономному production-режимі (`v1.0.0`):
 спільне ядро й `run_daily_rollover`, адресні парсери (`run_emergency`, `run_planned`),
-ГПВ-двигун 12×48 (`run_gpv_today`, `run_gpv_tomorrow`), віконний `watchdog`, статична панель GitHub Pages,
-інструменти `tools/quality_metrics.py` та `tools/replay_day.py`.
-Деталі див. у [`docs/12-implementation-roadmap.md`](docs/12-implementation-roadmap.md).
+ГПВ-двигун 12×48 (`run_gpv_today`, `run_gpv_tomorrow`), віконний `watchdog`,
+автоматична статична панель GitHub Pages (`panel.yml`) та утиліти перевірки якості й replay
+(`tools/quality_metrics.py`, `tools/replay_day.py`).

@@ -13,18 +13,15 @@
 
 ---
 
-## 2. Структура тестів (Фаза B)
+## 2. Структура тестів
 
 ```text
 tests/
-  unit/           нормалізація, виключення, event identity, GPV-граматика
-  golden/         вхід-фікстура → очікуваний вихідний JSON
-  integration/    повний прогін контуру на фікстурах
+  unit/           нормалізація, виключення, event identity, GPV-граматика, watchdog, панель, workflows
+  integration/    повний прогін контурів на фікстурах і приймальний набір
   fixtures/
     gpv/          блоки ГПВ (база, дельта, оновлення, скасування, шум)
-    eventlist/    таблиці аварійних/планових (порожньо, таблиця, пагінація, чужі громади)
-    news/         стрічка новин
-    raw/          сирі знімки з метаданими
+    raw/          сирі знімки (shutdown_page, eventlist, gpv_page, news_list, news_gpv_item) з meta.json
 ```
 
 Метадані фікстури (`fixtures/<name>/meta.json`): `url`, `fetched_at`, `sha256`, `expected`.
@@ -84,9 +81,10 @@ tests/
 
 ## 6. CI-гейти
 
-- `ruff` (лінт), `mypy` (опційно), `pytest`.
-- Валідація всіх прикладів і генерованих файлів за схемами.
-- `term_lint`: терміни в `docs/` і enum-и в `schemas/` відповідають `terminology/terms.yaml`.
+- `ruff check`, `ruff format --check`, `mypy src tools` (strict), `pytest`.
+- Валідація всіх схем, прикладів, конфігу і довідників (`tools/validate_schemas.py`).
+- `tools/term_lint.py` та `tools/term_render.py --check`: терміни в `docs/` і enum-и в `schemas/` відповідають `terminology/terms.yaml`.
+- `tools/check_links.py`: перевірка всіх відносних Markdown-посилань у репозиторії.
 - Покриття ключових модулів (нормалізатор, GPV-двигун, identity) — ціль ≥ 85%.
 - CI запускається на PR і на push у `main` (workflow `ci.yml`).
 

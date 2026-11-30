@@ -1,6 +1,6 @@
 # Внесок у проєкт (Contributing)
 
-Дякуємо за інтерес до **Parser-SvitloSk 2**! Перед початком роботи ознайомтеся з інваріантами в [`AGENTS.md`](AGENTS.md) і планом робіт у [`docs/12-implementation-roadmap.md`](docs/12-implementation-roadmap.md).
+Дякуємо за інтерес до **Parser-SvitloSk 2**! Перед початком роботи ознайомтеся з межами проєкту в [`docs/01-charter-and-scope.md`](docs/01-charter-and-scope.md), правилами безпеки в [`SECURITY.md`](SECURITY.md) і контрактами в [`schemas/`](schemas/README.md).
 
 ## Середовище розробки
 
@@ -20,6 +20,8 @@ uv sync --extra dev
 2. Термінологія, enum-и й ідентифікатори процесів зафіксовані в [`terminology/terms.yaml`](terminology/terms.yaml) і [`terminology/naming-rules.md`](terminology/naming-rules.md).
 3. Чисте ядро `src/core/` не викликає напряму `datetime.now()`, `sys.argv` чи мережеві клієнти — час (`Europe/Kyiv`) і HTTP-транспорт інжектуються.
 4. Ротацією зрізів керує виключно `run_daily_rollover`; інші runner-и викликають `ensure_rollover()` на старті.
+5. Збій джерела (`http_error`, `blocked`, `layout_changed`) ніколи не перезаписує валідні JSON-зрізи — оновлюється лише статус контуру.
+6. Заборонено обходити CAPTCHA або WAF; HTTP-запити до першоджерела виконуються з ідентифікаційним `User-Agent`, паузами пагінації (`300–1000` мс) і повагою до `Retry-After`.
 
 ## Обов'язкові перевірки перед Pull Request
 

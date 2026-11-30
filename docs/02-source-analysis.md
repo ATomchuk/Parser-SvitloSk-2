@@ -140,16 +140,18 @@ flowchart TD
   V --> RO["run_daily_rollover 00:03"]
 ```
 
-### 5.1. Структура репозиторію (Фаза B)
+### 5.1. Структура репозиторію
 ```text
 src/
-  core/       clock, community, config, html, http, manifest, normalize, rollover, status, storage
-              (+ eventlist, identity на Етапі 4; пакет gpv/{grammar,modes,engine} на Етапі 5)
-  runners/    run_emergency, run_planned, run_gpv_today, run_gpv_tomorrow, run_daily_rollover, run_watchdog
-tools/profile_builder/
+  core/       clock, community, config, eventlist, html, http, identity, manifest,
+              normalize, panel, rollover, status, storage, watchdog, gpv/{grammar,modes,engine}
+  runners/    run_emergency, run_planned, run_gpv_today, run_gpv_tomorrow,
+              run_daily_rollover, run_watchdog, build_panel
+tools/        check_links, quality_metrics, replay_day, spike_hoe, term_lint, term_render,
+              validate_schemas, profile_builder/
 schemas/
-tests/{unit,golden,integration,fixtures}
-data/{reference,emergency,planned,gpv,status,operational,archive}
+tests/{unit,integration,fixtures/{gpv,raw}}
+data/reference/
 .github/workflows/
 config.yaml
 ```

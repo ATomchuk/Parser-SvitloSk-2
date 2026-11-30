@@ -17,15 +17,13 @@
 ## Валідація
 
 ```bash
-python -m pip install jsonschema
-python tools/validate_schemas.py        # Фаза B
+uv run python tools/validate_schemas.py
 ```
 
-До появи скрипта (Фаза A) приклади з [`docs/07`](../docs/07-data-contracts.md) перевірені
-вручну через `jsonschema` (Draft 2020-12).
+Скрипт перевіряє всі 8 схем Draft 2020-12, `terminology/terms.yaml`, приклади в [`docs/07`](../docs/07-data-contracts.md) та [`docs/03`](../docs/03-community-profile.md), `config.yaml` і довідники `data/reference/*.json`.
 
 ## Правила зміни
 
-1. Зміна схеми = зміна контракту → оновити `docs/07` і `docs/12` (changelog).
+1. Зміна схеми = зміна контракту → оновити `docs/07` і [`CHANGELOG.md`](../CHANGELOG.md).
 2. Несумісна зміна → підвищити `MAJOR` у `schema_version`.
 3. Сумісне доповнення → `MINOR`; споживачі мають ігнорувати невідомі поля.

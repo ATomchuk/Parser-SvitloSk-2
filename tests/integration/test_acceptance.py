@@ -1,4 +1,4 @@
-"""End-to-end acceptance tests for all 9 criteria in docs/13-technical-requirements.md s.9."""
+"""End-to-end acceptance tests for all core system invariants and CI contracts."""
 
 from __future__ import annotations
 

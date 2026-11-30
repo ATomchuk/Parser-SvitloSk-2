@@ -31,3 +31,12 @@ Thumbs.db
 data/status/index.html
 *.tmp
 tmp/
+
+# Local-only internal planning, review docs, and AI agent instructions
+AGENTS.md
+.agents/
+docs/12-implementation-roadmap.md
+docs/13-technical-requirements.md
+docs/15-readiness-assessment.md
+docs/16-implementation-review.md
+docs/adr/

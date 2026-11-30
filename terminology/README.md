@@ -21,15 +21,6 @@
 ## Валідація
 
 ```bash
-python -m pip install pyyaml jsonschema
-python - <<'PY'
-import json, yaml
-from jsonschema import Draft202012Validator
-reg = yaml.safe_load(open("terminology/terms.yaml", encoding="utf-8"))
-schema = json.load(open("terminology/terms.schema.json", encoding="utf-8"))
-Draft202012Validator(schema).validate(reg)
-print("OK")
-PY
+uv run python tools/term_lint.py
+uv run python tools/term_render.py --check
 ```
-
-У Фазі B це робитиме `tools/term_lint.py`.

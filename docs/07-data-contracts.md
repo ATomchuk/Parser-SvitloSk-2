@@ -323,7 +323,7 @@ data/
 
 - `schema_version` — SemVer-подібний (`MAJOR.MINOR`).
 - `MAJOR` — несумісні зміни; `MINOR` — сумісні доповнення.
-- Зміни контракту супроводжуються оновленням `schemas/` і записом у `docs/12` (changelog).
+- Зміни контракту супроводжуються оновленням `schemas/` і записом у [`CHANGELOG.md`](../CHANGELOG.md).
 - Схеми з `additionalProperties: false` є контрактом **виробника** (строга валідація на виході парсера); споживач має ігнорувати невідомі поля для forward-compatibility при `MINOR`-оновленнях.
 
 ---
