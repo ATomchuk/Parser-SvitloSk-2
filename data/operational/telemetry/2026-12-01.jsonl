@@ -1,2 +1,3 @@
 {"at":"2026-12-01T00:03:24+02:00","contour":"rollover","data_changed":true,"details":{},"error":null,"source_state":null,"status":"ok"}
 {"at":"2026-12-01T01:01:00+02:00","contour":"emergency","data_changed":false,"details":{"events_count":0,"pages_fetched":1,"unrecognized_count":0},"error":null,"source_state":"empty","status":"ok"}
+{"at":"2026-12-01T01:05:30+02:00","contour":"gpv-today","data_changed":true,"details":{"revision":3,"slice_status":"updated","target_date":"2026-12-01"},"error":null,"source_state":"ok","status":"ok"}
