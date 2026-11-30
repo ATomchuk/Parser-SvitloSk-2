@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-11-29",
+  "rules": [
+    {
+      "id": "sk-rename-chapaieva",
+      "settlement_id": "UA68040390010084208",
+      "type": "rename",
+      "from": "вул. Чапаева",
+      "to": "вул. Ринкова",
+      "note": "Декомунізація: рішення міської ради"
+    },
+    {
+      "id": "sk-rename-lenina",
+      "settlement_id": "UA68040390010084208",
+      "type": "rename",
+      "from": "вул. Леніна",
+      "to": "вул. Героїв України",
+      "note": "Декомунізація: рішення міської ради"
+    },
+    {
+      "id": "sk-rename-dzerzhynskoho",
+      "settlement_id": "UA68040390010084208",
+      "type": "rename",
+      "from": "вул. Дзержинського",
+      "to": "вул. Залізнична",
+      "note": "Декомунізація: рішення міської ради"
+    },
+    {
+      "id": "sk-rename-slavy-prov",
+      "settlement_id": "UA68040390010084208",
+      "type": "rename",
+      "from": "пров. Слави",
+      "to": "пров. Трипільський",
+      "note": "Декомунізація: рішення міської ради"
+    },
+    {
+      "id": "sk-rename-internatsionalnyi-prov",
+      "settlement_id": "UA68040390010084208",
+      "type": "rename",
+      "from": "пров. Інтернаціональний",
+      "to": "пров. Добровольців України",
+      "note": "Декомунізація: рішення міської ради"
+    },
+    {
+      "id": "sk-typo-b-ostrozskoho",
+      "settlement_id": "UA68040390010084208",
+      "type": "rename",
+      "from": "б. Острозького",
+      "to": "вул. Острозького",
+      "note": "Помилковий тип у довіднику РЕМ"
+    },
+    {
+      "id": "sk-typo-ostrovskoho",
+      "settlement_id": "UA68040390010084208",
+      "type": "rename",
+      "from": "вул. Островського",
+      "to": "вул. Острозького",
+      "note": "Орфографічне спотворення назви"
+    },
+    {
+      "id": "sk-typo-ostrozskoho-kostiantyna",
+      "settlement_id": "UA68040390010084208",
+      "type": "rename",
+      "from": "вул. Острозького Костянтина",
+      "to": "вул. Острозького",
+      "note": "Повний варіант написання в базі РЕМ"
+    },
+    {
+      "id": "sk-typo-vul-kosmonavtiv",
+      "settlement_id": "UA68040390010084208",
+      "type": "rename",
+      "from": "вул. Космонавтів",
+      "to": "пров. Космонавтів",
+      "note": "Переплутаний тип об'єкта у базі РЕМ"
+    },
+    {
+      "id": "sk-typo-polovyi-pershyi",
+      "settlement_id": "UA68040390010084208",
+      "type": "rename",
+      "from": "пров. Польовий перший",
+      "to": "пров. 1 Польовий",
+      "note": "Уніфікація порядкового номера"
+    },
+    {
+      "id": "sk-typo-polovyi-1",
+      "settlement_id": "UA68040390010084208",
+      "type": "rename",
+      "from": "пров. Польовий 1",
+      "to": "пров. 1 Польовий",
+      "note": "Уніфікація порядкового номера"
+    },
+    {
+      "id": "sk-typo-tsvitochna",
+      "settlement_id": "UA68040390010084208",
+      "type": "rename",
+      "from": "вул. Цвіточна",
+      "to": "вул. Квіткова",
+      "note": "Виправлення кальки/помилки в базі РЕМ"
+    }
+  ]
+}

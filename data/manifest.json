@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-30T00:03:00+02:00",
+  "datasets": {
+    "emergency/today": {
+      "path": "data/emergency/today.json",
+      "schema_version": "1.0",
+      "sha256": "bbc54228ba049299319f47cb9c82247d3e6343cbcb658a743458abba57d386f6",
+      "generated_at": "2026-11-30T00:03:00+02:00",
+      "date": "2026-11-30",
+      "status": "waiting"
+    },
+    "emergency/tomorrow": {
+      "path": "data/emergency/tomorrow.json",
+      "schema_version": "1.0",
+      "sha256": "7182394c7d256de4cc829448b70833e6a09e609eabba91f3cf7c9f055ce6132b",
+      "generated_at": "2026-11-30T00:03:00+02:00",
+      "date": "2026-12-01",
+      "status": "ok"
+    },
+    "gpv/today": {
+      "path": "data/gpv/today.json",
+      "schema_version": "1.0",
+      "sha256": "02af27cc7cafac73ade484b378ae79d0b8ba885db71db89794a8af8ebfea8a62",
+      "generated_at": "2026-11-30T00:03:00+02:00",
+      "date": "2026-11-30",
+      "status": "waiting"
+    },
+    "gpv/tomorrow": {
+      "path": "data/gpv/tomorrow.json",
+      "schema_version": "1.0",
+      "sha256": "d3ec4a8d6459953cbfc85cfb143d95b61a4a9552887b39748d5a33dd03132d42",
+      "generated_at": "2026-11-30T00:03:00+02:00",
+      "date": "2026-12-01",
+      "status": "waiting"
+    },
+    "planned/today": {
+      "path": "data/planned/today.json",
+      "schema_version": "1.0",
+      "sha256": "8b9a5ed4eba9ae890755a227ce1806c30ab159b966ba5ea7ab4ca4ab8eada66e",
+      "generated_at": "2026-11-30T00:03:00+02:00",
+      "date": "2026-11-30",
+      "status": "waiting"
+    },
+    "planned/tomorrow": {
+      "path": "data/planned/tomorrow.json",
+      "schema_version": "1.0",
+      "sha256": "418f68a913f7f689b7d916304653d0b85bdc599da05e416a50e0343ed7478c70",
+      "generated_at": "2026-11-30T00:03:00+02:00",
+      "date": "2026-12-01",
+      "status": "waiting"
+    },
+    "planned/upcoming": {
+      "path": "data/planned/upcoming.json",
+      "schema_version": "1.0",
+      "sha256": "8111c2345e2c6ff0aedb9415b86fd79966dbaad96401e081fe1893e74fa231fc",
+      "generated_at": "2026-11-30T00:03:00+02:00",
+      "date": null,
+      "status": "waiting"
+    }
+  }
+}
