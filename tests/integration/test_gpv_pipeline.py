@@ -1,0 +1,368 @@
+"""Integration and golden tests for GPV dual-radar, rollover continuity, replay, and CLIs."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Mapping
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+import pytest
+from jsonschema import Draft202012Validator, FormatChecker
+
+from src.core.clock import KYIV_TZ, FixedClock
+from src.core.config import load_config
+from src.core.gpv import ALL_LIGHT_GRID_48, SUBQUEUE_IDS
+from src.core.gpv.engine import collect_blocks_from_sources, replay_gpv_day, run_gpv_contour
+from src.core.http import HttpClient, HttpResponse
+from src.core.rollover import run_rollover
+from src.core.storage import read_gzip_bytes, read_json
+from src.runners import run_gpv_today, run_gpv_tomorrow
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+
+
+class UrlRouterTransport:
+    """In-memory HttpTransport routing URLs to configured HttpResponse payloads."""
+
+    def __init__(self, routes: Mapping[str, HttpResponse]) -> None:
+        self._routes = dict(routes)
+
+    def request(
+        self,
+        method: str,
+        url: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        data: Mapping[str, Any] | None = None,
+        params: Mapping[str, Any] | None = None,
+        timeout: int = 20,
+    ) -> HttpResponse:
+        return self._routes[url]
+
+
+def _validate(schema_name: str, payload: Any) -> None:
+    schema = json.loads((ROOT / "schemas" / schema_name).read_text(encoding="utf-8"))
+    Draft202012Validator(schema, format_checker=FormatChecker()).validate(payload)
+
+
+def test_gpv_today_dual_radar_dedup_on_live_raw_fixtures(tmp_path: Path) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    gpv_html = (ROOT / "tests" / "fixtures" / "raw" / "gpv_page" / "response.html").read_text(
+        encoding="utf-8"
+    )
+    news_list_html = (
+        ROOT / "tests" / "fixtures" / "raw" / "news_list" / "response.html"
+    ).read_text(encoding="utf-8")
+    news_item_html = (
+        ROOT / "tests" / "fixtures" / "raw" / "news_gpv_item" / "response.html"
+    ).read_text(encoding="utf-8")
+
+    routes = {
+        cfg.sources.gpv_page: HttpResponse(200, gpv_html, {}, cfg.sources.gpv_page),
+        cfg.sources.news_list: HttpResponse(200, news_list_html, {}, cfg.sources.news_list),
+        "https://hoe.com.ua/post/prognoz-gpv-na-29-listopada.html": HttpResponse(
+            200,
+            news_item_html,
+            {},
+            "https://hoe.com.ua/post/prognoz-gpv-na-29-listopada.html",
+        ),
+    }
+
+    clock = FixedClock(datetime(2026, 11, 29, 8, 5, tzinfo=KYIV_TZ))
+    res = run_gpv_contour(
+        tmp_path,
+        cfg,
+        slice_name="today",
+        http_client=HttpClient(
+            cfg.http, transport=UrlRouterTransport(routes), clock=clock, sleep_fn=lambda _: None
+        ),
+        clock=clock,
+    )
+
+    assert res.contour == "gpv-today"
+    assert res.source_state == "ok"
+    assert res.status == "initial"
+    assert res.revision == 1  # deduplicated identical block from gpv_page & news_gpv_item!
+    assert res.data_changed is True
+    assert any(p.endswith(".jsonl.gz") for p in res.raw_files)
+
+    gpv_today = read_json(tmp_path / "gpv" / "today.json")
+    manifest = read_json(tmp_path / "manifest.json")
+    status_today = read_json(tmp_path / "status" / "gpv-today.json")
+    assert gpv_today is not None and manifest is not None and status_today is not None
+    _validate("gpv-slice.schema.json", gpv_today)
+    _validate("manifest.schema.json", manifest)
+    _validate("status.schema.json", status_today)
+
+    assert len(gpv_today["revisions_summary"]) == 1
+    assert set(gpv_today["subqueues"]) == set(SUBQUEUE_IDS)
+    assert manifest["datasets"]["gpv/today"]["path"] == "data/gpv/today.json"
+
+    rev_file = next(p for p in res.raw_files if p.endswith(".jsonl.gz"))
+    rev_raw = read_gzip_bytes(tmp_path / rev_file)
+    assert rev_raw is not None and b'"revision": 1' in rev_raw
+
+
+def test_golden_gpv_tomorrow_rollover_to_today_and_intraday_cement(tmp_path: Path) -> None:
+    """Golden test (closing D-6): forecast on D -> midnight rollover -> intraday on D+1."""
+    cfg = load_config(ROOT / "config.yaml")
+
+    # Day 0 evening (29.11 19:00): initial forecast for 30.11.
+    gpv_html_d0_v1 = """
+    <div class="post">
+      <p>Прогноз ГПВ на 30 листопада.</p>
+      <p>Години відсутності електроенергії:<br/>
+      Підчерга 1.1 – 06:00-10:00; 18:00-22:00.<br/>
+      Підчерга 2.1 – 10:00-14:00.</p>
+    </div>
+    """
+    t0 = datetime(2026, 11, 29, 19, 0, tzinfo=KYIV_TZ)
+    res_tm_1 = run_gpv_contour(
+        tmp_path,
+        cfg,
+        slice_name="tomorrow",
+        http_client=HttpClient(
+            cfg.http,
+            transport=UrlRouterTransport(
+                {
+                    cfg.sources.gpv_page: HttpResponse(
+                        200, gpv_html_d0_v1, {}, cfg.sources.gpv_page
+                    ),
+                    cfg.sources.news_list: HttpResponse(404, "none", {}, cfg.sources.news_list),
+                }
+            ),
+            clock=FixedClock(t0),
+            sleep_fn=lambda _: None,
+        ),
+        clock=FixedClock(t0),
+        save_raw=False,
+    )
+    assert res_tm_1.revision == 1
+    assert res_tm_1.status == "initial"
+
+    # Day 0 late update (29.11 23:40): (ОНОВЛЕНО, 23:40) full rewrite from 00:00 on tomorrow!
+    gpv_html_d0_v2 = """
+    <div class="post">
+      <p>Графік на 30 листопада (оновлено, 23:40).</p>
+      <p>Підчерга 1.1 – 08:00-12:00; 18:00-22:00.</p>
+    </div>
+    """
+    t1 = datetime(2026, 11, 29, 23, 40, tzinfo=KYIV_TZ)
+    res_tm_2 = run_gpv_contour(
+        tmp_path,
+        cfg,
+        slice_name="tomorrow",
+        http_client=HttpClient(
+            cfg.http,
+            transport=UrlRouterTransport(
+                {
+                    cfg.sources.gpv_page: HttpResponse(
+                        200, gpv_html_d0_v2, {}, cfg.sources.gpv_page
+                    ),
+                    cfg.sources.news_list: HttpResponse(404, "none", {}, cfg.sources.news_list),
+                }
+            ),
+            clock=FixedClock(t1),
+            sleep_fn=lambda _: None,
+        ),
+        clock=FixedClock(t1),
+        save_raw=False,
+    )
+    assert res_tm_2.revision == 2
+    assert res_tm_2.status == "updated"
+
+    # Midnight rollover to 30.11: tomorrow (rev 2) -> today preserving revision & summary.
+    roll = run_rollover(
+        tmp_path,
+        cfg,
+        clock=FixedClock(datetime(2026, 11, 30, 0, 3, tzinfo=KYIV_TZ)),
+    )
+    assert roll.rolled_over is True
+    promoted = read_json(tmp_path / "gpv" / "today.json")
+    assert promoted is not None
+    _validate("gpv-slice.schema.json", promoted)
+    assert promoted["revision"] == 2
+    assert len(promoted["revisions_summary"]) == 2
+    # Morning 08:00-12:00 outage (slots 16..24) is active in today's schedule.
+    assert promoted["subqueues"]["1.1"]["grid_48"][16:24] == "00000000"
+
+    # Day 1 intraday update (30.11 15:05): (оновлено з 15:00) cements <15:00 & sets >=15:00.
+    gpv_html_d1_v3 = """
+    <div class="post">
+      <p>Графік на 30.11.2026 (оновлено з 15:00).</p>
+      <p>Підчерга 1.1 – 16:00-19:00.<br/>
+      Підчерга 2.1 – 17:00-20:00.</p>
+    </div>
+    """
+    t2 = datetime(2026, 11, 30, 15, 5, tzinfo=KYIV_TZ)
+    res_td_3 = run_gpv_contour(
+        tmp_path,
+        cfg,
+        slice_name="today",
+        http_client=HttpClient(
+            cfg.http,
+            transport=UrlRouterTransport(
+                {
+                    cfg.sources.gpv_page: HttpResponse(
+                        200, gpv_html_d1_v3, {}, cfg.sources.gpv_page
+                    ),
+                    cfg.sources.news_list: HttpResponse(404, "none", {}, cfg.sources.news_list),
+                }
+            ),
+            clock=FixedClock(t2),
+            sleep_fn=lambda _: None,
+        ),
+        clock=FixedClock(t2),
+        save_raw=False,
+    )
+    assert res_td_3.revision == 3
+    final_today = read_json(tmp_path / "gpv" / "today.json")
+    assert final_today is not None
+    _validate("gpv-slice.schema.json", final_today)
+    # 08:00-12:00 was cemented untouched, while 16:00-19:00 replaced 18:00-22:00!
+    assert final_today["subqueues"]["1.1"]["intervals"] == [
+        {"from": "08:00", "to": "12:00"},
+        {"from": "16:00", "to": "19:00"},
+    ]
+
+    # Deterministic replay reproduces the exact same grids & intervals.
+    b1, _ = collect_blocks_from_sources(
+        gpv_html_d0_v1,
+        [],
+        target_date=t2.date(),
+        reference_date=t0.date(),
+        selectors=cfg.selectors.gpv,
+    )
+    b2, _ = collect_blocks_from_sources(
+        gpv_html_d0_v2,
+        [],
+        target_date=t2.date(),
+        reference_date=t0.date(),
+        selectors=cfg.selectors.gpv,
+    )
+    b3, _ = collect_blocks_from_sources(
+        gpv_html_d1_v3,
+        [],
+        target_date=t2.date(),
+        reference_date=t2.date(),
+        selectors=cfg.selectors.gpv,
+    )
+    replayed = replay_gpv_day(
+        [(b1[0], "tomorrow"), (b2[0], "tomorrow"), (b3[0], "today")],
+        slice_name="today",
+        target_date=t2.date(),
+        now=t2,
+        source_url=cfg.sources.gpv_page,
+    )
+    _validate("gpv-slice.schema.json", replayed)
+    assert replayed["subqueues"] == final_today["subqueues"]
+
+
+def test_gpv_failure_isolation_unparsed_attention_and_cli_smoke(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: Any,
+) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    valid_html = """
+    <div class="post">
+      <p>29.11.2026 р. Підчерга 1.1 – 10:00-12:00.</p>
+    </div>
+    """
+    t0 = datetime(2026, 11, 29, 10, 0, tzinfo=KYIV_TZ)
+    run_gpv_contour(
+        tmp_path,
+        cfg,
+        slice_name="today",
+        http_client=HttpClient(
+            cfg.http,
+            transport=UrlRouterTransport(
+                {
+                    cfg.sources.gpv_page: HttpResponse(200, valid_html, {}, cfg.sources.gpv_page),
+                    cfg.sources.news_list: HttpResponse(404, "", {}, cfg.sources.news_list),
+                }
+            ),
+            clock=FixedClock(t0),
+            sleep_fn=lambda _: None,
+        ),
+        clock=FixedClock(t0),
+        save_raw=False,
+    )
+    snapshot = (tmp_path / "gpv" / "today.json").read_bytes()
+
+    # layout_changed (missing div.post) preserves showcase bytes & marks error.
+    t1 = datetime(2026, 11, 29, 10, 30, tzinfo=KYIV_TZ)
+    bad_layout = run_gpv_contour(
+        tmp_path,
+        cfg,
+        slice_name="today",
+        http_client=HttpClient(
+            cfg.http,
+            transport=UrlRouterTransport(
+                {
+                    cfg.sources.gpv_page: HttpResponse(
+                        200, "<div>changed</div>", {}, cfg.sources.gpv_page
+                    )
+                }
+            ),
+            clock=FixedClock(t1),
+            sleep_fn=lambda _: None,
+        ),
+        clock=FixedClock(t1),
+        save_raw=False,
+    )
+    assert bad_layout.source_state == "layout_changed"
+    assert (tmp_path / "gpv" / "today.json").read_bytes() == snapshot
+
+    # CLI smoke test for run_gpv_today & run_gpv_tomorrow.
+    class StubGpvClient(HttpClient):
+        def __init__(self, *args: Any, **kwargs: Any) -> None:
+            kwargs["transport"] = UrlRouterTransport(
+                {
+                    cfg.sources.gpv_page: HttpResponse(
+                        200,
+                        "<div class='post'><p>Архів без графіка</p></div>",
+                        {},
+                        cfg.sources.gpv_page,
+                    ),
+                    cfg.sources.news_list: HttpResponse(404, "", {}, cfg.sources.news_list),
+                }
+            )
+            kwargs["sleep_fn"] = lambda _: None
+            super().__init__(*args, **kwargs)
+
+    monkeypatch.setattr("src.core.gpv.engine.HttpClient", StubGpvClient)
+    assert (
+        run_gpv_today.main(
+            [
+                "--config",
+                str(ROOT / "config.yaml"),
+                "--data-dir",
+                str(tmp_path / "cli_td"),
+                "--no-save-raw",
+            ]
+        )
+        == 0
+    )
+    td_out = json.loads(capsys.readouterr().out)
+    assert td_out["contour"] == "gpv-today"
+    assert td_out["status"] == "waiting"
+
+    assert (
+        run_gpv_tomorrow.main(
+            [
+                "--config",
+                str(ROOT / "config.yaml"),
+                "--data-dir",
+                str(tmp_path / "cli_tm"),
+                "--no-save-raw",
+            ]
+        )
+        == 0
+    )
+    tm_out = json.loads(capsys.readouterr().out)
+    assert tm_out["contour"] == "gpv-tomorrow"
+    tm_json = read_json(tmp_path / "cli_tm" / "gpv" / "tomorrow.json")
+    assert tm_json is not None and tm_json["subqueues"]["1.1"]["grid_48"] == ALL_LIGHT_GRID_48
