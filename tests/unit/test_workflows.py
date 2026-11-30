@@ -64,5 +64,15 @@ def test_watchdog_and_panel_workflows_permissions_and_concurrency() -> None:
     panel_triggers = panel.get(True) or panel.get("on")
     assert isinstance(panel_triggers, dict)
     assert panel_triggers["push"] == {"branches": ["data"]}
+    assert "workflow_run" in panel_triggers
+    assert panel_triggers["workflow_run"]["types"] == ["completed"]
+    assert set(panel_triggers["workflow_run"]["workflows"]) == {
+        "Daily Rollover",
+        "Emergency Outages",
+        "Planned Outages",
+        "GPV Today",
+        "GPV Tomorrow",
+        "Watchdog",
+    }
     assert panel["permissions"] == {"contents": "read", "pages": "write", "id-token": "write"}
     assert panel["concurrency"] == {"group": "pages", "cancel-in-progress": True}

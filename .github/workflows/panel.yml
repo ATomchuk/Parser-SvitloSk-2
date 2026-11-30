@@ -3,6 +3,16 @@ name: Deploy Monitoring Panel (GitHub Pages)
 on:
   push:
     branches: [data]
+  workflow_run:
+    workflows:
+      - "Daily Rollover"
+      - "Emergency Outages"
+      - "Planned Outages"
+      - "GPV Today"
+      - "GPV Tomorrow"
+      - "Watchdog"
+    types:
+      - completed
   workflow_dispatch:
 
 permissions:
