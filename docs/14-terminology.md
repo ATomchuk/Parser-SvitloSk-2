@@ -1,6 +1,6 @@
 # 14. Термінологія та правила найменування
 
-> Статус: v1.0 (A.5) · Оновлено: 2026-11-29 · Джерело істини: `terminology/terms.yaml`
+> Актуально · Оновлено: 2026-11-29 · Джерело істини: `terminology/terms.yaml`
 
 Цей довідник **сформований** з машинного реєстру `terminology/terms.yaml`.
 Його генерує `tools/term_render.py`.
@@ -28,7 +28,7 @@
 
 ## 2. Процеси та контури
 
-| ID | Українською | English | Код (Фаза B) | Дані |
+| ID | Українською | English | Код | Дані |
 |---|---|---|---|---|
 | `process.emergency` | контур аварійних | emergency contour | `src/runners/run_emergency.py` | data/emergency/ |
 | `process.planned` | контур планових | planned contour | `src/runners/run_planned.py` | data/planned/ |

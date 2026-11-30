@@ -2,10 +2,10 @@
 
 [![CI](https://github.com/ATomchuk/Parser-SvitloSk-2/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ATomchuk/Parser-SvitloSk-2/actions/workflows/ci.yml)
 
-> Статус: `v1.0.0` (працює в production) · Оновлено: 2026-11-30 · Python 3.12 · GitHub Actions · GitHub Pages
+> Стан: базова робоча ітерація (працює в production) · Оновлено: 2026-11-30 · Python 3.12 · GitHub Actions · GitHub Pages
 
 Незалежний відкритий комплекс із **трьох парсерів**, що перетворює офіційні публікації
-АТ «Хмельницькобленерго» на чисті, версіоновані JSON-дані про електропостачання у
+АТ «Хмельницькобленерго» на чисті, структуровані JSON-дані про електропостачання у
 **Старокостянтинівській міській територіальній громаді** (1 місто + 22 старостинські округи + 66 сіл = 67 н.п.).
 
 Проєкт створено як надійне джерело структурованих даних для веб-застосунку **SvitloSk**,
@@ -102,7 +102,7 @@ uv run python tools/quality_metrics.py --data-dir data
 
 ## Поточний статус
 
-Система працює в автономному production-режимі (`v1.0.0`):
+Система працює в автономному production-режимі (початкова робоча ітерація):
 спільне ядро й `run_daily_rollover`, адресні парсери (`run_emergency`, `run_planned`),
 ГПВ-двигун 12×48 (`run_gpv_today`, `run_gpv_tomorrow`), віконний `watchdog`,
 автоматична статична панель GitHub Pages (`panel.yml`) та утиліти перевірки якості й replay

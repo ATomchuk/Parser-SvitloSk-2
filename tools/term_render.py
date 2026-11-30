@@ -36,10 +36,7 @@ def render_markdown(registry: dict[str, Any]) -> str:
     lines: list[str] = [
         "# 14. Термінологія та правила найменування",
         "",
-        (
-            f"> Статус: v1.0 (A.5) · Оновлено: {updated_at} "
-            "· Джерело істини: `terminology/terms.yaml`"
-        ),
+        (f"> Актуально · Оновлено: {updated_at} · Джерело істини: `terminology/terms.yaml`"),
         "",
         "Цей довідник **сформований** з машинного реєстру `terminology/terms.yaml`.",
         "Його генерує `tools/term_render.py`.",
@@ -72,7 +69,7 @@ def render_markdown(registry: dict[str, Any]) -> str:
         "",
         "## 2. Процеси та контури",
         "",
-        "| ID | Українською | English | Код (Фаза B) | Дані |",
+        "| ID | Українською | English | Код | Дані |",
         "|---|---|---|---|---|",
     ]
 
