@@ -88,3 +88,4 @@
 {"at":"2026-12-01T21:15:37+02:00","contour":"gpv-tomorrow","data_changed":false,"details":{"revision":1,"slice_status":"initial","target_date":"2026-12-02"},"error":null,"source_state":"ok","status":"ok"}
 {"at":"2026-12-01T21:20:48+02:00","contour":"planned","data_changed":true,"details":{"events_count":11,"pages_fetched":1,"unrecognized_count":0},"error":null,"source_state":"ok","status":"ok"}
 {"at":"2026-12-01T21:30:54+02:00","contour":"gpv-tomorrow","data_changed":false,"details":{"revision":1,"slice_status":"initial","target_date":"2026-12-02"},"error":null,"source_state":"ok","status":"ok"}
+{"at":"2026-12-01T21:32:26+02:00","contour":"emergency","data_changed":false,"details":{"events_count":0,"pages_fetched":1,"unrecognized_count":0},"error":null,"source_state":"empty","status":"ok"}
