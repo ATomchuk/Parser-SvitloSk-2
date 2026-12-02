@@ -2,6 +2,19 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Підготовка до модернізації (docs-only) — 2026-12-02
+
+### Додано
+- **ADR-009** — ізольований довідник «адреса → підчерга» (`subqueues`) і похідна аналітика (`stats`) у [`docs/adr/0001-architecture-and-owner-decisions.md`](docs/adr/0001-architecture-and-owner-decisions.md).
+- **Планування й ревізія:** [`docs/17-modernization-plan.md`](docs/17-modernization-plan.md) (Етап 0.8, `subqueues`, `stats`), [`docs/18-subqueues-readiness-review.md`](docs/18-subqueues-readiness-review.md) (факти, блокери, рекомендації), [`docs/19-core-docs-transformation.md`](docs/19-core-docs-transformation.md) (план трансформації документації), [`docs/README.md`](docs/README.md) (індекс документації).
+
+### Змінено
+- **Скоуп і документація:** [`docs/01-charter-and-scope.md`](docs/01-charter-and-scope.md) (§3, §5.1, §5.2, §5.3), [`docs/02-source-analysis.md`](docs/02-source-analysis.md) (§3.4, §5), [`docs/10-consumer-guide.md`](docs/10-consumer-guide.md) (§1, §8, новий §9 «Пошук підчерги за адресою»), `docs/13` (FR-17…FR-19, §6, §10; локальний), [`docs/00-glossary-and-concepts.md`](docs/00-glossary-and-concepts.md) (§1, §2, §4), `docs/12` (ADR-009, §12; локальний), [`README.md`](README.md), `AGENTS.md` (локальний).
+- Контракти, схеми, `config.yaml`, `terminology/` і код **не змінювалися** — це наступні етапи `docs/17`.
+
+### Перевірки
+- `tools/check_links.py`, `tools/term_lint.py`, `tools/term_render.py --check`, `tools/validate_schemas.py` — зелені.
+
 ## Початкова робоча ітерація — 2026-11-30
 
 ### Додано

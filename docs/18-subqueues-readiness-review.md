@@ -5,6 +5,7 @@
 > Цей документ **нічого не змінює** в `src/`, `schemas/`, `config.yaml`, `terminology/` та `docs/00..17`. Нормативні джерела істини лишаються: `schemas/*.schema.json` > `terminology/terms.yaml` + `naming-rules.md` > [docs/01](01-charter-and-scope.md) + [ADR-0001](adr/0001-architecture-and-owner-decisions.md).
 > Примітка: це **не** та історична чернетка `docs/18`, яку згадує `docs/17` (Додаток А.2, п. 2); та чернетка в репозиторії відсутня.
 > Валідація самого документа: `tools/check_links.py` — 0 битих посилань; `tools/term_lint.py` — 69 термінів, 0 застарілих уживань.
+> Публікація: внутрішні документи (`docs/12`, `docs/13`, `docs/15`, `docs/16`, `docs/adr/`, `AGENTS.md`) не публікуються в репозиторії; посилання на них діють локально.
 
 ---
 
@@ -350,6 +351,15 @@
 7. **Майбутні схеми** (`subqueue-*`, `stats-*`) ще не написані — їхня якість не оцінена; оцінено лише вимоги до них.
 8. **`local-inspector` runtime** (FastAPI/SQLite) не запускався — лише статичний аналіз.
 9. **Дата/час:** перевірки виконані 2026-12-02; XLSX-джерело може оновитися (нова дата у назві → новий 404-патерн).
+
+---
+
+## 10. Стан після W1 (2026-12-02)
+
+- **Закрито:** **B1** (скоуп) і **B2** (`ADR-009`) — `ADR-009` додано до [`docs/adr/0001`](adr/0001-architecture-and-owner-decisions.md); узгоджено [`docs/01`](01-charter-and-scope.md), [`docs/02`](02-source-analysis.md), [`docs/10`](10-consumer-guide.md) (новий §9 — контракт пошуку), [`docs/13`](13-technical-requirements.md), [`docs/00`](00-glossary-and-concepts.md), [`docs/12`](12-implementation-roadmap.md), [`README.md`](../README.md), [`AGENTS.md`](../AGENTS.md).
+- **Відкрито:** B3–B12 — терміни/схеми, `config`, контури/статуси, CI/DoD, дефекти довідників, workflow `exit`-коди, `stats`/`rollover`. Це хвилі W2–W5 плану [docs/19](19-core-docs-transformation.md) і Етапи 0–5 [docs/17](17-modernization-plan.md).
+- **Гейти без змін:** `mypy src tests` — 1 помилка; `local-inspector` — 36 знахідок `ruff`; `pytest` — 68 passed / 29 ACL-blocked; решта (`ruff`, `mypy src tools`, `validate_schemas`, `term_lint`, `term_render`, `check_links`) — зелені.
+- **Вердикт:** код `subqueues` **ще не стартувати**; наступний крок — W2 (контракти й терміни), паралельно можна PR-4 (CI/DoD).
 
 ---
 
