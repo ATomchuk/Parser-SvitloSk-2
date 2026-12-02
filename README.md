@@ -85,6 +85,8 @@ flowchart LR
 | [`docs/09-testing-and-quality.md`](docs/09-testing-and-quality.md) | Тестування та контроль якості |
 | [`docs/10-consumer-guide.md`](docs/10-consumer-guide.md) | Як читати дані (для SvitloSk) |
 | [`docs/11-security-licensing-ethics.md`](docs/11-security-licensing-ethics.md) | Безпека, ліцензії, етика |
+| [`docs/12-implementation-roadmap.md`](docs/12-implementation-roadmap.md) | Порядок робіт і структура коду |
+| [`docs/13-technical-requirements.md`](docs/13-technical-requirements.md) | Вимоги й критерії приймання |
 | [`docs/14-terminology.md`](docs/14-terminology.md) | Термінологія та правила найменування |
 | [`docs/17-modernization-plan.md`](docs/17-modernization-plan.md) | Майстер-план модернізації (`subqueues`, `stats`) |
 | [`docs/18-subqueues-readiness-review.md`](docs/18-subqueues-readiness-review.md) | Ревізія готовності до реалізації |
@@ -93,7 +95,7 @@ flowchart LR
 | [`schemas/`](schemas/) | Нормативні JSON Schema контрактів (8 зараз; +8 за `docs/17`) |
 | [`terminology/`](terminology/) | Машинний реєстр термінів (`terms.yaml`) і правила найменування |
 
-> Внутрішні документи (`docs/12`, `docs/13`, `docs/15`, `docs/16`, `docs/adr/`, `AGENTS.md`) у публічному репозиторії не публікуються (див. [`.gitignore`](.gitignore)); вони доступні лише в локальному клоні.
+> Внутрішні документи (`docs/15`, `docs/16` — архівні оцінки; `AGENTS.md`, `.agents/`) у публічному репозиторії не публікуються (див. [`.gitignore`](.gitignore)); вони доступні лише в локальному клоні.
 
 ---
 

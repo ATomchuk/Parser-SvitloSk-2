@@ -1,8 +1,8 @@
 # Документи проєкту Parser-SvitloSk 2 — індекс
 
 > Статус: **сервісний індекс (навігація)** · Оновлено: 2026-12-02 · Мова: uk (en — похідна, див. [docs/19 §6](19-core-docs-transformation.md#6-двомовність-uk--en))
-> Джерело істини: `schemas/*.schema.json` > [`terminology/terms.yaml`](../terminology/terms.yaml) + [naming-rules](../terminology/naming-rules.md) > [docs/01](01-charter-and-scope.md) + ADR-0001 (внутрішній документ).
-> **Публікація:** внутрішні документи (`docs/12`, `docs/13`, `docs/15`, `docs/16`, `docs/adr/`, `AGENTS.md`) у публічному репозиторії **не публікуються** (див. `.gitignore`); посилання на них діють лише в локальному клоні.
+> Джерело істини: `schemas/*.schema.json` > [`terminology/terms.yaml`](../terminology/terms.yaml) + [naming-rules](../terminology/naming-rules.md) > [docs/01](01-charter-and-scope.md) + [ADR-0001](adr/0001-architecture-and-owner-decisions.md).
+> **Публікація:** архівні оцінки (`docs/15`, `docs/16`) та AI-інструкції (`AGENTS.md`, `.agents/`) у публічному репозиторії **не публікуються** (див. `.gitignore`); решта документів, включно з `docs/adr/`, доступна публічно.
 > Цей файл **не переозначує факти** — він лише показує, де вони живуть. Правило «один факт — один власник» — [docs/19 §4](19-core-docs-transformation.md#4-карта-власників-фактів-single-source-of-truth).
 
 ---
@@ -41,15 +41,15 @@
 | 09 | [09-testing-and-quality.md](09-testing-and-quality.md) | операційний | актуальний | Тестування та DoD |
 | 10 | [10-consumer-guide.md](10-consumer-guide.md) | операційний | актуальний | Посібник споживача; контракт пошуку — §9 |
 | 11 | [11-security-licensing-ethics.md](11-security-licensing-ethics.md) | операційний | актуальний | Безпека, ліцензії, етика |
-| 12 | `12-implementation-roadmap.md` | нормативний | локальний (не публікується) | Порядок робіт і структура коду |
-| 13 | `13-technical-requirements.md` | нормативний | локальний (не публікується) | Вимоги й критерії приймання; FR-17…FR-19 |
+| 12 | [12-implementation-roadmap.md](12-implementation-roadmap.md) | нормативний | актуальний | Порядок робіт і структура коду |
+| 13 | [13-technical-requirements.md](13-technical-requirements.md) | нормативний | актуальний | Вимоги й критерії приймання; FR-17…FR-19 |
 | 14 | [14-terminology.md](14-terminology.md) | похідний | актуальний | Термінологія (генерується з `terms.yaml`) |
 | 15 | `15-readiness-assessment.md` | історичний | локальний (не публікується) | Оцінка готовності 2026-11-29; маркер `superseded` — W5 |
 | 16 | `16-implementation-review.md` | історичний | локальний (не публікується) | Ревізія реалізації 2026-11-30; маркер `superseded` — W5 |
 | 17 | [17-modernization-plan.md](17-modernization-plan.md) | робочий | актуальний | Майстер-план `subqueues` + `stats`; **Етап 0.8** — перегляд основної документації |
 | 18 | [18-subqueues-readiness-review.md](18-subqueues-readiness-review.md) | робочий | актуальний | Ревізія готовності: факти, блокери, рекомендації |
 | 19 | [19-core-docs-transformation.md](19-core-docs-transformation.md) | робочий | актуальний | План трансформації документації (W0–W5), двомовність |
-| — | `adr/0001-architecture-and-owner-decisions.md` | нормативний | локальний (не публікується) | Консолідовані ADR-001…009 |
+| — | [`adr/0001-architecture-and-owner-decisions.md`](adr/0001-architecture-and-owner-decisions.md) | нормативний | актуальний | Консолідовані ADR-001…009 |
 
 > **Перехідний статус** означає: документ чинний, але ще фіксує старий скоуп (без `subqueues`/`stats`) і буде узгоджений на **Етапі 0.8** ([docs/17](17-modernization-plan.md)) за планом [docs/19](19-core-docs-transformation.md). Станом на 2026-12-02 таких документів **немає**: W1 виконано.
 
@@ -90,8 +90,8 @@
 | Тести, DoD, CI | [docs/09](09-testing-and-quality.md) |
 | Як споживати дані (SvitloSk) | [docs/10](10-consumer-guide.md) |
 | Безпека, ліцензії, етика | [docs/11](11-security-licensing-ethics.md) |
-| Порядок робіт і структура коду | `docs/12` (локальний) |
-| Вимоги й критерії приймання | `docs/13` (локальний) |
+| Порядок робіт і структура коду | [docs/12](12-implementation-roadmap.md) |
+| Вимоги й критерії приймання | [docs/13](13-technical-requirements.md) |
 | Терміни та `enum`-и | [`terms.yaml`](../terminology/terms.yaml) + [docs/14](14-terminology.md) |
 | Що планується далі | [docs/17](17-modernization-plan.md) + [docs/18](18-subqueues-readiness-review.md) + [docs/19](19-core-docs-transformation.md) |
 

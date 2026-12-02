@@ -92,7 +92,7 @@ GET і POST запитами 2026-11-28 — 2026-11-29 локально та н�
 ### 3.4. Додаткові сторінки (для Spike/фікстур, не для рантайму)
 - `/shutdown/queue` («Перевірити чергу») — джерело для **v2**-верифікатора `subqueues-verify` (ендпоінти `/settlements`, `/streets`, `/houses`, `POST /shutdown-queues`); у v1 не викликається.
 - `/page/arhiv-grafikiv-pogodinnih-vidkljuchen` (архів графіків).
-- `/page/pogodinni-vidkljuchennja` — сторінка з прямими посиланнями на офіційний XLSX «Черги на відключення»; це **окреме джерело ізольованого довідника `subqueues`** (ADR-009, внутрішній; план — `docs/17`). Парсяться лише `.xlsx`; `.xls`/`.ods`/PDF не читаються. У ГПВ-стрічці `.post` файли PDF/XLS, як і раніше, ігноруються.
+- `/page/pogodinni-vidkljuchennja` — сторінка з прямими посиланнями на офіційний XLSX «Черги на відключення»; це **окреме джерело ізольованого довідника `subqueues`** ([ADR-009](adr/0001-architecture-and-owner-decisions.md); план — `docs/17`). Парсяться лише `.xlsx`; `.xls`/`.ods`/PDF не читаються. У ГПВ-стрічці `.post` файли PDF/XLS, як і раніше, ігноруються.
 
 ---
 
