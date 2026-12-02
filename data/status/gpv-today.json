@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0",
   "contour": "gpv-today",
-  "status": "ok",
-  "last_checked_at": "2026-12-02T22:35:31+02:00",
+  "status": "attention",
+  "last_checked_at": "2026-12-03T01:05:32+02:00",
   "last_success_at": "2026-12-02T22:35:31+02:00",
-  "last_data_change_at": "2026-12-01T01:05:30+02:00",
+  "last_data_change_at": "2026-12-03T01:05:32+02:00",
   "source_state": "ok",
-  "consecutive_failures": 0,
-  "last_error": null,
+  "consecutive_failures": 1,
+  "last_error": "Could not bind GPV block to a calendar date",
   "details": {
-    "target_date": "2026-12-02",
+    "target_date": "2026-12-03",
     "revision": 1,
     "slice_status": "initial"
   }
