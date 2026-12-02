@@ -3,7 +3,7 @@
   "dataset": "planned",
   "slice": "today",
   "date": "2026-12-02",
-  "generated_at": "2026-12-02T00:03:24+02:00",
+  "generated_at": "2026-12-02T06:20:37+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
   "status": "ok",
   "events": [
@@ -19,7 +19,7 @@
       "ends_at": "2026-12-02T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-01T11:20:50+02:00",
-      "last_seen_at": "2026-12-01T21:20:48+02:00",
+      "last_seen_at": "2026-12-02T06:20:37+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "administrative_center",
@@ -126,7 +126,7 @@
       "ends_at": "2026-12-02T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-01T11:20:50+02:00",
-      "last_seen_at": "2026-12-01T21:20:48+02:00",
+      "last_seen_at": "2026-12-02T06:20:37+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "administrative_center",
@@ -225,7 +225,7 @@
       "ends_at": "2026-12-02T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-01T11:20:50+02:00",
-      "last_seen_at": "2026-12-01T21:20:48+02:00",
+      "last_seen_at": "2026-12-02T06:20:37+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -276,7 +276,7 @@
       "ends_at": "2026-12-02T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-01T11:20:50+02:00",
-      "last_seen_at": "2026-12-01T21:20:48+02:00",
+      "last_seen_at": "2026-12-02T06:20:37+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -522,7 +522,7 @@
       "ends_at": "2026-12-02T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-01T11:20:50+02:00",
-      "last_seen_at": "2026-12-01T21:20:48+02:00",
+      "last_seen_at": "2026-12-02T06:20:37+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -672,7 +672,7 @@
       "ends_at": "2026-12-02T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-01T11:20:50+02:00",
-      "last_seen_at": "2026-12-01T21:20:48+02:00",
+      "last_seen_at": "2026-12-02T06:20:37+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -765,7 +765,7 @@
       "ends_at": "2026-12-02T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-01T11:20:50+02:00",
-      "last_seen_at": "2026-12-01T21:20:48+02:00",
+      "last_seen_at": "2026-12-02T06:20:37+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -852,7 +852,7 @@
       "ends_at": "2026-12-02T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-01T11:20:50+02:00",
-      "last_seen_at": "2026-12-01T21:20:48+02:00",
+      "last_seen_at": "2026-12-02T06:20:37+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -893,7 +893,7 @@
       "ends_at": "2026-12-02T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-01T11:20:50+02:00",
-      "last_seen_at": "2026-12-01T21:20:48+02:00",
+      "last_seen_at": "2026-12-02T06:20:37+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -992,7 +992,7 @@
       "ends_at": "2026-12-02T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-01T11:20:50+02:00",
-      "last_seen_at": "2026-12-01T21:20:48+02:00",
+      "last_seen_at": "2026-12-02T06:20:37+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -1033,7 +1033,7 @@
       "ends_at": "2026-12-02T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-01T11:20:50+02:00",
-      "last_seen_at": "2026-12-01T21:20:48+02:00",
+      "last_seen_at": "2026-12-02T06:20:37+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
