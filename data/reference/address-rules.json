@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-03",
   "rules": [
     {
       "id": "sk-rename-chapaieva",
@@ -47,6 +47,22 @@
       "settlement_id": "UA68040390010084208",
       "type": "rename",
       "from": "б. Острозького",
+      "to": "вул. Острозького",
+      "note": "Помилковий тип у довіднику РЕМ"
+    },
+    {
+      "id": "sk-typo-bul-ostrozskoho",
+      "settlement_id": "UA68040390010084208",
+      "type": "rename",
+      "from": "бул.Острозького",
+      "to": "вул. Острозького",
+      "note": "Помилковий тип і злитий пробіл у XLSX РЕМ"
+    },
+    {
+      "id": "sk-typo-bul-space-ostrozskoho",
+      "settlement_id": "UA68040390010084208",
+      "type": "rename",
+      "from": "бул. Острозького",
       "to": "вул. Острозького",
       "note": "Помилковий тип у довіднику РЕМ"
     },

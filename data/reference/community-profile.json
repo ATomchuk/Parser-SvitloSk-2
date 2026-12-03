@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-03",
   "community": {
     "community_id": "UA68040390000011141",
     "name": "Старокостянтинівська міська територіальна громада",
@@ -200,15 +200,16 @@
         "raw_variants": []
       },
       {
-        "type": "вул.",
-        "name": "алея Хохтіф",
-        "full_name": "вул. алея Хохтіф",
+        "type": "алея",
+        "name": "Хохтіф",
+        "full_name": "алея Хохтіф",
         "verification": "spatial_verified",
         "sources": [
           "hoe_rem12"
         ],
         "raw_variants": [
-          "алея Хохтіф"
+          "алея Хохтіф",
+          "вул. алея Хохтіф"
         ]
       },
       {
@@ -813,13 +814,15 @@
       },
       {
         "type": "вул.",
-        "name": "Кріпосний вал.",
-        "full_name": "вул. Кріпосний вал.",
+        "name": "Кріпосний вал",
+        "full_name": "вул. Кріпосний вал",
         "verification": "spatial_verified",
         "sources": [
           "hoe_rem12"
         ],
-        "raw_variants": []
+        "raw_variants": [
+          "вул. Кріпосний вал."
+        ]
       },
       {
         "type": "вул.",
@@ -6828,6 +6831,17 @@
             },
             {
               "type": "вул.",
+              "name": "Красносільська",
+              "full_name": "вул. Красносільська",
+              "verification": "official_verified",
+              "sources": [
+                "hoe_rem12",
+                "owner_verified"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Лесі Українки",
               "full_name": "вул. Лесі Українки",
               "verification": "spatial_verified",
@@ -7795,15 +7809,17 @@
               "raw_variants": []
             },
             {
-              "type": "вул.",
-              "name": "урочище Новики, №1",
-              "full_name": "вул. урочище Новики, №1",
+              "type": "урочище",
+              "name": "Новики",
+              "full_name": "урочище Новики",
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
               ],
               "raw_variants": [
-                "урочище Новики, №1"
+                "урочище Новики, №1",
+                "урочищеНовики, №1",
+                "вул. урочище Новики, №1"
               ]
             },
             {
