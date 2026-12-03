@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "contour": "gpv-today",
   "status": "attention",
-  "last_checked_at": "2026-12-03T06:05:31+02:00",
+  "last_checked_at": "2026-12-03T06:35:32+02:00",
   "last_success_at": "2026-12-02T22:35:31+02:00",
   "last_data_change_at": "2026-12-03T01:05:32+02:00",
   "source_state": "ok",
-  "consecutive_failures": 3,
+  "consecutive_failures": 4,
   "last_error": "Could not bind GPV block to a calendar date",
   "details": {
     "target_date": "2026-12-03",
