@@ -2,6 +2,22 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## W2: терміни та контрактний фундамент — 2026-12-03
+
+### Додано
+- **Реєстр термінів (`terminology/terms.yaml`):** 17 нових записів зі статусом `proposed` — `term.address_subqueue_index`; поля `data_available`, `coverage`, `age_days`, `house_key`, `street_match`, `reference_version`, `source_sha256`; enum-и `enum.subqueue_id`, `enum.street_match`, `enum.subqueue_change_type`, `enum.house_kind`, `enum.coverage`; набори `dataset.subqueues`, `dataset.stats`; процеси `process.subqueues_sync`, `process.stats`.
+- **`terms.schema.json`:** поле `data_branch`; дозвіл значень `enum.subqueue_id` (`"1.1"`…`"6.2"`).
+- **`tools/term_lint.py`:** перевірки `code_refs` (для `canonical`), `data_paths` (окрім `data_branch`), `SUBQUEUE_IDS == enum.subqueue_id`, скан `status="..."` у `src/`.
+- **`docs/07` §13:** каталог 8 запланованих схем `subqueue-*`/`stats-*`; `schemas/README` — примітка про `proposed`.
+- **Приватність/ліцензія XLSX:** `docs/11` §1.3 (метадані `docProps`, заборона коміту сирого файла), `SOURCES.md` (XLSX-джерело + `sha256`), `NOTICE` (атрибуція XLSX).
+
+### Змінено
+- `terminology/terms.schema.json`, `terminology/terms.yaml` (`data_branch: true` для 17 термінів; виправлено мертвий `code_refs` `term.gpv`), `tools/term_render.py` (маркер `proposed`), [`docs/14`](docs/14-terminology.md) (регенерація), [`docs/07`](docs/07-data-contracts.md), [`docs/11`](docs/11-security-licensing-ethics.md), `docs/19` (W2 → виконано), `docs/README`.
+- Код `src/`, бойові схеми `schemas/*.schema.json` (8 наявних) і `config.yaml` **не змінювалися**.
+
+### Перевірки
+- `tools/term_lint.py` — 86 термінів, 8/8 enum, `SUBQUEUE_IDS` synced; `tools/term_render.py --check`, `tools/validate_schemas.py`, `tools/check_links.py` — зелені.
+
 ## Підготовка до модернізації (docs-only) — 2026-12-02
 
 ### Додано

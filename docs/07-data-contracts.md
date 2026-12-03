@@ -1,6 +1,6 @@
 # 07. Контракти даних
 
-> Актуально · Оновлено: 2026-11-30 · Джерело істини: цей документ + `schemas/*.schema.json`
+> Актуально · Оновлено: 2026-12-03 · Джерело істини: цей документ + `schemas/*.schema.json`
 
 Власний формат даних `schema_version: "1.0"`. Без зворотної сумісності зі старим SvitloSk.
 
@@ -344,3 +344,24 @@ data/
 
 Усі вихідні файли проходять валідацію за відповідною схемою з `schemas/` (`docs/09`).
 Схеми — нормативні; при розбіжності docs і схеми пріоритет має схема.
+
+---
+
+## 13. Заплановані контракти (`proposed`)
+
+> Статус: **заплановано** (`docs/17`, Етапи 1–5); **не нормативно** до створення відповідних схем. У реєстрі `terminology/terms.yaml` ці терміни мають `status: proposed`, тому `term_lint` не вимагає наявності їхнього коду/шляхів.
+
+| Схема (план) | Дані | Етап |
+|---|---|---|
+| `subqueue-tree.schema.json` | `data/subqueues/tree.json` | 3 |
+| `subqueue-registry.schema.json` | `data/subqueues/registry.json` | 3 |
+| `subqueue-changes.schema.json` | `data/subqueues/changes.json` | 3 |
+| `subqueue-state.schema.json` | `data/subqueues/state.json` | 4 |
+| `subqueue-review.schema.json` | `data/status/subqueues-review.json` | 4 |
+| `subqueue-excluded.schema.json` | `data/status/subqueues-excluded.json` | 4 |
+| `stats-daily.schema.json` | `data/stats/daily.json`, `data/archive/stats/YYYY-MM-DD.json` | 1 |
+| `stats-weekly.schema.json` | `data/stats/weekly.json`, `data/archive/stats/weekly/YYYY-Www.json` | 1 |
+
+Заплановані терміни (реєстр): `enum.subqueue_id`, `enum.street_match`, `enum.subqueue_change_type`, `enum.house_kind`, `enum.coverage`; поля `data_available`, `coverage`, `house_key`, `street_match`, `reference_version`, `source_sha256`, `age_days`; `term.address_subqueue_index`; набори `dataset.subqueues`, `dataset.stats`; процеси `process.subqueues_sync`, `process.stats`.
+
+Після створення кожної схеми: `status: proposed` → `canonical`, приклад JSON у цьому документі, оновлення `CHANGELOG` і `term_lint`-перевірок (див. `docs/19` W2).

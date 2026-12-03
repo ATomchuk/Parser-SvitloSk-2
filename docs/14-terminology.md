@@ -1,6 +1,6 @@
 # 14. Термінологія та правила найменування
 
-> Актуально · Оновлено: 2026-11-29 · Джерело істини: `terminology/terms.yaml`
+> Актуально · Оновлено: 2026-12-03 · Джерело істини: `terminology/terms.yaml`
 
 Цей довідник **сформований** з машинного реєстру `terminology/terms.yaml`.
 Його генерує `tools/term_render.py`.
@@ -8,6 +8,8 @@
 Правила найменування — у [`terminology/naming-rules.md`](../terminology/naming-rules.md).
 
 **Ключове правило:** `id` — незмінний ASCII-ключ. Перекладається лише `uk`/`en`, ніколи `id`.
+
+Терміни зі статусом `proposed` — **заплановані** контракти (`docs/17`); вони не діють до створення відповідних схем і коду.
 
 ---
 
@@ -36,6 +38,8 @@
 | `process.gpv_tomorrow` | контур ГПВ «Завтра» | GPV tomorrow contour | `src/runners/run_gpv_tomorrow.py` | data/gpv/tomorrow.json |
 | `process.rollover` | естафета доби | daily rollover | `src/runners/run_daily_rollover.py` | data/archive/ |
 | `process.watchdog` | watchdog | watchdog | `src/runners/run_watchdog.py` | — |
+| `process.subqueues_sync` *(proposed)* | контур довідника підчерг | subqueue directory contour | `src/runners/run_subqueues_sync.py` | data/subqueues/, data/status/subqueues-sync.json |
+| `process.stats` *(proposed)* | контур аналітики | analytics contour | `src/core/analytics.py` | data/stats/, data/archive/stats/ |
 
 ---
 
@@ -71,6 +75,7 @@
 | `term.event` | подія | event | Один запис про знеструмлення з адресами, часом і станом. | — |
 | `term.address` | адреса | address | Вулиця з переліком будинків у межах одного населеного пункту. | — |
 | `term.manifest` | маніфест | manifest | Службовий файл із хешами, часом і версіями всіх наборів. | — |
+| `term.address_subqueue_index` *(proposed)* | довідник «адреса → підчерга» | address-to-subqueue index | Ізольований довідник відповідності житлових адрес громади підчергам ГПВ; єдине джерело v1 — офіційний XLSX «Черги на відключення». | *реєстр підчерг за адресою*, *довідник subqueues* |
 
 ---
 
@@ -97,6 +102,13 @@
 | `field.status` | стан | status | Узагальнений стан зрізу або контуру. |
 | `field.contour` | контур | contour | Ідентифікатор контуру, якому належить статус. |
 | `field.sha256` | хеш SHA-256 | SHA-256 hash | Хеш канонічного JSON-подання файлу (не байтів із пробілами). |
+| `field.data_available` *(proposed)* | дані доступні | data available | Прапорець, чи є реальні дані для секції; false означає «не 0, а невідомо». |
+| `field.coverage` *(proposed)* | покриття | coverage | Ступінь повноти секції аналітики (enum.coverage). |
+| `field.age_days` *(proposed)* | вік даних, днів | data age in days | Скільки днів минуло від reference_version XLSX до публікації. |
+| `field.house_key` *(proposed)* | ключ будинку | house key | Нормалізований будинковий токен довідника (напр. «2 блок 4»). |
+| `field.street_match` *(proposed)* | зіставлення вулиці | street match | Результат зіставлення сирої вулиці XLSX із профілем громади (enum.street_match). |
+| `field.reference_version` *(proposed)* | версія довідника | reference version | Дата версії офіційного XLSX (YYYY-MM-DD), до якої прив'язаний довідник. |
+| `field.source_sha256` *(proposed)* | хеш джерела | source sha256 | SHA-256 байтів офіційного XLSX, з якого побудований довідник. |
 
 ### 4.1. Застарілі позначення
 
@@ -205,6 +217,68 @@
 | `intraday_override` | оперативне оновлення | intraday override |
 | `text_command` | текстова команда | text command |
 
+### `enum.subqueue_id` *(proposed)* — ідентифікатор підчерги / subqueue identifier
+
+Канонічний ідентифікатор однієї з 12 підчерг ГПВ.
+
+| Значення | Українською | English |
+|---|---|---|
+| `1.1` | підчерга 1.1 | subqueue 1.1 |
+| `1.2` | підчерга 1.2 | subqueue 1.2 |
+| `2.1` | підчерга 2.1 | subqueue 2.1 |
+| `2.2` | підчерга 2.2 | subqueue 2.2 |
+| `3.1` | підчерга 3.1 | subqueue 3.1 |
+| `3.2` | підчерга 3.2 | subqueue 3.2 |
+| `4.1` | підчерга 4.1 | subqueue 4.1 |
+| `4.2` | підчерга 4.2 | subqueue 4.2 |
+| `5.1` | підчерга 5.1 | subqueue 5.1 |
+| `5.2` | підчерга 5.2 | subqueue 5.2 |
+| `6.1` | підчерга 6.1 | subqueue 6.1 |
+| `6.2` | підчерга 6.2 | subqueue 6.2 |
+
+### `enum.street_match` *(proposed)* — зіставлення вулиці / street match
+
+Ступінь зіставлення сирої вулиці XLSX із профілем громади.
+
+| Значення | Українською | English |
+|---|---|---|
+| `exact` | точний збіг | exact |
+| `new_in_xlsx` | нова вулиця в XLSX | new in XLSX |
+| `missing_in_profile` | відсутня в профілі | missing in profile |
+
+### `enum.subqueue_change_type` *(proposed)* — тип зміни довідника підчерг / subqueue change type
+
+Класифікація змін у журналі changes.json довідника.
+
+| Значення | Українською | English |
+|---|---|---|
+| `subqueue_changed` | змінено підчергу | subqueue changed |
+| `added` | додано | added |
+| `removed` | вилучено | removed |
+
+### `enum.house_kind` *(proposed)* — тип будинкового токена / house kind
+
+Класифікація житлового будинкового токена довідника.
+
+| Значення | Українською | English |
+|---|---|---|
+| `house` | будинок | house |
+| `house_frac` | будинок із дробом | fractional house |
+| `block` | корпус/блок | block |
+| `entrance` | під'їзд | entrance |
+| `apartment` | квартира | apartment |
+
+### `enum.coverage` *(proposed)* — покриття даних / data coverage
+
+Ступінь повноти секції аналітики (`stats`).
+
+| Значення | Українською | English |
+|---|---|---|
+| `complete` | повне | complete |
+| `partial` | часткове | partial |
+| `state_at_rollover` | стан на момент ротації | state at rollover |
+| `missing` | відсутнє | missing |
+
 ---
 
 ## 6. Набори даних
@@ -219,6 +293,8 @@
 | `dataset.reference` | довідники | reference data | data/reference/ |
 | `dataset.operational` | оперативний журнал | operational log | data/operational/ |
 | `dataset.archive` | архів | archive | data/archive/ |
+| `dataset.subqueues` *(proposed)* | довідник підчерг | subqueue directory | data/subqueues/, data/status/subqueues-sync.json, data/status/subqueues-review.json, data/status/subqueues-excluded.json |
+| `dataset.stats` *(proposed)* | аналітика відключень | outage analytics | data/stats/, data/archive/stats/ |
 
 ---
 

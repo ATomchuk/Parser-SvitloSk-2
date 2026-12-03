@@ -1,5 +1,5 @@
 schema_version: "1.0"
-updated_at: "2026-11-29"
+updated_at: "2026-12-03"
 
 # Канонічний реєстр термінології Parser-SvitloSk 2.
 # id — незмінний ASCII-ключ; uk/en — лише відображення.
@@ -16,8 +16,9 @@ terms:
     definition_en: Hourly outage schedule for 12 subqueues; contains no addresses.
     aliases_uk: [графік погодинних відключень, погодинні відключення]
     aliases_en: [hourly outage schedule, GPV schedule]
-    code_refs: [src/core/gpv_engine.py]
+    code_refs: [src/core/gpv/]
     data_paths: [data/gpv/today.json, data/gpv/tomorrow.json]
+    data_branch: true
     status: canonical
     since: "1.0"
 
@@ -52,6 +53,7 @@ terms:
     aliases_uk: [grid_48]
     aliases_en: [grid_48]
     data_paths: [data/gpv/today.json, data/gpv/tomorrow.json]
+    data_branch: true
     status: canonical
     since: "1.0"
 
@@ -74,6 +76,7 @@ terms:
     aliases_en: [emergency, emergency outages]
     code_refs: [src/runners/run_emergency.py]
     data_paths: [data/emergency/today.json, data/emergency/tomorrow.json]
+    data_branch: true
     status: canonical
     since: "1.0"
 
@@ -87,6 +90,7 @@ terms:
     aliases_en: [planned, planned works]
     code_refs: [src/runners/run_planned.py]
     data_paths: [data/planned/today.json, data/planned/tomorrow.json, data/planned/upcoming.json]
+    data_branch: true
     status: canonical
     since: "1.0"
 
@@ -311,6 +315,7 @@ terms:
     definition_uk: Службовий файл із хешами, часом і версіями всіх наборів.
     definition_en: A service file with hashes, timestamps, and versions of all datasets.
     data_paths: [data/manifest.json]
+    data_branch: true
     status: canonical
     since: "1.0"
 
@@ -701,6 +706,7 @@ terms:
     definition_uk: Адресний набір аварійних подій.
     definition_en: The address dataset of emergency events.
     data_paths: [data/emergency/today.json, data/emergency/tomorrow.json]
+    data_branch: true
     status: canonical
     since: "1.0"
 
@@ -711,6 +717,7 @@ terms:
     definition_uk: Адресний набір планових робіт.
     definition_en: The address dataset of planned works.
     data_paths: [data/planned/today.json, data/planned/tomorrow.json, data/planned/upcoming.json]
+    data_branch: true
     status: canonical
     since: "1.0"
 
@@ -721,6 +728,7 @@ terms:
     definition_uk: Набір графіків для 12 підчерг.
     definition_en: The schedule dataset for 12 subqueues.
     data_paths: [data/gpv/today.json, data/gpv/tomorrow.json]
+    data_branch: true
     status: canonical
     since: "1.0"
 
@@ -731,6 +739,7 @@ terms:
     definition_uk: Суверенні файли стану кожного контуру.
     definition_en: Sovereign status files for each contour.
     data_paths: [data/status/]
+    data_branch: true
     status: canonical
     since: "1.0"
 
@@ -741,6 +750,7 @@ terms:
     definition_uk: Зведений індекс наборів із хешами.
     definition_en: The aggregate dataset index with hashes.
     data_paths: [data/manifest.json]
+    data_branch: true
     status: canonical
     since: "1.0"
 
@@ -761,6 +771,7 @@ terms:
     definition_uk: Прогони, ревізії та сирі знімки за 10 днів.
     definition_en: Runs, revisions, and raw snapshots kept for 10 days.
     data_paths: [data/operational/]
+    data_branch: true
     status: canonical
     since: "1.0"
 
@@ -771,6 +782,7 @@ terms:
     definition_uk: Добові зліпки наборів за 30 днів.
     definition_en: Daily dataset snapshots kept for 30 days.
     data_paths: [data/archive/]
+    data_branch: true
     status: canonical
     since: "1.0"
 
@@ -783,6 +795,7 @@ terms:
     definition_en: Collects emergency events every 30 minutes by day and on a night schedule.
     code_refs: [src/runners/run_emergency.py]
     data_paths: [data/emergency/]
+    data_branch: true
     status: canonical
     since: "1.0"
 
@@ -794,6 +807,7 @@ terms:
     definition_en: Updates upcoming, tomorrow, and today four times a day.
     code_refs: [src/runners/run_planned.py]
     data_paths: [data/planned/]
+    data_branch: true
     status: canonical
     since: "1.0"
 
@@ -805,6 +819,7 @@ terms:
     definition_en: Maintains the current day with the cemented-past rule.
     code_refs: [src/runners/run_gpv_today.py]
     data_paths: [data/gpv/today.json]
+    data_branch: true
     status: canonical
     since: "1.0"
     notes: Зовнішній ID — gpv-today; код — run_gpv_today.
@@ -817,6 +832,7 @@ terms:
     definition_en: Maintains the next day; mostly active in the evening.
     code_refs: [src/runners/run_gpv_tomorrow.py]
     data_paths: [data/gpv/tomorrow.json]
+    data_branch: true
     status: canonical
     since: "1.0"
     notes: Зовнішній ID — gpv-tomorrow; код — run_gpv_tomorrow.
@@ -831,6 +847,7 @@ terms:
     aliases_en: [rollover, rotation]
     code_refs: [src/runners/run_daily_rollover.py]
     data_paths: [data/archive/]
+    data_branch: true
     status: canonical
     since: "1.0"
     notes: Зовнішній ID — rollover; код — run_daily_rollover.
@@ -844,3 +861,268 @@ terms:
     code_refs: [src/runners/run_watchdog.py]
     status: canonical
     since: "1.0"
+
+  # ─────────────── Заплановані контракти (`docs/17`, статус `proposed`) ───────────────
+  # Ці терміни описують майбутні модулі `subqueues` і `stats`. До створення
+  # відповідних схем/коду (Етапи 1–5 docs/17) вони не є нормативними.
+
+  - id: term.address_subqueue_index
+    kind: domain
+    uk: довідник «адреса → підчерга»
+    en: address-to-subqueue index
+    definition_uk: Ізольований довідник відповідності житлових адрес громади підчергам ГПВ; єдине джерело v1 — офіційний XLSX «Черги на відключення».
+    definition_en: An isolated mapping of community residential addresses to GPV subqueues; the v1 source is the official XLSX.
+    aliases_uk: [реєстр підчерг за адресою, довідник subqueues]
+    aliases_en: [address queue registry, subqueues directory]
+    code_refs: [src/core/subqueues/]
+    data_paths: [data/subqueues/]
+    data_branch: true
+    status: proposed
+    since: "1.0"
+    notes: Заплановано docs/17 (Етапи 3–5); до реалізації не діє.
+
+  - id: field.data_available
+    kind: field
+    uk: дані доступні
+    en: data available
+    definition_uk: Прапорець, чи є реальні дані для секції; false означає «не 0, а невідомо».
+    definition_en: Whether a section has real data; false means unknown rather than zero.
+    status: proposed
+    since: "1.0"
+    notes: Заплановано docs/17 (stats/subqueues).
+
+  - id: field.coverage
+    kind: field
+    uk: покриття
+    en: coverage
+    definition_uk: Ступінь повноти секції аналітики (enum.coverage).
+    definition_en: Completeness of an analytics section (enum.coverage).
+    status: proposed
+    since: "1.0"
+
+  - id: field.age_days
+    kind: field
+    uk: вік даних, днів
+    en: data age in days
+    definition_uk: Скільки днів минуло від reference_version XLSX до публікації.
+    definition_en: Days between the XLSX reference_version and publication.
+    status: proposed
+    since: "1.0"
+
+  - id: field.house_key
+    kind: field
+    uk: ключ будинку
+    en: house key
+    definition_uk: Нормалізований будинковий токен довідника (напр. «2 блок 4»).
+    definition_en: Normalized house token of the directory (e.g. "2 блок 4").
+    status: proposed
+    since: "1.0"
+
+  - id: field.street_match
+    kind: field
+    uk: зіставлення вулиці
+    en: street match
+    definition_uk: Результат зіставлення сирої вулиці XLSX із профілем громади (enum.street_match).
+    definition_en: Result of matching a raw XLSX street against the community profile (enum.street_match).
+    status: proposed
+    since: "1.0"
+
+  - id: field.reference_version
+    kind: field
+    uk: версія довідника
+    en: reference version
+    definition_uk: Дата версії офіційного XLSX (YYYY-MM-DD), до якої прив'язаний довідник.
+    definition_en: Date of the official XLSX version (YYYY-MM-DD) the directory is pinned to.
+    status: proposed
+    since: "1.0"
+
+  - id: field.source_sha256
+    kind: field
+    uk: хеш джерела
+    en: source sha256
+    definition_uk: SHA-256 байтів офіційного XLSX, з якого побудований довідник.
+    definition_en: SHA-256 of the official XLSX bytes the directory was built from.
+    status: proposed
+    since: "1.0"
+
+  - id: enum.subqueue_id
+    kind: enum_set
+    uk: ідентифікатор підчерги
+    en: subqueue identifier
+    definition_uk: Канонічний ідентифікатор однієї з 12 підчерг ГПВ.
+    definition_en: Canonical identifier of one of the 12 GPV subqueues.
+    values:
+      - value: "1.1"
+        uk: підчерга 1.1
+        en: subqueue 1.1
+      - value: "1.2"
+        uk: підчерга 1.2
+        en: subqueue 1.2
+      - value: "2.1"
+        uk: підчерга 2.1
+        en: subqueue 2.1
+      - value: "2.2"
+        uk: підчерга 2.2
+        en: subqueue 2.2
+      - value: "3.1"
+        uk: підчерга 3.1
+        en: subqueue 3.1
+      - value: "3.2"
+        uk: підчерга 3.2
+        en: subqueue 3.2
+      - value: "4.1"
+        uk: підчерга 4.1
+        en: subqueue 4.1
+      - value: "4.2"
+        uk: підчерга 4.2
+        en: subqueue 4.2
+      - value: "5.1"
+        uk: підчерга 5.1
+        en: subqueue 5.1
+      - value: "5.2"
+        uk: підчерга 5.2
+        en: subqueue 5.2
+      - value: "6.1"
+        uk: підчерга 6.1
+        en: subqueue 6.1
+      - value: "6.2"
+        uk: підчерга 6.2
+        en: subqueue 6.2
+    status: proposed
+    since: "1.0"
+    notes: Має збігатися з SUBQUEUE_IDS у коді (перевіряє term_lint).
+
+  - id: enum.street_match
+    kind: enum_set
+    uk: зіставлення вулиці
+    en: street match
+    definition_uk: Ступінь зіставлення сирої вулиці XLSX із профілем громади.
+    definition_en: Degree of matching a raw XLSX street against the community profile.
+    values:
+      - value: exact
+        uk: точний збіг
+        en: exact
+      - value: new_in_xlsx
+        uk: нова вулиця в XLSX
+        en: new in XLSX
+      - value: missing_in_profile
+        uk: відсутня в профілі
+        en: missing in profile
+    status: proposed
+    since: "1.0"
+
+  - id: enum.subqueue_change_type
+    kind: enum_set
+    uk: тип зміни довідника підчерг
+    en: subqueue change type
+    definition_uk: Класифікація змін у журналі changes.json довідника.
+    definition_en: Classification of changes in the directory's changes.json log.
+    values:
+      - value: subqueue_changed
+        uk: змінено підчергу
+        en: subqueue changed
+      - value: added
+        uk: додано
+        en: added
+      - value: removed
+        uk: вилучено
+        en: removed
+    status: proposed
+    since: "1.0"
+
+  - id: enum.house_kind
+    kind: enum_set
+    uk: тип будинкового токена
+    en: house kind
+    definition_uk: Класифікація житлового будинкового токена довідника.
+    definition_en: Classification of a residential house token in the directory.
+    values:
+      - value: house
+        uk: будинок
+        en: house
+      - value: house_frac
+        uk: будинок із дробом
+        en: fractional house
+      - value: block
+        uk: корпус/блок
+        en: block
+      - value: entrance
+        uk: під'їзд
+        en: entrance
+      - value: apartment
+        uk: квартира
+        en: apartment
+    status: proposed
+    since: "1.0"
+
+  - id: enum.coverage
+    kind: enum_set
+    uk: покриття даних
+    en: data coverage
+    definition_uk: Ступінь повноти секції аналітики (`stats`).
+    definition_en: Completeness of an analytics section (`stats`).
+    values:
+      - value: complete
+        uk: повне
+        en: complete
+      - value: partial
+        uk: часткове
+        en: partial
+      - value: state_at_rollover
+        uk: стан на момент ротації
+        en: state at rollover
+      - value: missing
+        uk: відсутнє
+        en: missing
+    status: proposed
+    since: "1.0"
+
+  - id: dataset.subqueues
+    kind: dataset
+    uk: довідник підчерг
+    en: subqueue directory
+    definition_uk: Ізольований довідник «адреса → підчерга» і журнал змін.
+    definition_en: The isolated address-to-subqueue directory and its change log.
+    data_paths: [data/subqueues/, data/status/subqueues-sync.json, data/status/subqueues-review.json, data/status/subqueues-excluded.json]
+    data_branch: true
+    status: proposed
+    since: "1.0"
+    notes: Заплановано docs/17 (Етапи 3–5).
+
+  - id: dataset.stats
+    kind: dataset
+    uk: аналітика відключень
+    en: outage analytics
+    definition_uk: Похідні добові та тижневі зведення з наявних архівів.
+    definition_en: Derived daily and weekly summaries from existing archives.
+    data_paths: [data/stats/, data/archive/stats/]
+    data_branch: true
+    status: proposed
+    since: "1.0"
+    notes: Заплановано docs/17 (Етапи 1–2).
+
+  - id: process.subqueues_sync
+    kind: process
+    uk: контур довідника підчерг
+    en: subqueue directory contour
+    definition_uk: Двічі на добу читає офіційний XLSX і оновлює довідник, журнал змін і статус.
+    definition_en: Reads the official XLSX twice a day and updates the directory, change log, and status.
+    code_refs: [src/runners/run_subqueues_sync.py]
+    data_paths: [data/subqueues/, data/status/subqueues-sync.json]
+    data_branch: true
+    status: proposed
+    since: "1.0"
+    notes: Заплановано docs/17 (Етапи 3–5); зовнішній ID — subqueues-sync.
+
+  - id: process.stats
+    kind: process
+    uk: контур аналітики
+    en: analytics contour
+    definition_uk: У складі run_daily_rollover о 00:03 фіналізує добову й тижневу аналітику без нових HTTP.
+    definition_en: Within run_daily_rollover at 00:03 finalizes daily and weekly analytics without new HTTP.
+    code_refs: [src/core/analytics.py]
+    data_paths: [data/stats/, data/archive/stats/]
+    data_branch: true
+    status: proposed
+    since: "1.0"
+    notes: Заплановано docs/17 (Етапи 1–2).

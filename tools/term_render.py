@@ -22,6 +22,13 @@ def _fmt_aliases(term: dict[str, Any]) -> str:
     return ", ".join(f"*{a}*" for a in aliases)
 
 
+def _id_cell(term: dict[str, Any]) -> str:
+    cell = f"`{term['id']}`"
+    if term.get("status") == "proposed":
+        cell += " *(proposed)*"
+    return cell
+
+
 def render_markdown(registry: dict[str, Any]) -> str:
     terms: list[dict[str, Any]] = registry["terms"]
     updated_at = str(registry["updated_at"])
@@ -48,6 +55,9 @@ def render_markdown(registry: dict[str, Any]) -> str:
         "",
         "**Ключове правило:** `id` — незмінний ASCII-ключ. "
         "Перекладається лише `uk`/`en`, ніколи `id`.",
+        "",
+        "Терміни зі статусом `proposed` — **заплановані** контракти (`docs/17`); "
+        "вони не діють до створення відповідних схем і коду.",
         "",
         "---",
         "",
@@ -77,7 +87,9 @@ def render_markdown(registry: dict[str, Any]) -> str:
         code_ref = ", ".join(proc.get("code_refs") or []) or "—"
         data_ref = ", ".join(proc.get("data_paths") or []) or "—"
         code_cell = f"`{code_ref}`" if code_ref != "—" else "—"
-        lines.append(f"| `{proc['id']}` | {proc['uk']} | {proc['en']} | {code_cell} | {data_ref} |")
+        lines.append(
+            f"| {_id_cell(proc)} | {proc['uk']} | {proc['en']} | {code_cell} | {data_ref} |"
+        )
 
     lines.extend(
         [
@@ -93,7 +105,7 @@ def render_markdown(registry: dict[str, Any]) -> str:
 
     for dom in domains:
         lines.append(
-            f"| `{dom['id']}` | {dom['uk']} | {dom['en']} | "
+            f"| {_id_cell(dom)} | {dom['uk']} | {dom['en']} | "
             f"{dom['definition_uk']} | {_fmt_aliases(dom)} |"
         )
 
@@ -110,7 +122,7 @@ def render_markdown(registry: dict[str, Any]) -> str:
     )
 
     for fld in fields:
-        lines.append(f"| `{fld['id']}` | {fld['uk']} | {fld['en']} | {fld['definition_uk']} |")
+        lines.append(f"| {_id_cell(fld)} | {fld['uk']} | {fld['en']} | {fld['definition_uk']} |")
 
     if deprecated_fields:
         lines.extend(
@@ -145,7 +157,7 @@ def render_markdown(registry: dict[str, Any]) -> str:
         lines.extend(
             [
                 "",
-                f"### `{enum_item['id']}` — {enum_item['uk']} / {enum_item['en']}",
+                f"### {_id_cell(enum_item)} — {enum_item['uk']} / {enum_item['en']}",
                 "",
                 str(enum_item["definition_uk"]),
                 "",
@@ -170,7 +182,7 @@ def render_markdown(registry: dict[str, Any]) -> str:
 
     for ds in datasets:
         paths = ", ".join(ds.get("data_paths") or []) or "—"
-        lines.append(f"| `{ds['id']}` | {ds['uk']} | {ds['en']} | {paths} |")
+        lines.append(f"| {_id_cell(ds)} | {ds['uk']} | {ds['en']} | {paths} |")
 
     lines.extend(
         [

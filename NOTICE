@@ -12,6 +12,9 @@ Third-Party Data Sources & Attributions
 1. JSC "Khmelnytskoblenergo" (АТ «Хмельницькобленерго»)
    - URL: https://hoe.com.ua
    - Role: Official primary source for emergency outages, planned outages, and GPV schedules.
+   - Additional source: official XLSX "Черги на відключення" (address-to-subqueue directory, REM #12).
+     The raw XLSX is never committed; its document metadata (docProps) may contain employee
+     names and is excluded from all published data.
    - Note: Parser-SvitloSk 2 is not affiliated with or endorsed by JSC "Khmelnytskoblenergo".
 
 2. OpenStreetMap

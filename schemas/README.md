@@ -14,6 +14,8 @@
 | [`address-rules.schema.json`](address-rules.schema.json) | Редакторські правила адрес | `data/reference/address-rules.json` |
 | [`exclusions.schema.json`](exclusions.schema.json) | Чорний список | `data/reference/exclusions.json` |
 
+> **Заплановано (`docs/17`, Етапи 1–5, статус `proposed`):** `subqueue-{tree,registry,changes,state,review,excluded}.schema.json`, `stats-{daily,weekly}.schema.json` — 8 нових схем. До їх створення вони не є нормативними; див. [`docs/07`](../docs/07-data-contracts.md) §13.
+
 ## Валідація
 
 ```bash

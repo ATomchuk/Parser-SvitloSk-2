@@ -123,13 +123,15 @@
 - [docs/02](02-source-analysis.md) §3.3–3.4; [docs/10](10-consumer-guide.md) §8; [docs/13](13-technical-requirements.md) §2, §3, §6, §10; [docs/00](00-glossary-and-concepts.md) §1, §4; [docs/12](12-implementation-roadmap.md) (ADR, контури, changelog); `README.md`; [AGENTS.md](../AGENTS.md).
 - **DoD:** `grep`-матриця «жодного OUT-твердження про `subqueues`/XLSX»; `check_links`/`term_lint` зелені.
 
-### W2. Контракти й терміни (3–5 днів)
+### W2. Контракти й терміни (3–5 днів) — **виконано 2026-12-03**
 
-- `terms.schema.json`: `data_branch`; `terms.yaml`: `enum.subqueue_id`, `data_branch`, `street_match`, `change_type` (`subqueue_changed/added/removed`), `house kind`, `coverage`, `data_available`, процеси `subqueues-sync`/`stats`, `data_paths`; **розвести колізію `term.subqueue`**.
-- `tools/term_lint.py`: +`code_refs`, +`data_paths` (окрім `data_branch`), +`SUBQUEUE_IDS == enum.subqueue_id`, +скан `status="..."`.
-- `tools/term_render.py --write` → [docs/14](14-terminology.md); [docs/07](07-data-contracts.md) (+ приклади нових схем); [schemas/README.md](../schemas/README.md); `CHANGELOG.md`; `CONTRIBUTING.md`.
-- [docs/04](04-address-editorial-rules.md) (типи `алея`, будинкові класи, `house_key`), [docs/05](05-gpv-specification.md), [docs/06](06-outages-specification.md), [docs/11](11-security-licensing-ethics.md) (+ XLSX-приватність), `SOURCES.md`, `NOTICE`, `SECURITY.md`, [docs/03](03-community-profile.md).
-- **DoD:** `term_lint`, `validate_schemas`, `term_render --check` зелені; `docs/07` приклади валідні; 0 термінів без uk/en.
+- `terms.schema.json`: поле `data_branch`; дозвіл значень `enum.subqueue_id` (`"1.1"`…`"6.2"`).
+- `terms.yaml`: `enum.subqueue_id`, `enum.street_match`, `enum.subqueue_change_type`, `enum.house_kind`, `enum.coverage`; поля `data_available`, `coverage`, `house_key`, `street_match`, `reference_version`, `source_sha256`, `age_days`; `term.address_subqueue_index`; набори `dataset.subqueues`, `dataset.stats`; процеси `process.subqueues_sync`, `process.stats` — усе `status: proposed`. `data_branch: true` для 17 термінів; виправлено мертвий `code_refs` `term.gpv`.
+- `tools/term_lint.py`: +`code_refs`, +`data_paths` (окрім `data_branch`), +`SUBQUEUE_IDS == enum.subqueue_id`, +скан `status="..."` у `src/`.
+- `tools/term_render.py --write` → [docs/14](14-terminology.md) (з маркером `proposed`); [docs/07](07-data-contracts.md) §13 «Заплановані контракти»; [schemas/README.md](../schemas/README.md); `CHANGELOG.md`.
+- Приватність і ліцензія XLSX: [docs/11](11-security-licensing-ethics.md) §1.3, [`SOURCES.md`](../SOURCES.md), [`NOTICE`](../NOTICE).
+- **Перенесено у W3:** правки [docs/04](04-address-editorial-rules.md) (типи `алея`, будинкові класи, `house_key`), [docs/05](05-gpv-specification.md), [docs/06](06-outages-specification.md), [docs/03](03-community-profile.md), `CONTRIBUTING.md`, `SECURITY.md` — бо залежать від рішень B7/B8 і Етапу 0.
+- **DoD:** `term_lint` (86 термінів, `SUBQUEUE_IDS` synced), `validate_schemas`, `term_render --check`, `check_links` — зелені.
 
 ### W3. Операції та споживач (1–2 дні)
 
@@ -155,7 +157,7 @@
 
 **Залежності:** W1 → W2 → W3; W4 — після W1/W2 (паралельно з W3); W5 — остання. Код `subqueues` — лише після W1+W2 (Етапи 0 і 3–5 плану).
 
-> **Стан на 2026-12-02:** W0 — створено індекс [`docs/README.md`](README.md); **W1 — виконано** (`ADR-009` + узгодження скоупу); W2–W5 — не розпочато.
+> **Стан на 2026-12-03:** W0 — створено індекс [`docs/README.md`](README.md); **W1 — виконано** (`ADR-009` + узгодження скоупу); **W2 — виконано** (терміни, валідатор, `docs/07` §13, приватність XLSX); W3–W5 — не розпочато.
 
 ---
 
