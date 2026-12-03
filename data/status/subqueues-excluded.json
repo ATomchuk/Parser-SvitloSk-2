@@ -1,0 +1,1499 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-03T14:08:53+02:00",
+  "reference_version": "2026-11-23",
+  "counts": {
+    "total": 149,
+    "by_reason": {
+      "box": 32,
+      "excluded_street": 19,
+      "garage": 14,
+      "non_residential": 2,
+      "pole": 62,
+      "premises": 19,
+      "road_km": 1
+    }
+  },
+  "items": [
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Авіаторів",
+      "raw_token": "13 бокс 1",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Авіаторів",
+      "raw_token": "13 бокс 2",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Авіаторів",
+      "raw_token": "9/59 бокс",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Грушевського",
+      "raw_token": "45 бокс 2",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Ессенська",
+      "raw_token": "2 бокс 6",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Миру",
+      "raw_token": "1/8 бокс 1",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Миру",
+      "raw_token": "11 бокс 31",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Миру",
+      "raw_token": "3/22 бокс",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Миру",
+      "raw_token": "5 бокс 3",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Миру",
+      "raw_token": "5 бокс 6",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Миру",
+      "raw_token": "5 бокс1",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Острозького",
+      "raw_token": "13 бокс 3",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Острозького",
+      "raw_token": "13 бокс 5",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Острозького",
+      "raw_token": "14 бокс 1",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Острозького",
+      "raw_token": "32 бокс 3",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Острозького",
+      "raw_token": "33 бокс 3",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Острозького",
+      "raw_token": "34 бокс 1",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Острозького",
+      "raw_token": "34 бокс 16",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Острозького",
+      "raw_token": "42 бокс 2",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Острозького",
+      "raw_token": "53 бокс 4",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Острозького",
+      "raw_token": "55 бокс 17",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Острозького",
+      "raw_token": "66 бокс 1/",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Острозького",
+      "raw_token": "9 бокс 3",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Острозького",
+      "raw_token": "9 бокс1",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Франка",
+      "raw_token": "19 бокс 3",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Франка",
+      "raw_token": "29 бокс 1",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Франка",
+      "raw_token": "37 бокс 1",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Франка",
+      "raw_token": "39 бокс 6",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Франка",
+      "raw_token": "45 бокс 1",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "пров. Болбочана",
+      "raw_token": "20 бокс 6",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390070077235",
+      "settlement": "с. Великий Чернятин",
+      "raw_street": "вул. Чернятинська",
+      "raw_token": "29 бокс 1",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "box",
+      "settlement_id": "UA68040390480061964",
+      "settlement": "с. Пашківці",
+      "raw_street": "вул. Кармелюка",
+      "raw_token": "7 бокс 1",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "excluded_street",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Авто дорога",
+      "raw_token": "вул. Авто дорога",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 2
+    },
+    {
+      "reason": "excluded_street",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Автодорога",
+      "raw_token": "вул. Автодорога",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "excluded_street",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Автодорога Городище-Рівне-Старокостянтинів 302км.+360",
+      "raw_token": "вул. Автодорога Городище-Рівне-Старокостянтинів 302км.+360",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "excluded_street",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Автодорога Житомир-Чернівці",
+      "raw_token": "вул. Автодорога Житомир-Чернівці",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "excluded_street",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Автодорога Об’їздна-Старокостянтинів 3 км.",
+      "raw_token": "вул. Автодорога Об’їздна-Старокостянтинів 3 км.",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "excluded_street",
+      "settlement_id": "UA68040390060084212",
+      "settlement": "с. Бутівці",
+      "raw_street": "вул. Автодорога",
+      "raw_token": "вул. Автодорога",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "excluded_street",
+      "settlement_id": "UA68040390160065898",
+      "settlement": "с. Григорівка",
+      "raw_street": "вул. 227км а/д Васьковичи-Порубне",
+      "raw_token": "вул. 227км а/д Васьковичи-Порубне",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "excluded_street",
+      "settlement_id": "UA68040390160065898",
+      "settlement": "с. Григорівка",
+      "raw_street": "вул. Автодорога Житомир-Чернівці-Тереблече 145 км.",
+      "raw_token": "вул. Автодорога Житомир-Чернівці-Тереблече 145 км.",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "excluded_street",
+      "settlement_id": "UA68040390160065898",
+      "settlement": "с. Григорівка",
+      "raw_street": "вул. За межами населених пунктів Григорівської сільради",
+      "raw_token": "вул. За межами населених пунктів Григорівської сільради",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "excluded_street",
+      "settlement_id": "UA68040390320027104",
+      "settlement": "с. Красносілка",
+      "raw_street": "вул. територія Веснянського старостинського округу Старокостянтинівської міської територіальної громади",
+      "raw_token": "вул. територія Веснянського старостинського округу Старокостянтинівської міської територіальної громади",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "excluded_street",
+      "settlement_id": "UA68040390480061964",
+      "settlement": "с. Пашківці",
+      "raw_street": "вул. Автодорога Городище-Рівне-Старокостянтинів",
+      "raw_token": "вул. Автодорога Городище-Рівне-Старокостянтинів",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "excluded_street",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "raw_street": "вул. автодорога (Городище-Рівне-Старокостянтинів) - Попівці",
+      "raw_token": "вул. автодорога (Городище-Рівне-Старокостянтинів) - Попівці",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "excluded_street",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "raw_street": "вул. автодорога місцевого значення С 231-422/11-25",
+      "raw_token": "вул. автодорога місцевого значення С 231-422/11-25",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "excluded_street",
+      "settlement_id": "UA68040390570015583",
+      "settlement": "с. Раштівка",
+      "raw_street": "вул. За межами с.Раштівка на тереторії Великомацевицького старостинського округу",
+      "raw_token": "вул. За межами с.Раштівка на тереторії Великомацевицького старостинського округу",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "excluded_street",
+      "settlement_id": "UA68040390600099719",
+      "settlement": "с. Самчики",
+      "raw_street": "вул. Авто дорога",
+      "raw_token": "вул. Авто дорога",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "excluded_street",
+      "settlement_id": "UA68040390600099719",
+      "settlement": "с. Самчики",
+      "raw_street": "вул. Ділянка ПК 0+57,89 - ПК",
+      "raw_token": "вул. Ділянка ПК 0+57,89 - ПК",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "excluded_street",
+      "settlement_id": "UA68040390600099719",
+      "settlement": "с. Самчики",
+      "raw_street": "вул. Ділянка ПК 18+46,60",
+      "raw_token": "вул. Ділянка ПК 18+46,60",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "excluded_street",
+      "settlement_id": "UA68040390610077858",
+      "settlement": "с. Сахнівці",
+      "raw_street": "вул. Автодорога Житомир-Чернівці-Тереблеча",
+      "raw_token": "вул. Автодорога Житомир-Чернівці-Тереблеча",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "garage",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Болбочана",
+      "raw_token": "1гараж",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "garage",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Болбочана",
+      "raw_token": "2гараж",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "garage",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Героїв Небесної Сотні",
+      "raw_token": "5/6 гараж",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "garage",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Героїв Небесної Сотні",
+      "raw_token": "5/7 гараж",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "garage",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Довженка",
+      "raw_token": "14гар",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "garage",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Залізнична",
+      "raw_token": "4гараж",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "garage",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Кривоноса",
+      "raw_token": "20/6гараж",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "garage",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Кріпосний вал.",
+      "raw_token": "1гараж",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "garage",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Миру",
+      "raw_token": "10 гараж",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "garage",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Миру",
+      "raw_token": "11гар",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "garage",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Миру",
+      "raw_token": "9гараж",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "garage",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Сковороди",
+      "raw_token": "4гараж",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "garage",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Соборна",
+      "raw_token": "11гар",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "garage",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "пров. Гонти",
+      "raw_token": "14гар",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "non_residential",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Острозького",
+      "raw_token": "1 (костел)",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "non_residential",
+      "settlement_id": "UA68040390180015357",
+      "settlement": "с. Губча",
+      "raw_street": "вул. Приймацька",
+      "raw_token": "5 дача",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Авіаторів",
+      "raw_token": "оп.1/3",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Авіаторів",
+      "raw_token": "оп.54",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Грушевського",
+      "raw_token": "оп.2/21",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Грушевського",
+      "raw_token": "оп.2/45",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Грушевського",
+      "raw_token": "оп.5/18",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Острозького",
+      "raw_token": "оп.12",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Острозького",
+      "raw_token": "оп.26",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Острозького",
+      "raw_token": "оп.33",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Соборна",
+      "raw_token": "145 (оп.5)",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Соборна",
+      "raw_token": "оп.1",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Соборна",
+      "raw_token": "оп.27",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Соборна",
+      "raw_token": "оп.3",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Франка",
+      "raw_token": "оп.5",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390030028388",
+      "settlement": "с. Баглаї",
+      "raw_street": "вул. Дружби",
+      "raw_token": "оп.58",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390030028388",
+      "settlement": "с. Баглаї",
+      "raw_street": "вул. Центральна",
+      "raw_token": "оп.25",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390030028388",
+      "settlement": "с. Баглаї",
+      "raw_street": "вул. Центральна",
+      "raw_token": "оп.6а",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390060084212",
+      "settlement": "с. Бутівці",
+      "raw_street": "вул. Перемоги",
+      "raw_token": "оп.2",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390070077235",
+      "settlement": "с. Великий Чернятин",
+      "raw_street": "вул. Миру",
+      "raw_token": "оп.20",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390070077235",
+      "settlement": "с. Великий Чернятин",
+      "raw_street": "вул. Миру",
+      "raw_token": "оп.62",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390080057321",
+      "settlement": "с. Великі Мацевичі",
+      "raw_street": "вул. Колгоспна",
+      "raw_token": "оп.14",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390080057321",
+      "settlement": "с. Великі Мацевичі",
+      "raw_street": "вул. Шкільна",
+      "raw_token": "оп.13",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390080057321",
+      "settlement": "с. Великі Мацевичі",
+      "raw_street": "вул. Шкільна",
+      "raw_token": "оп.18",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "raw_street": "вул. Садова",
+      "raw_token": "оп.1",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390110078230",
+      "settlement": "с. Веснянка",
+      "raw_street": "вул. Центральна",
+      "raw_token": "оп.15",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390120024451",
+      "settlement": "с. Волиця-Керекешина",
+      "raw_street": "вул. Долина",
+      "raw_token": "оп.10",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390120024451",
+      "settlement": "с. Волиця-Керекешина",
+      "raw_street": "вул. Центральна",
+      "raw_token": "оп.10",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390120024451",
+      "settlement": "с. Волиця-Керекешина",
+      "raw_street": "вул. Центральна",
+      "raw_token": "оп.4",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390130030445",
+      "settlement": "с. Воронківці",
+      "raw_street": "вул. Незалежності",
+      "raw_token": "оп.52",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390130030445",
+      "settlement": "с. Воронківці",
+      "raw_street": "вул. Незалежності",
+      "raw_token": "оп.8",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "raw_street": "вул. Лесі Українки",
+      "raw_token": "оп.16",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390150091945",
+      "settlement": "с. Грибенинка",
+      "raw_street": "вул. Шевченка",
+      "raw_token": "оп.2",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390160065898",
+      "settlement": "с. Григорівка",
+      "raw_street": "вул. Грушевського",
+      "raw_token": "оп.7",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390160065898",
+      "settlement": "с. Григорівка",
+      "raw_street": "вул. Миру",
+      "raw_token": "оп.24",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390170061862",
+      "settlement": "с. Громівка",
+      "raw_street": "вул. Центральна",
+      "raw_token": "оп.7а",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390180015357",
+      "settlement": "с. Губча",
+      "raw_street": "вул. Лісова",
+      "raw_token": "оп.12",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390180015357",
+      "settlement": "с. Губча",
+      "raw_street": "вул. Приймацька",
+      "raw_token": "оп.41",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390200058016",
+      "settlement": "с. Драчі",
+      "raw_street": "вул. Хмельницького",
+      "raw_token": "оп.3",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390200058016",
+      "settlement": "с. Драчі",
+      "raw_street": "вул. Хмельницького",
+      "raw_token": "оп.9",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390220087696",
+      "settlement": "с. Ємці",
+      "raw_street": "вул. Миру",
+      "raw_token": "оп.2",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390250049887",
+      "settlement": "с. Залісся",
+      "raw_street": "вул. Лісова",
+      "raw_token": "оп.12",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390260024774",
+      "settlement": "с. Зеленці",
+      "raw_street": "вул. Зеленецька",
+      "raw_token": "оп.24",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390290019433",
+      "settlement": "с. Караїмівка",
+      "raw_street": "вул. Центральна",
+      "raw_token": "оп.2",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390360028046",
+      "settlement": "с. Лажева",
+      "raw_street": "вул. Грінчуків",
+      "raw_token": "оп.12",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390360028046",
+      "settlement": "с. Лажева",
+      "raw_street": "вул. Центральна",
+      "raw_token": "оп.6",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390400069739",
+      "settlement": "с. Малишівка",
+      "raw_street": "вул. Центральна",
+      "raw_token": "оп.48",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390450080708",
+      "settlement": "с. Огіївці",
+      "raw_street": "вул. Центральна",
+      "raw_token": "оп.14а",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390460075932",
+      "settlement": "с. Оріхівка",
+      "raw_street": "вул. Колгоспна",
+      "raw_token": "оп.33",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390480061964",
+      "settlement": "с. Пашківці",
+      "raw_street": "вул. Центральна",
+      "raw_token": "оп.2",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390490030928",
+      "settlement": "с. Пеньки",
+      "raw_street": "вул. Садова",
+      "raw_token": "оп.27",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390490030928",
+      "settlement": "с. Пеньки",
+      "raw_street": "вул. Центральна",
+      "raw_token": "оп.23",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390520057066",
+      "settlement": "с. Пихтії",
+      "raw_street": "вул. Грушевського",
+      "raw_token": "оп.17",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390530012474",
+      "settlement": "с. Половинники",
+      "raw_street": "вул. Зелена",
+      "raw_token": "оп.31",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "raw_street": "вул. Центральна",
+      "raw_token": "оп.11",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390550010228",
+      "settlement": "с. Прохорівка",
+      "raw_street": "вул. Підлісна",
+      "raw_token": "оп.4",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390600099719",
+      "settlement": "с. Самчики",
+      "raw_street": "вул. Нова",
+      "raw_token": "оп.4",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390610077858",
+      "settlement": "с. Сахнівці",
+      "raw_street": "вул. Центральна",
+      "raw_token": "оп.1",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390610077858",
+      "settlement": "с. Сахнівці",
+      "raw_street": "вул. Центральна",
+      "raw_token": "оп.24",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390610077858",
+      "settlement": "с. Сахнівці",
+      "raw_street": "вул. Центральна",
+      "raw_token": "оп.32",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390610077858",
+      "settlement": "с. Сахнівці",
+      "raw_street": "вул. Центральна",
+      "raw_token": "оп.62",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390630024202",
+      "settlement": "с. Стецьки",
+      "raw_street": "вул. Варчука",
+      "raw_token": "оп.18",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390630024202",
+      "settlement": "с. Стецьки",
+      "raw_street": "вул. Центральна",
+      "raw_token": "оп.45",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "pole",
+      "settlement_id": "UA68040390650033566",
+      "settlement": "с. Хутори",
+      "raw_street": "вул. Незалежності",
+      "raw_token": "оп.3а",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "premises",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Героїв Небесної Сотні",
+      "raw_token": "5/6 пр. 1",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "premises",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Грушевського",
+      "raw_token": "21 пр. 11",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "premises",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Ессенська",
+      "raw_token": "1/1 прим.3",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "premises",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Миру",
+      "raw_token": "1/31 пр9",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "premises",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Миру",
+      "raw_token": "6 прим.1",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "premises",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Миру",
+      "raw_token": "68 пр. 1",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "premises",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Миру",
+      "raw_token": "68 пр. 2",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "premises",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Миру",
+      "raw_token": "68 пр1/1",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "premises",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Острозького",
+      "raw_token": "32 пр. 1",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "premises",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Острозького",
+      "raw_token": "9 пр. 4",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "premises",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Софійська",
+      "raw_token": "3 пр. 1",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "premises",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Софійська",
+      "raw_token": "3 пр. 2",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "premises",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Софійська",
+      "raw_token": "3 пр. 3",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "premises",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Софійська",
+      "raw_token": "3 пр. 4",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "premises",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Софійська",
+      "raw_token": "3 пр. 5",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "premises",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Софійська",
+      "raw_token": "3 пр. 6",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "premises",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Софійська",
+      "raw_token": "3 пр. 7",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "premises",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Софійська",
+      "raw_token": "3 пр. 8",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "premises",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Франка",
+      "raw_token": "19 пр. 4",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    },
+    {
+      "reason": "road_km",
+      "settlement_id": "UA68040390320027104",
+      "settlement": "с. Красносілка",
+      "raw_street": "вул. Центральна",
+      "raw_token": "132 км.+22",
+      "first_seen_at": "2026-12-03T14:08:53+02:00",
+      "last_seen_at": "2026-12-03T14:08:53+02:00",
+      "count": 1
+    }
+  ]
+}

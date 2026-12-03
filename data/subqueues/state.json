@@ -1,0 +1,4899 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-03T14:08:53+02:00",
+  "last_xlsx_sha256": "3e1098b3f7907c809bb1f11bdd5371b09aae4620f8228e900dfb6e4b7e835abf",
+  "last_reference_version": "2026-11-23",
+  "etag": "\"2cf526aea57cdd1:0\"",
+  "last_modified": "Wed, 25 Nov 2026 06:24:52 GMT",
+  "rules_sha256": "c3934c750d1a28769cb8b25e07ab41d1af5fb9739aeaa55c0846262db7ab7bea",
+  "street_registry": {
+    "st-004bfaff": {
+      "settlement_id": "UA68040390670086041",
+      "key_at_creation": "пров. Центральний",
+      "current_key": "пров. Центральний",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-00bd9b7e": {
+      "settlement_id": "UA68040390070077235",
+      "key_at_creation": "вул. Молодіжна",
+      "current_key": "вул. Молодіжна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-00ee3298": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Чернятинська",
+      "current_key": "вул. Чернятинська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-020d5b74": {
+      "settlement_id": "UA68040390390071245",
+      "key_at_creation": "вул. Ясельна",
+      "current_key": "вул. Ясельна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-025bf558": {
+      "settlement_id": "UA68040390610077858",
+      "key_at_creation": "вул. Садова",
+      "current_key": "вул. Садова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-030045ea": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Трипільський",
+      "current_key": "пров. Трипільський",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-0310e8c6": {
+      "settlement_id": "UA68040390460075932",
+      "key_at_creation": "вул. Шевченка",
+      "current_key": "вул. Шевченка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-031171e3": {
+      "settlement_id": "UA68040390120024451",
+      "key_at_creation": "вул. Героїв України",
+      "current_key": "вул. Героїв України",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-03a2343d": {
+      "settlement_id": "UA68040390150091945",
+      "key_at_creation": "вул. Шевченка",
+      "current_key": "вул. Шевченка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-052f9d85": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. 1 Південна",
+      "current_key": "вул. 1 Південна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-055ae366": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Київська",
+      "current_key": "вул. Київська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-062bfbac": {
+      "settlement_id": "UA68040390050060240",
+      "key_at_creation": "вул. Садова",
+      "current_key": "вул. Садова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-062dd627": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. 2 Південна",
+      "current_key": "вул. 2 Південна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-065084ff": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Ліцейна",
+      "current_key": "вул. Ліцейна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-06d9f2f1": {
+      "settlement_id": "UA68040390530012474",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-06ec975d": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "пров. Центральний",
+      "current_key": "пров. Центральний",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-0799f8f7": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Григоренка",
+      "current_key": "пров. Григоренка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-07dbb6b5": {
+      "settlement_id": "UA68040390070077235",
+      "key_at_creation": "вул. Калинова",
+      "current_key": "вул. Калинова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-0826e7c5": {
+      "settlement_id": "UA68040390130030445",
+      "key_at_creation": "вул. Залізнична",
+      "current_key": "вул. Залізнична",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-0879b576": {
+      "settlement_id": "UA68040390650033566",
+      "key_at_creation": "вул. Колгоспна",
+      "current_key": "вул. Колгоспна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-08dae478": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Шахівська",
+      "current_key": "вул. Шахівська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-097bd6c9": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Східна",
+      "current_key": "вул. Східна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-0afe7504": {
+      "settlement_id": "UA68040390270037207",
+      "key_at_creation": "вул. Польова",
+      "current_key": "вул. Польова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-0b160196": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Механізаторів",
+      "current_key": "пров. Механізаторів",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-0b2b1320": {
+      "settlement_id": "UA68040390570015583",
+      "key_at_creation": "вул. Зарічна",
+      "current_key": "вул. Зарічна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-0bcfbd06": {
+      "settlement_id": "UA68040390590038275",
+      "key_at_creation": "вул. Залізнична",
+      "current_key": "вул. Залізнична",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-0be20816": {
+      "settlement_id": "UA68040390670086041",
+      "key_at_creation": "вул. Гуцалюка",
+      "current_key": "вул. Гуцалюка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-0d07ac39": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Молодіжний 1",
+      "current_key": "пров. Молодіжний 1",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-0d4ae8a8": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Величка",
+      "current_key": "пров. Величка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-0d7782d0": {
+      "settlement_id": "UA68040390610077858",
+      "key_at_creation": "пров. Миру",
+      "current_key": "пров. Миру",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-0dc91a24": {
+      "settlement_id": "UA68040390610077858",
+      "key_at_creation": "вул. Гагаріна",
+      "current_key": "вул. Гагаріна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-0e2c9d52": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "вул. Незалежності",
+      "current_key": "вул. Незалежності",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-0e6e1893": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Старомлинська",
+      "current_key": "вул. Старомлинська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-0e719d4a": {
+      "settlement_id": "UA68040390630024202",
+      "key_at_creation": "вул. Шкільна",
+      "current_key": "вул. Шкільна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-0e83c6d6": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 4 Кривоноса",
+      "current_key": "пров. 4 Кривоноса",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-0e97b8a5": {
+      "settlement_id": "UA68040390480061964",
+      "key_at_creation": "вул. Хмельницького",
+      "current_key": "вул. Хмельницького",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-0eb40cfc": {
+      "settlement_id": "UA68040390360028046",
+      "key_at_creation": "вул. Степова",
+      "current_key": "вул. Степова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-0ec99a3c": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Газопровідна",
+      "current_key": "вул. Газопровідна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-0f292cd3": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 4 Лісовий",
+      "current_key": "пров. 4 Лісовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-0fe9e74e": {
+      "settlement_id": "UA68040390130030445",
+      "key_at_creation": "вул. Вишнева",
+      "current_key": "вул. Вишнева",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-10045748": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Чикирди",
+      "current_key": "пров. Чикирди",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-1055710e": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "вул. Вишнева",
+      "current_key": "вул. Вишнева",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-10a5728a": {
+      "settlement_id": "UA68040390150091945",
+      "key_at_creation": "вул. Коцюбинського",
+      "current_key": "вул. Коцюбинського",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-118a7d09": {
+      "settlement_id": "UA68040390270037207",
+      "key_at_creation": "вул. Миру",
+      "current_key": "вул. Миру",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-119f491a": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "вул. Абрикосова",
+      "current_key": "вул. Абрикосова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-11fa883b": {
+      "settlement_id": "UA68040390150091945",
+      "key_at_creation": "вул. Миру",
+      "current_key": "вул. Миру",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-1213eb1c": {
+      "settlement_id": "UA68040390220087696",
+      "key_at_creation": "вул. Травнева",
+      "current_key": "вул. Травнева",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-124314e0": {
+      "settlement_id": "UA68040390550010228",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-12b1f3af": {
+      "settlement_id": "UA68040390580063555",
+      "key_at_creation": "вул. Фесуна Ніканора",
+      "current_key": "вул. Фесуна Ніканора",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-136d70fb": {
+      "settlement_id": "UA68040390200058016",
+      "key_at_creation": "вул. Берегова",
+      "current_key": "вул. Берегова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-138b8a14": {
+      "settlement_id": "UA68040390600099719",
+      "key_at_creation": "вул. Манькевича",
+      "current_key": "вул. Манькевича",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-13b08f91": {
+      "settlement_id": "UA68040390230066077",
+      "key_at_creation": "вул. Шкільна",
+      "current_key": "вул. Шкільна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-144b2a1b": {
+      "settlement_id": "UA68040390390071245",
+      "key_at_creation": "вул. Лісова",
+      "current_key": "вул. Лісова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-149785db": {
+      "settlement_id": "UA68040390270037207",
+      "key_at_creation": "вул. Набережна",
+      "current_key": "вул. Набережна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-14edbb84": {
+      "settlement_id": "UA68040390360028046",
+      "key_at_creation": "вул. Полісся",
+      "current_key": "вул. Полісся",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-14febbf0": {
+      "settlement_id": "UA68040390520057066",
+      "key_at_creation": "вул. Лесі Українки",
+      "current_key": "вул. Лесі Українки",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-15248903": {
+      "settlement_id": "UA68040390390071245",
+      "key_at_creation": "вул. Кривоноса",
+      "current_key": "вул. Кривоноса",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-15dead57": {
+      "settlement_id": "UA68040390070077235",
+      "key_at_creation": "вул. Шевченка",
+      "current_key": "вул. Шевченка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-1683b268": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Миру",
+      "current_key": "вул. Миру",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-16b9a73e": {
+      "settlement_id": "UA68040390300062873",
+      "key_at_creation": "вул. Польова",
+      "current_key": "вул. Польова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-16be845f": {
+      "settlement_id": "UA68040390200058016",
+      "key_at_creation": "вул. Молодіжна",
+      "current_key": "вул. Молодіжна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-17824173": {
+      "settlement_id": "UA68040390530012474",
+      "key_at_creation": "вул. Нагірна",
+      "current_key": "вул. Нагірна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-1808e460": {
+      "settlement_id": "UA68040390480061964",
+      "key_at_creation": "пров. Вишневий",
+      "current_key": "пров. Вишневий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-186ed0fe": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Ринкова",
+      "current_key": "вул. Ринкова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-18a358b7": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Бальзаківський",
+      "current_key": "пров. Бальзаківський",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-19025107": {
+      "settlement_id": "UA68040390260024774",
+      "key_at_creation": "вул. Зеленецька",
+      "current_key": "вул. Зеленецька",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-19284c71": {
+      "settlement_id": "UA68040390080057321",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-196a4843": {
+      "settlement_id": "UA68040390550010228",
+      "key_at_creation": "вул. Підлісна",
+      "current_key": "вул. Підлісна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-197408f1": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Веснянське шосе",
+      "current_key": "вул. Веснянське шосе",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-198b6f0a": {
+      "settlement_id": "UA68040390190072798",
+      "key_at_creation": "вул. Світанкова",
+      "current_key": "вул. Світанкова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-19f34d61": {
+      "settlement_id": "UA68040390670086041",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-1a20fd52": {
+      "settlement_id": "UA68040390400069739",
+      "key_at_creation": "вул. Лесі Українки",
+      "current_key": "вул. Лесі Українки",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-1a83c58f": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 22 Польовий",
+      "current_key": "пров. 22 Польовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-1adda970": {
+      "settlement_id": "UA68040390480061964",
+      "key_at_creation": "вул. Ясенова",
+      "current_key": "вул. Ясенова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-1b1e17d6": {
+      "settlement_id": "UA68040390440017228",
+      "key_at_creation": "пров. Миру",
+      "current_key": "пров. Миру",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-1c0c7f7a": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Вербицького",
+      "current_key": "пров. Вербицького",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-1c4f2dfb": {
+      "settlement_id": "UA68040390060084212",
+      "key_at_creation": "вул. Перемоги",
+      "current_key": "вул. Перемоги",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-1c614205": {
+      "settlement_id": "UA68040390480061964",
+      "key_at_creation": "вул. Травнева",
+      "current_key": "вул. Травнева",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-1d19db66": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 24 Польовий",
+      "current_key": "пров. 24 Польовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-1def9352": {
+      "settlement_id": "UA68040390450080708",
+      "key_at_creation": "вул. Заставна",
+      "current_key": "вул. Заставна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-1e736b16": {
+      "settlement_id": "UA68040390540018842",
+      "key_at_creation": "вул. Перемоги",
+      "current_key": "вул. Перемоги",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-1ea67be6": {
+      "settlement_id": "UA68040390340060015",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-202e90b0": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Демократичний",
+      "current_key": "пров. Демократичний",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-20346f8e": {
+      "settlement_id": "UA68040390210094737",
+      "key_at_creation": "вул. Партизанська",
+      "current_key": "вул. Партизанська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-20394e59": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Соборна",
+      "current_key": "вул. Соборна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-21161a11": {
+      "settlement_id": "UA68040390130030445",
+      "key_at_creation": "вул. Польова",
+      "current_key": "вул. Польова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-21235a1a": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Левадна",
+      "current_key": "вул. Левадна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-216bc634": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Болохівська",
+      "current_key": "вул. Болохівська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-217a0afc": {
+      "settlement_id": "UA68040390070077235",
+      "key_at_creation": "вул. Чернятинська",
+      "current_key": "вул. Чернятинська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-21f4b858": {
+      "settlement_id": "UA68040390200058016",
+      "key_at_creation": "вул. Шевченка Тараса",
+      "current_key": "вул. Шевченка Тараса",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-21f8050d": {
+      "settlement_id": "UA68040390180015357",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-2300631b": {
+      "settlement_id": "UA68040390650033566",
+      "key_at_creation": "вул. Хмельницького",
+      "current_key": "вул. Хмельницького",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-23083752": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Виговського",
+      "current_key": "вул. Виговського",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-237c94a5": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Проскурівська",
+      "current_key": "вул. Проскурівська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-23856d48": {
+      "settlement_id": "UA68040390030028388",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-2412c988": {
+      "settlement_id": "UA68040390570015583",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-24334693": {
+      "settlement_id": "UA68040390120024451",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-248cdea1": {
+      "settlement_id": "UA68040390100055340",
+      "key_at_creation": "вул. Антонівка",
+      "current_key": "вул. Антонівка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-24cb0467": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 21 Польовий",
+      "current_key": "пров. 21 Польовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-250e90d7": {
+      "settlement_id": "UA68040390450080708",
+      "key_at_creation": "вул. Демковецька",
+      "current_key": "вул. Демковецька",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-2621489d": {
+      "settlement_id": "UA68040390190072798",
+      "key_at_creation": "вул. Трудова",
+      "current_key": "вул. Трудова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-2627d313": {
+      "settlement_id": "UA68040390090027981",
+      "key_at_creation": "вул. Набережна",
+      "current_key": "вул. Набережна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-2667bc42": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Лебединий",
+      "current_key": "пров. Лебединий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-269cd817": {
+      "settlement_id": "UA68040390040075077",
+      "key_at_creation": "вул. Зарічна",
+      "current_key": "вул. Зарічна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-26b63fdc": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Богуна",
+      "current_key": "вул. Богуна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-2701b33f": {
+      "settlement_id": "UA68040390630024202",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-2735aeca": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Пашковецька",
+      "current_key": "вул. Пашковецька",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-275b16c9": {
+      "settlement_id": "UA68040390580063555",
+      "key_at_creation": "вул. Вишнева",
+      "current_key": "вул. Вишнева",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-2774cd49": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 20 Польовий",
+      "current_key": "пров. 20 Польовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-27a0679d": {
+      "settlement_id": "UA68040390570015583",
+      "key_at_creation": "вул. Кобеева",
+      "current_key": "вул. Кобеева",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-2893180b": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Варчука",
+      "current_key": "пров. Варчука",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-297ecd31": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Оксамитова",
+      "current_key": "вул. Оксамитова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-29a3814d": {
+      "settlement_id": "UA68040390450080708",
+      "key_at_creation": "вул. Шкільна",
+      "current_key": "вул. Шкільна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-29b38bc8": {
+      "settlement_id": "UA68040390110078230",
+      "key_at_creation": "вул. Шкільна",
+      "current_key": "вул. Шкільна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-29de38bd": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-2a34b2c3": {
+      "settlement_id": "UA68040390200058016",
+      "key_at_creation": "вул. Хмельницького Б.",
+      "current_key": "вул. Хмельницького Б.",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-2adb03b7": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 6 Польовий",
+      "current_key": "пров. 6 Польовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-2ba5aab0": {
+      "settlement_id": "UA68040390230066077",
+      "key_at_creation": "вул. Козацька",
+      "current_key": "вул. Козацька",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-2c06b41f": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 18 Польовий",
+      "current_key": "пров. 18 Польовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-2c11b949": {
+      "settlement_id": "UA68040390140039734",
+      "key_at_creation": "вул. Загребельна",
+      "current_key": "вул. Загребельна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-2c28d522": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Кривоноса",
+      "current_key": "вул. Кривоноса",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-2d47b55c": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 1 Лісовий",
+      "current_key": "пров. 1 Лісовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-2e4905aa": {
+      "settlement_id": "UA68040390110078230",
+      "key_at_creation": "вул. Василишина імені",
+      "current_key": "вул. Василишина імені",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-2e5ca9f5": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 3 Перемоги",
+      "current_key": "пров. 3 Перемоги",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-2fa21e50": {
+      "settlement_id": "UA68040390300062873",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-2fe28861": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Стуса",
+      "current_key": "вул. Стуса",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-2feb2ce4": {
+      "settlement_id": "UA68040390270037207",
+      "key_at_creation": "вул. Незалежності",
+      "current_key": "вул. Незалежності",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-302a2a92": {
+      "settlement_id": "UA68040390280064590",
+      "key_at_creation": "вул. Польова",
+      "current_key": "вул. Польова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-30362b4a": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Молодіжна",
+      "current_key": "вул. Молодіжна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-303cc778": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Вишневецького",
+      "current_key": "вул. Вишневецького",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-304ee859": {
+      "settlement_id": "UA68040390280064590",
+      "key_at_creation": "пров. Польовий 1",
+      "current_key": "пров. Польовий 1",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-3076dc33": {
+      "settlement_id": "UA68040390440017228",
+      "key_at_creation": "вул. Миру",
+      "current_key": "вул. Миру",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-309381d5": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 28 Польовий",
+      "current_key": "пров. 28 Польовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-310f20a6": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Воїнів інтернаціоналістів",
+      "current_key": "пров. Воїнів інтернаціоналістів",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-31764984": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Федорова",
+      "current_key": "вул. Федорова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-31999aa3": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Молодіжний 2",
+      "current_key": "пров. Молодіжний 2",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-31adc8a7": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Кармелюка",
+      "current_key": "пров. Кармелюка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-31b1d21a": {
+      "settlement_id": "UA68040390600099719",
+      "key_at_creation": "вул. Замкова",
+      "current_key": "вул. Замкова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-320dfe3f": {
+      "settlement_id": "UA68040390030028388",
+      "key_at_creation": "пров. Шевченка",
+      "current_key": "пров. Шевченка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-32355b31": {
+      "settlement_id": "UA68040390600099719",
+      "key_at_creation": "вул. Фурмана",
+      "current_key": "вул. Фурмана",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-3270554c": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Хмельницького",
+      "current_key": "вул. Хмельницького",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-328df57d": {
+      "settlement_id": "UA68040390560094489",
+      "key_at_creation": "вул. Ланковецька",
+      "current_key": "вул. Ланковецька",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-32930b2e": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Прибережний",
+      "current_key": "пров. Прибережний",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-32a2698f": {
+      "settlement_id": "UA68040390030028388",
+      "key_at_creation": "вул. Пятихатки",
+      "current_key": "вул. Пятихатки",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-331816b4": {
+      "settlement_id": "UA68040390300062873",
+      "key_at_creation": "вул. Шевченка",
+      "current_key": "вул. Шевченка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-33e194f2": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Лісова",
+      "current_key": "вул. Лісова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-3441b7a9": {
+      "settlement_id": "UA68040390580063555",
+      "key_at_creation": "вул. Підлісна",
+      "current_key": "вул. Підлісна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-34ce92f8": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Довженка",
+      "current_key": "вул. Довженка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-3514340d": {
+      "settlement_id": "UA68040390180015357",
+      "key_at_creation": "вул. Приймацька",
+      "current_key": "вул. Приймацька",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-35411821": {
+      "settlement_id": "UA68040390320027104",
+      "key_at_creation": "вул. Кар'єрна",
+      "current_key": "вул. Кар'єрна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-354e959c": {
+      "settlement_id": "UA68040390540018842",
+      "key_at_creation": "вул. Заводська",
+      "current_key": "вул. Заводська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-35bb3a6c": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Партизанська",
+      "current_key": "вул. Партизанська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-360475b6": {
+      "settlement_id": "UA68040390450080708",
+      "key_at_creation": "вул. Польова",
+      "current_key": "вул. Польова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-362e7b3b": {
+      "settlement_id": "UA68040390130030445",
+      "key_at_creation": "вул. Героїв України",
+      "current_key": "вул. Героїв України",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-36641e10": {
+      "settlement_id": "UA68040390300062873",
+      "key_at_creation": "вул. Миру",
+      "current_key": "вул. Миру",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-36c1208b": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Депутатський",
+      "current_key": "пров. Депутатський",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-37189a48": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Новики",
+      "current_key": "вул. Новики",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-377b886a": {
+      "settlement_id": "UA68040390070077235",
+      "key_at_creation": "вул. Зарічна",
+      "current_key": "вул. Зарічна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-378cad71": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Гонти",
+      "current_key": "пров. Гонти",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-3803ab62": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 16 Польовий",
+      "current_key": "пров. 16 Польовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-3814576a": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Січових стрільців",
+      "current_key": "вул. Січових стрільців",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-38beaf0d": {
+      "settlement_id": "UA68040390280064590",
+      "key_at_creation": "вул. Дружби",
+      "current_key": "вул. Дружби",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-38f39c48": {
+      "settlement_id": "UA68040390600099719",
+      "key_at_creation": "пров. Польовий",
+      "current_key": "пров. Польовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-390f842b": {
+      "settlement_id": "UA68040390490030928",
+      "key_at_creation": "вул. Шевченка",
+      "current_key": "вул. Шевченка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-395dfc5d": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Ессенська",
+      "current_key": "вул. Ессенська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-3abc72d0": {
+      "settlement_id": "UA68040390280064590",
+      "key_at_creation": "вул. Садова",
+      "current_key": "вул. Садова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-3af3d134": {
+      "settlement_id": "UA68040390510029429",
+      "key_at_creation": "вул. Миру",
+      "current_key": "вул. Миру",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-3afbca66": {
+      "settlement_id": "UA68040390020018624",
+      "key_at_creation": "вул. Партизанська",
+      "current_key": "вул. Партизанська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-3ba51161": {
+      "settlement_id": "UA68040390600099719",
+      "key_at_creation": "вул. Господарська",
+      "current_key": "вул. Господарська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-3c1321d5": {
+      "settlement_id": "UA68040390270037207",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-3c3ca342": {
+      "settlement_id": "UA68040390460075932",
+      "key_at_creation": "вул. Вигінна",
+      "current_key": "вул. Вигінна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-3c46f88d": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 20 дистанції колії",
+      "current_key": "пров. 20 дистанції колії",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-3cbe48bd": {
+      "settlement_id": "UA68040390120024451",
+      "key_at_creation": "вул. Польова",
+      "current_key": "вул. Польова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-3ce2fe32": {
+      "settlement_id": "UA68040390390071245",
+      "key_at_creation": "пров. Свободи",
+      "current_key": "пров. Свободи",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-3daa9276": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Героїв Небесної Сотні",
+      "current_key": "вул. Героїв Небесної Сотні",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-3ec27cce": {
+      "settlement_id": "UA68040390220087696",
+      "key_at_creation": "вул. Дружби",
+      "current_key": "вул. Дружби",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-3f35f9c8": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Фестивальний",
+      "current_key": "пров. Фестивальний",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-3f8c0bcf": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Пилявецька",
+      "current_key": "вул. Пилявецька",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-3fc603ea": {
+      "settlement_id": "UA68040390380041157",
+      "key_at_creation": "вул. Польова",
+      "current_key": "вул. Польова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-406759a8": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "пров. Корольова",
+      "current_key": "пров. Корольова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-410dba5a": {
+      "settlement_id": "UA68040390460075932",
+      "key_at_creation": "вул. Дзержинського",
+      "current_key": "вул. Дзержинського",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-417d72c9": {
+      "settlement_id": "UA68040390520057066",
+      "key_at_creation": "вул. Мазепи",
+      "current_key": "вул. Мазепи",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4193680b": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Горбатова",
+      "current_key": "вул. Горбатова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4236f18e": {
+      "settlement_id": "UA68040390420060446",
+      "key_at_creation": "вул. Пушкіна",
+      "current_key": "вул. Пушкіна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-42c5baf9": {
+      "settlement_id": "UA68040390110078230",
+      "key_at_creation": "вул. Січових Стрільців",
+      "current_key": "вул. Січових Стрільців",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-42c6c91f": {
+      "settlement_id": "UA68040390440017228",
+      "key_at_creation": "вул. Лісова",
+      "current_key": "вул. Лісова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-42ca1d6f": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Перемоги",
+      "current_key": "вул. Перемоги",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-42e8cd7c": {
+      "settlement_id": "UA68040390190072798",
+      "key_at_creation": "вул. Урожайна",
+      "current_key": "вул. Урожайна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-42f09075": {
+      "settlement_id": "UA68040390560094489",
+      "key_at_creation": "пров. Весняний",
+      "current_key": "пров. Весняний",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4321b6e0": {
+      "settlement_id": "UA68040390590038275",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-43862803": {
+      "settlement_id": "UA68040390640019591",
+      "key_at_creation": "вул. Польова",
+      "current_key": "вул. Польова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-43c3d2ed": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Ізяславська",
+      "current_key": "вул. Ізяславська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-43ff4381": {
+      "settlement_id": "UA68040390220087696",
+      "key_at_creation": "вул. Миру",
+      "current_key": "вул. Миру",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-441545ff": {
+      "settlement_id": "UA68040390610077858",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-44222d69": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Олімпійський перший",
+      "current_key": "пров. Олімпійський перший",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4460f589": {
+      "settlement_id": "UA68040390130030445",
+      "key_at_creation": "вул. Зарічанська",
+      "current_key": "вул. Зарічанська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-44742c8b": {
+      "settlement_id": "UA68040390340060015",
+      "key_at_creation": "вул. П'ятихатки",
+      "current_key": "вул. П'ятихатки",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-44866aaf": {
+      "settlement_id": "UA68040390400069739",
+      "key_at_creation": "вул. Садова",
+      "current_key": "вул. Садова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-454cd8ad": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Любарський",
+      "current_key": "пров. Любарський",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-455d6321": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Орлика",
+      "current_key": "вул. Орлика",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-457b0485": {
+      "settlement_id": "UA68040390480061964",
+      "key_at_creation": "вул. Корольова",
+      "current_key": "вул. Корольова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4583886a": {
+      "settlement_id": "UA68040390610077858",
+      "key_at_creation": "пров. Центральний",
+      "current_key": "пров. Центральний",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-461f49c1": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Корольова",
+      "current_key": "вул. Корольова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-46d6e4ee": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Шевченка",
+      "current_key": "вул. Шевченка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-47933b84": {
+      "settlement_id": "UA68040390250049887",
+      "key_at_creation": "вул. Лісова",
+      "current_key": "вул. Лісова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-483ad492": {
+      "settlement_id": "UA68040390330040669",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-48cb7c5b": {
+      "settlement_id": "UA68040390460075932",
+      "key_at_creation": "пров. Свободи",
+      "current_key": "пров. Свободи",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-49655d06": {
+      "settlement_id": "UA68040390480061964",
+      "key_at_creation": "вул. Лесі Українки",
+      "current_key": "вул. Лесі Українки",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-496742bb": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. 3 Південна",
+      "current_key": "вул. 3 Південна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-49907678": {
+      "settlement_id": "UA68040390430040223",
+      "key_at_creation": "вул. Садова",
+      "current_key": "вул. Садова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-49d27ad5": {
+      "settlement_id": "UA68040390620067554",
+      "key_at_creation": "вул. Шевченка",
+      "current_key": "вул. Шевченка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4a141009": {
+      "settlement_id": "UA68040390130030445",
+      "key_at_creation": "вул. Корольова",
+      "current_key": "вул. Корольова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4a4054a5": {
+      "settlement_id": "UA68040390180015357",
+      "key_at_creation": "вул. Річкова",
+      "current_key": "вул. Річкова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4a58a66e": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Панаса Мирного",
+      "current_key": "вул. Панаса Мирного",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4a83c0d7": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Спортивний",
+      "current_key": "пров. Спортивний",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4b5e3173": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Пулюя",
+      "current_key": "пров. Пулюя",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4cbf8fce": {
+      "settlement_id": "UA68040390640019591",
+      "key_at_creation": "вул. Технічна",
+      "current_key": "вул. Технічна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4d0f31d0": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Старицька",
+      "current_key": "вул. Старицька",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4d20841d": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Садибна",
+      "current_key": "вул. Садибна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4d398d87": {
+      "settlement_id": "UA68040390030028388",
+      "key_at_creation": "вул. Дружби",
+      "current_key": "вул. Дружби",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4dc49a4e": {
+      "settlement_id": "UA68040390450080708",
+      "key_at_creation": "вул. Миру",
+      "current_key": "вул. Миру",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4dd64768": {
+      "settlement_id": "UA68040390240069418",
+      "key_at_creation": "вул. Загірнянська",
+      "current_key": "вул. Загірнянська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4dda119e": {
+      "settlement_id": "UA68040390460075932",
+      "key_at_creation": "вул. Артільна",
+      "current_key": "вул. Артільна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4e0a7e8d": {
+      "settlement_id": "UA68040390380041157",
+      "key_at_creation": "вул. Миру",
+      "current_key": "вул. Миру",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4e4ad958": {
+      "settlement_id": "UA68040390070077235",
+      "key_at_creation": "вул. Замкова",
+      "current_key": "вул. Замкова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4eb6c091": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Гетьманський",
+      "current_key": "пров. Гетьманський",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4f311f02": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Київський",
+      "current_key": "пров. Київський",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4f3d1d6a": {
+      "settlement_id": "UA68040390060084212",
+      "key_at_creation": "вул. Соколовського",
+      "current_key": "вул. Соколовського",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4fa823f4": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Миру",
+      "current_key": "пров. Миру",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4ff32276": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 2 Перемоги",
+      "current_key": "пров. 2 Перемоги",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-4ffd6dd9": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Пілотська",
+      "current_key": "вул. Пілотська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-50263874": {
+      "settlement_id": "UA68040390330040669",
+      "key_at_creation": "вул. Базарна",
+      "current_key": "вул. Базарна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-5076c773": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Коновальця",
+      "current_key": "вул. Коновальця",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-5177b299": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Смотрицьких",
+      "current_key": "вул. Смотрицьких",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-52a9a8ad": {
+      "settlement_id": "UA68040390570015583",
+      "key_at_creation": "вул. Набережна",
+      "current_key": "вул. Набережна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-52e1aa3f": {
+      "settlement_id": "UA68040390150091945",
+      "key_at_creation": "вул. Островського",
+      "current_key": "вул. Островського",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-52fd75c8": {
+      "settlement_id": "UA68040390410025607",
+      "key_at_creation": "вул. Набережна",
+      "current_key": "вул. Набережна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-53cd54ad": {
+      "settlement_id": "UA68040390120024451",
+      "key_at_creation": "вул. Дружби",
+      "current_key": "вул. Дружби",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-53cf291e": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Мельника",
+      "current_key": "пров. Мельника",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-546f6b6e": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Дружби",
+      "current_key": "пров. Дружби",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-54d97da8": {
+      "settlement_id": "UA68040390130030445",
+      "key_at_creation": "вул. Мальовнича",
+      "current_key": "вул. Мальовнича",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-54e947e9": {
+      "settlement_id": "UA68040390600099719",
+      "key_at_creation": "пров. Сапуна другий",
+      "current_key": "пров. Сапуна другий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-54fb5e84": {
+      "settlement_id": "UA68040390120024451",
+      "key_at_creation": "вул. Садова",
+      "current_key": "вул. Садова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-5593e65e": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Гончара",
+      "current_key": "вул. Гончара",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-55fb89bd": {
+      "settlement_id": "UA68040390490030928",
+      "key_at_creation": "вул. Українська",
+      "current_key": "вул. Українська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-56484ce2": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. 5 Південна",
+      "current_key": "вул. 5 Південна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-5670ec28": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "вул. Калинова",
+      "current_key": "вул. Калинова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-56af254a": {
+      "settlement_id": "UA68040390390071245",
+      "key_at_creation": "вул. Кооперативна",
+      "current_key": "вул. Кооперативна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-570e427d": {
+      "settlement_id": "UA68040390430040223",
+      "key_at_creation": "вул. Шевченка",
+      "current_key": "вул. Шевченка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-572ad31c": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Залужна",
+      "current_key": "вул. Залужна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-57939387": {
+      "settlement_id": "UA68040390670086041",
+      "key_at_creation": "вул. Зарічна",
+      "current_key": "вул. Зарічна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-588ee848": {
+      "settlement_id": "UA68040390580063555",
+      "key_at_creation": "вул. Ланок",
+      "current_key": "вул. Ланок",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-5943e31f": {
+      "settlement_id": "UA68040390510029429",
+      "key_at_creation": "вул. Садова",
+      "current_key": "вул. Садова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-59886ee3": {
+      "settlement_id": "UA68040390110078230",
+      "key_at_creation": "вул. Польова",
+      "current_key": "вул. Польова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-59ea3278": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Франка",
+      "current_key": "вул. Франка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-5a3175f6": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Матейка",
+      "current_key": "вул. Матейка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-5ad3fce2": {
+      "settlement_id": "UA68040390120024451",
+      "key_at_creation": "вул. Левада",
+      "current_key": "вул. Левада",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-5adce96d": {
+      "settlement_id": "UA68040390120024451",
+      "key_at_creation": "вул. Мар'янівка",
+      "current_key": "вул. Мар'янівка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-5b03cdd5": {
+      "settlement_id": "UA68040390070077235",
+      "key_at_creation": "вул. Загребельна",
+      "current_key": "вул. Загребельна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-5b45ab67": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Подільський",
+      "current_key": "пров. Подільський",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-5bda8e74": {
+      "settlement_id": "UA68040390290019433",
+      "key_at_creation": "вул. Караїмівка",
+      "current_key": "вул. Караїмівка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-5cf3fa2e": {
+      "settlement_id": "UA68040390320027104",
+      "key_at_creation": "вул. Лесі Українки",
+      "current_key": "вул. Лесі Українки",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-5d3e52d3": {
+      "settlement_id": "UA68040390510029429",
+      "key_at_creation": "вул. Весела",
+      "current_key": "вул. Весела",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-5dfe51ed": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 23 Польовий",
+      "current_key": "пров. 23 Польовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-5e89799c": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Проскурівський перший",
+      "current_key": "пров. Проскурівський перший",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-5edb6fd8": {
+      "settlement_id": "UA68040390190072798",
+      "key_at_creation": "вул. Мирна",
+      "current_key": "вул. Мирна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-5f394914": {
+      "settlement_id": "UA68040390210094737",
+      "key_at_creation": "вул. Ланок",
+      "current_key": "вул. Ланок",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-5f41b08e": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Проскурівський сьомий",
+      "current_key": "пров. Проскурівський сьомий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-5fa5320d": {
+      "settlement_id": "UA68040390030028388",
+      "key_at_creation": "вул. Молодіжна",
+      "current_key": "вул. Молодіжна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-5fe0c05d": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Чумацька",
+      "current_key": "вул. Чумацька",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-60ecfa7b": {
+      "settlement_id": "UA68040390630024202",
+      "key_at_creation": "вул. Варчука",
+      "current_key": "вул. Варчука",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-61414288": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Квітнева",
+      "current_key": "вул. Квітнева",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-614f66c0": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Велика Закузьминська",
+      "current_key": "вул. Велика Закузьминська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-616fde82": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Юридика",
+      "current_key": "вул. Юридика",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-622a1a41": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Кочубея",
+      "current_key": "вул. Кочубея",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6280838b": {
+      "settlement_id": "UA68040390610077858",
+      "key_at_creation": "вул. Шевченка",
+      "current_key": "вул. Шевченка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-62fe1035": {
+      "settlement_id": "UA68040390630024202",
+      "key_at_creation": "вул. Москалівка",
+      "current_key": "вул. Москалівка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6327da10": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. 2 Житомирська",
+      "current_key": "вул. 2 Житомирська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-636a2cde": {
+      "settlement_id": "UA68040390540018842",
+      "key_at_creation": "вул. Лесі Українки",
+      "current_key": "вул. Лесі Українки",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-636c71d4": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Стельмаха",
+      "current_key": "пров. Стельмаха",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-63aa02b1": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Новоміський",
+      "current_key": "пров. Новоміський",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-63ada613": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 2 Польовий",
+      "current_key": "пров. 2 Польовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-63d73bac": {
+      "settlement_id": "UA68040390190072798",
+      "key_at_creation": "вул. Сагайдачного",
+      "current_key": "вул. Сагайдачного",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6422f0c8": {
+      "settlement_id": "UA68040390490030928",
+      "key_at_creation": "вул. Садова",
+      "current_key": "вул. Садова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6439321b": {
+      "settlement_id": "UA68040390050060240",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-64421eaa": {
+      "settlement_id": "UA68040390450080708",
+      "key_at_creation": "вул. Зелена",
+      "current_key": "вул. Зелена",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-64839a63": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Демократична",
+      "current_key": "вул. Демократична",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-649ee088": {
+      "settlement_id": "UA68040390640019591",
+      "key_at_creation": "вул. Доброчаєвої",
+      "current_key": "вул. Доброчаєвої",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-651b6cf7": {
+      "settlement_id": "UA68040390230066077",
+      "key_at_creation": "вул. Польова",
+      "current_key": "вул. Польова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-655a93d6": {
+      "settlement_id": "UA68040390460075932",
+      "key_at_creation": "вул. Леніна",
+      "current_key": "вул. Леніна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6575979a": {
+      "settlement_id": "UA68040390130030445",
+      "key_at_creation": "вул. Свято-Михайлівська",
+      "current_key": "вул. Свято-Михайлівська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6672a44c": {
+      "settlement_id": "UA68040390030028388",
+      "key_at_creation": "вул. Миру",
+      "current_key": "вул. Миру",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-672c46d8": {
+      "settlement_id": "UA68040390320027104",
+      "key_at_creation": "вул. Незалежності",
+      "current_key": "вул. Незалежності",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6736e3e2": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Конотопська",
+      "current_key": "вул. Конотопська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-675c7e8f": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Татарський",
+      "current_key": "пров. Татарський",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-675f7d62": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Софійська",
+      "current_key": "вул. Софійська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6792268c": {
+      "settlement_id": "UA68040390600099719",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6795e623": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 2 Лісовий",
+      "current_key": "пров. 2 Лісовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-680d16da": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Ченцових",
+      "current_key": "вул. Ченцових",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6901fc34": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "вул. Грушевського",
+      "current_key": "вул. Грушевського",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6963e872": {
+      "settlement_id": "UA68040390610077858",
+      "key_at_creation": "вул. Зарічна",
+      "current_key": "вул. Зарічна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-698547fa": {
+      "settlement_id": "UA68040390080057321",
+      "key_at_creation": "вул. Поштова",
+      "current_key": "вул. Поштова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-69b26daf": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "вул. Визволителів",
+      "current_key": "вул. Визволителів",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-69d742c6": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "вул. Медова",
+      "current_key": "вул. Медова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6a167d84": {
+      "settlement_id": "UA68040390100055340",
+      "key_at_creation": "вул. Шкільна",
+      "current_key": "вул. Шкільна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6a2b3212": {
+      "settlement_id": "UA68040390070077235",
+      "key_at_creation": "вул. Набережна",
+      "current_key": "вул. Набережна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6a7b851c": {
+      "settlement_id": "UA68040390460075932",
+      "key_at_creation": "вул. Свободи",
+      "current_key": "вул. Свободи",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6a92d31a": {
+      "settlement_id": "UA68040390190072798",
+      "key_at_creation": "пров. Кленовий",
+      "current_key": "пров. Кленовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6a9b5840": {
+      "settlement_id": "UA68040390320027104",
+      "key_at_creation": "вул. Набережна",
+      "current_key": "вул. Набережна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6aa4f7bd": {
+      "settlement_id": "UA68040390240069418",
+      "key_at_creation": "вул. Європейська",
+      "current_key": "вул. Європейська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6b270f47": {
+      "settlement_id": "UA68040390470071335",
+      "key_at_creation": "вул. Садибна",
+      "current_key": "вул. Садибна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6b83f453": {
+      "settlement_id": "UA68040390230066077",
+      "key_at_creation": "вул. Урожайна",
+      "current_key": "вул. Урожайна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6bc38dd6": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Рудяка",
+      "current_key": "вул. Рудяка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6bc56d58": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Слободянська",
+      "current_key": "вул. Слободянська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6bdd82bc": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Зарічна",
+      "current_key": "вул. Зарічна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6c1dcf63": {
+      "settlement_id": "UA68040390440017228",
+      "key_at_creation": "вул. Підлісна",
+      "current_key": "вул. Підлісна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6c6b0e9d": {
+      "settlement_id": "UA68040390150091945",
+      "key_at_creation": "вул. Польова",
+      "current_key": "вул. Польова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6c7223d3": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "вул. Шкільна",
+      "current_key": "вул. Шкільна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6c898824": {
+      "settlement_id": "UA68040390540018842",
+      "key_at_creation": "урочище Новики",
+      "current_key": "урочище Новики",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6c9f9265": {
+      "settlement_id": "UA68040390450080708",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6d02e120": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Кондратюка",
+      "current_key": "вул. Кондратюка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6dc7d222": {
+      "settlement_id": "UA68040390650033566",
+      "key_at_creation": "вул. Польова",
+      "current_key": "вул. Польова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6e1ddc93": {
+      "settlement_id": "UA68040390580063555",
+      "key_at_creation": "вул. Річна",
+      "current_key": "вул. Річна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6e64470e": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Вернадського",
+      "current_key": "вул. Вернадського",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6f209d45": {
+      "settlement_id": "UA68040390570015583",
+      "key_at_creation": "вул. Шкільна",
+      "current_key": "вул. Шкільна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6f89737b": {
+      "settlement_id": "UA68040390560094489",
+      "key_at_creation": "вул. Яснозірна",
+      "current_key": "вул. Яснозірна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6f9157df": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 17 Польовий",
+      "current_key": "пров. 17 Польовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-6fea112c": {
+      "settlement_id": "UA68040390270037207",
+      "key_at_creation": "вул. Квітнева",
+      "current_key": "вул. Квітнева",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-7050b6d6": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Гетьманська",
+      "current_key": "вул. Гетьманська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-7123905d": {
+      "settlement_id": "UA68040390170061862",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-7150a83f": {
+      "settlement_id": "UA68040390480061964",
+      "key_at_creation": "вул. Молодіжна",
+      "current_key": "вул. Молодіжна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-718d3c7a": {
+      "settlement_id": "UA68040390120024451",
+      "key_at_creation": "вул. Зарічна",
+      "current_key": "вул. Зарічна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-71c92187": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Ціолковського",
+      "current_key": "пров. Ціолковського",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-72340a68": {
+      "settlement_id": "UA68040390600099719",
+      "key_at_creation": "вул. Топольник",
+      "current_key": "вул. Топольник",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-730779b2": {
+      "settlement_id": "UA68040390150091945",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-73cc5f55": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Острозького",
+      "current_key": "вул. Острозького",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-7401a863": {
+      "settlement_id": "UA68040390270037207",
+      "key_at_creation": "вул. Молодіжна",
+      "current_key": "вул. Молодіжна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-741f87e6": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Варчука",
+      "current_key": "вул. Варчука",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-74faa655": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Травневий",
+      "current_key": "пров. Травневий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-7593e528": {
+      "settlement_id": "UA68040390470071335",
+      "key_at_creation": "вул. Корольова",
+      "current_key": "вул. Корольова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-75fc9ec5": {
+      "settlement_id": "UA68040390260024774",
+      "key_at_creation": "вул. Лісова",
+      "current_key": "вул. Лісова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-7616ce3b": {
+      "settlement_id": "UA68040390320027104",
+      "key_at_creation": "вул. Юрія Клена",
+      "current_key": "вул. Юрія Клена",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-7899e6d5": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Захисників України",
+      "current_key": "вул. Захисників України",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-793c268a": {
+      "settlement_id": "UA68040390340060015",
+      "key_at_creation": "вул. Лісова",
+      "current_key": "вул. Лісова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-794992ae": {
+      "settlement_id": "UA68040390030028388",
+      "key_at_creation": "вул. Лесі Українки",
+      "current_key": "вул. Лесі Українки",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-797a2cb9": {
+      "settlement_id": "UA68040390240069418",
+      "key_at_creation": "вул. Дружби",
+      "current_key": "вул. Дружби",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-79a54521": {
+      "settlement_id": "UA68040390070077235",
+      "key_at_creation": "вул. Вільшана",
+      "current_key": "вул. Вільшана",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-7a646513": {
+      "settlement_id": "UA68040390230066077",
+      "key_at_creation": "вул. Дружби",
+      "current_key": "вул. Дружби",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-7ab01c8a": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. садовий",
+      "current_key": "пров. садовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-7b39b088": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "вул. Миру",
+      "current_key": "вул. Миру",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-7b551a4f": {
+      "settlement_id": "UA68040390070077235",
+      "key_at_creation": "вул. Лісова",
+      "current_key": "вул. Лісова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-7c026393": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Кармелюка",
+      "current_key": "вул. Кармелюка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-7c2a279d": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Залужний",
+      "current_key": "пров. Залужний",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-7cb396fb": {
+      "settlement_id": "UA68040390600099719",
+      "key_at_creation": "вул. Лісова",
+      "current_key": "вул. Лісова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-7cfa847d": {
+      "settlement_id": "UA68040390320027104",
+      "key_at_creation": "вул. Зарічна",
+      "current_key": "вул. Зарічна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-7d3a93d0": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Героїв чорнобильців",
+      "current_key": "вул. Героїв чорнобильців",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-7d3b79d1": {
+      "settlement_id": "UA68040390240069418",
+      "key_at_creation": "пров. Праці",
+      "current_key": "пров. Праці",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-7d762bda": {
+      "settlement_id": "UA68040390130030445",
+      "key_at_creation": "вул. Лесі Українки",
+      "current_key": "вул. Лесі Українки",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-7d7b2e77": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Яворницького",
+      "current_key": "пров. Яворницького",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-7e073d87": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Тедоровича",
+      "current_key": "пров. Тедоровича",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-7f6269ec": {
+      "settlement_id": "UA68040390490030928",
+      "key_at_creation": "вул. Польова",
+      "current_key": "вул. Польова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-7fba518e": {
+      "settlement_id": "UA68040390230066077",
+      "key_at_creation": "вул. Миру",
+      "current_key": "вул. Миру",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-802ddeca": {
+      "settlement_id": "UA68040390410025607",
+      "key_at_creation": "вул. Березівського",
+      "current_key": "вул. Березівського",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-80b4afe4": {
+      "settlement_id": "UA68040390440017228",
+      "key_at_creation": "вул. Хмельницького Богдана",
+      "current_key": "вул. Хмельницького Богдана",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-80c18e0a": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "алея Хохтіф",
+      "current_key": "алея Хохтіф",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-80dd75b5": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Залізнична",
+      "current_key": "вул. Залізнична",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-813432b7": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Новоміська",
+      "current_key": "вул. Новоміська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-814efe89": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Замостянський",
+      "current_key": "пров. Замостянський",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-816752da": {
+      "settlement_id": "UA68040390560094489",
+      "key_at_creation": "вул. Барвінкова",
+      "current_key": "вул. Барвінкова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-81a8865e": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Садова",
+      "current_key": "вул. Садова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-81d05891": {
+      "settlement_id": "UA68040390080057321",
+      "key_at_creation": "пров. Садовий",
+      "current_key": "пров. Садовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-821bbce4": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Проскурівський третій",
+      "current_key": "пров. Проскурівський третій",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-831d2417": {
+      "settlement_id": "UA68040390570015583",
+      "key_at_creation": "вул. Климбівка",
+      "current_key": "вул. Климбівка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-839b752e": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "вул. Дружби",
+      "current_key": "вул. Дружби",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-839ffb18": {
+      "settlement_id": "UA68040390570015583",
+      "key_at_creation": "вул. Польова",
+      "current_key": "вул. Польова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-83e8371f": {
+      "settlement_id": "UA68040390600099719",
+      "key_at_creation": "вул. Остриківці",
+      "current_key": "вул. Остриківці",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-845afceb": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Тичини",
+      "current_key": "пров. Тичини",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-8462bdeb": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 5 Польовий",
+      "current_key": "пров. 5 Польовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-84875cff": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Механізаторів",
+      "current_key": "вул. Механізаторів",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-852b142e": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Болохівський",
+      "current_key": "пров. Болохівський",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-85bdcc7a": {
+      "settlement_id": "UA68040390600099719",
+      "key_at_creation": "пров. Сапуна перший",
+      "current_key": "пров. Сапуна перший",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-85cdc29f": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Ш.Алейхема",
+      "current_key": "вул. Ш.Алейхема",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-85fa27c9": {
+      "settlement_id": "UA68040390610077858",
+      "key_at_creation": "вул. Вишнева",
+      "current_key": "вул. Вишнева",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-865811ae": {
+      "settlement_id": "UA68040390050060240",
+      "key_at_creation": "вул. Польова",
+      "current_key": "вул. Польова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-86f009de": {
+      "settlement_id": "UA68040390080057321",
+      "key_at_creation": "вул. Мирна",
+      "current_key": "вул. Мирна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-87162311": {
+      "settlement_id": "UA68040390310046602",
+      "key_at_creation": "вул. Нова",
+      "current_key": "вул. Нова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-8718a924": {
+      "settlement_id": "UA68040390060084212",
+      "key_at_creation": "вул. Дружби",
+      "current_key": "вул. Дружби",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-8727160b": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "вул. Молодіжна",
+      "current_key": "вул. Молодіжна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-875c0445": {
+      "settlement_id": "UA68040390360028046",
+      "key_at_creation": "вул. Лісова",
+      "current_key": "вул. Лісова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-87bd0dc9": {
+      "settlement_id": "UA68040390480061964",
+      "key_at_creation": "вул. Кам'янецька",
+      "current_key": "вул. Кам'янецька",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-87dcfa54": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Коліщенська",
+      "current_key": "вул. Коліщенська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-87e28cf7": {
+      "settlement_id": "UA68040390100055340",
+      "key_at_creation": "вул. Садова",
+      "current_key": "вул. Садова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-87eeb1df": {
+      "settlement_id": "UA68040390640019591",
+      "key_at_creation": "вул. Центральний",
+      "current_key": "вул. Центральний",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-884f65e5": {
+      "settlement_id": "UA68040390230066077",
+      "key_at_creation": "вул. Садова",
+      "current_key": "вул. Садова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-88e22db5": {
+      "settlement_id": "UA68040390460075932",
+      "key_at_creation": "вул. Кооперативна",
+      "current_key": "вул. Кооперативна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-8924fa8a": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Шкільний",
+      "current_key": "пров. Шкільний",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-892f9f2d": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Пілотський",
+      "current_key": "пров. Пілотський",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-896b8ca3": {
+      "settlement_id": "UA68040390080057321",
+      "key_at_creation": "вул. Вишнева",
+      "current_key": "вул. Вишнева",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-89852bff": {
+      "settlement_id": "UA68040390290019433",
+      "key_at_creation": "вул. Лісова",
+      "current_key": "вул. Лісова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-89b31e40": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Гольдфадена",
+      "current_key": "пров. Гольдфадена",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-8a0d9f3c": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Кріпосний вал",
+      "current_key": "вул. Кріпосний вал",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-8a2a93c9": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Слободянський",
+      "current_key": "пров. Слободянський",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-8b8f5cf9": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Дружби",
+      "current_key": "вул. Дружби",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-8b926369": {
+      "settlement_id": "UA68040390100055340",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-8d64cfde": {
+      "settlement_id": "UA68040390410025607",
+      "key_at_creation": "вул. Лісова",
+      "current_key": "вул. Лісова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-8d8fbd58": {
+      "settlement_id": "UA68040390440017228",
+      "key_at_creation": "вул. Шевченка",
+      "current_key": "вул. Шевченка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-8e31eed2": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Озерна",
+      "current_key": "вул. Озерна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-8e8cc193": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Лісовий",
+      "current_key": "пров. Лісовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-8eb2fd23": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "вул. Корольова",
+      "current_key": "вул. Корольова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-8f10c109": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Ялинковий",
+      "current_key": "пров. Ялинковий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-8f80d45e": {
+      "settlement_id": "UA68040390570015583",
+      "key_at_creation": "вул. Культури",
+      "current_key": "вул. Культури",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-903e1fb9": {
+      "settlement_id": "UA68040390230066077",
+      "key_at_creation": "вул. Свободи",
+      "current_key": "вул. Свободи",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-9043da9e": {
+      "settlement_id": "UA68040390550010228",
+      "key_at_creation": "пров. Перемоги",
+      "current_key": "пров. Перемоги",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-907571a9": {
+      "settlement_id": "UA68040390130030445",
+      "key_at_creation": "вул. Незалежності",
+      "current_key": "вул. Незалежності",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-90813b3e": {
+      "settlement_id": "UA68040390480061964",
+      "key_at_creation": "вул. Берегова",
+      "current_key": "вул. Берегова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-90b0b4c8": {
+      "settlement_id": "UA68040390600099719",
+      "key_at_creation": "вул. Нова",
+      "current_key": "вул. Нова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-90b9b9f2": {
+      "settlement_id": "UA68040390230066077",
+      "key_at_creation": "вул. Шемчука",
+      "current_key": "вул. Шемчука",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-91c64f0c": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Бондарчука",
+      "current_key": "вул. Бондарчука",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-92761e66": {
+      "settlement_id": "UA68040390400069739",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-92aa488a": {
+      "settlement_id": "UA68040390430040223",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-92ad3464": {
+      "settlement_id": "UA68040390480061964",
+      "key_at_creation": "вул. Перемоги",
+      "current_key": "вул. Перемоги",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-93027d99": {
+      "settlement_id": "UA68040390480061964",
+      "key_at_creation": "вул. Зарічна",
+      "current_key": "вул. Зарічна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-93358131": {
+      "settlement_id": "UA68040390300062873",
+      "key_at_creation": "вул. Незалежності",
+      "current_key": "вул. Незалежності",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-939e8aa2": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 27 Польовий",
+      "current_key": "пров. 27 Польовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-93abb249": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Василя Барки",
+      "current_key": "вул. Василя Барки",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-93bf7812": {
+      "settlement_id": "UA68040390120024451",
+      "key_at_creation": "вул. Долина",
+      "current_key": "вул. Долина",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-9444fe62": {
+      "settlement_id": "UA68040390560094489",
+      "key_at_creation": "вул. Квітнева",
+      "current_key": "вул. Квітнева",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-944df450": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Сірка",
+      "current_key": "вул. Сірка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-94a3dc09": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. 6 Південна",
+      "current_key": "вул. 6 Південна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-953a6298": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Набережна",
+      "current_key": "вул. Набережна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-96065796": {
+      "settlement_id": "UA68040390410025607",
+      "key_at_creation": "вул. Кузніцова",
+      "current_key": "вул. Кузніцова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-962ff389": {
+      "settlement_id": "UA68040390150091945",
+      "key_at_creation": "вул. Франка",
+      "current_key": "вул. Франка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-96d965c1": {
+      "settlement_id": "UA68040390040075077",
+      "key_at_creation": "вул. Молодіжна",
+      "current_key": "вул. Молодіжна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-9727423c": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Польова",
+      "current_key": "вул. Польова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-972781c7": {
+      "settlement_id": "UA68040390130030445",
+      "key_at_creation": "вул. Шевченка",
+      "current_key": "вул. Шевченка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-98011ef6": {
+      "settlement_id": "UA68040390340060015",
+      "key_at_creation": "вул. Зарічна",
+      "current_key": "вул. Зарічна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-986c6c85": {
+      "settlement_id": "UA68040390370046600",
+      "key_at_creation": "вул. Залізнична",
+      "current_key": "вул. Залізнична",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-995f81cc": {
+      "settlement_id": "UA68040390610077858",
+      "key_at_creation": "вул. Пришкільна",
+      "current_key": "вул. Пришкільна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-99dd2320": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Татарська",
+      "current_key": "вул. Татарська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-9b8215d6": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 1 Польовий",
+      "current_key": "пров. 1 Польовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-9b9d58b3": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Наливайка",
+      "current_key": "вул. Наливайка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-9ba09bb2": {
+      "settlement_id": "UA68040390610077858",
+      "key_at_creation": "вул. Хмельницького",
+      "current_key": "вул. Хмельницького",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-9ba98c4f": {
+      "settlement_id": "UA68040390310046602",
+      "key_at_creation": "вул. Бабака Петра",
+      "current_key": "вул. Бабака Петра",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-9bd45aa8": {
+      "settlement_id": "UA68040390350044106",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-9be9be00": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Малишка",
+      "current_key": "вул. Малишка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-9c07221c": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Котляревського",
+      "current_key": "пров. Котляревського",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-9e6bbf2e": {
+      "settlement_id": "UA68040390610077858",
+      "key_at_creation": "вул. Польова",
+      "current_key": "вул. Польова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-9ead4c25": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "пров. Миру",
+      "current_key": "пров. Миру",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-9f47230e": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "вул. Залізнична",
+      "current_key": "вул. Залізнична",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-9f681e83": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 4 Польовий",
+      "current_key": "пров. 4 Польовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-9fdedb7a": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "вул. Лесі Українки",
+      "current_key": "вул. Лесі Українки",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-9fe72b6c": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Сагайдачного",
+      "current_key": "вул. Сагайдачного",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-a069d377": {
+      "settlement_id": "UA68040390440017228",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-a1d2bee1": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Кожедуба",
+      "current_key": "вул. Кожедуба",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-a1e23b91": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "пров. Приміський",
+      "current_key": "пров. Приміський",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-a25cb3b2": {
+      "settlement_id": "UA68040390270037207",
+      "key_at_creation": "вул. Вишнева",
+      "current_key": "вул. Вишнева",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-a25f0c85": {
+      "settlement_id": "UA68040390420060446",
+      "key_at_creation": "вул. Молодіжна",
+      "current_key": "вул. Молодіжна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-a26d999e": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. 1 Житомирська",
+      "current_key": "вул. 1 Житомирська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-a3ed82ef": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Бортнянського",
+      "current_key": "пров. Бортнянського",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-a4034acb": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "пров. Вишневий",
+      "current_key": "пров. Вишневий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-a4b5cda6": {
+      "settlement_id": "UA68040390100055340",
+      "key_at_creation": "вул. Заставна",
+      "current_key": "вул. Заставна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-a57ca6b7": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Свободи",
+      "current_key": "пров. Свободи",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-a600fde9": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 9 Березня",
+      "current_key": "пров. 9 Березня",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-a6173fe3": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Яблунева",
+      "current_key": "вул. Яблунева",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-a641df02": {
+      "settlement_id": "UA68040390610077858",
+      "key_at_creation": "вул. Немиринецька",
+      "current_key": "вул. Немиринецька",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-a661ae48": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Барановича",
+      "current_key": "вул. Барановича",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-a69624a4": {
+      "settlement_id": "UA68040390560094489",
+      "key_at_creation": "вул. Радісна",
+      "current_key": "вул. Радісна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-a828a7ac": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Драча",
+      "current_key": "вул. Драча",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-a8c3b21d": {
+      "settlement_id": "UA68040390410025607",
+      "key_at_creation": "вул. Молодіжна",
+      "current_key": "вул. Молодіжна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-a8d5e0a4": {
+      "settlement_id": "UA68040390590038275",
+      "key_at_creation": "вул. Набережна",
+      "current_key": "вул. Набережна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-a94b0994": {
+      "settlement_id": "UA68040390410025607",
+      "key_at_creation": "вул. Зарічна",
+      "current_key": "вул. Зарічна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-aa48e575": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Привокзальна",
+      "current_key": "вул. Привокзальна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ab9d8e7f": {
+      "settlement_id": "UA68040390490030928",
+      "key_at_creation": "пров. Український",
+      "current_key": "пров. Український",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-abf3d1e6": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Кобилянської",
+      "current_key": "пров. Кобилянської",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ac4dece6": {
+      "settlement_id": "UA68040390320027104",
+      "key_at_creation": "пров. Миру",
+      "current_key": "пров. Миру",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ad267078": {
+      "settlement_id": "UA68040390640019591",
+      "key_at_creation": "вул. Зарічна",
+      "current_key": "вул. Зарічна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ad8ac090": {
+      "settlement_id": "UA68040390170061862",
+      "key_at_creation": "вул. Польова",
+      "current_key": "вул. Польова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-add2bf4e": {
+      "settlement_id": "UA68040390280064590",
+      "key_at_creation": "пров. Садовий",
+      "current_key": "пров. Садовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ae2ab776": {
+      "settlement_id": "UA68040390120024451",
+      "key_at_creation": "вул. Кленова",
+      "current_key": "вул. Кленова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ae73a0a7": {
+      "settlement_id": "UA68040390300062873",
+      "key_at_creation": "вул. Лісова",
+      "current_key": "вул. Лісова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-af1346bb": {
+      "settlement_id": "UA68040390560094489",
+      "key_at_creation": "вул. Перемоги",
+      "current_key": "вул. Перемоги",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-af1fd3aa": {
+      "settlement_id": "UA68040390540018842",
+      "key_at_creation": "вул. Острозького",
+      "current_key": "вул. Острозького",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-af9c6f2b": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 19 Польовий",
+      "current_key": "пров. 19 Польовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b05507a0": {
+      "settlement_id": "UA68040390600099719",
+      "key_at_creation": "вул. Садова",
+      "current_key": "вул. Садова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b05af3d7": {
+      "settlement_id": "UA68040390480061964",
+      "key_at_creation": "вул. Вишнева",
+      "current_key": "вул. Вишнева",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b08eadd3": {
+      "settlement_id": "UA68040390230066077",
+      "key_at_creation": "пров. Слави",
+      "current_key": "пров. Слави",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b0b8b767": {
+      "settlement_id": "UA68040390670086041",
+      "key_at_creation": "вул. Вишнева",
+      "current_key": "вул. Вишнева",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b0c40388": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Сосюри",
+      "current_key": "вул. Сосюри",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b1040405": {
+      "settlement_id": "UA68040390580063555",
+      "key_at_creation": "вул. Заставна",
+      "current_key": "вул. Заставна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b17739fb": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Мирний",
+      "current_key": "пров. Мирний",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b1bb63ee": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Авіаторів",
+      "current_key": "вул. Авіаторів",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b23167eb": {
+      "settlement_id": "UA68040390370046600",
+      "key_at_creation": "вул. Дорожна",
+      "current_key": "вул. Дорожна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b26954a2": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Гонти Івана",
+      "current_key": "вул. Гонти Івана",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b2a65cd3": {
+      "settlement_id": "UA68040390080057321",
+      "key_at_creation": "вул. Цвіточна",
+      "current_key": "вул. Цвіточна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b2cbf246": {
+      "settlement_id": "UA68040390140039734",
+      "key_at_creation": "вул. Перемоги",
+      "current_key": "вул. Перемоги",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b34a9188": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Барки",
+      "current_key": "пров. Барки",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b3609186": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Добровольців України",
+      "current_key": "пров. Добровольців України",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b3f1bf9a": {
+      "settlement_id": "UA68040390200058016",
+      "key_at_creation": "вул. Хмельницького",
+      "current_key": "вул. Хмельницького",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b40845c7": {
+      "settlement_id": "UA68040390610077858",
+      "key_at_creation": "вул. Молодіжна",
+      "current_key": "вул. Молодіжна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b47aac56": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Любомирська",
+      "current_key": "вул. Любомирська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b4990508": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Вишенського",
+      "current_key": "пров. Вишенського",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b55e53de": {
+      "settlement_id": "UA68040390190072798",
+      "key_at_creation": "вул. Леніна",
+      "current_key": "вул. Леніна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b5655b42": {
+      "settlement_id": "UA68040390480061964",
+      "key_at_creation": "вул. Кармелюка",
+      "current_key": "вул. Кармелюка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b589a723": {
+      "settlement_id": "UA68040390040075077",
+      "key_at_creation": "вул. Набережна",
+      "current_key": "вул. Набережна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b5cab23b": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Кринички",
+      "current_key": "вул. Кринички",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b62969ba": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "вул. Шевченка",
+      "current_key": "вул. Шевченка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b6f10af9": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Січневий",
+      "current_key": "пров. Січневий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b74852f7": {
+      "settlement_id": "UA68040390320027104",
+      "key_at_creation": "вул. Миру",
+      "current_key": "вул. Миру",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b7a4b5a9": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Некрасова",
+      "current_key": "пров. Некрасова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b8a7686b": {
+      "settlement_id": "UA68040390440017228",
+      "key_at_creation": "вул. Лесі Украінки",
+      "current_key": "вул. Лесі Украінки",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b945684f": {
+      "settlement_id": "UA68040390290019433",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b998f90b": {
+      "settlement_id": "UA68040390220087696",
+      "key_at_creation": "вул. Шевченка",
+      "current_key": "вул. Шевченка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b99aadbb": {
+      "settlement_id": "UA68040390030028388",
+      "key_at_creation": "вул. Космонавтів",
+      "current_key": "вул. Космонавтів",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-b9a5a08d": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Степова",
+      "current_key": "вул. Степова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ba150279": {
+      "settlement_id": "UA68040390070077235",
+      "key_at_creation": "вул. Камінна",
+      "current_key": "вул. Камінна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ba1f61cc": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Курбаса",
+      "current_key": "пров. Курбаса",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ba4635e3": {
+      "settlement_id": "UA68040390490030928",
+      "key_at_creation": "вул. Старокостянтинівське шосе",
+      "current_key": "вул. Старокостянтинівське шосе",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ba7bb5fa": {
+      "settlement_id": "UA68040390100055340",
+      "key_at_creation": "вул. Молодіжна",
+      "current_key": "вул. Молодіжна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ba7db0be": {
+      "settlement_id": "UA68040390660032910",
+      "key_at_creation": "вул. Вишнева",
+      "current_key": "вул. Вишнева",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-bb548398": {
+      "settlement_id": "UA68040390130030445",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-bb61e350": {
+      "settlement_id": "UA68040390360028046",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-bc25792c": {
+      "settlement_id": "UA68040390380041157",
+      "key_at_creation": "вул. Чорновола",
+      "current_key": "вул. Чорновола",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-bc3468c7": {
+      "settlement_id": "UA68040390070077235",
+      "key_at_creation": "вул. Торгівельна",
+      "current_key": "вул. Торгівельна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-bc654ce8": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 3 Польовий",
+      "current_key": "пров. 3 Польовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-bcd4957b": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 1 Кривоноса",
+      "current_key": "пров. 1 Кривоноса",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-bd4225c5": {
+      "settlement_id": "UA68040390320027104",
+      "key_at_creation": "вул. Шевченка",
+      "current_key": "вул. Шевченка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-bd426fd8": {
+      "settlement_id": "UA68040390610077858",
+      "key_at_creation": "вул. Поштова",
+      "current_key": "вул. Поштова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-bd53554b": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Болбочана",
+      "current_key": "вул. Болбочана",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-bdd6f8e1": {
+      "settlement_id": "UA68040390360028046",
+      "key_at_creation": "вул. Зарічна",
+      "current_key": "вул. Зарічна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-be9a2c4c": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Глібова",
+      "current_key": "вул. Глібова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-beb7260c": {
+      "settlement_id": "UA68040390590038275",
+      "key_at_creation": "вул. Фермська",
+      "current_key": "вул. Фермська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-bf0b42ab": {
+      "settlement_id": "UA68040390080057321",
+      "key_at_creation": "вул. Шкільна",
+      "current_key": "вул. Шкільна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-bf12d184": {
+      "settlement_id": "UA68040390460075932",
+      "key_at_creation": "вул. Річна",
+      "current_key": "вул. Річна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-bfb84403": {
+      "settlement_id": "UA68040390590038275",
+      "key_at_creation": "пров. Залізничний",
+      "current_key": "пров. Залізничний",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c00cb481": {
+      "settlement_id": "UA68040390090027981",
+      "key_at_creation": "вул. Лісова",
+      "current_key": "вул. Лісова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c01331f0": {
+      "settlement_id": "UA68040390300062873",
+      "key_at_creation": "вул. Новосілка",
+      "current_key": "вул. Новосілка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c030fd68": {
+      "settlement_id": "UA68040390530012474",
+      "key_at_creation": "вул. Зелена",
+      "current_key": "вул. Зелена",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c05cc8bf": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Проскурівський п'ятий",
+      "current_key": "пров. Проскурівський п'ятий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c0a3ede7": {
+      "settlement_id": "UA68040390510029429",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c15ded44": {
+      "settlement_id": "UA68040390580063555",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c20198be": {
+      "settlement_id": "UA68040390270037207",
+      "key_at_creation": "вул. Лісова",
+      "current_key": "вул. Лісова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c37cf3ba": {
+      "settlement_id": "UA68040390190072798",
+      "key_at_creation": "пров. Травневий",
+      "current_key": "пров. Травневий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c3ec54fb": {
+      "settlement_id": "UA68040390520057066",
+      "key_at_creation": "вул. Грушевського",
+      "current_key": "вул. Грушевського",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c404dedf": {
+      "settlement_id": "UA68040390640019591",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c453117b": {
+      "settlement_id": "UA68040390540018842",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c539ba23": {
+      "settlement_id": "UA68040390130030445",
+      "key_at_creation": "вул. Мирна",
+      "current_key": "вул. Мирна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c5949a31": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Грушевського",
+      "current_key": "вул. Грушевського",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c5e5879e": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Центральний",
+      "current_key": "пров. Центральний",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c606bde3": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Вишнева",
+      "current_key": "вул. Вишнева",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c63ec3ad": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Коцюбинського",
+      "current_key": "вул. Коцюбинського",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c674cfc1": {
+      "settlement_id": "UA68040390650033566",
+      "key_at_creation": "вул. Зарічна",
+      "current_key": "вул. Зарічна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c6f2e3da": {
+      "settlement_id": "UA68040390200058016",
+      "key_at_creation": "вул. Шевченка",
+      "current_key": "вул. Шевченка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c73191c9": {
+      "settlement_id": "UA68040390360028046",
+      "key_at_creation": "вул. Франка",
+      "current_key": "вул. Франка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c74f1a43": {
+      "settlement_id": "UA68040390480061964",
+      "key_at_creation": "вул. Подільська",
+      "current_key": "вул. Подільська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c760d051": {
+      "settlement_id": "UA68040390430040223",
+      "key_at_creation": "вул. Лесі Українки",
+      "current_key": "вул. Лесі Українки",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c7f36057": {
+      "settlement_id": "UA68040390170061862",
+      "key_at_creation": "вул. Зелена",
+      "current_key": "вул. Зелена",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c82ba037": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Леонтовича",
+      "current_key": "вул. Леонтовича",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c84dc376": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Багряного",
+      "current_key": "пров. Багряного",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-c8ff1da4": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Болбочана",
+      "current_key": "пров. Болбочана",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ca105b5f": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Квітковий",
+      "current_key": "пров. Квітковий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ca7183ba": {
+      "settlement_id": "UA68040390480061964",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-caf9c926": {
+      "settlement_id": "UA68040390350044106",
+      "key_at_creation": "вул. Зарічна",
+      "current_key": "вул. Зарічна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-cb8b9a9f": {
+      "settlement_id": "UA68040390390071245",
+      "key_at_creation": "вул. Молодіжна",
+      "current_key": "вул. Молодіжна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-cbcb3915": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Героїв Крут",
+      "current_key": "вул. Героїв Крут",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ccc724c6": {
+      "settlement_id": "UA68040390280064590",
+      "key_at_creation": "пров. Польовий другий",
+      "current_key": "пров. Польовий другий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ccfa0e83": {
+      "settlement_id": "UA68040390190072798",
+      "key_at_creation": "вул. Соколина",
+      "current_key": "вул. Соколина",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ce24aa43": {
+      "settlement_id": "UA68040390480061964",
+      "key_at_creation": "вул. Шевченка",
+      "current_key": "вул. Шевченка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ceac1e50": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Їжакевича",
+      "current_key": "пров. Їжакевича",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-cee9fd40": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "вул. Лагайка",
+      "current_key": "вул. Лагайка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-cf20eac1": {
+      "settlement_id": "UA68040390360028046",
+      "key_at_creation": "вул. Грінчуків",
+      "current_key": "вул. Грінчуків",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-cf6bad92": {
+      "settlement_id": "UA68040390080057321",
+      "key_at_creation": "вул. Набережна",
+      "current_key": "вул. Набережна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-cf765484": {
+      "settlement_id": "UA68040390080057321",
+      "key_at_creation": "вул. Ветеранів",
+      "current_key": "вул. Ветеранів",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-cf7fa8b2": {
+      "settlement_id": "UA68040390060084212",
+      "key_at_creation": "вул. Довженка",
+      "current_key": "вул. Довженка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-cfa90a34": {
+      "settlement_id": "UA68040390130030445",
+      "key_at_creation": "вул. Перемоги",
+      "current_key": "вул. Перемоги",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d001cd64": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Лесі Українки",
+      "current_key": "вул. Лесі Українки",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d0382139": {
+      "settlement_id": "UA68040390100055340",
+      "key_at_creation": "вул. Заруддя",
+      "current_key": "вул. Заруддя",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d14d14c6": {
+      "settlement_id": "UA68040390490030928",
+      "key_at_creation": "вул. Набережна",
+      "current_key": "вул. Набережна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d258e32a": {
+      "settlement_id": "UA68040390650033566",
+      "key_at_creation": "вул. Незалежності",
+      "current_key": "вул. Незалежності",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d263f921": {
+      "settlement_id": "UA68040390540018842",
+      "key_at_creation": "вул. Шевченка",
+      "current_key": "вул. Шевченка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d2698151": {
+      "settlement_id": "UA68040390220087696",
+      "key_at_creation": "пров. Садовий",
+      "current_key": "пров. Садовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d28044ca": {
+      "settlement_id": "UA68040390110078230",
+      "key_at_creation": "вул. Набережна",
+      "current_key": "вул. Набережна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d2b7bc37": {
+      "settlement_id": "UA68040390440017228",
+      "key_at_creation": "вул. Черешенька",
+      "current_key": "вул. Черешенька",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d31b68f3": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 3 Лісовий",
+      "current_key": "пров. 3 Лісовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d321fb8a": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Сонячний",
+      "current_key": "пров. Сонячний",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d34a5153": {
+      "settlement_id": "UA68040390600099719",
+      "key_at_creation": "пров. Сапуна третій",
+      "current_key": "пров. Сапуна третій",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d38ccf4f": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Південна",
+      "current_key": "вул. Південна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d38d08e4": {
+      "settlement_id": "UA68040390390071245",
+      "key_at_creation": "вул. Шевченка",
+      "current_key": "вул. Шевченка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d3a7080f": {
+      "settlement_id": "UA68040390280064590",
+      "key_at_creation": "вул. Кругова",
+      "current_key": "вул. Кругова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d3abec10": {
+      "settlement_id": "UA68040390510029429",
+      "key_at_creation": "вул. Пролетарська",
+      "current_key": "вул. Пролетарська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d3fa8ebd": {
+      "settlement_id": "UA68040390300062873",
+      "key_at_creation": "вул. Молодіжна",
+      "current_key": "вул. Молодіжна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d4ee1249": {
+      "settlement_id": "UA68040390460075932",
+      "key_at_creation": "вул. Польова",
+      "current_key": "вул. Польова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d4faf36a": {
+      "settlement_id": "UA68040390320027104",
+      "key_at_creation": "вул. Красносільська",
+      "current_key": "вул. Красносільська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d54b8fed": {
+      "settlement_id": "UA68040390490030928",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d5928a5f": {
+      "settlement_id": "UA68040390070077235",
+      "key_at_creation": "вул. Миру",
+      "current_key": "вул. Миру",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d5c02518": {
+      "settlement_id": "UA68040390370046600",
+      "key_at_creation": "вул. Карєрна",
+      "current_key": "вул. Карєрна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d635bde1": {
+      "settlement_id": "UA68040390150091945",
+      "key_at_creation": "вул. Озерна",
+      "current_key": "вул. Озерна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d737cc6c": {
+      "settlement_id": "UA68040390510029429",
+      "key_at_creation": "вул. Комсомольська",
+      "current_key": "вул. Комсомольська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d7d2d230": {
+      "settlement_id": "UA68040390650033566",
+      "key_at_creation": "вул. Садова",
+      "current_key": "вул. Садова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d7f56ed0": {
+      "settlement_id": "UA68040390590038275",
+      "key_at_creation": "вул. Шкільна",
+      "current_key": "вул. Шкільна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d80fcc50": {
+      "settlement_id": "UA68040390200058016",
+      "key_at_creation": "вул. Травнева",
+      "current_key": "вул. Травнева",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d81513b6": {
+      "settlement_id": "UA68040390390071245",
+      "key_at_creation": "вул. Сковороди",
+      "current_key": "вул. Сковороди",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d8c2c679": {
+      "settlement_id": "UA68040390150091945",
+      "key_at_creation": "вул. Перемоги",
+      "current_key": "вул. Перемоги",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d8cd7e42": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Козацький",
+      "current_key": "пров. Козацький",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-d9a37131": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Свободи",
+      "current_key": "вул. Свободи",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-da9b1324": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Виноградна",
+      "current_key": "вул. Виноградна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-daba4cd2": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Балашова",
+      "current_key": "пров. Балашова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-dbda97ec": {
+      "settlement_id": "UA68040390410025607",
+      "key_at_creation": "вул. Кущова",
+      "current_key": "вул. Кущова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-dc506ec3": {
+      "settlement_id": "UA68040390640019591",
+      "key_at_creation": "вул. Доброчаєвої Дарини",
+      "current_key": "вул. Доброчаєвої Дарини",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-dd17baca": {
+      "settlement_id": "UA68040390130030445",
+      "key_at_creation": "вул. Молодіжна",
+      "current_key": "вул. Молодіжна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-dd4d4447": {
+      "settlement_id": "UA68040390480061964",
+      "key_at_creation": "вул. Миру",
+      "current_key": "вул. Миру",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-de3dc12e": {
+      "settlement_id": "UA68040390580063555",
+      "key_at_creation": "вул. Зарічна",
+      "current_key": "вул. Зарічна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-deaefe43": {
+      "settlement_id": "UA68040390140039734",
+      "key_at_creation": "вул. Травнева",
+      "current_key": "вул. Травнева",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-df04905d": {
+      "settlement_id": "UA68040390390071245",
+      "key_at_creation": "вул. Діброва",
+      "current_key": "вул. Діброва",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-df070f61": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Крашевського",
+      "current_key": "вул. Крашевського",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-df2b4212": {
+      "settlement_id": "UA68040390500019596",
+      "key_at_creation": "вул. Дружби",
+      "current_key": "вул. Дружби",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-df3f438b": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Заводська",
+      "current_key": "вул. Заводська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-df58aa17": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Проскурівський другий",
+      "current_key": "пров. Проскурівський другий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-df82119e": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Тичини",
+      "current_key": "вул. Тичини",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-dfb10ce9": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Житомирська",
+      "current_key": "вул. Житомирська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e02b3d47": {
+      "settlement_id": "UA68040390130030445",
+      "key_at_creation": "вул. Будівельників",
+      "current_key": "вул. Будівельників",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e0d4d065": {
+      "settlement_id": "UA68040390380041157",
+      "key_at_creation": "вул. Урожайна",
+      "current_key": "вул. Урожайна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e109c159": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 1 Перемоги",
+      "current_key": "пров. 1 Перемоги",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e129e677": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Чорновола",
+      "current_key": "вул. Чорновола",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e1764a3e": {
+      "settlement_id": "UA68040390590038275",
+      "key_at_creation": "пров. Центральний",
+      "current_key": "пров. Центральний",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e1ad65f9": {
+      "settlement_id": "UA68040390280064590",
+      "key_at_creation": "пров. Польовий перший",
+      "current_key": "пров. Польовий перший",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e26f19af": {
+      "settlement_id": "UA68040390600099719",
+      "key_at_creation": "вул. Круча",
+      "current_key": "вул. Круча",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e27b6864": {
+      "settlement_id": "UA68040390080057321",
+      "key_at_creation": "вул. Садова",
+      "current_key": "вул. Садова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e2cfe186": {
+      "settlement_id": "UA68040390460075932",
+      "key_at_creation": "вул. Козацька",
+      "current_key": "вул. Козацька",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e2e4bde8": {
+      "settlement_id": "UA68040390510029429",
+      "key_at_creation": "вул. Польова",
+      "current_key": "вул. Польова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e2e53581": {
+      "settlement_id": "UA68040390320027104",
+      "key_at_creation": "вул. Молодіжна",
+      "current_key": "вул. Молодіжна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e35ece8f": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 6 Кривоноса",
+      "current_key": "пров. 6 Кривоноса",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e43f1d75": {
+      "settlement_id": "UA68040390110078230",
+      "key_at_creation": "вул. Весела",
+      "current_key": "вул. Весела",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e4486cfc": {
+      "settlement_id": "UA68040390310046602",
+      "key_at_creation": "вул. Урожайна",
+      "current_key": "вул. Урожайна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e45065ed": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Гольдфадена",
+      "current_key": "вул. Гольдфадена",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e4742dfb": {
+      "settlement_id": "UA68040390200058016",
+      "key_at_creation": "вул. Зарічна",
+      "current_key": "вул. Зарічна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e5b830cd": {
+      "settlement_id": "UA68040390490030928",
+      "key_at_creation": "вул. Робітнича",
+      "current_key": "вул. Робітнича",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e5f2ea2f": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. 8 Південна",
+      "current_key": "вул. 8 Південна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e5f2ebd7": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Теліги",
+      "current_key": "вул. Теліги",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e6eda58d": {
+      "settlement_id": "UA68040390440017228",
+      "key_at_creation": "вул. Комсомольська",
+      "current_key": "вул. Комсомольська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e70534ef": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. 4 Південна",
+      "current_key": "вул. 4 Південна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e7da11e4": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Замкова",
+      "current_key": "вул. Замкова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e80c084a": {
+      "settlement_id": "UA68040390610077858",
+      "key_at_creation": "вул. Підлісна",
+      "current_key": "вул. Підлісна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e88dacee": {
+      "settlement_id": "UA68040390080057321",
+      "key_at_creation": "вул. Зелена",
+      "current_key": "вул. Зелена",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e92a5ea6": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Голоти",
+      "current_key": "пров. Голоти",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e9776d24": {
+      "settlement_id": "UA68040390180015357",
+      "key_at_creation": "вул. Садова",
+      "current_key": "вул. Садова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e993c2e7": {
+      "settlement_id": "UA68040390040075077",
+      "key_at_creation": "вул. Партизанська",
+      "current_key": "вул. Партизанська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-e9cf70ab": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 5 Кривоноса",
+      "current_key": "пров. 5 Кривоноса",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ea9350d2": {
+      "settlement_id": "UA68040390390071245",
+      "key_at_creation": "вул. Перемоги",
+      "current_key": "вул. Перемоги",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ead5a612": {
+      "settlement_id": "UA68040390600099719",
+      "key_at_creation": "вул. Самчики",
+      "current_key": "вул. Самчики",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-eb37aab9": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Михайла Стельмаха",
+      "current_key": "вул. Михайла Стельмаха",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-eb4ca197": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Технічна",
+      "current_key": "вул. Технічна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ec809f83": {
+      "settlement_id": "UA68040390540018842",
+      "key_at_creation": "вул. Зарічна",
+      "current_key": "вул. Зарічна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ec947f16": {
+      "settlement_id": "UA68040390060084212",
+      "key_at_creation": "вул. Хмельницького",
+      "current_key": "вул. Хмельницького",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ecede279": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "пров. Шкільний",
+      "current_key": "пров. Шкільний",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ed50c99a": {
+      "settlement_id": "UA68040390590038275",
+      "key_at_creation": "вул. Лагодинецька",
+      "current_key": "вул. Лагодинецька",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ed90e1ef": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Проскурівський четвертий",
+      "current_key": "пров. Проскурівський четвертий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ed9d158d": {
+      "settlement_id": "UA68040390520057066",
+      "key_at_creation": "вул. Франка",
+      "current_key": "вул. Франка",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ee1aafa9": {
+      "settlement_id": "UA68040390600099719",
+      "key_at_creation": "вул. Польова",
+      "current_key": "вул. Польова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ee21ea4d": {
+      "settlement_id": "UA68040390280064590",
+      "key_at_creation": "вул. Підлісна",
+      "current_key": "вул. Підлісна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-eeb0e387": {
+      "settlement_id": "UA68040390060084212",
+      "key_at_creation": "вул. Подільська",
+      "current_key": "вул. Подільська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-eff28a8a": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "вул. Лугова",
+      "current_key": "вул. Лугова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-eff3ef8d": {
+      "settlement_id": "UA68040390110078230",
+      "key_at_creation": "вул. Газопровідна",
+      "current_key": "вул. Газопровідна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-f081e983": {
+      "settlement_id": "UA68040390110078230",
+      "key_at_creation": "вул. Зарічна",
+      "current_key": "вул. Зарічна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-f09a1fc9": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Сковороди",
+      "current_key": "вул. Сковороди",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-f2a0dd13": {
+      "settlement_id": "UA68040390030028388",
+      "key_at_creation": "вул. Лісова",
+      "current_key": "вул. Лісова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-f2afaf1e": {
+      "settlement_id": "UA68040390550010228",
+      "key_at_creation": "вул. Травнева",
+      "current_key": "вул. Травнева",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-f2e0da2e": {
+      "settlement_id": "UA68040390460075932",
+      "key_at_creation": "вул. Садова",
+      "current_key": "вул. Садова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-f2e69f4f": {
+      "settlement_id": "UA68040390540018842",
+      "key_at_creation": "вул. Миру",
+      "current_key": "вул. Миру",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-f30d2b0a": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Ветлікарня",
+      "current_key": "вул. Ветлікарня",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-f394556b": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Меджибіжська",
+      "current_key": "вул. Меджибіжська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-f3a42d03": {
+      "settlement_id": "UA68040390570015583",
+      "key_at_creation": "вул. Молодіжна",
+      "current_key": "вул. Молодіжна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-f415a1d8": {
+      "settlement_id": "UA68040390510029429",
+      "key_at_creation": "вул. Зелена",
+      "current_key": "вул. Зелена",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-f4a83cf3": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Лікарняна",
+      "current_key": "вул. Лікарняна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-f53b8a84": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Польовий",
+      "current_key": "пров. Польовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-f542a23c": {
+      "settlement_id": "UA68040390140039734",
+      "key_at_creation": "вул. Лесі Українки",
+      "current_key": "вул. Лесі Українки",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-f5682911": {
+      "settlement_id": "UA68040390180015357",
+      "key_at_creation": "вул. Люмирецька",
+      "current_key": "вул. Люмирецька",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-f5d3ba11": {
+      "settlement_id": "UA68040390310046602",
+      "key_at_creation": "вул. Миру",
+      "current_key": "вул. Миру",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-f67cf39c": {
+      "settlement_id": "UA68040390320027104",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-f6c6becc": {
+      "settlement_id": "UA68040390280064590",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-f6ebd237": {
+      "settlement_id": "UA68040390410025607",
+      "key_at_creation": "вул. Садова",
+      "current_key": "вул. Садова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-f7e10df8": {
+      "settlement_id": "UA68040390070077235",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-f8c11468": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Героїв України",
+      "current_key": "вул. Героїв України",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-f999c0d4": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. 7 Польовий",
+      "current_key": "пров. 7 Польовий",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-f9e4e6b2": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Косинського",
+      "current_key": "вул. Косинського",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-fa6653bd": {
+      "settlement_id": "UA68040390600099719",
+      "key_at_creation": "вул. Сапуна",
+      "current_key": "вул. Сапуна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-fae2347e": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Космонавтів",
+      "current_key": "пров. Космонавтів",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-faf81a64": {
+      "settlement_id": "UA68040390160065898",
+      "key_at_creation": "вул. Приміська",
+      "current_key": "вул. Приміська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-fb3d04a8": {
+      "settlement_id": "UA68040390110078230",
+      "key_at_creation": "вул. Василишина",
+      "current_key": "вул. Василишина",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-fba81224": {
+      "settlement_id": "UA68040390610077858",
+      "key_at_creation": "вул. Миру",
+      "current_key": "вул. Миру",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-fcaab06d": {
+      "settlement_id": "UA68040390070077235",
+      "key_at_creation": "вул. Пригонова",
+      "current_key": "вул. Пригонова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-fd224e7b": {
+      "settlement_id": "UA68040390460075932",
+      "key_at_creation": "вул. Центральна",
+      "current_key": "вул. Центральна",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-fd845eda": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "пров. Олімпійський",
+      "current_key": "пров. Олімпійський",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-fdf3f6a6": {
+      "settlement_id": "UA68040390390071245",
+      "key_at_creation": "вул. Незалежності",
+      "current_key": "вул. Незалежності",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-fefa4f8a": {
+      "settlement_id": "UA68040390060084212",
+      "key_at_creation": "вул. Тичини",
+      "current_key": "вул. Тичини",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ff201553": {
+      "settlement_id": "UA68040390630024202",
+      "key_at_creation": "вул. Кільцева",
+      "current_key": "вул. Кільцева",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ff3643ef": {
+      "settlement_id": "UA68040390630024202",
+      "key_at_creation": "вул. Садова",
+      "current_key": "вул. Садова",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-ff395223": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Бурлуцького",
+      "current_key": "вул. Бурлуцького",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-fff3355f": {
+      "settlement_id": "UA68040390190072798",
+      "key_at_creation": "вул. Подільська",
+      "current_key": "вул. Подільська",
+      "aliases": [],
+      "created_at": "2026-12-03T14:08:53+02:00"
+    }
+  },
+  "missing_houses": {},
+  "renamed_streets": []
+}
