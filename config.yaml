@@ -62,6 +62,13 @@ outages:
 retention:
   operational_days: 10
   archive_days: 30
+  stats_days: 30
+  stats_weekly_weeks: 12
+  subqueues_changes_days: 30
+  subqueues_archive_days: 30
+
+stats:
+  weekly_recompute_weeks: 4
 
 watchdog:
   emergency:
@@ -84,5 +91,8 @@ watchdog:
     late_interval_minutes: 15
     grace_minutes: 20
   rollover:
+    scheduled_run: "00:03"
+    grace_minutes: 120
+  stats:
     scheduled_run: "00:03"
     grace_minutes: 120

@@ -39,7 +39,7 @@
 | `process.rollover` | естафета доби | daily rollover | `src/runners/run_daily_rollover.py` | data/archive/ |
 | `process.watchdog` | watchdog | watchdog | `src/runners/run_watchdog.py` | — |
 | `process.subqueues_sync` *(proposed)* | контур довідника підчерг | subqueue directory contour | `src/runners/run_subqueues_sync.py` | data/subqueues/, data/status/subqueues-sync.json |
-| `process.stats` *(proposed)* | контур аналітики | analytics contour | `src/core/analytics.py` | data/stats/, data/archive/stats/ |
+| `process.stats` | контур аналітики | analytics contour | `src/core/analytics.py` | data/stats/, data/archive/stats/ |
 
 ---
 
@@ -102,8 +102,8 @@
 | `field.status` | стан | status | Узагальнений стан зрізу або контуру. |
 | `field.contour` | контур | contour | Ідентифікатор контуру, якому належить статус. |
 | `field.sha256` | хеш SHA-256 | SHA-256 hash | Хеш канонічного JSON-подання файлу (не байтів із пробілами). |
-| `field.data_available` *(proposed)* | дані доступні | data available | Прапорець, чи є реальні дані для секції; false означає «не 0, а невідомо». |
-| `field.coverage` *(proposed)* | покриття | coverage | Ступінь повноти секції аналітики (enum.coverage). |
+| `field.data_available` | дані доступні | data available | Прапорець, чи є реальні дані для секції; false означає «не 0, а невідомо». |
+| `field.coverage` | покриття | coverage | Ступінь повноти секції аналітики (enum.coverage). |
 | `field.age_days` *(proposed)* | вік даних, днів | data age in days | Скільки днів минуло від reference_version XLSX до публікації. |
 | `field.house_key` *(proposed)* | ключ будинку | house key | Нормалізований будинковий токен довідника (напр. «2 блок 4»). |
 | `field.street_match` *(proposed)* | зіставлення вулиці | street match | Результат зіставлення сирої вулиці XLSX із профілем громади (enum.street_match). |
@@ -268,7 +268,7 @@
 | `entrance` | під'їзд | entrance |
 | `apartment` | квартира | apartment |
 
-### `enum.coverage` *(proposed)* — покриття даних / data coverage
+### `enum.coverage` — покриття даних / data coverage
 
 Ступінь повноти секції аналітики (`stats`).
 
@@ -294,7 +294,7 @@
 | `dataset.operational` | оперативний журнал | operational log | data/operational/ |
 | `dataset.archive` | архів | archive | data/archive/ |
 | `dataset.subqueues` *(proposed)* | довідник підчерг | subqueue directory | data/subqueues/, data/status/subqueues-sync.json, data/status/subqueues-review.json, data/status/subqueues-excluded.json |
-| `dataset.stats` *(proposed)* | аналітика відключень | outage analytics | data/stats/, data/archive/stats/ |
+| `dataset.stats` | аналітика відключень | outage analytics | data/stats/, data/archive/stats/ |
 
 ---
 

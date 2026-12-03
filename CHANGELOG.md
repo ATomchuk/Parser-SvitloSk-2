@@ -2,6 +2,17 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Етап 1: контракти й чисте ядро модуля `stats` — 2026-12-03
+
+### Додано
+- **JSON-схеми:** [`schemas/stats-daily.schema.json`](schemas/stats-daily.schema.json) та [`schemas/stats-weekly.schema.json`](schemas/stats-weekly.schema.json) (Draft 2020-12).
+- **Чисте ядро аналітики:** [`src/core/analytics.py`](src/core/analytics.py) (`merge_intervals`, `build_daily_stats`, `build_weekly_stats`, `build_waiting_stats_placeholders`) з урахуванням `interval union`, `houses: []`, `ends_at: null`, `waiting`/`canceled` ГПВ, DST `23`/`25` год та `unique_houses_week` через set-union.
+- **Тести:** [`tests/unit/test_analytics.py`](tests/unit/test_analytics.py).
+
+### Змінено
+- **Контур і конфігурація:** додано контур `stats` у [`schemas/status.schema.json`](schemas/status.schema.json) та [`src/core/status.py`](src/core/status.py); додано налаштування `stats`, `retention.stats_*` і `watchdog.stats` у [`config.yaml`](config.yaml) та [`src/core/config.py`](src/core/config.py) зі зворотно-сумісними дефолтами.
+- **Контракти та термінологія:** у [`terminology/terms.yaml`](terminology/terms.yaml) переведено `field.data_available`, `field.coverage`, `enum.coverage`, `dataset.stats`, `process.stats` у `canonical`; регенеровано [`docs/14`](docs/14-terminology.md); додано приклади `stats/daily.json` і `stats/weekly.json` у [`docs/07`](docs/07-data-contracts.md) §9.1; оновлено [`schemas/README.md`](schemas/README.md), [`tools/term_lint.py`](tools/term_lint.py), [`tools/validate_schemas.py`](tools/validate_schemas.py) і [`tests/unit/test_contracts.py`](tests/unit/test_contracts.py).
+
 ## Етап 0: спільний фундамент, узгодження плану та чистка довідників — 2026-12-03
 
 ### Додано

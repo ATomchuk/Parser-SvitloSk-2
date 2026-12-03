@@ -21,6 +21,8 @@ REQUIRED_SCHEMAS = frozenset(
         "exclusions.schema.json",
         "gpv-slice.schema.json",
         "manifest.schema.json",
+        "stats-daily.schema.json",
+        "stats-weekly.schema.json",
         "status.schema.json",
         "unrecognized-addresses.schema.json",
     }
@@ -63,6 +65,8 @@ def test_terminology_valid_and_synced_with_schemas() -> None:
     addr_schema = _load_json(ROOT / "schemas" / "address-slice.schema.json")
     gpv_schema = _load_json(ROOT / "schemas" / "gpv-slice.schema.json")
     status_schema = _load_json(ROOT / "schemas" / "status.schema.json")
+    stats_daily_schema = _load_json(ROOT / "schemas" / "stats-daily.schema.json")
+    stats_weekly_schema = _load_json(ROOT / "schemas" / "stats-weekly.schema.json")
 
     assert enum_map["enum.slice.status"] == set(addr_schema["$defs"]["sliceStatus"]["enum"])
     assert enum_map["enum.event.state"] == set(addr_schema["$defs"]["eventState"]["enum"])
@@ -76,6 +80,8 @@ def test_terminology_valid_and_synced_with_schemas() -> None:
     assert enum_map["enum.source_state"] == {
         v for v in status_schema["properties"]["source_state"]["enum"] if v is not None
     }
+    assert enum_map["enum.coverage"] == set(stats_daily_schema["$defs"]["coverage"]["enum"])
+    assert enum_map["enum.coverage"] == set(stats_weekly_schema["$defs"]["coverage"]["enum"])
 
 
 def test_doc_examples_validate_against_schemas() -> None:
@@ -86,6 +92,8 @@ def test_doc_examples_validate_against_schemas() -> None:
         "status.schema.json",
         "manifest.schema.json",
         "unrecognized-addresses.schema.json",
+        "stats-daily.schema.json",
+        "stats-weekly.schema.json",
     ]
     assert len(blocks_07) == len(expected_07)
     for block, schema_name in zip(blocks_07, expected_07, strict=True):

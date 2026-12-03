@@ -320,6 +320,176 @@ data/
 
 ---
 
+## 9.1. Аналітика відключень (`stats/daily.json`, `stats/weekly.json`)
+
+Схеми: `schemas/stats-daily.schema.json` та `schemas/stats-weekly.schema.json`.
+
+```json
+{
+  "schema_version": "1.0",
+  "community_id": "UA68040390000011141",
+  "date": "2026-12-01",
+  "generated_at": "2026-12-02T00:03:12+02:00",
+  "finalized_at": "2026-12-02T00:03:12+02:00",
+  "revision": 1,
+  "status": "ok",
+  "is_final": true,
+  "emergency": {
+    "data_available": true,
+    "coverage": "complete",
+    "observed_until_at": "2026-12-01T23:00:10+02:00",
+    "events_count": 12,
+    "canceled_count": 0,
+    "affected_settlements": 12,
+    "unique_streets": 74,
+    "unique_houses": 1166,
+    "house_outage_occurrences": 1166,
+    "streets_without_house_numbers": 0,
+    "has_open_ended_events": true,
+    "open_ended_events_count": 1,
+    "open_ended_unique_houses": 18,
+    "estimated_open_ended_house_hours": 36.0,
+    "avg_hours_per_house": 4.2,
+    "max_hours": 6.0,
+    "max_hours_settlement": "с. Іршики",
+    "active_window_hours": 7.3,
+    "total_house_hours": 4897.2,
+    "by_settlement": [],
+    "summary_text": "Аварійні за 01.12.2026: 12 н.п., 74 вулиці, 1 166 будинків; підтверджено в середньому 4.2 год без світла (+ 1 незакрита подія без часу завершення)."
+  },
+  "planned": {
+    "data_available": true,
+    "coverage": "state_at_rollover",
+    "observed_until_at": "2026-12-01T21:20:08+02:00",
+    "events_count": 11,
+    "canceled_count": 0,
+    "affected_settlements": 10,
+    "unique_streets": 26,
+    "unique_houses": 538,
+    "house_outage_occurrences": 538,
+    "streets_without_house_numbers": 1,
+    "has_open_ended_events": false,
+    "open_ended_events_count": 0,
+    "open_ended_unique_houses": 0,
+    "estimated_open_ended_house_hours": 0.0,
+    "avg_hours_per_house": 8.0,
+    "max_hours": 8.0,
+    "max_hours_settlement": "м. Старокостянтинів",
+    "active_window_hours": 8.0,
+    "total_house_hours": 4304.0,
+    "by_settlement": [],
+    "summary_text": "Планові за 01.12.2026 (зафіксовано до закриття доби): 10 н.п., 26 вулиць, 538 будинків (+ 1 вулиця без номерів); тривалість 8.0 год."
+  },
+  "gpv": {
+    "data_available": true,
+    "coverage": "complete",
+    "canceled": false,
+    "source_slice_status": "updated",
+    "duration_semantics": "wall_clock_capsules_30m",
+    "revision": 2,
+    "avg_outage_hours": 7.5,
+    "min_outage_hours": 7.5,
+    "max_outage_hours": 7.5,
+    "by_subqueue": {
+      "1.1": { "outage_hours": 7.5, "light_hours": 16.5 },
+      "1.2": { "outage_hours": 7.5, "light_hours": 16.5 },
+      "2.1": { "outage_hours": 7.5, "light_hours": 16.5 },
+      "2.2": { "outage_hours": 7.5, "light_hours": 16.5 },
+      "3.1": { "outage_hours": 7.5, "light_hours": 16.5 },
+      "3.2": { "outage_hours": 7.5, "light_hours": 16.5 },
+      "4.1": { "outage_hours": 7.5, "light_hours": 16.5 },
+      "4.2": { "outage_hours": 7.5, "light_hours": 16.5 },
+      "5.1": { "outage_hours": 7.5, "light_hours": 16.5 },
+      "5.2": { "outage_hours": 7.5, "light_hours": 16.5 },
+      "6.1": { "outage_hours": 7.5, "light_hours": 16.5 },
+      "6.2": { "outage_hours": 7.5, "light_hours": 16.5 }
+    },
+    "summary_text": "ГПВ за 01.12.2026 (ред. №2): у середньому 7.5 капсуло-год без світла (від 7.5 до 7.5 по підчергах)."
+  }
+}
+```
+
+```json
+{
+  "schema_version": "1.0",
+  "community_id": "UA68040390000011141",
+  "iso_week": "2026-W49",
+  "period": {
+    "from": "2026-11-30",
+    "to": "2026-12-06",
+    "covered_days": 7,
+    "expected_days": 7,
+    "missing_days": [],
+    "recompute_frozen": false
+  },
+  "generated_at": "2026-12-07T00:03:15+02:00",
+  "finalized_at": "2026-12-07T00:03:15+02:00",
+  "revision": 1,
+  "status": "ok",
+  "emergency": {
+    "data_available": true,
+    "coverage": "complete",
+    "events_count": 38,
+    "canceled_count": 2,
+    "affected_settlements": 24,
+    "unique_houses_week": 1840,
+    "house_outage_occurrences": 2615,
+    "total_house_hours": 11240.5,
+    "avg_hours_per_affected_house": 6.1,
+    "open_ended_events_count": 1,
+    "estimated_open_ended_house_hours": 36.0,
+    "peak_day": { "date": "2026-12-02", "unique_houses": 1166, "total_house_hours": 4897.2 },
+    "top_settlements": [],
+    "days": [
+      { "date": "2026-11-30", "data_available": true, "events_count": 0, "unique_houses": 0, "avg_hours_per_house": 0.0, "total_house_hours": 0.0 }
+    ],
+    "summary_text": "Аварійні за тиждень 30.11–06.12.2026: 38 подій у 24 н.п., зачеплено 1 840 унікальних будинків (11 240.5 будинко-годин)."
+  },
+  "planned": {
+    "data_available": true,
+    "coverage": "state_at_rollover",
+    "events_count": 41,
+    "canceled_count": 1,
+    "affected_settlements": 19,
+    "unique_houses_week": 1320,
+    "house_outage_occurrences": 1790,
+    "total_house_hours": 13680.0,
+    "avg_hours_per_affected_house": 10.4,
+    "open_ended_events_count": 0,
+    "estimated_open_ended_house_hours": 0.0,
+    "peak_day": { "date": "2026-12-02", "unique_houses": 538, "total_house_hours": 4304.0 },
+    "top_settlements": [],
+    "days": [],
+    "summary_text": "Планові за тиждень 30.11–06.12.2026 (зафіксовано до закриття діб): 41 робота у 19 н.п., 1 320 унікальних будинків."
+  },
+  "gpv": {
+    "data_available": true,
+    "coverage": "complete",
+    "duration_semantics": "wall_clock_capsules_30m",
+    "covered_days": 7,
+    "avg_daily_outage_hours": 7.2,
+    "total_hours_by_subqueue": {
+      "1.1": 50.5,
+      "1.2": 50.5,
+      "2.1": 50.5,
+      "2.2": 50.5,
+      "3.1": 50.5,
+      "3.2": 50.5,
+      "4.1": 50.5,
+      "4.2": 50.5,
+      "5.1": 50.5,
+      "5.2": 50.5,
+      "6.1": 50.5,
+      "6.2": 50.5
+    },
+    "days": [],
+    "summary_text": "ГПВ за тиждень 30.11–06.12.2026: у середньому 7.2 капсуло-год/добу по громаді."
+  }
+}
+```
+
+---
+
 ## 10. Формат і сумісність (`schema_version`)
 
 - `schema_version` (`"1.0"`) — технічна позначка структури JSON-файлу (не є версією самого парсера чи релізу).
@@ -359,9 +529,9 @@ data/
 | `subqueue-state.schema.json` | `data/subqueues/state.json` | 4 |
 | `subqueue-review.schema.json` | `data/status/subqueues-review.json` | 4 |
 | `subqueue-excluded.schema.json` | `data/status/subqueues-excluded.json` | 4 |
-| `stats-daily.schema.json` | `data/stats/daily.json`, `data/archive/stats/YYYY-MM-DD.json` | 1 |
-| `stats-weekly.schema.json` | `data/stats/weekly.json`, `data/archive/stats/weekly/YYYY-Www.json` | 1 |
 
-Заплановані терміни (реєстр): `enum.subqueue_id`, `enum.street_match`, `enum.subqueue_change_type`, `enum.house_kind`, `enum.coverage`; поля `data_available`, `coverage`, `house_key`, `street_match`, `reference_version`, `source_sha256`, `age_days`; `term.address_subqueue_index`; набори `dataset.subqueues`, `dataset.stats`; процеси `process.subqueues_sync`, `process.stats`.
+*(Схеми `stats-daily.schema.json` та `stats-weekly.schema.json` уже створено й переведено в статус `canonical` на Етапі 1.)*
+
+Заплановані терміни (реєстр): `enum.street_match`, `enum.subqueue_change_type`, `enum.house_kind`; поля `house_key`, `street_match`, `reference_version`, `source_sha256`, `age_days`; `term.address_subqueue_index`; набір `dataset.subqueues`; процес `process.subqueues_sync`.
 
 Після створення кожної схеми: `status: proposed` → `canonical`, приклад JSON у цьому документі, оновлення `CHANGELOG` і `term_lint`-перевірок (див. `docs/19` W2).

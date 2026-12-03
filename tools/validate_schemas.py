@@ -21,6 +21,7 @@ REQUIRED_CONFIG_KEYS = (
     "selectors",
     "outages",
     "retention",
+    "stats",
     "watchdog",
 )
 
@@ -72,6 +73,8 @@ def main() -> int:
         "status.schema.json",
         "manifest.schema.json",
         "unrecognized-addresses.schema.json",
+        "stats-daily.schema.json",
+        "stats-weekly.schema.json",
     ]
     if len(docs07_blocks) != len(expected_07):
         print(

@@ -102,6 +102,13 @@ def test_load_real_config_and_reject_invalid(tmp_path: Path) -> None:
     assert cfg.outages.planned_horizon_days == 7
     assert cfg.retention.operational_days == 10
     assert cfg.retention.archive_days == 30
+    assert cfg.retention.stats_days == 30
+    assert cfg.retention.stats_weekly_weeks == 12
+    assert cfg.retention.subqueues_changes_days == 30
+    assert cfg.retention.subqueues_archive_days == 30
+    assert cfg.stats.weekly_recompute_weeks == 4
+    assert cfg.watchdog.stats.scheduled_run == "00:03"
+    assert cfg.watchdog.stats.grace_minutes == 120
 
     with pytest.raises(ConfigError, match="not found"):
         load_config(tmp_path / "missing.yaml")
@@ -114,6 +121,28 @@ def test_load_real_config_and_reject_invalid(tmp_path: Path) -> None:
     )
     with pytest.raises(ConfigError, match="low <= high"):
         load_config(bad_cfg)
+
+    # Backward-compatible defaults when optional stats/retention/watchdog.stats keys are omitted
+    legacy_cfg_path = tmp_path / "legacy.yaml"
+    legacy_raw = raw.replace("  stats_days: 30\n", "").replace("  stats_weekly_weeks: 12\n", "")
+    legacy_raw = legacy_raw.replace("stats:\n  weekly_recompute_weeks: 4\n\n", "")
+    legacy_raw = legacy_raw.replace(
+        '  stats:\n    scheduled_run: "00:03"\n    grace_minutes: 120',
+        "",
+    )
+    legacy_cfg_path.write_text(legacy_raw, encoding="utf-8")
+    legacy_cfg = load_config(legacy_cfg_path)
+    assert legacy_cfg.stats.weekly_recompute_weeks == 4
+    assert legacy_cfg.retention.stats_days == 30
+    assert legacy_cfg.watchdog.stats.scheduled_run == "00:03"
+
+    bad_stats_cfg = tmp_path / "bad_stats.yaml"
+    bad_stats_cfg.write_text(
+        raw.replace("weekly_recompute_weeks: 4", "weekly_recompute_weeks: 0"),
+        encoding="utf-8",
+    )
+    with pytest.raises(ConfigError, match="weekly_recompute_weeks"):
+        load_config(bad_stats_cfg)
 
 
 def test_html_extraction_and_gpv_fixture_split() -> None:

@@ -887,9 +887,9 @@ terms:
     en: data available
     definition_uk: Прапорець, чи є реальні дані для секції; false означає «не 0, а невідомо».
     definition_en: Whether a section has real data; false means unknown rather than zero.
-    status: proposed
+    status: canonical
     since: "1.0"
-    notes: Заплановано docs/17 (stats/subqueues).
+    notes: Використовується у stats/daily.json та stats/weekly.json.
 
   - id: field.coverage
     kind: field
@@ -897,7 +897,7 @@ terms:
     en: coverage
     definition_uk: Ступінь повноти секції аналітики (enum.coverage).
     definition_en: Completeness of an analytics section (enum.coverage).
-    status: proposed
+    status: canonical
     since: "1.0"
 
   - id: field.age_days
@@ -1075,7 +1075,7 @@ terms:
       - value: missing
         uk: відсутнє
         en: missing
-    status: proposed
+    status: canonical
     since: "1.0"
 
   - id: dataset.subqueues
@@ -1098,9 +1098,9 @@ terms:
     definition_en: Derived daily and weekly summaries from existing archives.
     data_paths: [data/stats/, data/archive/stats/]
     data_branch: true
-    status: proposed
+    status: canonical
     since: "1.0"
-    notes: Заплановано docs/17 (Етапи 1–2).
+    notes: Схеми stats-daily.schema.json та stats-weekly.schema.json.
 
   - id: process.subqueues_sync
     kind: process
@@ -1124,6 +1124,6 @@ terms:
     code_refs: [src/core/analytics.py]
     data_paths: [data/stats/, data/archive/stats/]
     data_branch: true
-    status: proposed
+    status: canonical
     since: "1.0"
-    notes: Заплановано docs/17 (Етапи 1–2).
+    notes: Контур status/stats.json; єдиний writer — run_daily_rollover.

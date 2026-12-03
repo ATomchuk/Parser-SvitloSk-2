@@ -1,0 +1,479 @@
+"""Unit and schema-contract tests for pure daily and weekly outage/GPV analytics."""
+
+from __future__ import annotations
+
+import json
+from datetime import date, datetime
+from pathlib import Path
+from typing import Any
+
+from jsonschema import Draft202012Validator, FormatChecker
+
+from src.core.analytics import (
+    build_daily_stats,
+    build_waiting_stats_placeholders,
+    build_weekly_stats,
+    merge_intervals,
+)
+from src.core.clock import KYIV_TZ
+from src.core.constants import ALL_LIGHT_GRID_48, SUBQUEUE_IDS
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+COMMUNITY_ID = "UA68040390000011141"
+
+
+def _validate(schema_name: str, payload: Any) -> None:
+    schema = json.loads((ROOT / "schemas" / schema_name).read_text(encoding="utf-8"))
+    Draft202012Validator(schema, format_checker=FormatChecker()).validate(payload)
+
+
+def _addr_event(
+    event_id: str,
+    *,
+    kind: str = "emergency",
+    state: str = "restored",
+    starts_at: str,
+    ends_at: str | None,
+    resolved_at: str | None = None,
+    last_seen_at: str,
+    settlement_id: str = "UA68040390010084208",
+    settlement: str = "м. Старокостянтинів",
+    street: str = "вул. Острозького",
+    houses: list[str] | None = None,
+) -> dict[str, Any]:
+    ev: dict[str, Any] = {
+        "event_id": event_id,
+        "event_uid": f"uid-{event_id}",
+        "kind": kind,
+        "state": state,
+        "is_overdue": False,
+        "starts_at": starts_at,
+        "ends_at": ends_at,
+        "first_seen_at": starts_at,
+        "last_seen_at": last_seen_at,
+        "territory": {
+            "community_id": COMMUNITY_ID,
+            "unit_type": "administrative_center",
+            "okrug_id": None,
+            "okrug_name": None,
+            "settlement_id": settlement_id,
+            "settlement": settlement,
+        },
+        "addresses": [
+            {
+                "street": street,
+                "houses": ["1", "2"] if houses is None else houses,
+                "address_status": "verified",
+            }
+        ],
+        "changes": [{"at": starts_at, "type": "added"}],
+    }
+    if resolved_at is not None:
+        ev["resolved_at"] = resolved_at
+    return ev
+
+
+def _addr_slice(
+    dataset: str,
+    target_date: date,
+    events: list[dict[str, Any]],
+    *,
+    status: str = "ok",
+    generated_at: str | None = None,
+) -> dict[str, Any]:
+    return {
+        "schema_version": "1.0",
+        "dataset": dataset,
+        "slice": "today",
+        "date": target_date.isoformat(),
+        "generated_at": generated_at or f"{target_date.isoformat()}T23:30:00+02:00",
+        "source_url": "https://hoe.com.ua/shutdown/all",
+        "status": status,
+        "events": events,
+        "summary": {
+            "total_events": len(events),
+            "active_or_upcoming": 0,
+            "affected_settlements": len({e["territory"]["settlement_id"] for e in events}),
+        },
+    }
+
+
+def _gpv_slice(
+    target_date: date,
+    *,
+    status: str = "initial",
+    revision: int = 1,
+    grid_by_subqueue: dict[str, str] | None = None,
+    generated_at: str | None = None,
+) -> dict[str, Any]:
+    grids = grid_by_subqueue or {}
+    subqueues = {
+        sq: {"intervals": [], "grid_48": grids.get(sq, ALL_LIGHT_GRID_48)} for sq in SUBQUEUE_IDS
+    }
+    return {
+        "schema_version": "1.0",
+        "dataset": "gpv",
+        "slice": "today",
+        "date": target_date.isoformat(),
+        "status": status,
+        "revision": revision,
+        "generated_at": generated_at or f"{target_date.isoformat()}T22:35:00+02:00",
+        "source_url": "https://hoe.com.ua/page/pogodinni-vidkljuchennja",
+        "subqueues": subqueues,
+    }
+
+
+def test_waiting_placeholders_validate_against_schemas() -> None:
+    now = datetime(2026, 12, 1, 0, 3, tzinfo=KYIV_TZ)
+    daily, weekly = build_waiting_stats_placeholders(community_id=COMMUNITY_ID, generated_at=now)
+    _validate("stats-daily.schema.json", daily)
+    _validate("stats-weekly.schema.json", weekly)
+    assert daily["status"] == "waiting"
+    assert daily["is_final"] is False
+    assert daily["emergency"]["data_available"] is False
+    assert daily["gpv"]["avg_outage_hours"] is None
+    assert weekly["status"] == "waiting"
+    assert weekly["period"]["covered_days"] == 0
+
+
+def test_merge_intervals_and_overlapping_house_outages() -> None:
+    d = date(2026, 12, 1)
+    t1 = datetime(2026, 12, 1, 8, 0, tzinfo=KYIV_TZ)
+    t2 = datetime(2026, 12, 1, 11, 0, tzinfo=KYIV_TZ)
+    t3 = datetime(2026, 12, 1, 10, 0, tzinfo=KYIV_TZ)
+    t4 = datetime(2026, 12, 1, 12, 30, tzinfo=KYIV_TZ)
+    assert merge_intervals([(t3, t4), (t1, t2)]) == [(t1, t4)]
+
+    em = _addr_slice(
+        "emergency",
+        d,
+        [
+            _addr_event(
+                "e1",
+                starts_at="2026-12-01T08:00:00+02:00",
+                ends_at="2026-12-01T11:00:00+02:00",
+                resolved_at="2026-12-01T11:00:00+02:00",
+                last_seen_at="2026-12-01T11:30:00+02:00",
+                houses=["10"],
+            ),
+            _addr_event(
+                "e2",
+                starts_at="2026-12-01T10:00:00+02:00",
+                ends_at="2026-12-01T12:30:00+02:00",
+                resolved_at="2026-12-01T12:30:00+02:00",
+                last_seen_at="2026-12-01T13:00:00+02:00",
+                houses=["10", "12"],
+            ),
+        ],
+    )
+    daily = build_daily_stats(
+        d,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2026, 12, 2, 0, 3, tzinfo=KYIV_TZ),
+        emergency_slice=em,
+        planned_slice=None,
+        gpv_slice=None,
+    )
+    _validate("stats-daily.schema.json", daily)
+    sec = daily["emergency"]
+    assert sec["unique_houses"] == 2
+    assert sec["house_outage_occurrences"] == 3
+    # House 10 = 4.5h (merged), house 12 = 2.5h -> total 7.0h, avg 3.5h, max 4.5h
+    assert sec["total_house_hours"] == 7.0
+    assert sec["avg_hours_per_house"] == 3.5
+    assert sec["max_hours"] == 4.5
+    assert sec["active_window_hours"] == 4.5
+    assert daily["planned"]["data_available"] is False
+
+
+def test_midnight_crossing_clipping_across_two_days() -> None:
+    d1 = date(2026, 12, 1)
+    d2 = date(2026, 12, 2)
+    cross_ev = _addr_event(
+        "cross",
+        starts_at="2026-12-01T23:00:00+02:00",
+        ends_at="2026-12-02T03:00:00+02:00",
+        resolved_at="2026-12-02T03:00:00+02:00",
+        last_seen_at="2026-12-02T03:30:00+02:00",
+        houses=["5"],
+    )
+    s1 = build_daily_stats(
+        d1,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2026, 12, 2, 0, 3, tzinfo=KYIV_TZ),
+        emergency_slice=_addr_slice("emergency", d1, [cross_ev]),
+        planned_slice=None,
+        gpv_slice=None,
+    )
+    s2 = build_daily_stats(
+        d2,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2026, 12, 3, 0, 3, tzinfo=KYIV_TZ),
+        emergency_slice=_addr_slice("emergency", d2, [cross_ev]),
+        planned_slice=None,
+        gpv_slice=None,
+    )
+    _validate("stats-daily.schema.json", s1)
+    _validate("stats-daily.schema.json", s2)
+    assert s1["emergency"]["total_house_hours"] == 1.0
+    assert s2["emergency"]["total_house_hours"] == 3.0
+
+
+def test_dst_transitions_23h_and_25h_days() -> None:
+    # Spring forward 2026-03-29: 01:00+02:00 -> 05:00+03:00 is 3 real hours.
+    spring = date(2026, 3, 29)
+    spring_ev = _addr_event(
+        "dst-spring",
+        starts_at="2026-03-29T01:00:00+02:00",
+        ends_at="2026-03-29T05:00:00+03:00",
+        resolved_at="2026-03-29T05:00:00+03:00",
+        last_seen_at="2026-03-29T05:30:00+03:00",
+        houses=["1"],
+    )
+    spring_gpv = _gpv_slice(
+        spring,
+        status="updated",
+        revision=2,
+        grid_by_subqueue={"1.1": ("0" * 10) + ("1" * 38)},
+        generated_at="2026-03-29T22:00:00+03:00",
+    )
+    spring_stats = build_daily_stats(
+        spring,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2026, 3, 30, 0, 3, tzinfo=KYIV_TZ),
+        emergency_slice=_addr_slice(
+            "emergency", spring, [spring_ev], generated_at="2026-03-29T23:00:00+03:00"
+        ),
+        planned_slice=None,
+        gpv_slice=spring_gpv,
+    )
+    _validate("stats-daily.schema.json", spring_stats)
+    assert spring_stats["emergency"]["total_house_hours"] == 3.0
+    assert spring_stats["gpv"]["duration_semantics"] == "wall_clock_capsules_30m"
+    assert spring_stats["gpv"]["by_subqueue"]["1.1"]["outage_hours"] == 5.0
+
+    # Fall back 2026-10-25: 01:00+03:00 -> 05:00+02:00 is 5 real hours.
+    autumn = date(2026, 10, 25)
+    autumn_ev = _addr_event(
+        "dst-autumn",
+        starts_at="2026-10-25T01:00:00+03:00",
+        ends_at="2026-10-25T05:00:00+02:00",
+        resolved_at="2026-10-25T05:00:00+02:00",
+        last_seen_at="2026-10-25T05:30:00+02:00",
+        houses=["1"],
+    )
+    autumn_gpv = _gpv_slice(
+        autumn,
+        status="initial",
+        revision=1,
+        grid_by_subqueue={"1.1": ("0" * 10) + ("1" * 38)},
+        generated_at="2026-10-25T22:00:00+02:00",
+    )
+    autumn_stats = build_daily_stats(
+        autumn,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2026, 10, 26, 0, 3, tzinfo=KYIV_TZ),
+        emergency_slice=_addr_slice(
+            "emergency", autumn, [autumn_ev], generated_at="2026-10-25T23:00:00+02:00"
+        ),
+        planned_slice=None,
+        gpv_slice=autumn_gpv,
+    )
+    _validate("stats-daily.schema.json", autumn_stats)
+    assert autumn_stats["emergency"]["total_house_hours"] == 5.0
+    assert autumn_stats["gpv"]["by_subqueue"]["1.1"]["outage_hours"] == 5.0
+
+
+def test_open_ended_empty_houses_canceled_and_gpv_states() -> None:
+    d = date(2026, 12, 1)
+    events = [
+        _addr_event(
+            "closed-1",
+            starts_at="2026-12-01T10:00:00+02:00",
+            ends_at="2026-12-01T14:00:00+02:00",
+            resolved_at="2026-12-01T14:00:00+02:00",
+            last_seen_at="2026-12-01T14:30:00+02:00",
+            houses=["1"],
+        ),
+        _addr_event(
+            "open-1",
+            state="active",
+            starts_at="2026-12-01T18:00:00+02:00",
+            ends_at=None,
+            last_seen_at="2026-12-01T21:00:00+02:00",
+            street="вул. Миру",
+            houses=["7", "8"],
+        ),
+        _addr_event(
+            "no-houses",
+            starts_at="2026-12-01T09:00:00+02:00",
+            ends_at="2026-12-01T12:00:00+02:00",
+            resolved_at="2026-12-01T12:00:00+02:00",
+            last_seen_at="2026-12-01T12:30:00+02:00",
+            street="вул. Садова",
+            houses=[],
+        ),
+        _addr_event(
+            "canceled-1",
+            state="canceled",
+            starts_at="2026-12-01T15:00:00+02:00",
+            ends_at="2026-12-01T17:00:00+02:00",
+            resolved_at="2026-12-01T14:50:00+02:00",
+            last_seen_at="2026-12-01T15:00:00+02:00",
+            houses=["99"],
+        ),
+    ]
+    pl = _addr_slice(
+        "planned",
+        d,
+        [
+            _addr_event(
+                "pl-1",
+                kind="planned",
+                starts_at="2026-12-01T09:00:00+02:00",
+                ends_at="2026-12-01T17:00:00+02:00",
+                resolved_at="2026-12-01T17:00:00+02:00",
+                last_seen_at="2026-12-01T21:20:08+02:00",
+                houses=["2"],
+            )
+        ],
+    )
+    gpv_canceled = _gpv_slice(
+        d,
+        status="canceled",
+        revision=3,
+        grid_by_subqueue={"1.1": "0000" + ("1" * 44)},
+    )
+    daily = build_daily_stats(
+        d,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2026, 12, 2, 0, 3, tzinfo=KYIV_TZ),
+        emergency_slice=_addr_slice("emergency", d, events),
+        planned_slice=pl,
+        gpv_slice=gpv_canceled,
+    )
+    _validate("stats-daily.schema.json", daily)
+
+    em = daily["emergency"]
+    assert em["events_count"] == 3
+    assert em["canceled_count"] == 1
+    assert em["unique_streets"] == 3
+    assert em["streets_without_house_numbers"] == 1
+    assert em["unique_houses"] == 1
+    assert em["total_house_hours"] == 4.0
+    assert em["avg_hours_per_house"] == 4.0
+    assert em["has_open_ended_events"] is True
+    assert em["open_ended_events_count"] == 1
+    assert em["open_ended_unique_houses"] == 2
+    assert em["estimated_open_ended_house_hours"] == 6.0
+
+    assert daily["planned"]["coverage"] == "state_at_rollover"
+    assert daily["planned"]["observed_until_at"] == "2026-12-01T21:20:08+02:00"
+
+    gpv = daily["gpv"]
+    assert gpv["data_available"] is True
+    assert gpv["canceled"] is True
+    assert gpv["coverage"] == "partial"
+    assert gpv["by_subqueue"]["1.1"]["outage_hours"] == 2.0
+
+    # Quiet day (events=[]) + waiting GPV -> 0.0 for emergency, None for GPV
+    quiet = build_daily_stats(
+        d,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2026, 12, 2, 0, 3, tzinfo=KYIV_TZ),
+        emergency_slice=_addr_slice("emergency", d, []),
+        planned_slice=None,
+        gpv_slice=_gpv_slice(d, status="waiting", revision=0),
+    )
+    _validate("stats-daily.schema.json", quiet)
+    assert quiet["emergency"]["data_available"] is True
+    assert quiet["emergency"]["avg_hours_per_house"] == 0.0
+    assert quiet["emergency"]["max_hours_settlement"] is None
+    assert quiet["gpv"]["data_available"] is False
+    assert quiet["gpv"]["avg_outage_hours"] is None
+    assert quiet["gpv"]["by_subqueue"] is None
+
+
+def test_weekly_stats_set_union_missing_days_and_frozen() -> None:
+    mon = date(2026, 11, 30)
+    wed = date(2026, 12, 2)
+    archives: dict[date, dict[str, dict[str, Any] | None]] = {
+        mon: {
+            "emergency": _addr_slice(
+                "emergency",
+                mon,
+                [
+                    _addr_event(
+                        "w-mon",
+                        starts_at="2026-11-30T08:00:00+02:00",
+                        ends_at="2026-11-30T10:00:00+02:00",
+                        resolved_at="2026-11-30T10:00:00+02:00",
+                        last_seen_at="2026-11-30T10:30:00+02:00",
+                        houses=["10", "12"],
+                    )
+                ],
+            ),
+            "planned": _addr_slice("planned", mon, []),
+            "gpv": _gpv_slice(mon, grid_by_subqueue={"1.1": ("0" * 4) + ("1" * 44)}),
+        },
+        wed: {
+            "emergency": _addr_slice(
+                "emergency",
+                wed,
+                [
+                    _addr_event(
+                        "w-wed",
+                        starts_at="2026-12-02T09:00:00+02:00",
+                        ends_at="2026-12-02T13:00:00+02:00",
+                        resolved_at="2026-12-02T13:00:00+02:00",
+                        last_seen_at="2026-12-02T13:30:00+02:00",
+                        houses=["10"],
+                    )
+                ],
+            ),
+            "planned": _addr_slice("planned", wed, []),
+            "gpv": _gpv_slice(wed, status="waiting", revision=0),
+        },
+    }
+
+    weekly = build_weekly_stats(
+        2026,
+        49,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2026, 12, 7, 0, 3, tzinfo=KYIV_TZ),
+        daily_raw_archives=archives,
+        recompute_frozen=True,
+    )
+    _validate("stats-weekly.schema.json", weekly)
+    assert weekly["iso_week"] == "2026-W49"
+    assert weekly["period"]["covered_days"] == 2
+    assert len(weekly["period"]["missing_days"]) == 5
+    assert weekly["period"]["recompute_frozen"] is True
+
+    em = weekly["emergency"]
+    assert em["coverage"] == "partial"
+    # House 10 appeared on both Mon & Wed -> set union = 2 unique houses (10, 12), 3 occurrences
+    assert em["unique_houses_week"] == 2
+    assert em["house_outage_occurrences"] == 3
+    assert em["total_house_hours"] == 8.0
+    assert em["avg_hours_per_affected_house"] == 4.0
+    assert em["peak_day"] == {
+        "date": "2026-11-30",
+        "unique_houses": 2,
+        "total_house_hours": 4.0,
+    }
+    assert weekly["gpv"]["covered_days"] == 1
+    assert weekly["gpv"]["total_hours_by_subqueue"]["1.1"] == 2.0
+
+    # Empty archives week -> status="waiting", all sections missing
+    empty_weekly = build_weekly_stats(
+        2026,
+        49,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2026, 12, 7, 0, 3, tzinfo=KYIV_TZ),
+        daily_raw_archives={},
+    )
+    _validate("stats-weekly.schema.json", empty_weekly)
+    assert empty_weekly["status"] == "waiting"
+    assert empty_weekly["emergency"]["data_available"] is False
+    assert empty_weekly["gpv"]["data_available"] is False

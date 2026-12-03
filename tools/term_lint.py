@@ -86,6 +86,8 @@ def main() -> int:
     addr_schema = load_json(ROOT / "schemas" / "address-slice.schema.json")
     gpv_schema = load_json(ROOT / "schemas" / "gpv-slice.schema.json")
     status_schema = load_json(ROOT / "schemas" / "status.schema.json")
+    stats_daily_schema = load_json(ROOT / "schemas" / "stats-daily.schema.json")
+    stats_weekly_schema = load_json(ROOT / "schemas" / "stats-weekly.schema.json")
 
     schema_checks: list[tuple[str, set[str]]] = [
         ("enum.slice.status", set(addr_schema["$defs"]["sliceStatus"]["enum"])),
@@ -99,7 +101,12 @@ def main() -> int:
             "enum.source_state",
             {str(v) for v in status_schema["properties"]["source_state"]["enum"] if v is not None},
         ),
+        ("enum.coverage", set(stats_daily_schema["$defs"]["coverage"]["enum"])),
     ]
+    if set(stats_weekly_schema["$defs"]["coverage"]["enum"]) != set(
+        stats_daily_schema["$defs"]["coverage"]["enum"]
+    ):
+        errors.append("Coverage enum mismatch between stats-daily and stats-weekly schemas")
     for enum_id, schema_vals in schema_checks:
         if enum_id not in enum_map:
             errors.append(f"Missing {enum_id} in terminology/terms.yaml")

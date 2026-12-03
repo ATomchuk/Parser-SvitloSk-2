@@ -13,11 +13,11 @@ from src.core.clock import ensure_aware, format_iso
 from src.core.http import SourceState
 from src.core.storage import atomic_write_bytes, atomic_write_json, read_json
 
-ContourName = Literal["emergency", "planned", "gpv-today", "gpv-tomorrow", "rollover"]
+ContourName = Literal["emergency", "planned", "gpv-today", "gpv-tomorrow", "rollover", "stats"]
 StatusLevel = Literal["ok", "degraded", "attention", "error"]
 
 ALLOWED_CONTOURS: frozenset[str] = frozenset(
-    {"emergency", "planned", "gpv-today", "gpv-tomorrow", "rollover"}
+    {"emergency", "planned", "gpv-today", "gpv-tomorrow", "rollover", "stats"}
 )
 ALLOWED_STATUS_LEVELS: frozenset[str] = frozenset({"ok", "degraded", "attention", "error"})
 ALLOWED_SOURCE_STATES: frozenset[str | None] = frozenset(

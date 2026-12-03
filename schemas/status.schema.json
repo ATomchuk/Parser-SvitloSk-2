@@ -8,7 +8,7 @@
   "properties": {
     "schema_version": { "const": "1.0" },
     "contour": {
-      "enum": ["emergency", "planned", "gpv-today", "gpv-tomorrow", "rollover"]
+      "enum": ["emergency", "planned", "gpv-today", "gpv-tomorrow", "rollover", "stats"]
     },
     "status": { "enum": ["ok", "degraded", "attention", "error"] },
     "last_checked_at": { "type": "string", "format": "date-time" },

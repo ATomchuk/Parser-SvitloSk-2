@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -112,6 +112,15 @@ class OutagesConfig:
 class RetentionConfig:
     operational_days: int
     archive_days: int
+    stats_days: int = 30
+    stats_weekly_weeks: int = 12
+    subqueues_changes_days: int = 30
+    subqueues_archive_days: int = 30
+
+
+@dataclass(frozen=True, slots=True)
+class StatsConfig:
+    weekly_recompute_weeks: int = 4
 
 
 @dataclass(frozen=True, slots=True)
@@ -152,12 +161,19 @@ class RolloverWatchdogConfig:
 
 
 @dataclass(frozen=True, slots=True)
+class StatsWatchdogConfig:
+    scheduled_run: str = "00:03"
+    grace_minutes: int = 120
+
+
+@dataclass(frozen=True, slots=True)
 class WatchdogConfig:
     emergency: EmergencyWatchdogConfig
     planned: PlannedWatchdogConfig
     gpv_today: GpvTodayWatchdogConfig
     gpv_tomorrow: GpvTomorrowWatchdogConfig
     rollover: RolloverWatchdogConfig
+    stats: StatsWatchdogConfig = field(default_factory=StatsWatchdogConfig)
 
 
 @dataclass(frozen=True, slots=True)
@@ -170,6 +186,7 @@ class AppConfig:
     outages: OutagesConfig
     retention: RetentionConfig
     watchdog: WatchdogConfig
+    stats: StatsConfig = field(default_factory=StatsConfig)
 
 
 def _require_mapping(parent: Mapping[str, Any], key: str) -> Mapping[str, Any]:
@@ -191,6 +208,12 @@ def _require_int(parent: Mapping[str, Any], key: str, *, minimum: int = 0) -> in
     if isinstance(val, bool) or not isinstance(val, int) or val < minimum:
         raise ConfigError(f"Expected integer >= {minimum} for '{key}', got {val!r}")
     return val
+
+
+def _optional_int(parent: Mapping[str, Any], key: str, default: int, *, minimum: int = 0) -> int:
+    if key not in parent:
+        return default
+    return _require_int(parent, key, minimum=minimum)
 
 
 def _require_float(parent: Mapping[str, Any], key: str, *, minimum: float = 0.0) -> float:
@@ -333,6 +356,19 @@ def load_config(path: Path) -> AppConfig:
     retention = RetentionConfig(
         operational_days=_require_int(retention_raw, "operational_days", minimum=1),
         archive_days=_require_int(retention_raw, "archive_days", minimum=1),
+        stats_days=_optional_int(retention_raw, "stats_days", 30, minimum=1),
+        stats_weekly_weeks=_optional_int(retention_raw, "stats_weekly_weeks", 12, minimum=1),
+        subqueues_changes_days=_optional_int(
+            retention_raw, "subqueues_changes_days", 30, minimum=1
+        ),
+        subqueues_archive_days=_optional_int(
+            retention_raw, "subqueues_archive_days", 30, minimum=1
+        ),
+    )
+
+    stats_raw = _require_mapping(raw, "stats") if "stats" in raw else {}
+    stats_cfg = StatsConfig(
+        weekly_recompute_weeks=_optional_int(stats_raw, "weekly_recompute_weeks", 4, minimum=1)
     )
 
     wd_raw = _require_mapping(raw, "watchdog")
@@ -341,6 +377,7 @@ def load_config(path: Path) -> AppConfig:
     wd_gt_raw = _require_mapping(wd_raw, "gpv-today")
     wd_gtm_raw = _require_mapping(wd_raw, "gpv-tomorrow")
     wd_ro_raw = _require_mapping(wd_raw, "rollover")
+    wd_st_raw = _require_mapping(wd_raw, "stats") if "stats" in wd_raw else {}
     watchdog = WatchdogConfig(
         emergency=EmergencyWatchdogConfig(
             day_window=_require_str_pair(wd_em_raw, "day_window"),
@@ -369,6 +406,12 @@ def load_config(path: Path) -> AppConfig:
             scheduled_run=_require_str(wd_ro_raw, "scheduled_run"),
             grace_minutes=_require_int(wd_ro_raw, "grace_minutes", minimum=0),
         ),
+        stats=StatsWatchdogConfig(
+            scheduled_run=_require_str(wd_st_raw, "scheduled_run")
+            if "scheduled_run" in wd_st_raw
+            else "00:03",
+            grace_minutes=_optional_int(wd_st_raw, "grace_minutes", 120, minimum=0),
+        ),
     )
 
     return AppConfig(
@@ -380,4 +423,5 @@ def load_config(path: Path) -> AppConfig:
         outages=outages,
         retention=retention,
         watchdog=watchdog,
+        stats=stats_cfg,
     )
