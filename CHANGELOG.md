@@ -2,6 +2,19 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Етап 0: спільний фундамент, узгодження плану та чистка довідників — 2026-12-03
+
+### Додано
+- **`src/core/constants.py`:** єдине джерело констант `SUBQUEUE_IDS` та `ALL_LIGHT_GRID_48` (реекспорт у `src/core/gpv/grammar.py` та `src/core/rollover.py`; прямий імпорт у `src/core/panel.py`).
+- **`data/reference/community-profile.json`:** додано підтверджену власником **`вул. Красносільська`** у с. Красносілка (`UA68040390320027104`).
+- **`data/reference/address-rules.json`:** додано правила `rename` для `бул.Острозького` та `бул. Острозького` → `вул. Острозького`.
+
+### Змінено
+- **Узгодження плану й документації:** [`docs/17`](docs/17-modernization-plan.md) (уточнено `tree.json` з `aliases`, `state.json` з `etag`/`last_modified`, єдиний `houses.py` на Етапі 3, `degraded` для 5xx/timeout, Етап 6 для `local-inspector`, актуальний стан після Етапу 0.8), [`docs/04`](docs/04-address-editorial-rules.md) (§2.2–§2.3), [`docs/10`](docs/10-consumer-guide.md) (§9), [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (`mypy src tools tests`).
+- **Термінологія:** [`terminology/terms.yaml`](terminology/terms.yaml) (`enum.subqueue_id` → `canonical` із `code_refs: [src/core/constants.py]`), [`docs/14`](docs/14-terminology.md) (регенерація), [`terminology/naming-rules.md`](terminology/naming-rules.md) (§3.1 процеси `stats`/`subqueues-sync`, §4 правило мови докстрінгів), [`tools/term_lint.py`](tools/term_lint.py) (переведено на `src/core/constants.py`).
+- **Профіль і префікси:** [`src/core/community.py`](src/core/community.py) та [`tools/profile_builder/build_profile.py`](tools/profile_builder/build_profile.py) (додано `алея` та `урочище`, прибрано авто-мапінг `бул.`/`б.` → `б-р`); [`data/reference/community-profile.json`](data/reference/community-profile.json) (`алея Хохтіф` без `вул.`, `вул. Кріпосний вал` без крапки з аліасом, `с. Попівці | урочище Новики` за Варіантом Б із `raw_variants`).
+- **Ядро та тести:** [`src/core/rollover.py`](src/core/rollover.py) (`write_json_if_changed` для вітрин, `_parse_iso_week_stem()`, параметр `daily_archive_datasets` у `prune_retention()`), [`src/core/manifest.py`](src/core/manifest.py) (список дозволених статусів у `ValueError`, `schema_version` із payload), [`tests/unit/test_contracts.py`](tests/unit/test_contracts.py) (`REQUIRED_SCHEMAS.issubset`), нові тести у `test_community.py`, `test_normalize.py`, `test_manifest.py`, `test_rollover.py`.
+
 ## W5: фінальний аудит і закриття Етапу 0.8 — 2026-12-03
 
 ### Змінено

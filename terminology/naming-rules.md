@@ -1,6 +1,6 @@
 # Правила найменування та керування термінологією
 
-> Актуально · Оновлено: 2026-11-30 · Джерело істини: `terminology/terms.yaml`
+> Актуально · Оновлено: 2026-12-03 · Джерело істини: `terminology/terms.yaml`
 
 Цей документ фіксує **єдині правила імен** для документації, даних, коду й процесів.
 Мета — щоб двомовна специфікація в майбутньому будувалася на стабільних ідентифікаторах,
@@ -62,6 +62,8 @@ ID **ніколи не перекладається** і не змінюєтьс
 | `gpv-today` | `data/status/gpv-today.json` | `run_gpv_today` | `data/gpv/today.json` |
 | `gpv-tomorrow` | `data/status/gpv-tomorrow.json` | `run_gpv_tomorrow` | `data/gpv/tomorrow.json` |
 | `rollover` | `data/status/rollover.json` | `run_daily_rollover` | `data/archive/` |
+| `stats` | `data/status/stats.json` | `run_daily_rollover` / `analytics` | `data/stats/` |
+| `subqueues-sync` | `data/status/subqueues-sync.json` | `run_subqueues_sync` | `data/subqueues/` |
 | `watchdog` | — (Issue) | `run_watchdog` | — |
 
 > `gpv_today` (підкреслення) — **лише** частина Python-імені. Зовнішній ID — `gpv-today`.
@@ -78,6 +80,7 @@ ID **ніколи не перекладається** і не змінюєтьс
 6. **Однаковість у документах.** У тексті вживається канонічна українська назва; англійська — в дужках при першій згадці за потреби.
 7. **Шляхи даних не містять українських слів.**
 8. **Версія реєстру** збігається з `schema_version` контрактів (`1.0`), доки не змінено контракт.
+9. **Мова коду та документації (ADR-010):** Python-докстрінги модулів, класів і функцій у `src/` пишуться англійською; документація (`docs/`), людські назви та визначення в `terms.yaml`, а також тексти панелі моніторингу й підсумків — українською.
 
 ---
 

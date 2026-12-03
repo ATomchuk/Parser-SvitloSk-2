@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import re
 import shutil
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
@@ -13,28 +14,15 @@ from zoneinfo import ZoneInfo
 
 from src.core.clock import KYIV_TZ, Clock, SystemClock, day_bounds, ensure_aware, format_iso
 from src.core.config import AppConfig
+from src.core.constants import ALL_LIGHT_GRID_48 as ALL_LIGHT_GRID_48
+from src.core.constants import SUBQUEUE_IDS as SUBQUEUE_IDS
 from src.core.status import update_contour_status
 from src.core.storage import (
     atomic_write_json,
     read_json,
     refresh_manifest,
+    write_json_if_changed,
 )
-
-SUBQUEUE_IDS: tuple[str, ...] = (
-    "1.1",
-    "1.2",
-    "2.1",
-    "2.2",
-    "3.1",
-    "3.2",
-    "4.1",
-    "4.2",
-    "5.1",
-    "5.2",
-    "6.1",
-    "6.2",
-)
-ALL_LIGHT_GRID_48 = "1" * 48
 
 
 @dataclass(frozen=True, slots=True)
@@ -202,6 +190,22 @@ def _parse_iso_date_stem(stem: str) -> date | None:
         return None
 
 
+_ISO_WEEK_STEM_RE = re.compile(r"^(\d{4})-W(\d{2})$")
+
+
+def _parse_iso_week_stem(stem: str) -> tuple[int, int] | None:
+    match = _ISO_WEEK_STEM_RE.fullmatch(stem)
+    if match is None:
+        return None
+    year = int(match.group(1))
+    week = int(match.group(2))
+    try:
+        date.fromisocalendar(year, week, 1)
+    except ValueError:
+        return None
+    return year, week
+
+
 def prune_retention(
     data_dir: Path,
     target_date: date,
@@ -209,11 +213,12 @@ def prune_retention(
     archive_days: int,
     operational_days: int,
     operational_dir: Path | None = None,
+    daily_archive_datasets: Sequence[str] = ("emergency", "planned", "gpv"),
 ) -> list[str]:
     """Delete archive .json and operational raw/revisions/runs older than retention window."""
     pruned: list[str] = []
     archive_cutoff = target_date - timedelta(days=archive_days)
-    for dataset in ("emergency", "planned", "gpv"):
+    for dataset in daily_archive_datasets:
         ds_dir = data_dir / "archive" / dataset
         if not ds_dir.is_dir():
             continue
@@ -353,7 +358,7 @@ def _advance_address_dataset(
     new_today["events"] = new_today_events
     new_today["summary"] = compute_address_summary(new_today_events)
     new_today["generated_at"] = now_iso
-    atomic_write_json(today_path, new_today)
+    write_json_if_changed(today_path, new_today, ignore_keys=frozenset({"generated_at"}))
     advanced = [today_path.relative_to(data_dir).as_posix()]
 
     # Build new tomorrow slice (D+1 relative to step_date).
@@ -389,7 +394,7 @@ def _advance_address_dataset(
     new_tomorrow["events"] = new_tomorrow_events
     new_tomorrow["summary"] = compute_address_summary(new_tomorrow_events)
     new_tomorrow["generated_at"] = now_iso
-    atomic_write_json(tomorrow_path, new_tomorrow)
+    write_json_if_changed(tomorrow_path, new_tomorrow, ignore_keys=frozenset({"generated_at"}))
     advanced.append(tomorrow_path.relative_to(data_dir).as_posix())
 
     if dataset == "planned":
@@ -420,7 +425,7 @@ def _advance_address_dataset(
         new_upcoming["events"] = _dedupe_events(up_candidates)
         new_upcoming["summary"] = compute_address_summary(new_upcoming["events"])
         new_upcoming["generated_at"] = now_iso
-        atomic_write_json(upcoming_path, new_upcoming)
+        write_json_if_changed(upcoming_path, new_upcoming, ignore_keys=frozenset({"generated_at"}))
         advanced.append(upcoming_path.relative_to(data_dir).as_posix())
 
     return advanced
@@ -466,7 +471,7 @@ def _advance_gpv_dataset(
             schema_version=schema_version,
             status="waiting",
         )
-    atomic_write_json(today_path, new_today)
+    write_json_if_changed(today_path, new_today, ignore_keys=frozenset({"generated_at"}))
 
     new_tomorrow = build_empty_gpv_slice(
         "tomorrow",
@@ -476,7 +481,7 @@ def _advance_gpv_dataset(
         schema_version=schema_version,
         status="waiting",
     )
-    atomic_write_json(tomorrow_path, new_tomorrow)
+    write_json_if_changed(tomorrow_path, new_tomorrow, ignore_keys=frozenset({"generated_at"}))
     return [
         today_path.relative_to(data_dir).as_posix(),
         tomorrow_path.relative_to(data_dir).as_posix(),
@@ -583,7 +588,7 @@ def _initialize_showcase(
 
     advanced: list[str] = []
     for file_path, payload in targets:
-        atomic_write_json(file_path, payload)
+        write_json_if_changed(file_path, payload, ignore_keys=frozenset({"generated_at"}))
         advanced.append(file_path.relative_to(data_dir).as_posix())
     return advanced
 

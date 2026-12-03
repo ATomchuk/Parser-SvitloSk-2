@@ -127,14 +127,16 @@ OKRUHY_SPEC: list[tuple[str, str, list[str]]] = [
 ]
 
 _TYPE_PREFIX_PATTERNS: list[tuple[re.Pattern[str], str]] = [
-    (re.compile(r"^(?:вулиця|вул\.?)\s+", re.IGNORECASE), "вул."),
-    (re.compile(r"^(?:провулок|пров\.?|пр-к)\s+", re.IGNORECASE), "пров."),
-    (re.compile(r"^(?:проспект|просп\.?|пр-т|пр\.)\s+", re.IGNORECASE), "просп."),
-    (re.compile(r"^(?:площа|пл\.?|майдан)\s+", re.IGNORECASE), "пл."),
-    (re.compile(r"^(?:бульвар|б-р|бул\.?|б\.)\s+", re.IGNORECASE), "б-р"),
-    (re.compile(r"^(?:набережна|наб\.?)\s+", re.IGNORECASE), "наб."),
-    (re.compile(r"^(?:тупик|туп\.?)\s+", re.IGNORECASE), "туп."),
+    (re.compile(r"^(?:вулиця\s+|вул\.\s*|вул\s+)", re.IGNORECASE), "вул."),
+    (re.compile(r"^(?:провулок\s+|пров\.\s*|пров\s+|пр-к\s+)", re.IGNORECASE), "пров."),
+    (re.compile(r"^(?:проспект\s+|просп\.\s*|просп\s+|пр-т\s+|пр\.\s*)", re.IGNORECASE), "просп."),
+    (re.compile(r"^(?:площа\s+|пл\.\s*|пл\s+|майдан\s+)", re.IGNORECASE), "пл."),
+    (re.compile(r"^(?:бульвар|б-р)\s+", re.IGNORECASE), "б-р"),
+    (re.compile(r"^(?:набережна\s+|наб\.\s*|наб\s+)", re.IGNORECASE), "наб."),
+    (re.compile(r"^(?:тупик\s+|туп\.\s*|туп\s+)", re.IGNORECASE), "туп."),
     (re.compile(r"^(?:шосе)\s+", re.IGNORECASE), "шосе"),
+    (re.compile(r"^(?:алея)\s+", re.IGNORECASE), "алея"),
+    (re.compile(r"^(?:урочище)\s+", re.IGNORECASE), "урочище"),
 ]
 
 _TYPE_SUFFIX_PATTERNS: list[tuple[re.Pattern[str], str]] = [

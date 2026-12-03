@@ -988,9 +988,10 @@ terms:
       - value: "6.2"
         uk: підчерга 6.2
         en: subqueue 6.2
-    status: proposed
+    code_refs: [src/core/constants.py]
+    status: canonical
     since: "1.0"
-    notes: Має збігатися з SUBQUEUE_IDS у коді (перевіряє term_lint).
+    notes: Синхронізується з SUBQUEUE_IDS у src/core/constants.py (перевіряє term_lint).
 
   - id: enum.street_match
     kind: enum_set

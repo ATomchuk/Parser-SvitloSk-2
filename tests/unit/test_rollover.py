@@ -16,6 +16,7 @@ from src.core.config import load_config
 from src.core.rollover import (
     ALL_LIGHT_GRID_48,
     SUBQUEUE_IDS,
+    _parse_iso_week_stem,
     build_empty_address_slice,
     build_empty_gpv_slice,
     ensure_rollover,
@@ -391,3 +392,13 @@ def test_cli_runner_smoke(tmp_path: Path, capsys: Any) -> None:
     assert out["target_date"] == "2026-11-29"
     assert out["rolled_over"] is True
     _validate_all_outputs(tmp_path)
+
+
+def test_parse_iso_week_stem_validation() -> None:
+    assert _parse_iso_week_stem("2026-W01") == (2026, 1)
+    assert _parse_iso_week_stem("2026-W49") == (2026, 49)
+    assert _parse_iso_week_stem("2025-W53") is None  # 2025 has 52 ISO weeks
+    assert _parse_iso_week_stem("2026-W53") == (2026, 53)  # 2026 starts on Thursday -> 53 weeks
+    assert _parse_iso_week_stem("2026-W00") is None
+    assert _parse_iso_week_stem("2026-12-01") is None
+    assert _parse_iso_week_stem("not-a-week") is None

@@ -53,8 +53,11 @@ def test_normalize_manifest_status(raw_status: str, expected: str) -> None:
 
 
 def test_normalize_manifest_status_rejects_unknown() -> None:
-    with pytest.raises(ValueError, match="Unsupported slice status"):
+    with pytest.raises(ValueError, match="Unsupported slice status") as exc_info:
         normalize_manifest_status("unknown")
+    msg = str(exc_info.value)
+    for allowed in ("canceled", "error", "ok", "stale", "waiting"):
+        assert allowed in msg
 
 
 def test_build_manifest_rejects_naive_datetime() -> None:

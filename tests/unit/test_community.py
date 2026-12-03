@@ -7,7 +7,7 @@ from pathlib import Path
 
 from lxml import html as lh
 
-from src.core.community import CommunityIndex, parse_city_cell
+from src.core.community import CommunityIndex, canonicalize_street_prefix, parse_city_cell
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 PROFILE_PATH = ROOT / "data" / "reference" / "community-profile.json"
@@ -77,3 +77,39 @@ def test_live_rem12_fixture_100_percent_community_filtering() -> None:
     assert len(rejected) == 104
     assert all("Старокостянтинівська громада" in raw for raw, _ in matched)
     assert all("Старокостянтинівська громада" not in raw for raw in rejected)
+
+
+def test_stage0_street_prefixes_and_profile_fixes() -> None:
+    assert canonicalize_street_prefix("алея Хохтіф") == "алея Хохтіф"
+    assert canonicalize_street_prefix("урочище Новики") == "урочище Новики"
+    assert canonicalize_street_prefix("вул.Богдана") == "вул. Богдана"
+    # Boulevards do not exist in the community; typos "бул."/"б." are not auto-mapped to "б-р"
+    assert canonicalize_street_prefix("бул.Острозького") == "бул.Острозького"
+    assert canonicalize_street_prefix("б. Острозького") == "б. Острозького"
+
+    index = CommunityIndex.from_file(PROFILE_PATH)
+    city_id = "UA68040390010084208"
+    krasnosilka_id = "UA68040390320027104"
+    popivtsi_id = "UA68040390540018842"
+
+    # алея Хохтіф (canonical without "вул.", alias preserves legacy string)
+    for raw in ("алея Хохтіф", "вул. алея Хохтіф"):
+        rec = index.match_street(city_id, raw)
+        assert rec is not None and rec.full_name == "алея Хохтіф"
+
+    # вул. Кріпосний вал (trailing dot removed, legacy preserved in raw_variants)
+    for raw in ("вул. Кріпосний вал", "вул. Кріпосний вал."):
+        rec = index.match_street(city_id, raw)
+        assert rec is not None and rec.full_name == "вул. Кріпосний вал"
+
+    # с. Красносілка: owner-verified street
+    kras = index.match_street(krasnosilka_id, "вул. Красносільська")
+    assert kras is not None and kras.full_name == "вул. Красносільська"
+
+    # Option B: с. Попівці | урочище Новики is residential and distinct from
+    # м. Старокостянтинів | вул. Новики
+    for raw in ("урочище Новики", "урочище Новики, №1", "урочищеНовики, №1"):
+        rec = index.match_street(popivtsi_id, raw)
+        assert rec is not None and rec.full_name == "урочище Новики"
+    city_novyky = index.match_street(city_id, "вул. Новики")
+    assert city_novyky is not None and city_novyky.full_name == "вул. Новики"

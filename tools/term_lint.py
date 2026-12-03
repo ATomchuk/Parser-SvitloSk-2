@@ -28,8 +28,8 @@ def load_json(path: Path) -> dict[str, Any]:
 
 
 def _subqueue_ids_from_source() -> list[str]:
-    """Read the SUBQUEUE_IDS literal from grammar.py without importing the package."""
-    path = ROOT / "src" / "core" / "gpv" / "grammar.py"
+    """Read the SUBQUEUE_IDS literal from constants.py without importing the package."""
+    path = ROOT / "src" / "core" / "constants.py"
     tree = ast.parse(path.read_text(encoding="utf-8"))
     for node in tree.body:
         targets: list[ast.Name]
@@ -129,7 +129,7 @@ def main() -> int:
     source_subqueues = _subqueue_ids_from_source()
     registry_subqueues = enum_map.get("enum.subqueue_id")
     if not source_subqueues:
-        errors.append("Could not read SUBQUEUE_IDS from src/core/gpv/grammar.py")
+        errors.append("Could not read SUBQUEUE_IDS from src/core/constants.py")
     elif registry_subqueues is None:
         errors.append("Missing enum.subqueue_id in terminology/terms.yaml")
     elif sorted(source_subqueues) != sorted(registry_subqueues):

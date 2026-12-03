@@ -39,7 +39,8 @@ def normalize_manifest_status(status: str) -> str:
     """Map dataset or GPV slice status to allowed manifest status enum."""
     normalized = _STATUS_MAP.get(status)
     if normalized is None:
-        raise ValueError(f"Unsupported slice status for manifest: {status!r}")
+        allowed = ", ".join(sorted(_STATUS_MAP))
+        raise ValueError(f"Unsupported slice status for manifest: {status!r}; allowed: [{allowed}]")
     return normalized
 
 
@@ -56,7 +57,7 @@ def build_manifest(
         path, payload = datasets[key]
         entries[key] = {
             "path": path,
-            "schema_version": "1.0",
+            "schema_version": str(payload.get("schema_version", "1.0")),
             "sha256": canonical_sha256(payload),
             "generated_at": str(payload["generated_at"]),
             "date": payload.get("date"),

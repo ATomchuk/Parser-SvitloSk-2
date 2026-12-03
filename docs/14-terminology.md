@@ -217,7 +217,7 @@
 | `intraday_override` | оперативне оновлення | intraday override |
 | `text_command` | текстова команда | text command |
 
-### `enum.subqueue_id` *(proposed)* — ідентифікатор підчерги / subqueue identifier
+### `enum.subqueue_id` — ідентифікатор підчерги / subqueue identifier
 
 Канонічний ідентифікатор однієї з 12 підчерг ГПВ.
 

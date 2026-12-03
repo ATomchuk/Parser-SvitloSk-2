@@ -29,9 +29,9 @@
 | **14** | Мова коду та двомовність (14А) | Докстрінги в `src/` лишаються англійською (фіксуємо правило в [naming-rules.md](../terminology/naming-rules.md)); документація та тексти панелі/підсумків — українською. Повний двомовний контрактний шар (`summary_text: {uk, en}`, `docs/en` через `po4a`) — окрема майбутня ініціатива поза цим планом. |
 | **15** | Формат документації плану | Єдиний детальний майстер-план `docs/17-modernization-plan.md` замість розрізнених чернеток. |
 
-### 0.2. Проєкт рішення `ADR-009` (фіксується при старті реалізації)
+### 0.2. Рішення `ADR-009` (зафіксовано в Етапі 0.8)
 
-Під час Етапу 0 (нормативне узгодження) створюється `docs/adr/0002-subqueues-and-analytics.md` (або доповнюється ADR-реєстр проєкту) із таким змістом:
+Рішення `ADR-009` уже зафіксовано в [docs/adr/0001-architecture-and-owner-decisions.md](adr/0001-architecture-and-owner-decisions.md) (у ході хвилі W1 Етапу 0.8) із таким змістом:
 
 > **ADR-009: Ізольований довідник «адреса → підчерга ГПВ» (`subqueues`) та похідна аналітика (`stats`)**
 >
@@ -46,14 +46,14 @@
 >
 > **Умови запуску реалізації `subqueues`:** обов'язкове завершення Етапу 0A (офлайн-аудит дозволеного реального XLSX із перевіркою формату, атрибуції у [11-security-licensing-ethics.md](11-security-licensing-ethics.md) та [SOURCES.md](../SOURCES.md), мінімізації даних і калібруванням порогів `guards`).
 
-### 0.3. Нормативні правки до чинних документів (на Етапі 0 / Етапі 3)
+### 0.3. Нормативні правки до чинних документів (закрито в Етапі 0.8 + синхронізація по ходу етапів)
 
 1. **[01-charter-and-scope.md](01-charter-and-scope.md):**
    - У §5.1 (`IN`) додати: окремий ізольований довідник «житлова адреса → підчерга ГПВ» (з офіційного XLSX, лише для 67 н.п. громади) та похідну добову/тижневу статистику відключень (`stats/daily`, `stats/weekly`).
    - У §5.2 (`OUT`) замінити загальну заборону на точне розмежування: у зрізах `emergency`/`planned`/`gpv` адресний мапінг до підчерг, як і раніше, відсутній; вводиться заборона на домислювання підчерг, парсинг `.xls`/`.ods`/PDF, пошуковий веб-інтерфейс для мешканців і живий API-верифікатор у v1.
-2. **[11-security-licensing-ethics.md](11-security-licensing-ethics.md) та [SOURCES.md](../SOURCES.md):** зафіксувати умови використання й атрибуцію XLSX-джерела `hoe.com.ua`, оцінку мінімізації адресного набору (чому публікуються лише номери будинків/блоків/квартир без ПІБ та телефонів і з яким дисклеймером).
-3. **[05-gpv-specification.md](05-gpv-specification.md), [07-data-contracts.md](07-data-contracts.md), [08-scheduling-and-operations.md](08-scheduling-and-operations.md), [10-consumer-guide.md](10-consumer-guide.md), [14-terminology.md](14-terminology.md):** оновлюються синхронно зі схемами та [terms.yaml](../terminology/terms.yaml).
-4. **Окремий етап 0.8 — «Перегляд та внесення змін в основну документацію проєкту»:** детальний план (хвилі W0–W5, карта власників фактів, терміни, підготовка двомовності uk/en) — у [19-core-docs-transformation.md](19-core-docs-transformation.md). Це обов'язкова передумова старту коду `subqueues` (див. [docs/18](18-subqueues-readiness-review.md) §5).
+2. **[11-security-licensing-ethics.md](11-security-licensing-ethics.md) та [SOURCES.md](../SOURCES.md):** зафіксовано умови використання й атрибуцію XLSX-джерела `hoe.com.ua`, оцінку мінімізації адресного набору.
+3. **[04-address-editorial-rules.md](04-address-editorial-rules.md), [05-gpv-specification.md](05-gpv-specification.md), [07-data-contracts.md](07-data-contracts.md), [08-scheduling-and-operations.md](08-scheduling-and-operations.md), [10-consumer-guide.md](10-consumer-guide.md), [14-terminology.md](14-terminology.md):** оновлюються синхронно зі схемами, правилами адрес та [terms.yaml](../terminology/terms.yaml).
+4. **Окремий етап 0.8 — «Перегляд та внесення змін в основну документацію проєкту»:** виконано 2026-12-03 (хвилі W0–W5 за [19-core-docs-transformation.md](19-core-docs-transformation.md)).
 
 ---
 
@@ -63,13 +63,13 @@
 
 | № | Завдання | Точні файли й символи | Суть змін | Перевірка (DoD) |
 |---|---|---|---|---|
-| **0.1** | Єдине джерело `SUBQUEUE_IDS` та `ALL_LIGHT_GRID_48` | `src/core/constants.py` *(новий)*; [grammar.py](../src/core/gpv/grammar.py#L22); [rollover.py](../src/core/rollover.py#L23-L37); [terms.yaml](../terminology/terms.yaml) | Винести `SUBQUEUE_IDS` (`("1.1", ..., "6.2")`) і `ALL_LIGHT_GRID_48` (`"1" * 48`) в один модуль `src/core/constants.py`, а в `grammar.py` та `rollover.py` лишити імпорт/реекспорт. Додати `enum.subqueue_id` у `terms.yaml`. | Розбіжність між `constants.SUBQUEUE_IDS` і `terms.yaml` падає в `term_lint.py`. |
-| **0.2** | Актуалізація `terms.yaml` і розширення `term_lint.py` | [terms.yaml](../terminology/terms.yaml); [terms.schema.json](../terminology/terms.schema.json); [term_lint.py](../tools/term_lint.py) | 1) Виправити у `term.gpv` (`terms.yaml:19`) мертве `code_refs: [src/core/gpv_engine.py]` → `src/core/gpv/`. 2) Додати опціональне булеве поле `data_branch: true` у `terms.schema.json` для 26 шляхів гілки `data` у `terms.yaml`. 3) Розширити `term_lint.py`: перевіряти існування `code_refs`, перевіряти `data_paths` (окрім `data_branch: true`), звіряти `SUBQUEUE_IDS == enum.subqueue_id`, сканувати статус-літерали (`status="..."`) у `src/` проти enum-ів реєстру (з чітким allowlist меж). | `term_lint.py` зелений на чистому репо і падає при навмисному розсинхроні. |
-| **0.3** | Зафіксувати правило мови докстрінгів | [naming-rules.md](../terminology/naming-rules.md) | Документально зафіксувати фактичний стандарт проєкту: Python-докстрінги модулів/класів/функцій у `src/` пишуться англійською; документація (`docs/`), назви в `terms.yaml` та інтерфейсні підписи — українською. | `term_lint.py` і `check_links.py` зелені. |
-| **0.4** | Чистка профілю й правил адрес за знахідками 0A | [community.py](../src/core/community.py#L12-L21); [build_profile.py](../tools/profile_builder/build_profile.py); [community-profile.json](../data/reference/community-profile.json#L204-L205); [address-rules.json](../data/reference/address-rules.json); [exclusions.json](../data/reference/exclusions.json) | 1) Додати префікс `алея` (`вул. алея Хохтіф` → `алея Хохтіф`) до `_PREFIX_PATTERNS` і `build_profile.py` (інші нові префікси не потрібні — бульварів у громаді немає). 2) Додати підтверджену власником **`вул. Красносільська`** до `с. Красносілка` (`UA68040390320027104`). 3) У `address-rules.json`: виправити одруківку **`бул.Острозького`** → **`вул. Острозького`** (у м. Старокостянтинів бульварів немає; нормалізувати також відсутній пробіл після крапки). 4) Прибрати хвостову крапку у **`вул. Кріпосний вал.`** → **`вул. Кріпосний вал`** (зі збереженням старого написання в аліасах). 5) Додати патерн **`урочище`** до `exclusions.json` (відсіює позамежове `с. Попівці \| урочищеНовики, №1` з `квад.7буд2`, не зачіпаючи житлову `вул. Новики` у м. Старокостянтинів). | Тести у `test_community.py` і `test_normalize.py` зелені; `validate_schemas.py` зелений. |
+| **0.1** | Єдине джерело `SUBQUEUE_IDS` та `ALL_LIGHT_GRID_48` | `src/core/constants.py` *(новий)*; [grammar.py](../src/core/gpv/grammar.py#L22); [rollover.py](../src/core/rollover.py#L23-L37); [panel.py](../src/core/panel.py#L15); [term_lint.py](../tools/term_lint.py#L30-L47); [terms.yaml](../terminology/terms.yaml) | Винести `SUBQUEUE_IDS` (`("1.1", ..., "6.2")`) і `ALL_LIGHT_GRID_48` (`"1" * 48`) в один модуль `src/core/constants.py`, у `grammar.py` та `rollover.py` лишити імпорт/реекспорт, оновити `panel.py` та перевести `_subqueue_ids_from_source()` у `term_lint.py` на `src/core/constants.py`. | Розбіжність між `constants.SUBQUEUE_IDS` і `terms.yaml` падає в `term_lint.py`. |
+| **0.2** | Актуалізація `terms.yaml` і розширення `term_lint.py` | [terms.yaml](../terminology/terms.yaml); [terms.schema.json](../terminology/terms.schema.json); [term_lint.py](../tools/term_lint.py) | **Виконано в Етапі 0.8 (W2, 2026-12-03):** виправлено `term.gpv` (`code_refs`), додано `data_branch` до `terms.schema.json` та `term_lint.py` (перевірки `code_refs`, `data_paths`, `SUBQUEUE_IDS == enum.subqueue_id`, скан статус-літералів у `src/`). У п. 0.1 перевести `_subqueue_ids_from_source()` на `src/core/constants.py`. | `term_lint.py` зелений на чистому репо і падає при навмисному розсинхроні. |
+| **0.3** | Зафіксувати правило мови докстрінгів і таблицю процесів | [naming-rules.md](../terminology/naming-rules.md) | Документально зафіксувати стандарт проєкту: Python-докстрінги модулів/класів/функцій у `src/` пишуться англійською; документація (`docs/`), назви в `terms.yaml` та інтерфейсні підписи — українською. Додати `subqueues-sync` і `stats` у §3.1. | `term_lint.py` і `check_links.py` зелені. |
+| **0.4** | Чистка профілю й правил адрес за знахідками 0A | [community.py](../src/core/community.py#L12-L21); [build_profile.py](../tools/profile_builder/build_profile.py); [community-profile.json](../data/reference/community-profile.json#L204-L205); [address-rules.json](../data/reference/address-rules.json); [docs/04](04-address-editorial-rules.md) | 1) Додати префікси `алея` (`вул. алея Хохтіф` → `алея Хохтіф`, з `raw_variants: ["алея Хохтіф", "вул. алея Хохтіф"]`) і `урочище` до `_PREFIX_PATTERNS` і `build_profile.py`; прибрати авто-мапінг `бул.`/`б.` у `б-р` (бульварів у громаді немає). 2) Додати підтверджену власником **`вул. Красносільська`** до `с. Красносілка` (`UA68040390320027104`). 3) У `address-rules.json`: додати `rename` **`бул.Острозького`** і **`бул. Острозького`** → **`вул. Острозького`**. 4) Прибрати хвостову крапку у **`вул. Кріпосний вал.`** → **`вул. Кріпосний вал`** (зі збереженням старого написання в `raw_variants`). 5) **Варіант Б (рішення власника):** зберегти `с. Попівці \| урочище Новики` як житлову адресу (`type: "урочище"`, `name: "Новики"`, `full_name: "урочище Новики"`, `raw_variants: ["урочище Новики, №1", "урочищеНовики, №1", "вул. урочище Новики, №1"]`) **без** додавання `урочище` до `exclusions.json`; `м. Старокостянтинів \| вул. Новики` лишається окремою міською вулицею. | Тести у `test_community.py` і `test_normalize.py` зелені; `validate_schemas.py` зелений. |
 | **0.5** | Гнучкі контрактні перевірки CI | [test_contracts.py](../tests/unit/test_contracts.py#L31-L79); [validate_schemas.py](../tools/validate_schemas.py#L68-L87) | Замінити крихку перевірку `assert len(schema_files) == 8` на перевірку множини обов'язкових файлів схем (`REQUIRED_SCHEMAS.issubset(...)`), щоб випадкове видалення схеми ловилося, а додавання нових схем не ламало CI заздалегідь. | `pytest tests/unit/test_contracts.py` зелений. |
-| **0.6** | Уніфікація запису, retention і діагностики ядра | [rollover.py](../src/core/rollover.py#L205-L254); [manifest.py](../src/core/manifest.py#L38-L43) | 1) У `rollover.py` перевести записи з `atomic_write_json` на `write_json_if_changed` (окрім write-once сирих архівів, якщо потрібна незмінність), перевіривши `ignore_keys`. 2) Підготувати `prune_retention()` до керованого списку архівів + додати `_parse_iso_week_stem("YYYY-Www")`. 3) У `normalize_manifest_status()` (`manifest.py:38-43`) виводити перелік дозволених статусів у `ValueError`. | Всі наявні тести `test_rollover.py` і `test_storage.py` зелені. |
-| **0.7** | Підготовка `local-inspector` до багатосегментних архівів | [sources.py](../local-inspector/inspector/sources.py#L134-L139) | Розширити `_route_json_path` для підтримки 4-сегментних шляхів `archive/stats/weekly/YYYY-Www.json` і нових секцій (`subqueues`, `stats`). *(Примітка: `load_from_git_data_branch` на рядку 145 вже існує та працює коректно.)* | Тести `local-inspector` зелені. |
+| **0.6** | Уніфікація запису, retention і діагностики ядра | [rollover.py](../src/core/rollover.py#L205-L254); [manifest.py](../src/core/manifest.py#L38-L65) | 1) У `rollover.py` перевести записи вітрини з `atomic_write_json` на `write_json_if_changed` (окрім write-once сирих архівів). 2) Підготувати `prune_retention()` до керованого списку архівів + додати `_parse_iso_week_stem("YYYY-Www")`. 3) У `normalize_manifest_status()` виводити перелік дозволених статусів у `ValueError`, а в `build_manifest()` брати `payload.get("schema_version", "1.0")`. | Всі наявні тести `test_rollover.py`, `test_manifest.py` і `test_storage_status.py` зелені. |
+| **0.7** | Підготовка `local-inspector` до багатосегментних архівів | [sources.py](../local-inspector/inspector/sources.py#L134-L139) | *(Відкладено в окремий Етап 6 після v1 за рішенням D3 `docs/18`, бо пакет має власний `.venv` і репозиторій поза CI/DoD.)* Розширити `_route_json_path` для підтримки 4-сегментних шляхів `archive/stats/weekly/YYYY-Www.json` і нових секцій (`subqueues`, `stats`). | Тести `local-inspector` зелені. |
 | **0.8** | **Перегляд та внесення змін в основну документацію проєкту** | `docs/00..19`, [README.md](../README.md), [AGENTS.md](../AGENTS.md), `schemas/README.md`, [CONTRIBUTING.md](../CONTRIBUTING.md), [CHANGELOG.md](../CHANGELOG.md), [SOURCES.md](../SOURCES.md), [NOTICE](../NOTICE), [SECURITY.md](../SECURITY.md), [docs/adr/0001](adr/0001-architecture-and-owner-decisions.md) | Узгодити скоуп `subqueues`/`stats` у всіх чинних документах; синхронізувати контракти й терміни (16 схем, 7 контурів, `terms.yaml`/`docs/14`); описати операції (`exit`-коди, `ETag`, discovery, `fallback`); позначити історичні `docs/15/16`; **закласти двомовність** (uk — джерело, en — похідна, `po4a`, терміни uk/en). Повний план — [docs/19](19-core-docs-transformation.md) (W0–W5). | 0 суперечностей (`docs/13` §9.1); `check_links`/`term_lint`/`term_render --check`/`validate_schemas` зелені; DoD [docs/19 §11](19-core-docs-transformation.md#11-критерії-завершення-dod). |
 
 > **Зауваження щодо меж enum-ів:** `SourceState` у [http.py](../src/core/http.py) (`ok`, `empty`, `blocked`, `layout_changed`, `http_error`) та enum статусів у [manifest.schema.json](../schemas/manifest.schema.json#L27) (`ok`, `waiting`, `stale`, `canceled`, `error`) **не розширюються**. Покриття статистики виражається полями `data_available` і `coverage`, а провал запобіжника `subqueues` — статусом контуру `error` + `details.guard_failed = true`.
@@ -127,6 +127,7 @@
     "streets": {
       "вул. Авіаторів": {
         "street_id": "st-a1b2c3d4",
+        "aliases": [],
         "houses": {
           "28": ["2.1", "2.2", "4.1"],
           "28 кв.2": ["2.1"],
@@ -145,6 +146,7 @@
           "streets": {
             "вул. Івана Богуна": {
               "street_id": "st-e5f60718",
+              "aliases": [],
               "houses": { "10": ["1.1"] }
             }
           }
@@ -181,7 +183,7 @@
     "filename": "Черги_на_відключення_Старокостянтинівський_РЕМ_23112026.xlsx",
     "reference_version": "2026-11-23"
   },
-  "counts": { "addresses": 14371, "multi_subqueue": 96 },
+  "counts": { "addresses": 14508, "multi_subqueue": 96 },
   "items": [
     {
       "address_key": "UA68040390010084208|st-a1b2c3d4|2 блок 4",
@@ -246,7 +248,7 @@
 #### 4) `schemas/subqueue-state.schema.json` → `data/subqueues/state.json`
 - Службовий стан модуля (живе у гілці `data`, **не** реєструється в `manifest.json`; єдиний writer — `run_subqueues_sync`).
 - Містить лише те, що не можна або небезпечно виводити з вітрини:
-  - `schema_version`, `updated_at`, `last_xlsx_sha256`, `last_reference_version`;
+  - `schema_version`, `updated_at`, `last_xlsx_sha256`, `last_reference_version`, `etag`, `last_modified`;
   - `street_registry`: словник виданих `street_id` → `{settlement_id, key_at_creation, current_key, aliases[], created_at}` (гарантує, що ID ніколи не перепризначається й не перевикористовується);
   - `missing_houses`: `{address_key: {"miss_count": 1, "first_missing_at": "...", "last_payload": {...}}}` (для 2-прогінного анти-шуму зникнення: `miss_count == 1` утримує запис активним зі збереженням ID, `miss_count >= 2` переводить у `removed` і видаляє з вітрини; при поверненні до вичерпання ліміту ID повністю відновлюється);
   - `renamed_streets[]`: аудит-лог виявлених перейменувань.
@@ -257,6 +259,8 @@
   "updated_at": "2026-12-02T14:48:05+02:00",
   "last_xlsx_sha256": "3e1098b3f7907c809bb1f11bdd5371b09aae4620f8228e900dfb6e4b7e835abf",
   "last_reference_version": "2026-11-23",
+  "etag": null,
+  "last_modified": null,
   "street_registry": {
     "st-a1b2c3d4": {
       "settlement_id": "UA68040390010084208",
@@ -327,7 +331,7 @@
 1. **Послідовність одного прогону `run_subqueues_sync` (єдиний writer файлів `subqueues`):**
    `ensure_rollover()` → `fetch XLSX` (або `--local-xlsx <path>`) → `parse OOXML (xlsx.py)` → `pure build + diff (engine.py)` → `evaluate guards (guards.py)`:
    - **Захист від 403/WAF на рівні клієнта та CLI:** `src/core/subqueues/fetch.py` обов'язково кодує кириличний шлях XLSX через `urllib.parse.quote` (percent-encoding, із збереженням `/`) і передає `Referer: https://hoe.com.ua/page/pogodinni-vidkljuchennja` разом з ідентифікаційним `User-Agent`. У `src/runners/run_subqueues_sync.py` передбачено прапорець `--local-xlsx <path>`, який проганяє повний конвеєр `parse → build → guards → write` без мережевого GET (для локальної прийомки та ручного fallback при стійкому HTTP 403/WAF на GitHub Actions).
-   - якщо `source_state` ∈ `{http_error, blocked, layout_changed, empty}` → вітрини `tree.json`, `registry.json`, `changes.json` і `state.json` **не змінюються**; оновлюється лише `data/status/subqueues-sync.json` (`status="error"`, `data_changed=false`, exit `1`);
+   - якщо `source_state` ∈ `{blocked, layout_changed, empty}` → вітрини `tree.json`, `registry.json`, `changes.json` і `state.json` **не змінюються**; оновлюється лише `data/status/subqueues-sync.json` (`status="error"`, `data_changed=false`, exit `1`); при `source_state == "http_error"` — аналогічно без змін вітрин, але `status="degraded"`, exit `1`;
    - якщо `xlsx_sha256 == state.last_xlsx_sha256` і хеш правил `Base + Overlay` не змінився → вітрини й `changes.json` **не змінюються**; оновлюється лише `data/status/subqueues-sync.json` (`status="ok"`, `source_state="ok"`, `data_changed=false`, `details.age_days`), exit `10`;
    - якщо будь-який `guard` провалений (без `--accept-mass-change`) → вітрини й `state.json` **не змінюються**; у `data/status/subqueues-sync.json` записується `status="error"`, `source_state="ok"`, `data_changed=false`, `details.guard_failed=true`, `details.failed_guards=[...]` (із fuzzy-підказками для зниклого н.п. та інструкцією `--accept-mass-change`), exit `2`;
    - якщо все успішно → атомарно через `write_json_if_changed`:
@@ -365,7 +369,7 @@
 | Ситуація збою | `tree` / `registry` / `changes` / `state` | `subqueues-sync.json` (`status` / `source_state`) | Exit code | Реакція `watchdog` / панелі |
 |---|---|---|---|---|
 | HTTP 403 / WAF / Turnstile | **Не змінюються** | `error` / `blocked` | `1` | Issue по контуру `subqueues-sync` при досягненні порогу (fallback: `--local-xlsx`) |
-| HTTP 5xx / timeout / DNS | **Не змінюються** | `degraded` або `error` / `http_error` | `1` | Issue по контуру `subqueues-sync` |
+| HTTP 5xx / timeout / DNS | **Не змінюються** | `degraded` / `http_error` | `1` | Issue по контуру `subqueues-sync` при `consecutive_failures >= 3` |
 | HTML-замість-XLSX / `.xls` / битий ZIP / zip-bomb / без `r` | **Не змінюються** | `error` / `layout_changed` | `1` | Issue «зміна структури XLSX» |
 | Порожній або безрядковий аркуш | **Не змінюються** | `error` / `empty` (або `layout_changed`) | `1` | Issue по контуру |
 | Зник н.п. / масовий churn > порогу | **Не змінюються** | `error` / `ok` (`details.guard_failed=true`) | `2` | Негайний GitHub Issue з fuzzy-підказкою та `--accept-mass-change` |
@@ -652,7 +656,7 @@
 | [terms.yaml](../terminology/terms.yaml), [terms.schema.json](../terminology/terms.schema.json), [naming-rules.md](../terminology/naming-rules.md) | `enum.subqueue_id`, `term.gpv`, `data_branch`, нові терміни й поля | Дедуплікація `SUBQUEUE_IDS`, виправлення `code_refs`, мітка гілки `data`, правило англ. докстрінгів | [term_lint.py](../tools/term_lint.py), [term_render.py](../tools/term_render.py) |
 | `src/core/constants.py` *(новий)* | `SUBQUEUE_IDS`, `ALL_LIGHT_GRID_48` | Єдине джерело констант (реекспорт у `gpv/grammar.py` та `rollover.py`) | `term_lint.py`, `test_gpv.py` |
 | [community.py](../src/core/community.py), [build_profile.py](../tools/profile_builder/build_profile.py) | `_PREFIX_PATTERNS`, `canonicalize_street_prefix` | Додавання префікса `алея` (`алея Хохтіф`), фікс `вул. Красносільська`, `бул.Острозького` → `вул. Острозького`, `вул. Кріпосний вал.`, патерн `урочище` | `test_community.py`, `test_normalize.py` |
-| `src/core/houses.py` *(новий)* | `classify_house_token`, `normalize_houses` | Класифікатор будинків (5 житлових класів `house`, `house_frac`, `block`, `entrance`, `apartment` + `excluded` + `review`) без ламання існуючих подій `emergency`/`planned` | `test_houses.py` (≥ 45 тестів) |
+| `src/core/houses.py` *(новий)*, [normalize.py](../src/core/normalize.py) | `classify_house_token`, `normalize_houses` | Єдиний класифікатор будинків для `subqueues` і `emergency`/`planned` (5 житлових класів `house`, `house_frac`, `block`, `entrance`, `apartment` + `excluded` + `review`, зі збереженням `ambiguous_range` й нестандартних токенів у адресних подіях) | `test_houses.py` (≥ 45 тестів), `test_normalize.py` |
 | `src/core/guards.py` *(новий)* | `evaluate_subqueue_guards` | Загальні кількісні запобіжники (`67/67`, `unique_keys`, `churn`, `vanished`) | `test_subqueues_guards.py` |
 | `src/core/subqueues/` *(новий)* | `xlsx.py`, `fetch.py`, `overlay.py`, `engine.py`, `serialize.py` | Безпечний OOXML-читач, percent-encoding + `Referer` у `fetch.py`, `Base+Overlay`, імутабельний `street_id`, diff `changes.json`, `state.json` | `test_subqueues_*.py` |
 | `src/core/analytics.py` *(новий)* | `build_daily_stats`, `build_weekly_stats`, `build_waiting_stats_placeholders` | Чисте ядро добової та тижневої аналітики напряму з сирих архівів + Day-0 заглушки (без `datetime.now` і мережі) | `test_analytics.py` |
@@ -678,14 +682,15 @@
 
 | Етап | Зміст робіт | Критерій готовності (DoD етапу) |
 |---|---|---|
-| **Етап 0. Спільний фундамент і прибирання** | `src/core/constants.py`, чистка `terms.yaml` + розширення `term_lint.py`, правило мови докстрінгів, фікс `алея Хохтіф` / `вул. Красносільська` / `бул.Острозького` / `вул. Кріпосний вал.` / `урочище`, гнучка перевірка схем у `test_contracts.py`, підготовка `rollover.py` та `local-inspector`. | Усі наявні тести + розширений `term_lint.py` і `validate_schemas.py` зелені. |
+| **Етап 0. Спільний фундамент і прибирання** | `src/core/constants.py`, `naming-rules.md` (правило мови докстрінгів + §3.1), фікс `алея Хохтіф` / `вул. Красносільська` / `бул.Острозького` / `вул. Кріпосний вал.` / `урочище Новики`, гнучка перевірка схем у `test_contracts.py`, підготовка `rollover.py` та `manifest.py`. | Усі наявні тести + `term_lint.py` і `validate_schemas.py` зелені. |
 | **Етап 0A. Офлайн-аудит реального XLSX (Gate для `subqueues`)** | **Виконано (GO, 2026-12-02)** на `Черги_на_відключення_Старокостянтинівський_РЕМ_23112026.xlsx` у `tmp/subqueues_audit/`: перевірено OOXML-контейнер, `67/67` н.п., 4 села-тезки, усі 14 739 токенів та приватність метаданих. | **Пройдено — GO.** Зафіксовано в Частині II.1 та скілі `subqueues-xlsx-audit`. |
 | **Етап 0.8. Перегляд та внесення змін в основну документацію проєкту** | Скоуп/ADR, контракти й терміни (16 схем, 7 контурів, `terms.yaml`/`docs/14`), операції (`exit`-коди, `ETag`, discovery, `fallback`), історичні маркери `docs/15/16`, готова структура для двомовності (uk — джерело, en — похідна). Деталі — [docs/19](19-core-docs-transformation.md), хвилі W0–W5. | **Виконано 2026-12-03 (W0–W5).** 0 суперечностей між документами (`docs/13` §9.1); `check_links`/`term_lint`/`term_render --check`/`validate_schemas`/`check_i18n` зелені; en-пілот `docs/00`/`docs/01`. |
 | **Етап 1. Контракти та ядро `stats`** | Схеми `stats-{daily,weekly}.schema.json`, `status.schema.json` (`stats`), оновлення `terms.yaml`, `docs/07`, `docs/14`, `config.yaml`, `config.py`; реалізація чистого `src/core/analytics.py` напряму з сирих архівів. | `validate_schemas.py`, `term_lint.py`, `test_contracts.py`, `test_analytics.py` (включно з DST і `ends_at: null`) зелені. |
 | **Етап 2. Інтеграція `stats` у `rollover`, `watchdog`, `panel`** | Day-0 заглушки у `_initialize_showcase`, фіналізація D-1 + тижнева агрегація `YYYY-Www.json` + self-healing до раннього виходу у `rollover.py`, реєстрація у `storage.py`, контур `stats` у `watchdog.py` та `panel.py`, backfill (без змін у парсерах `emergency`/`planned`/`gpv-today`). | Golden-тест переходу `Нд → Пн`, тест Day-0 та самовідновлення після збою, `pytest`, `ruff`, `mypy --strict` зелені. |
-| **Етап 3. Нормативне затвердження `subqueues` та OOXML-читач** | `ADR-009`, оновлення `docs/01`, `docs/11`, `SOURCES.md`, схеми `subqueue-*.schema.json`; реалізація `src/core/subqueues/xlsx.py` + синтетичні OOXML-фікстури + `src/core/houses.py`. | `validate_schemas.py`, `term_lint.py`, OOXML-тести (`sharedStrings`, `inlineStr`, numeric `<v>`, sparse `r`, zip-bomb, HTML) та ≥ 45 тестів `houses.py` зелені. |
+| **Етап 3. Контракти `subqueues`, OOXML-читач і єдиний класифікатор будинків** | Схеми `subqueue-*.schema.json` (разом з `aliases` у `tree.json` та `etag`/`last_modified` у `state.json`), контур `subqueues-sync` у `status.schema.json`, канонізація термінів у `terms.yaml`/`docs/14`/`docs/07`; реалізація `src/core/subqueues/xlsx.py` + синтетичні OOXML-фікстури + єдиний `src/core/houses.py` (із делегуванням із `normalize.py`). *(Нормативні `ADR-009`, `docs/01`, `docs/11`, `SOURCES.md` уже закрито в Етапі 0.8.)* | `validate_schemas.py`, `term_lint.py`, OOXML-тести (`sharedStrings`, `inlineStr`, numeric `<v>`, sparse `r`, zip-bomb, HTML) та ≥ 45 тестів `houses.py` + `test_normalize.py` зелені. |
 | **Етап 4. Рушій `subqueues`, `guards`, `state.json` та `rollover`** | `overlay` (`Base + Overlay`), `fetch.py` (percent-encoding + `Referer`), `engine.py` (імутабельний `street_id`, детектор перейменувань, `miss_count`), `guards.py`, `run_subqueues_sync.py` (`--local-xlsx`), обрізання/pinning `changes.json` та `archive/subqueues/*.json.gz` у `rollover.py`. | Тести ідемпотентності (exit `10`, стабільний `sha256`), збоїв (exit `1`/`2`), `changes.json` > 30 днів; успішна приймальна перевірка на реальному XLSX через `--local-xlsx` у `tmp/subqueues_audit/`. |
-| **Етап 5. Інтеграція `subqueues-sync` у `panel`, `watchdog`, CI та `local-inspector`** | Картка `subqueues-sync` і блок змін у `panel.py`, тригер у `panel.yml`, алерти `guard_failed` у `watchdog.py`, workflow `subqueues-sync.yml`, вкладка в `local-inspector`. | Пробний запуск `subqueues-sync.yml` через `workflow_dispatch` з GitHub Actions до ввімкнення регулярного крону; повністю зелений CI та коректний рендер панелі. |
+| **Етап 5. Інтеграція `subqueues-sync` у `panel`, `watchdog` і CI** | Картка `subqueues-sync` і блок змін у `panel.py`, тригер у `panel.yml`, алерти `guard_failed` у `watchdog.py`, workflow `subqueues-sync.yml`. | Пробний запуск `subqueues-sync.yml` через `workflow_dispatch` з GitHub Actions до ввімкнення регулярного крону; повністю зелений CI та коректний рендер панелі. |
+| **Етап 6 *(окремо після v1)*. `local-inspector`** | Розширення `_route_json_path` для 4-сегментних архівів, вкладки `subqueues` і `stats`, очищення знахідок `ruff`. | Тести та лінт у `local-inspector` зелені. |
 | **Беклог v2 *(після стабільного v1)*** | Окреме дослідження живих API `hoe.com.ua` (`subqueues-verify`) та опціональна ініціатива двомовного шару `uk/en`. | Окреме планування та затвердження. |
 
 ### V.2. Машино-перевірюваний Definition of Done (фінальна прийомка)
@@ -696,7 +701,7 @@
 .venv\Scripts\python.exe -m pytest
 .venv\Scripts\python.exe -m ruff check src tests tools
 .venv\Scripts\python.exe -m ruff format --check src tests tools
-.venv\Scripts\python.exe -m mypy --strict src tests
+.venv\Scripts\python.exe -m mypy --strict src tools tests
 .venv\Scripts\python.exe tools/validate_schemas.py
 .venv\Scripts\python.exe tools/term_lint.py
 .venv\Scripts\python.exe tools/term_render.py --check

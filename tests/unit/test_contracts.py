@@ -13,6 +13,19 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 
+REQUIRED_SCHEMAS = frozenset(
+    {
+        "address-rules.schema.json",
+        "address-slice.schema.json",
+        "community-profile.schema.json",
+        "exclusions.schema.json",
+        "gpv-slice.schema.json",
+        "manifest.schema.json",
+        "status.schema.json",
+        "unrecognized-addresses.schema.json",
+    }
+)
+
 
 def _load_json(path: Path) -> dict[str, Any]:
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -30,7 +43,8 @@ def _extract_json_blocks(md_path: Path) -> list[dict[str, Any]]:
 
 def test_all_schemas_valid() -> None:
     schema_files = sorted((ROOT / "schemas").glob("*.schema.json"))
-    assert len(schema_files) == 8
+    present_names = {sf.name for sf in schema_files}
+    assert REQUIRED_SCHEMAS.issubset(present_names)
     for sf in schema_files:
         Draft202012Validator.check_schema(_load_json(sf))
 

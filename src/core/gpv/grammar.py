@@ -11,6 +11,8 @@ from datetime import date, timedelta
 from typing import Literal
 
 from src.core.config import GpvSelectorsConfig
+from src.core.constants import ALL_LIGHT_GRID_48 as ALL_LIGHT_GRID_48
+from src.core.constants import SUBQUEUE_IDS as SUBQUEUE_IDS
 from src.core.html import (
     extract_clean_text_lines,
     parse_html,
@@ -19,22 +21,7 @@ from src.core.html import (
     split_by_hr,
 )
 
-SUBQUEUE_IDS: tuple[str, ...] = (
-    "1.1",
-    "1.2",
-    "2.1",
-    "2.2",
-    "3.1",
-    "3.2",
-    "4.1",
-    "4.2",
-    "5.1",
-    "5.2",
-    "6.1",
-    "6.2",
-)
 _SUBQUEUE_SET = frozenset(SUBQUEUE_IDS)
-ALL_LIGHT_GRID_48 = "1" * 48
 
 GpvMode = Literal["base_schedule", "delta_addition", "intraday_override", "text_command"]
 

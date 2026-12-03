@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 from src.core.clock import SystemClock, ensure_aware, format_iso
 from src.core.config import load_config
-from src.core.gpv.grammar import ALL_LIGHT_GRID_48, SUBQUEUE_IDS
+from src.core.constants import ALL_LIGHT_GRID_48, SUBQUEUE_IDS
 from src.core.storage import atomic_write_bytes, read_json
 
 _CONTOUR_ORDER: tuple[str, ...] = (

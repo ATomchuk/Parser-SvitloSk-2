@@ -100,6 +100,26 @@ def test_editorial_rename_and_provenance() -> None:
     assert addr.transformations[0].rule == "rename"
 
 
+def test_stage0_address_rules_and_novyky_separation() -> None:
+    norm = _make_normalizer()
+    for variant in ("бул.Острозького", "бул. Острозького"):
+        res = norm.normalize_address(CITY_ID, variant, "22")
+        assert res is not None
+        _, addr = res
+        assert addr.street == "вул. Острозького"
+        assert addr.address_status == "verified"
+
+    popivtsi = norm.normalize_address("UA68040390540018842", "урочищеНовики, №1", "6")
+    assert popivtsi is not None
+    assert popivtsi[1].street == "урочище Новики"
+    assert popivtsi[1].address_status == "verified"
+
+    city_novyky = norm.normalize_address(CITY_ID, "вул. Новики", "1, 2")
+    assert city_novyky is not None
+    assert city_novyky[1].street == "вул. Новики"
+    assert city_novyky[1].address_status == "verified"
+
+
 def test_move_to_settlement_rule() -> None:
     index = CommunityIndex.from_file(PROFILE_PATH)
     target_rec = index.match_settlement("с. Григорівка (Старокостянтинівська громада)")
