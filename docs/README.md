@@ -49,7 +49,8 @@
 | 17 | [17-modernization-plan.md](17-modernization-plan.md) | робочий | актуальний | Майстер-план `subqueues` + `stats`; **Етап 0.8** — перегляд основної документації |
 | 18 | [18-subqueues-readiness-review.md](18-subqueues-readiness-review.md) | робочий | актуальний | Ревізія готовності: факти, блокери, рекомендації |
 | 19 | [19-core-docs-transformation.md](19-core-docs-transformation.md) | робочий | актуальний | План трансформації документації (W0–W5), двомовність |
-| — | [`adr/0001-architecture-and-owner-decisions.md`](adr/0001-architecture-and-owner-decisions.md) | нормативний | актуальний | Консолідовані ADR-001…009 |
+| — | [`adr/0001-architecture-and-owner-decisions.md`](adr/0001-architecture-and-owner-decisions.md) | нормативний | актуальний | Консолідовані ADR-001…010 |
+| — | [`en/README.md`](en/README.md) | похідний | B1-пілот | Англомовний інформативний шар (`docs/en/00`, `docs/en/01`); uk — джерело |
 
 > **Перехідний статус** означає: документ чинний, але ще фіксує старий скоуп (без `subqueues`/`stats`) і буде узгоджений на **Етапі 0.8** ([docs/17](17-modernization-plan.md)) за планом [docs/19](19-core-docs-transformation.md). Станом на 2026-12-02 таких документів **немає**: W1 виконано.
 
@@ -120,5 +121,5 @@
 
 - Індекс охоплює `docs/00..19`, ADR, схеми, реєстр термінів і службові файли.
 - Повнота перевіряється вручну; у W5 ([docs/19](19-core-docs-transformation.md#5-хвилі-трансформації)) планується `tools/docs_index_check.py`.
-- Станом на 2026-12-03 **W0–W3 виконано**: індекс, `ADR-009` і скоуп, терміни/валідатор (`86` термінів, `SUBQUEUE_IDS` synced), приватність XLSX, операції (`exit`-контракт, cron, fallback) і DoD/CI. Наступні хвилі — W4 (двомовність) і W5 (прибирання).
+- Станом на 2026-12-03 **W0–W4 виконано**: індекс, `ADR-009`/`ADR-010`, скоуп, терміни/валідатор, приватність XLSX, операції/DoD, двомовний каркас (en-пілот). Залишилась хвиля **W5** (прибирання, `superseded`, фінальний аудит).
 - Історія: створено 2026-12-02 як крок **W0** плану [docs/19](19-core-docs-transformation.md).

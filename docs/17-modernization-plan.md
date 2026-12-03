@@ -701,7 +701,10 @@
 .venv\Scripts\python.exe tools/term_lint.py
 .venv\Scripts\python.exe tools/term_render.py --check
 .venv\Scripts\python.exe tools/check_links.py
+.venv\Scripts\python.exe tools/check_i18n.py
 ```
+
+> `check_i18n.py` — структурна перевірка двомовного шару (`docs/en/` за `po4a.cfg`); до етапу B2 вона **soft-fail** і не блокує реліз.
 
 > **Політика `local-inspector` (рішення D3):** це окремий пакет із власним `.venv` і власним git-репозиторієм; він **не входить** до CI та DoD проєкту (ruff/mypy/pytest вище його не покривають). За потреби для нього створюється окремий workflow; його правки не блокують етапи `docs/17`.
 

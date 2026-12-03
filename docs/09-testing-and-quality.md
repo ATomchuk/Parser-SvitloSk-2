@@ -103,6 +103,7 @@ tests/
 - Валідація всіх схем, прикладів, конфігу і довідників (`tools/validate_schemas.py`).
 - `tools/term_lint.py` та `tools/term_render.py --check`: терміни в `docs/` і enum-и в `schemas/` відповідають `terminology/terms.yaml`; окремо перевіряються `SUBQUEUE_IDS == enum.subqueue_id`, `code_refs`, `data_paths` і статус-літерали в `src/`.
 - `tools/check_links.py`: перевірка всіх відносних Markdown-посилань у репозиторії.
+- `tools/check_i18n.py`: наявність/шапки/пари `docs/en/*` за `po4a.cfg` (до етапу B2 — **soft-fail**).
 - Покриття ключових модулів (нормалізатор, GPV-двигун, identity) — ціль ≥ 85%.
 - CI запускається на PR і на push у `main` (workflow `ci.yml`).
 - **`local-inspector` — поза CI та DoD:** окремий пакет із власним `.venv`/git-репозиторієм (див. §8).

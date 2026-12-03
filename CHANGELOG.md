@@ -2,6 +2,21 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## W4: підготовка двомовності — 2026-12-03
+
+### Додано
+- **ADR-010 «Мовна політика»** ([docs/adr/0001](docs/adr/0001-architecture-and-owner-decisions.md)): uk — нормативне джерело, en — **похідний інформативний** переклад; ID/enum/статуси/шляхи не перекладаються; етапи B0–B3.
+- **Інфраструктура перекладу:** [`po4a.cfg`](po4a.cfg), [`po/README.md`](po/README.md) (`po4a` — dev-only), [`terminology/glossary.uk-en.md`](terminology/glossary.uk-en.md) (глосарій + список «не перекладати»).
+- **Пілот B1:** [`docs/en/README.md`](docs/en/README.md), [`docs/en/00-glossary-and-concepts.md`](docs/en/00-glossary-and-concepts.md), [`docs/en/01-charter-and-scope.md`](docs/en/01-charter-and-scope.md) з шапкою «informative translation; Ukrainian version prevails».
+- **`tools/check_i18n.py`:** структурна перевірка пар `uk → en` без `po4a`; soft-fail крок у `ci.yml`.
+
+### Змінено
+- `docs/09` (CI-гейт `check_i18n`), `docs/17` V.2 (команда перевірки + soft-fail), `docs/19` (W4 → виконано), `docs/README`, `README.md`.
+- Код `src/`, бойові схеми, `config.yaml` — **не змінювалися**; переклад не впливає на контракти.
+
+### Перевірки
+- `tools/check_i18n.py`, `tools/check_links.py`, `term_lint`, `term_render --check`, `validate_schemas`, `ruff`, `mypy src tools` — зелені.
+
 ## W3: операції, DoD/CI та приклади пошуку — 2026-12-03
 
 ### Додано

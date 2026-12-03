@@ -52,3 +52,7 @@ jobs:
 
       - name: Check Markdown relative links
         run: uv run python tools/check_links.py
+
+      - name: Check bilingual documentation (soft-fail until stage B2)
+        continue-on-error: true
+        run: uv run python tools/check_i18n.py

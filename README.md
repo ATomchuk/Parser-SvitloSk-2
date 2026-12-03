@@ -92,6 +92,7 @@ flowchart LR
 | [`docs/18-subqueues-readiness-review.md`](docs/18-subqueues-readiness-review.md) | Ревізія готовності до реалізації |
 | [`docs/19-core-docs-transformation.md`](docs/19-core-docs-transformation.md) | План трансформації документації |
 | [`docs/README.md`](docs/README.md) | Індекс усієї документації |
+| [`docs/en/README.md`](docs/en/README.md) | Англомовний інформативний шар (пілот B1; uk — джерело) |
 | [`schemas/`](schemas/) | Нормативні JSON Schema контрактів (8 зараз; +8 за `docs/17`) |
 | [`terminology/`](terminology/) | Машинний реєстр термінів (`terms.yaml`) і правила найменування |
 
