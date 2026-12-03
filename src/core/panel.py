@@ -21,6 +21,7 @@ _CONTOUR_ORDER: tuple[str, ...] = (
     "emergency",
     "planned",
     "rollover",
+    "stats",
 )
 
 _STATUS_LABELS: dict[str, tuple[str, str]] = {
@@ -42,6 +43,7 @@ _COPY_DIRS: tuple[str, ...] = (
     "emergency",
     "planned",
     "gpv",
+    "stats",
     "status",
     "reference",
     "archive",
@@ -325,6 +327,8 @@ def _render_changelog_and_links(data_dir: Path, *, data_prefix: str) -> str:
         ("planned/today.json", f"{data_prefix}/planned/today.json"),
         ("planned/tomorrow.json", f"{data_prefix}/planned/tomorrow.json"),
         ("planned/upcoming.json", f"{data_prefix}/planned/upcoming.json"),
+        ("stats/daily.json", f"{data_prefix}/stats/daily.json"),
+        ("stats/weekly.json", f"{data_prefix}/stats/weekly.json"),
         ("reference/community-profile.json", f"{data_prefix}/reference/community-profile.json"),
     )
     links_html = " · ".join(
@@ -332,9 +336,59 @@ def _render_changelog_and_links(data_dir: Path, *, data_prefix: str) -> str:
     )
     return (
         "<section>"
-        "<h2>5. Журнал останніх змін і JSON-контракти</h2>"
+        "<h2>6. Журнал останніх змін і JSON-контракти</h2>"
         f"{log_html}"
         f'<p class="meta">Прямі посилання на JSON: {links_html}</p>'
+        "</section>"
+    )
+
+
+def _render_stats_section(data_dir: Path, *, data_prefix: str) -> str:
+    daily = _read_mapping(data_dir / "stats" / "daily.json")
+    weekly = _read_mapping(data_dir / "stats" / "weekly.json")
+
+    def _section_summary(payload: Mapping[str, Any], key: str) -> str:
+        sec = payload.get(key)
+        if isinstance(sec, Mapping) and isinstance(sec.get("summary_text"), str):
+            return _esc(sec["summary_text"])
+        return "—"
+
+    d_date = _esc(daily.get("date") or "очікування")
+    d_status = _esc(daily.get("status") or "—")
+    d_card = (
+        '<article class="card">'
+        '<div class="card-head"><strong>Добова статистика (D-1)</strong>'
+        f'<span class="meta"><code>{d_date}</code> · <code>{d_status}</code></span></div>'
+        f'<div class="meta"><b>Аварійні:</b> {_section_summary(daily, "emergency")}</div>'
+        f'<div class="meta"><b>Планові:</b> {_section_summary(daily, "planned")}</div>'
+        f'<div class="meta"><b>ГПВ:</b> {_section_summary(daily, "gpv")}</div>'
+        f'<div class="meta"><a href="{_esc(data_prefix)}/stats/daily.json">'
+        "<code>stats/daily.json</code></a></div>"
+        "</article>"
+    )
+
+    raw_period = weekly.get("period")
+    period: Mapping[str, Any] = raw_period if isinstance(raw_period, Mapping) else {}
+    w_id = _esc(weekly.get("iso_week") or "очікування")
+    w_from = _esc(period.get("from") or "—")
+    w_to = _esc(period.get("to") or "—")
+    w_cov = _esc(period.get("covered_days") if period.get("covered_days") is not None else 0)
+    w_card = (
+        '<article class="card">'
+        '<div class="card-head"><strong>Тижнева статистика (Пн–Нд)</strong>'
+        f'<span class="meta"><code>{w_id}</code> ({w_from} .. {w_to}, {w_cov}/7 діб)</span></div>'
+        f'<div class="meta"><b>Аварійні:</b> {_section_summary(weekly, "emergency")}</div>'
+        f'<div class="meta"><b>Планові:</b> {_section_summary(weekly, "planned")}</div>'
+        f'<div class="meta"><b>ГПВ:</b> {_section_summary(weekly, "gpv")}</div>'
+        f'<div class="meta"><a href="{_esc(data_prefix)}/stats/weekly.json">'
+        "<code>stats/weekly.json</code></a></div>"
+        "</article>"
+    )
+
+    return (
+        "<section>"
+        "<h2>5. Аналітика відключень</h2>"
+        f'<div class="grid-5">{d_card}{w_card}</div>'
         "</section>"
     )
 
@@ -357,6 +411,7 @@ def render_panel_html(
             _render_gpv_section(data_dir),
             _render_outages_section(data_dir),
             _render_editor_attention(data_dir),
+            _render_stats_section(data_dir, data_prefix=data_prefix),
             _render_changelog_and_links(data_dir, data_prefix=data_prefix),
         ]
     )

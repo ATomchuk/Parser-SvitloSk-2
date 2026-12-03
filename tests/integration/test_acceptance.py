@@ -124,6 +124,14 @@ def _seed_healthy_status(data_dir: Path, ref_now: datetime) -> None:
         archived=[],
         advanced=[],
     )
+    update_contour_status(
+        data_dir,
+        "stats",
+        schema_version="1.0",
+        status="ok",
+        source_state=None,
+        checked_at=ref_now.replace(hour=0, minute=6),
+    )
     for contour in ("emergency", "planned", "gpv-today", "gpv-tomorrow"):
         update_contour_status(
             data_dir,

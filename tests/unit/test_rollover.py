@@ -67,6 +67,29 @@ def _validate_all_outputs(data_dir: Path) -> None:
                 assert archived is not None
                 _validate(schema_name, archived)
 
+    stats_daily = read_json(data_dir / "stats" / "daily.json")
+    stats_weekly = read_json(data_dir / "stats" / "weekly.json")
+    stats_status = read_json(data_dir / "status" / "stats.json")
+    assert stats_daily is not None
+    assert stats_weekly is not None
+    assert stats_status is not None
+    _validate("stats-daily.schema.json", stats_daily)
+    _validate("stats-weekly.schema.json", stats_weekly)
+    _validate("status.schema.json", stats_status)
+
+    stats_arch_dir = data_dir / "archive" / "stats"
+    if stats_arch_dir.is_dir():
+        for arch_file in stats_arch_dir.glob("*.json"):
+            archived = read_json(arch_file)
+            assert archived is not None
+            _validate("stats-daily.schema.json", archived)
+    stats_weekly_arch_dir = stats_arch_dir / "weekly"
+    if stats_weekly_arch_dir.is_dir():
+        for arch_file in stats_weekly_arch_dir.glob("*.json"):
+            archived = read_json(arch_file)
+            assert archived is not None
+            _validate("stats-weekly.schema.json", archived)
+
 
 def _sample_event(
     event_id: str,
@@ -114,7 +137,7 @@ def test_cold_start_initializes_all_valid_showcase_slices(tmp_path: Path) -> Non
     assert res.rolled_over is True
     assert res.target_date == date(2026, 11, 29)
     assert res.archived == ()
-    assert len(res.advanced) == 7
+    assert len(res.advanced) == 9
     em_tm = read_json(tmp_path / "emergency" / "tomorrow.json")
     gpv_tm = read_json(tmp_path / "gpv" / "tomorrow.json")
     assert em_tm is not None and em_tm["status"] == "ok"

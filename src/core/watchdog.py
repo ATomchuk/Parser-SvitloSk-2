@@ -17,6 +17,7 @@ from src.core.storage import read_json
 
 WATCHDOG_CONTOURS: tuple[str, ...] = (
     "rollover",
+    "stats",
     "emergency",
     "planned",
     "gpv-today",
@@ -254,6 +255,8 @@ def _slots_for_day(
         )
     elif contour == "rollover":
         slots.extend(_fixed_slots(day, (wd.rollover.scheduled_run,), wd.rollover.grace_minutes, tz))
+    elif contour == "stats":
+        slots.extend(_fixed_slots(day, (wd.stats.scheduled_run,), wd.stats.grace_minutes, tz))
     else:
         raise ValueError(f"Unsupported watchdog contour: {contour!r}")
 
@@ -419,7 +422,7 @@ def evaluate_all_contours(
     *,
     clock: Clock | None = None,
 ) -> list[ContourHealthReport]:
-    """Evaluate all 5 operational contours using an injected Clock."""
+    """Evaluate all operational contours using an injected Clock."""
     tz = ZoneInfo(config.project.timezone)
     active_clock = clock or SystemClock(tz=tz)
     now = ensure_aware(active_clock.now(), tz)

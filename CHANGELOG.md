@@ -2,6 +2,19 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Етап 2: інтеграція модуля `stats` у `rollover`, `watchdog` і `panel` — 2026-12-03
+
+### Додано
+- **`src/core/rollover.py`:** `finalize_daily_stats`, `finalize_weekly_stats`, `_stats_ready`, `_sync_stats_for_date` — автоматична фіналізація `D-1`, backfill із 30-денних сирих архівів, тижнева агрегація `archive/stats/weekly/YYYY-Www.json`, Day-0 заглушки, захист заморожених тижнів (`recompute_frozen: true`) і self-healing до раннього виходу.
+- **Тести:** [`tests/unit/test_analytics_rollover.py`](tests/unit/test_analytics_rollover.py) (Day-0, golden `Нд → Пн`, self-healing, missing/corrupt архіви, retention, frozen weeks).
+
+### Змінено
+- **`src/core/storage.py`:** зареєстровано `stats/daily` та `stats/weekly` у `SHOWCASE_DATASETS`.
+- **`src/core/rollover.py`:** оновлено `_initialize_showcase`, `_all_showcase_present`, `prune_retention` (`stats_days`, `stats_weekly_weeks`), `run_rollover` (без змін у парсерах `emergency`/`planned`/`gpv-today`).
+- **`src/core/watchdog.py`:** додано контур `"stats"` у `WATCHDOG_CONTOURS` та `_slots_for_day`.
+- **`src/core/panel.py`:** додано картку `"stats"`, `_COPY_DIRS` (`"stats"`), секцію `5. Аналітика відключень` і прямі посилання на `stats/{daily,weekly}.json`.
+- **Тести:** оновлено [`tests/unit/test_rollover.py`](tests/unit/test_rollover.py), [`tests/unit/test_watchdog.py`](tests/unit/test_watchdog.py), [`tests/unit/test_panel.py`](tests/unit/test_panel.py), [`tests/integration/test_acceptance.py`](tests/integration/test_acceptance.py).
+
 ## Етап 1: контракти й чисте ядро модуля `stats` — 2026-12-03
 
 ### Додано

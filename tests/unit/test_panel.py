@@ -84,6 +84,8 @@ def test_render_panel_html_and_build_pages_site_with_xss_escaping(tmp_path: Path
 
     html_text = render_panel_html(data_dir, generated_at=now)
     assert "Світлофор контурів" in html_text
+    assert "<strong>stats</strong>" in html_text
+    assert "Аналітика відключень" in html_text
     assert "Стан ГПВ (12 × 48 капсул)" in html_text
     assert "<script>alert(1)</script>" not in html_text
     assert "&lt;script&gt;alert(1)&lt;/script&gt;" in html_text
@@ -96,6 +98,8 @@ def test_render_panel_html_and_build_pages_site_with_xss_escaping(tmp_path: Path
     assert (site_dir / ".nojekyll").is_file()
     assert (site_dir / "data" / "manifest.json").is_file()
     assert (site_dir / "data" / "gpv" / "today.json").is_file()
+    assert (site_dir / "data" / "stats" / "daily.json").is_file()
+    assert (site_dir / "data" / "stats" / "weekly.json").is_file()
     assert not (site_dir / "data" / "operational").exists()
 
 

@@ -1,0 +1,406 @@
+"""Integration-style unit tests for stats lifecycle in rollover, self-healing, and retention."""
+
+from __future__ import annotations
+
+import json
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from typing import Any
+
+from jsonschema import Draft202012Validator, FormatChecker
+
+from src.core.clock import KYIV_TZ, FixedClock
+from src.core.config import load_config
+from src.core.constants import ALL_LIGHT_GRID_48
+from src.core.manifest import canonical_sha256
+from src.core.rollover import (
+    build_empty_address_slice,
+    build_empty_gpv_slice,
+    ensure_rollover,
+    finalize_weekly_stats,
+    run_rollover,
+)
+from src.core.storage import atomic_write_json, read_json
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+COMMUNITY_ID = "UA68040390000011141"
+
+
+def _validate(schema_name: str, payload: Any) -> None:
+    schema = json.loads((ROOT / "schemas" / schema_name).read_text(encoding="utf-8"))
+    Draft202012Validator(schema, format_checker=FormatChecker()).validate(payload)
+
+
+def _sample_event(
+    event_id: str,
+    kind: str,
+    day: date,
+    start_hhmm: str,
+    end_hhmm: str,
+    houses: list[str],
+) -> dict[str, Any]:
+    start_iso = f"{day.isoformat()}T{start_hhmm}:00+02:00"
+    end_iso = f"{day.isoformat()}T{end_hhmm}:00+02:00"
+    return {
+        "event_id": event_id,
+        "event_uid": f"uid-{event_id}",
+        "kind": kind,
+        "state": "restored" if kind == "emergency" else "completed",
+        "is_overdue": False,
+        "starts_at": start_iso,
+        "ends_at": end_iso,
+        "resolved_at": end_iso,
+        "first_seen_at": start_iso,
+        "last_seen_at": end_iso,
+        "territory": {
+            "community_id": COMMUNITY_ID,
+            "unit_type": "administrative_center",
+            "okrug_id": None,
+            "okrug_name": None,
+            "settlement_id": "UA68040390010084208",
+            "settlement": "м. Старокостянтинів",
+        },
+        "addresses": [
+            {
+                "street": "вул. Острозького",
+                "houses": houses,
+                "address_status": "verified",
+            }
+        ],
+        "changes": [{"at": start_iso, "type": "added"}],
+    }
+
+
+def _seed_raw_day(
+    data_dir: Path,
+    day: date,
+    *,
+    em_events: list[dict[str, Any]] | None = None,
+    pl_events: list[dict[str, Any]] | None = None,
+    gpv_status: str = "initial",
+    gpv_11_grid: str = ALL_LIGHT_GRID_48,
+) -> None:
+    gen_at = datetime(day.year, day.month, day.day, 22, 0, tzinfo=KYIV_TZ)
+    em_slice = build_empty_address_slice(
+        "emergency",
+        "today",
+        target_date=day,
+        horizon=None,
+        generated_at=gen_at,
+        source_url="https://hoe.com.ua/shutdown/all",
+        status="ok",
+    )
+    em_slice["events"] = em_events or []
+    atomic_write_json(data_dir / "archive" / "emergency" / f"{day.isoformat()}.json", em_slice)
+
+    pl_slice = build_empty_address_slice(
+        "planned",
+        "today",
+        target_date=day,
+        horizon=None,
+        generated_at=gen_at,
+        source_url="https://hoe.com.ua/shutdown/all",
+        status="ok",
+    )
+    pl_slice["events"] = pl_events or []
+    atomic_write_json(data_dir / "archive" / "planned" / f"{day.isoformat()}.json", pl_slice)
+
+    gpv_slice = build_empty_gpv_slice(
+        "today",
+        target_date=day,
+        generated_at=gen_at,
+        source_url="https://hoe.com.ua/page/pogodinni-vidkljuchennja",
+        status=gpv_status,
+    )
+    if gpv_status != "waiting":
+        gpv_slice["revision"] = 1
+    gpv_slice["subqueues"]["1.1"] = {"intervals": [], "grid_48": gpv_11_grid}
+    atomic_write_json(data_dir / "archive" / "gpv" / f"{day.isoformat()}.json", gpv_slice)
+
+
+def test_day0_bootstrap_creates_waiting_stats_and_ok_status(tmp_path: Path) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    clock = FixedClock(datetime(2026, 12, 1, 0, 3, tzinfo=KYIV_TZ))
+    run_rollover(tmp_path, cfg, clock=clock)
+
+    daily = read_json(tmp_path / "stats" / "daily.json")
+    weekly = read_json(tmp_path / "stats" / "weekly.json")
+    stats_status = read_json(tmp_path / "status" / "stats.json")
+    manifest = read_json(tmp_path / "manifest.json")
+
+    assert daily is not None and daily["status"] == "waiting" and daily["is_final"] is False
+    assert weekly is not None and weekly["status"] == "waiting"
+    assert stats_status is not None and stats_status["status"] == "ok"
+    assert manifest is not None
+    assert "stats/daily" in manifest["datasets"]
+    assert "stats/weekly" in manifest["datasets"]
+    _validate("stats-daily.schema.json", daily)
+    _validate("stats-weekly.schema.json", weekly)
+    _validate("status.schema.json", stats_status)
+    _validate("manifest.schema.json", manifest)
+
+
+def test_golden_sunday_to_monday_rollover_finalizes_daily_and_weekly(tmp_path: Path) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    # Seed Mon..Sat raw archives (2026-11-30 .. 2026-12-05, ISO week 2026-W49)
+    mon = date(2026, 11, 30)
+    for offset in range(6):
+        d = mon + timedelta(days=offset)
+        houses = ["10", "12"] if offset == 0 else (["10"] if offset == 2 else [])
+        evs = (
+            [_sample_event(f"em-{offset}", "emergency", d, "08:00", "10:00", houses)]
+            if houses
+            else []
+        )
+        _seed_raw_day(
+            tmp_path,
+            d,
+            em_events=evs,
+            gpv_status="initial",
+            gpv_11_grid=("00" + "1" * 46) if offset == 0 else ALL_LIGHT_GRID_48,
+        )
+
+    # Seed Sunday 2026-12-06 as active showcase today slices prior to Monday 00:03 rollover.
+    sunday = date(2026, 12, 6)
+    sun_t = datetime(2026, 12, 6, 22, 0, tzinfo=KYIV_TZ)
+    sun_em = build_empty_address_slice(
+        "emergency",
+        "today",
+        target_date=sunday,
+        horizon=None,
+        generated_at=sun_t,
+        source_url=cfg.sources.shutdown_page,
+        status="ok",
+    )
+    sun_em["events"] = [
+        _sample_event("em-sun", "emergency", sunday, "14:00", "17:00", ["10", "20"])
+    ]
+    atomic_write_json(tmp_path / "emergency" / "today.json", sun_em)
+    atomic_write_json(
+        tmp_path / "emergency" / "tomorrow.json",
+        build_empty_address_slice(
+            "emergency",
+            "tomorrow",
+            target_date=date(2026, 12, 7),
+            horizon=None,
+            generated_at=sun_t,
+            source_url=cfg.sources.shutdown_page,
+            status="ok",
+        ),
+    )
+    atomic_write_json(
+        tmp_path / "planned" / "today.json",
+        build_empty_address_slice(
+            "planned",
+            "today",
+            target_date=sunday,
+            horizon=None,
+            generated_at=sun_t,
+            source_url=cfg.sources.shutdown_page,
+            status="ok",
+        ),
+    )
+    atomic_write_json(
+        tmp_path / "planned" / "tomorrow.json",
+        build_empty_address_slice(
+            "planned",
+            "tomorrow",
+            target_date=date(2026, 12, 7),
+            horizon=None,
+            generated_at=sun_t,
+            source_url=cfg.sources.shutdown_page,
+            status="waiting",
+        ),
+    )
+    atomic_write_json(
+        tmp_path / "planned" / "upcoming.json",
+        build_empty_address_slice(
+            "planned",
+            "upcoming",
+            target_date=None,
+            horizon=(date(2026, 12, 8), date(2026, 12, 13)),
+            generated_at=sun_t,
+            source_url=cfg.sources.shutdown_page,
+            status="waiting",
+        ),
+    )
+    sun_gpv = build_empty_gpv_slice(
+        "today",
+        target_date=sunday,
+        generated_at=sun_t,
+        source_url=cfg.sources.gpv_page,
+        status="initial",
+    )
+    sun_gpv["revision"] = 1
+    atomic_write_json(tmp_path / "gpv" / "today.json", sun_gpv)
+    atomic_write_json(
+        tmp_path / "gpv" / "tomorrow.json",
+        build_empty_gpv_slice(
+            "tomorrow",
+            target_date=date(2026, 12, 7),
+            generated_at=sun_t,
+            source_url=cfg.sources.gpv_page,
+            status="waiting",
+        ),
+    )
+
+    monday_clock = FixedClock(datetime(2026, 12, 7, 0, 3, tzinfo=KYIV_TZ))
+    res = run_rollover(tmp_path, cfg, clock=monday_clock)
+    assert res.rolled_over is True
+
+    daily_arch = read_json(tmp_path / "archive" / "stats" / "2026-12-06.json")
+    daily_show = read_json(tmp_path / "stats" / "daily.json")
+    weekly_arch = read_json(tmp_path / "archive" / "stats" / "weekly" / "2026-W49.json")
+    weekly_show = read_json(tmp_path / "stats" / "weekly.json")
+    stats_status = read_json(tmp_path / "status" / "stats.json")
+    manifest = read_json(tmp_path / "manifest.json")
+
+    assert daily_arch is not None and daily_show is not None
+    assert daily_show["date"] == "2026-12-06"
+    assert daily_show["is_final"] is True
+    assert daily_show["emergency"]["total_house_hours"] == 6.0
+
+    assert weekly_arch is not None and weekly_show is not None
+    assert weekly_show["iso_week"] == "2026-W49"
+    assert weekly_show["period"]["covered_days"] == 7
+    # Houses across Mon..Sun: {10, 12, 20} -> unique_houses_week == 3
+    assert weekly_show["emergency"]["unique_houses_week"] == 3
+    assert weekly_show["emergency"]["house_outage_occurrences"] == 5
+    # Mon: 2*2=4h, Wed: 1*2=2h, Sun: 2*3=6h -> total 12.0h
+    assert weekly_show["emergency"]["total_house_hours"] == 12.0
+    assert weekly_show["gpv"]["total_hours_by_subqueue"]["1.1"] == 1.0
+
+    assert stats_status is not None and stats_status["status"] == "ok"
+    assert manifest is not None
+    assert manifest["datasets"]["stats/daily"]["sha256"] == canonical_sha256(daily_show)
+    assert manifest["datasets"]["stats/weekly"]["sha256"] == canonical_sha256(weekly_show)
+
+    _validate("stats-daily.schema.json", daily_show)
+    _validate("stats-weekly.schema.json", weekly_show)
+    _validate("status.schema.json", stats_status)
+    _validate("manifest.schema.json", manifest)
+
+
+def test_self_healing_before_early_exit_does_not_re_rotate_slices(tmp_path: Path) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    d0 = date(2026, 12, 1)
+    d1 = date(2026, 12, 2)
+    run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2026, 12, 1, 0, 3, tzinfo=KYIV_TZ)))
+    run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2026, 12, 2, 0, 3, tzinfo=KYIV_TZ)))
+
+    em_before = (tmp_path / "emergency" / "today.json").read_bytes()
+    # Simulate crash after advancing slices: remove archive/stats/2026-12-01.json & status/stats
+    (tmp_path / "archive" / "stats" / f"{d0.isoformat()}.json").unlink()
+    (tmp_path / "status" / "stats.json").unlink()
+
+    healed = ensure_rollover(
+        tmp_path, cfg, clock=FixedClock(datetime(2026, 12, 2, 6, 15, tzinfo=KYIV_TZ))
+    )
+    assert healed.rolled_over is False
+    assert (tmp_path / "emergency" / "today.json").read_bytes() == em_before
+    assert (tmp_path / "archive" / "stats" / f"{d0.isoformat()}.json").is_file()
+    assert (tmp_path / "status" / "stats.json").is_file()
+    daily_show = read_json(tmp_path / "stats" / "daily.json")
+    assert daily_show is not None and daily_show["date"] == d0.isoformat()
+    assert daily_show["is_final"] is True
+    assert d1.isoformat() != d0.isoformat()
+
+
+def test_missing_and_corrupt_raw_archives_status_and_preservation(tmp_path: Path) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    d0 = date(2026, 12, 1)
+    d1 = date(2026, 12, 2)
+    run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2026, 12, 1, 0, 3, tzinfo=KYIV_TZ)))
+    run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2026, 12, 2, 0, 3, tzinfo=KYIV_TZ)))
+
+    # Missing raw emergency archive for D-1 -> daily.json stays "ok", status="attention"
+    (tmp_path / "archive" / "emergency" / f"{d0.isoformat()}.json").unlink()
+    (tmp_path / "archive" / "stats" / f"{d0.isoformat()}.json").unlink()
+    run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2026, 12, 2, 1, 0, tzinfo=KYIV_TZ)))
+
+    daily_missing = read_json(tmp_path / "stats" / "daily.json")
+    stats_status = read_json(tmp_path / "status" / "stats.json")
+    assert daily_missing is not None
+    assert daily_missing["status"] == "ok"
+    assert daily_missing["emergency"]["data_available"] is False
+    assert daily_missing["emergency"]["coverage"] == "missing"
+    assert stats_status is not None and stats_status["status"] == "attention"
+
+    # Corrupt raw archive for D-1 on next rollover -> preserves valid daily.json, status="error"
+    prev_daily_bytes = (tmp_path / "stats" / "daily.json").read_bytes()
+    (tmp_path / "archive" / "emergency" / f"{d1.isoformat()}.json").parent.mkdir(
+        parents=True, exist_ok=True
+    )
+    (tmp_path / "archive" / "emergency" / f"{d1.isoformat()}.json").write_text(
+        "{corrupt json", encoding="utf-8"
+    )
+    # _advance_address_dataset does not overwrite existing archive files, so corrupt file persists
+    run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2026, 12, 3, 0, 3, tzinfo=KYIV_TZ)))
+
+    assert (tmp_path / "stats" / "daily.json").read_bytes() == prev_daily_bytes
+    err_status = read_json(tmp_path / "status" / "stats.json")
+    assert err_status is not None and err_status["status"] == "error"
+
+
+def test_stats_retention_and_frozen_week_protection(tmp_path: Path) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    ref_date = date(2026, 12, 10)
+    now = datetime(2026, 12, 10, 0, 3, tzinfo=KYIV_TZ)
+
+    # Week 2026-W44 (Monday 2026-10-26) is > 30 days older than 2026-12-10 -> frozen.
+    old_mon = date(2026, 10, 26)
+    _seed_raw_day(
+        tmp_path,
+        old_mon,
+        em_events=[_sample_event("old-1", "emergency", old_mon, "08:00", "10:00", ["1"])],
+    )
+    changed, corrupt = finalize_weekly_stats(
+        tmp_path,
+        2026,
+        44,
+        config=cfg,
+        now=now,
+        tz=KYIV_TZ,
+        write_showcase_weekly=False,
+        reference_date=ref_date,
+    )
+    assert changed is True and corrupt is False
+    frozen_path = tmp_path / "archive" / "stats" / "weekly" / "2026-W44.json"
+    frozen_payload = read_json(frozen_path)
+    assert frozen_payload is not None and frozen_payload["period"]["recompute_frozen"] is True
+
+    # Even if raw archive for old_mon disappears later, frozen week archive is NOT overwritten.
+    (tmp_path / "archive" / "emergency" / f"{old_mon.isoformat()}.json").unlink()
+    before_bytes = frozen_path.read_bytes()
+    changed2, corrupt2 = finalize_weekly_stats(
+        tmp_path,
+        2026,
+        44,
+        config=cfg,
+        now=now,
+        tz=KYIV_TZ,
+        write_showcase_weekly=False,
+        reference_date=ref_date,
+    )
+    assert changed2 is False and corrupt2 is False
+    assert frozen_path.read_bytes() == before_bytes
+
+    # Plant expired stats daily (> 30d) and weekly (> 12w) archives and run rollover pruning.
+    run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2026, 12, 9, 0, 3, tzinfo=KYIV_TZ)))
+    expired_daily = tmp_path / "archive" / "stats" / "2026-10-01.json"
+    keep_daily = tmp_path / "archive" / "stats" / "2026-11-25.json"
+    expired_daily.parent.mkdir(parents=True, exist_ok=True)
+    expired_daily.write_text("{}", encoding="utf-8")
+    keep_daily.write_text("{}", encoding="utf-8")
+
+    expired_weekly = tmp_path / "archive" / "stats" / "weekly" / "2026-W30.json"
+    expired_weekly.parent.mkdir(parents=True, exist_ok=True)
+    expired_weekly.write_text("{}", encoding="utf-8")
+
+    res = run_rollover(tmp_path, cfg, clock=FixedClock(now))
+    assert "archive/stats/2026-10-01.json" in res.pruned
+    assert "archive/stats/weekly/2026-W30.json" in res.pruned
+    assert not expired_daily.exists()
+    assert not expired_weekly.exists()
+    assert keep_daily.exists()
+    assert frozen_path.exists()

@@ -74,6 +74,14 @@ def _seed_healthy_contours(data_dir: Path, ref_now: datetime) -> None:
     )
     update_contour_status(
         data_dir,
+        "stats",
+        schema_version="1.0",
+        status="ok",
+        source_state=None,
+        checked_at=ref_now.replace(hour=0, minute=3),
+    )
+    update_contour_status(
+        data_dir,
         "emergency",
         schema_version="1.0",
         status="ok",
@@ -217,6 +225,37 @@ def test_watchdog_cli_smoke(tmp_path: Path, capsys: Any) -> None:
     assert exit_code == 0
     out = json.loads(capsys.readouterr().out)
     assert "all_healthy" in out
-    assert len(out["reports"]) == 5
+    assert len(out["reports"]) == 6
     assert summary_md.is_file()
     assert "| Контур |" in summary_md.read_text(encoding="utf-8")
+
+
+def test_watchdog_alerts_on_stats_attention_or_stale(tmp_path: Path) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    now = datetime(2026, 11, 30, 3, 0, tzinfo=KYIV_TZ)
+    _seed_healthy_contours(tmp_path, now)
+    update_contour_status(
+        tmp_path,
+        "stats",
+        schema_version="1.0",
+        status="attention",
+        source_state=None,
+        checked_at=now.replace(hour=0, minute=3),
+        error="Missing raw archive for 2026-11-29",
+    )
+    rep = evaluate_contour_health(tmp_path, "stats", cfg, now=now)
+    assert rep.healthy is False
+    assert rep.severity == "attention"
+
+    # Stale stats (last checked previous day, after 00:03 + 120m deadline)
+    update_contour_status(
+        tmp_path,
+        "stats",
+        schema_version="1.0",
+        status="ok",
+        source_state=None,
+        checked_at=datetime(2026, 11, 29, 0, 3, tzinfo=KYIV_TZ),
+    )
+    stale_rep = evaluate_contour_health(tmp_path, "stats", cfg, now=now)
+    assert stale_rep.healthy is False
+    assert stale_rep.reason == "stale_contour"
