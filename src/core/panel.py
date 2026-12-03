@@ -22,6 +22,7 @@ _CONTOUR_ORDER: tuple[str, ...] = (
     "planned",
     "rollover",
     "stats",
+    "subqueues-sync",
 )
 
 _STATUS_LABELS: dict[str, tuple[str, str]] = {
@@ -44,6 +45,7 @@ _COPY_DIRS: tuple[str, ...] = (
     "planned",
     "gpv",
     "stats",
+    "subqueues",
     "status",
     "reference",
     "archive",
@@ -275,6 +277,20 @@ def _render_editor_attention(data_dir: Path) -> str:
             f"(буд. {_esc(houses or '—')}, повторень: {int(row.get('occurrences') or 1)})</li>"
         )
 
+    sq_review = _read_mapping(data_dir / "status" / "subqueues-review.json")
+    sq_rev_items = sq_review.get("items", [])
+    for row in sq_rev_items[:15] if isinstance(sq_rev_items, Sequence) else []:
+        if not isinstance(row, Mapping):
+            continue
+        samples = ", ".join(str(h) for h in row.get("sample_houses", []))
+        items_html.append(
+            f"<li><b>subqueues ({_esc(row.get('reason', 'review'))})</b> "
+            f"({_esc(row.get('settlement', ''))}): "
+            f"<code>{_esc(row.get('raw_street', ''))}</code>"
+            + (f" — <code>{_esc(samples)}</code>" if samples else "")
+            + "</li>"
+        )
+
     body = (
         "<ul>" + "".join(items_html[:40]) + "</ul>"
         if items_html
@@ -329,6 +345,10 @@ def _render_changelog_and_links(data_dir: Path, *, data_prefix: str) -> str:
         ("planned/upcoming.json", f"{data_prefix}/planned/upcoming.json"),
         ("stats/daily.json", f"{data_prefix}/stats/daily.json"),
         ("stats/weekly.json", f"{data_prefix}/stats/weekly.json"),
+        ("subqueues/tree.json", f"{data_prefix}/subqueues/tree.json"),
+        ("subqueues/registry.json", f"{data_prefix}/subqueues/registry.json"),
+        ("subqueues/changes.json", f"{data_prefix}/subqueues/changes.json"),
+        ("status/subqueues-review.json", f"{data_prefix}/status/subqueues-review.json"),
         ("reference/community-profile.json", f"{data_prefix}/reference/community-profile.json"),
     )
     links_html = " · ".join(
@@ -336,7 +356,7 @@ def _render_changelog_and_links(data_dir: Path, *, data_prefix: str) -> str:
     )
     return (
         "<section>"
-        "<h2>6. Журнал останніх змін і JSON-контракти</h2>"
+        "<h2>7. Журнал останніх змін і JSON-контракти</h2>"
         f"{log_html}"
         f'<p class="meta">Прямі посилання на JSON: {links_html}</p>'
         "</section>"
@@ -393,6 +413,92 @@ def _render_stats_section(data_dir: Path, *, data_prefix: str) -> str:
     )
 
 
+def _render_subqueues_section(data_dir: Path, *, data_prefix: str) -> str:
+    tree = _read_mapping(data_dir / "subqueues" / "tree.json")
+    registry = _read_mapping(data_dir / "subqueues" / "registry.json")
+    changes = _read_mapping(data_dir / "subqueues" / "changes.json")
+    sync_status = _read_mapping(data_dir / "status" / "subqueues-sync.json")
+
+    details_raw = sync_status.get("details")
+    details: Mapping[str, Any] = details_raw if isinstance(details_raw, Mapping) else {}
+    t_counts_raw = tree.get("counts")
+    t_counts: Mapping[str, Any] = t_counts_raw if isinstance(t_counts_raw, Mapping) else {}
+    r_counts_raw = registry.get("counts")
+    r_counts: Mapping[str, Any] = r_counts_raw if isinstance(r_counts_raw, Mapping) else {}
+
+    ref_ver = _esc(tree.get("reference_version") or details.get("reference_version") or "—")
+    age_val = details.get("age_days")
+    age_txt = _esc(f"{age_val} дн." if age_val is not None else "—")
+    settlements = _esc(t_counts.get("settlements") if "settlements" in t_counts else "—")
+    streets = _esc(t_counts.get("streets") if "streets" in t_counts else "—")
+    addresses = _esc(t_counts.get("addresses") if "addresses" in t_counts else "—")
+    multi_sq = _esc(r_counts.get("multi_subqueue") if "multi_subqueue" in r_counts else "—")
+    new_streets = _esc(details.get("new_streets_count") or 0)
+    deferred = _esc(details.get("ambiguous_deferred_count") or 0)
+
+    dir_card = (
+        '<article class="card">'
+        '<div class="card-head"><strong>Довідник адрес і підчерг</strong>'
+        f'<span class="meta"><code>{ref_ver}</code> · вік: {age_txt}</span></div>'
+        f'<div class="meta">Покриття: <b>{settlements}</b> н.п. · '
+        f"Вулиць: <b>{streets}</b> · Адрес: <b>{addresses}</b></div>"
+        f'<div class="meta">Мультипідчергових: <b>{multi_sq}</b> · '
+        f"Нових вулиць: <b>{new_streets}</b> · Відкладено (тезки): <b>{deferred}</b></div>"
+        f'<div class="meta"><a href="{_esc(data_prefix)}/subqueues/tree.json">'
+        "<code>subqueues/tree.json</code></a> · "
+        f'<a href="{_esc(data_prefix)}/subqueues/registry.json">'
+        "<code>subqueues/registry.json</code></a></div>"
+        "</article>"
+    )
+
+    c_sum_raw = changes.get("summary")
+    c_sum: Mapping[str, Any] = c_sum_raw if isinstance(c_sum_raw, Mapping) else {}
+    c_latest = _esc(changes.get("latest_reference_version") or "—")
+    c_total = _esc(c_sum.get("total_events") or 0)
+    c_sq = _esc(c_sum.get("subqueue_changed") or 0)
+    c_add = _esc(c_sum.get("added") or 0)
+    c_rem = _esc(c_sum.get("removed") or 0)
+    c_ren = _esc(c_sum.get("street_renamed") or 0)
+
+    raw_items = changes.get("items")
+    recent_lines: list[str] = []
+    if isinstance(raw_items, Sequence):
+        for ch in list(reversed(list(raw_items)))[:8]:
+            if not isinstance(ch, Mapping):
+                continue
+            recent_lines.append(
+                f"<li><code>{_esc(ch.get('reference_version', ''))}</code> "
+                f"<b>{_esc(ch.get('change_type', ''))}</b> — "
+                f"{_esc(ch.get('settlement', ''))}, {_esc(ch.get('street', ''))}, "
+                f"буд. {_esc(ch.get('house', ''))}</li>"
+            )
+    recent_html = (
+        f"<ul>{''.join(recent_lines)}</ul>"
+        if recent_lines
+        else '<div class="meta">Зафіксованих змін підчерг за останні 30 днів немає.</div>'
+    )
+
+    changes_card = (
+        '<article class="card">'
+        '<div class="card-head"><strong>Останні зміни довідника</strong>'
+        f'<span class="meta">хвиля: <code>{c_latest}</code> · усього: <b>{c_total}</b></span>'
+        "</div>"
+        f'<div class="meta">Зміна підчерги: <b>{c_sq}</b> · Додано: <b>{c_add}</b> · '
+        f"Вилучено: <b>{c_rem}</b> · Перейменувань вулиць: <b>{c_ren}</b></div>"
+        f"{recent_html}"
+        f'<div class="meta"><a href="{_esc(data_prefix)}/subqueues/changes.json">'
+        "<code>subqueues/changes.json</code></a></div>"
+        "</article>"
+    )
+
+    return (
+        "<section>"
+        "<h2>6. Довідник підчерг (<code>subqueues</code>)</h2>"
+        f'<div class="grid-5">{dir_card}{changes_card}</div>'
+        "</section>"
+    )
+
+
 def render_panel_html(
     data_dir: Path,
     *,
@@ -412,6 +518,7 @@ def render_panel_html(
             _render_outages_section(data_dir),
             _render_editor_attention(data_dir),
             _render_stats_section(data_dir, data_prefix=data_prefix),
+            _render_subqueues_section(data_dir, data_prefix=data_prefix),
             _render_changelog_and_links(data_dir, data_prefix=data_prefix),
         ]
     )
@@ -535,7 +642,8 @@ def build_pages_site(
     for subdir in _COPY_DIRS:
         src_path = data_dir / subdir
         if src_path.is_dir():
-            shutil.copytree(src_path, site_data / subdir, dirs_exist_ok=True)
+            ignore = shutil.ignore_patterns("state.json") if subdir == "subqueues" else None
+            shutil.copytree(src_path, site_data / subdir, dirs_exist_ok=True, ignore=ignore)
 
     return output_dir / "status" / "index.html"
 

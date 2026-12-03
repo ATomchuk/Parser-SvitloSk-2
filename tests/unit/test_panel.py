@@ -82,13 +82,96 @@ def test_render_panel_html_and_build_pages_site_with_xss_escaping(tmp_path: Path
     op_raw.mkdir(parents=True, exist_ok=True)
     (op_raw / "secret.html.gz").write_bytes(b"internal")
 
+    # Seed subqueues outputs including internal state.json (must stay excluded from _site)
+    atomic_write_json(
+        data_dir / "subqueues" / "tree.json",
+        {
+            "schema_version": "1.0",
+            "status": "ok",
+            "community_id": cfg.community.community_id,
+            "reference_version": "2026-11-23",
+            "source_sha256": "a" * 64,
+            "generated_at": "2026-11-30T14:00:00+02:00",
+            "counts": {"settlements": 67, "streets": 698, "addresses": 14512},
+            "administrative_center": {
+                "settlement_id": "UA1",
+                "settlement": "м. Старокостянтинів",
+                "streets": {},
+            },
+            "starostynski_okruhy": [],
+        },
+    )
+    atomic_write_json(
+        data_dir / "subqueues" / "registry.json",
+        {
+            "counts": {"addresses": 14512, "multi_subqueue": 97},
+            "items": [],
+        },
+    )
+    atomic_write_json(
+        data_dir / "subqueues" / "changes.json",
+        {
+            "latest_reference_version": "2026-11-23",
+            "summary": {
+                "total_events": 1,
+                "subqueue_changed": 1,
+                "added": 0,
+                "removed": 0,
+                "street_renamed": 0,
+            },
+            "items": [
+                {
+                    "reference_version": "2026-11-23",
+                    "change_type": "subqueue_changed",
+                    "settlement": "м. Старокостянтинів",
+                    "street": "вул. Миру",
+                    "house": "15",
+                }
+            ],
+        },
+    )
+    atomic_write_json(data_dir / "subqueues" / "state.json", {"secret": "internal"})
+    update_contour_status(
+        data_dir,
+        "subqueues-sync",
+        schema_version="1.0",
+        status="ok",
+        source_state="ok",
+        checked_at=now,
+        details={
+            "reference_version": "2026-11-23",
+            "age_days": 7,
+            "new_streets_count": 1,
+            "ambiguous_deferred_count": 27,
+        },
+    )
+    atomic_write_json(
+        data_dir / "status" / "subqueues-review.json",
+        {
+            "items": [
+                {
+                    "reason": "ambiguous_in_rem",
+                    "settlement": "с. Залісся",
+                    "raw_street": "<img src=x onerror=alert(1)>",
+                    "sample_houses": ["1", "2"],
+                }
+            ]
+        },
+    )
+
     html_text = render_panel_html(data_dir, generated_at=now)
     assert "Світлофор контурів" in html_text
     assert "<strong>stats</strong>" in html_text
+    assert "<strong>subqueues-sync</strong>" in html_text
     assert "Аналітика відключень" in html_text
+    assert "Довідник підчерг" in html_text
+    assert "2026-11-23" in html_text
+    assert "14512" in html_text
     assert "Стан ГПВ (12 × 48 капсул)" in html_text
     assert "<script>alert(1)</script>" not in html_text
+    assert "<img src=x onerror=alert(1)>" not in html_text
     assert "&lt;script&gt;alert(1)&lt;/script&gt;" in html_text
+    assert "&lt;img src=x onerror=alert(1)&gt;" in html_text
     for sq in SUBQUEUE_IDS:
         assert sq in html_text
 
@@ -100,6 +183,10 @@ def test_render_panel_html_and_build_pages_site_with_xss_escaping(tmp_path: Path
     assert (site_dir / "data" / "gpv" / "today.json").is_file()
     assert (site_dir / "data" / "stats" / "daily.json").is_file()
     assert (site_dir / "data" / "stats" / "weekly.json").is_file()
+    assert (site_dir / "data" / "subqueues" / "tree.json").is_file()
+    assert (site_dir / "data" / "subqueues" / "registry.json").is_file()
+    assert (site_dir / "data" / "subqueues" / "changes.json").is_file()
+    assert not (site_dir / "data" / "subqueues" / "state.json").exists()
     assert not (site_dir / "data" / "operational").exists()
 
 

@@ -16,6 +16,7 @@ DATA_WORKFLOWS = (
     "planned.yml",
     "gpv-today.yml",
     "gpv-tomorrow.yml",
+    "subqueues-sync.yml",
 )
 
 
@@ -72,7 +73,22 @@ def test_watchdog_and_panel_workflows_permissions_and_concurrency() -> None:
         "Planned Outages",
         "GPV Today",
         "GPV Tomorrow",
+        "Subqueues Directory Sync",
         "Watchdog",
     }
     assert panel["permissions"] == {"contents": "read", "pages": "write", "id-token": "write"}
     assert panel["concurrency"] == {"group": "pages", "cancel-in-progress": True}
+
+
+def test_subqueues_sync_workflow_contract() -> None:
+    wf = _load_wf("subqueues-sync.yml")
+    triggers = wf.get(True) or wf.get("on")
+    assert isinstance(triggers, dict)
+    dispatch_inputs = triggers["workflow_dispatch"]["inputs"]
+    assert set(dispatch_inputs) == {"accept_mass_change", "dry_run"}
+    assert [entry["cron"] for entry in triggers["schedule"]] == ["48 3,12 * * *"]
+
+    raw_text = (WORKFLOWS_DIR / "subqueues-sync.yml").read_text(encoding="utf-8")
+    assert "set +e" in raw_text
+    assert 'if [ "${RC}" = "0" ] || [ "${RC}" = "10" ]; then' in raw_text
+    assert "subqueues_rules" not in raw_text

@@ -18,6 +18,7 @@ from src.core.storage import read_json
 WATCHDOG_CONTOURS: tuple[str, ...] = (
     "rollover",
     "stats",
+    "subqueues-sync",
     "emergency",
     "planned",
     "gpv-today",
@@ -257,6 +258,10 @@ def _slots_for_day(
         slots.extend(_fixed_slots(day, (wd.rollover.scheduled_run,), wd.rollover.grace_minutes, tz))
     elif contour == "stats":
         slots.extend(_fixed_slots(day, (wd.stats.scheduled_run,), wd.stats.grace_minutes, tz))
+    elif contour == "subqueues-sync":
+        slots.extend(
+            _fixed_slots(day, wd.subqueues_sync.scheduled_runs, wd.subqueues_sync.grace_minutes, tz)
+        )
     else:
         raise ValueError(f"Unsupported watchdog contour: {contour!r}")
 
@@ -333,11 +338,23 @@ def evaluate_contour_health(
         details.setdefault("source_state", str(raw_source_state))
 
     if raw_status == "error":
+        if details.get("guard_failed") is True:
+            raw_failed = details.get("failed_guards")
+            if (
+                isinstance(raw_failed, Sequence)
+                and not isinstance(raw_failed, (str, bytes))
+                and raw_failed
+            ):
+                reason = f"guard_failed:{','.join(str(g) for g in raw_failed)}"
+            else:
+                reason = "guard_failed"
+        else:
+            reason = f"contour_error:{raw_last_error or raw_source_state or 'error'}"
         return ContourHealthReport(
             contour=contour,
             healthy=False,
             severity="error",
-            reason=f"contour_error:{raw_last_error or raw_source_state or 'error'}",
+            reason=reason,
             last_checked_at=last_checked_str,
             expected_by=expected_by,
             consecutive_failures=failures,
@@ -469,7 +486,34 @@ def _issue_body(report: ContourHealthReport, checked_at: datetime) -> str:
         f"- **Послідовних збоїв:** `{report.consecutive_failures}`",
     ]
     if report.details:
-        lines.append(f"- **Деталі:** `{report.details}`")
+        if report.details.get("guard_failed") is True:
+            failed = report.details.get("failed_guards") or []
+            lines.append(f"- **Провалені запобіжники (`guard_failed`):** `{list(failed)}`")
+            summary = report.details.get("guards_summary")
+            if isinstance(summary, Mapping):
+                checks = summary.get("checks")
+                cov = checks.get("settlements_coverage") if isinstance(checks, Mapping) else None
+                cov_details = cov.get("details") if isinstance(cov, Mapping) else None
+                missing = (
+                    cov_details.get("missing_settlements")
+                    if isinstance(cov_details, Mapping)
+                    else None
+                )
+                if isinstance(missing, Sequence) and not isinstance(missing, (str, bytes)):
+                    for item in missing:
+                        if isinstance(item, Mapping):
+                            lines.append(
+                                f"  - Відсутній н.п. `{item.get('display_name')}` "
+                                f"(`{item.get('settlement_id')}`), схожі в XLSX: "
+                                f"`{item.get('suggestions', [])}`"
+                            )
+            lines.append(
+                "- **Дія:** вітрини `subqueues` збережено без змін. Перевірте файл XLSX; "
+                "якщо масова зміна коректна, запустіть `Subqueues Directory Sync` із прапорцем "
+                "`--accept-mass-change`."
+            )
+        else:
+            lines.append(f"- **Деталі:** `{report.details}`")
     lines.extend(
         [
             "",

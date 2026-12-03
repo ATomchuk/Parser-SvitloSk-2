@@ -132,6 +132,14 @@ def _seed_healthy_status(data_dir: Path, ref_now: datetime) -> None:
         source_state=None,
         checked_at=ref_now.replace(hour=0, minute=6),
     )
+    update_contour_status(
+        data_dir,
+        "subqueues-sync",
+        schema_version="1.0",
+        status="ok",
+        source_state="ok",
+        checked_at=ref_now,
+    )
     for contour in ("emergency", "planned", "gpv-today", "gpv-tomorrow"):
         update_contour_status(
             data_dir,

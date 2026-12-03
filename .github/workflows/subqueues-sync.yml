@@ -1,0 +1,114 @@
+name: Subqueues Directory Sync
+
+on:
+  workflow_dispatch:
+    inputs:
+      accept_mass_change:
+        description: "Override mass-change ratio/churn guards after manual review"
+        required: false
+        type: boolean
+        default: false
+      dry_run:
+        description: "Validate XLSX and guards without writing to data branch"
+        required: false
+        type: boolean
+        default: false
+  schedule:
+    - cron: "48 3,12 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-branch
+  cancel-in-progress: false
+
+jobs:
+  subqueues-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code (main)
+        uses: actions/checkout@v4
+
+      - name: Checkout data branch
+        uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data_branch
+          fetch-depth: 1
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Install runtime dependencies
+        run: uv sync --frozen --no-dev
+
+      - name: Sync base reference dictionaries to data branch
+        run: |
+          mkdir -p data_branch/data/reference
+          cp -f data/reference/*.json data_branch/data/reference/
+
+      - name: Run subqueues sync parser
+        id: sync
+        shell: bash
+        run: |
+          mkdir -p tmp/runs
+          RUN_DATE="$(TZ=Europe/Kyiv date +%Y-%m-%d)"
+          EXTRA_ARGS=()
+          if [ "${{ inputs.accept_mass_change }}" = "true" ]; then
+            EXTRA_ARGS+=(--accept-mass-change)
+          fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            EXTRA_ARGS+=(--dry-run)
+          fi
+          set +e
+          uv run python -m src.runners.run_subqueues_sync \
+            --config config.yaml \
+            --data-dir data_branch/data \
+            --reference-dir data/reference \
+            "${EXTRA_ARGS[@]}" | tee -a "tmp/runs/${RUN_DATE}.jsonl"
+          RC=${PIPESTATUS[0]}
+          set -e
+          echo "exit_code=${RC}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload operational run log artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: run-log-subqueues-sync
+          path: tmp/runs/*.jsonl
+          retention-days: 10
+          if-no-files-found: ignore
+
+      - name: Commit and push data and status changes
+        if: always() && inputs.dry_run != true
+        run: |
+          cd data_branch
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+            exit 0
+          fi
+          RUN_DATE="$(TZ=Europe/Kyiv date +%Y-%m-%d)"
+          git commit -m "data: subqueues-sync ${RUN_DATE} status update"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin data && git push origin data; then
+              exit 0
+            fi
+            sleep $((attempt * 3))
+          done
+          exit 1
+
+      - name: Evaluate sync exit code
+        run: |
+          RC="${{ steps.sync.outputs.exit_code }}"
+          echo "run_subqueues_sync exit_code=${RC}"
+          if [ "${RC}" = "0" ] || [ "${RC}" = "10" ]; then
+            exit 0
+          fi
+          exit 1

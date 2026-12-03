@@ -10,6 +10,7 @@ on:
       - "Planned Outages"
       - "GPV Today"
       - "GPV Tomorrow"
+      - "Subqueues Directory Sync"
       - "Watchdog"
     types:
       - completed

@@ -82,6 +82,16 @@ def _seed_healthy_contours(data_dir: Path, ref_now: datetime) -> None:
     )
     update_contour_status(
         data_dir,
+        "subqueues-sync",
+        schema_version="1.0",
+        status="ok",
+        source_state="ok",
+        checked_at=(
+            ref_now if ref_now.hour >= 6 else datetime(2026, 11, 29, 14, 48, tzinfo=KYIV_TZ)
+        ),
+    )
+    update_contour_status(
+        data_dir,
         "emergency",
         schema_version="1.0",
         status="ok",
@@ -225,7 +235,7 @@ def test_watchdog_cli_smoke(tmp_path: Path, capsys: Any) -> None:
     assert exit_code == 0
     out = json.loads(capsys.readouterr().out)
     assert "all_healthy" in out
-    assert len(out["reports"]) == 6
+    assert len(out["reports"]) == 7
     assert summary_md.is_file()
     assert "| Контур |" in summary_md.read_text(encoding="utf-8")
 
@@ -259,3 +269,102 @@ def test_watchdog_alerts_on_stats_attention_or_stale(tmp_path: Path) -> None:
     stale_rep = evaluate_contour_health(tmp_path, "stats", cfg, now=now)
     assert stale_rep.healthy is False
     assert stale_rep.reason == "stale_contour"
+
+
+def test_watchdog_subqueues_sync_guard_failed_degraded_and_stale(tmp_path: Path) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    now = datetime(2026, 11, 30, 12, 0, tzinfo=KYIV_TZ)
+    _seed_healthy_contours(tmp_path, now)
+
+    # 1. Normal ok run with new_streets_count & ambiguous_deferred_count stays healthy
+    update_contour_status(
+        tmp_path,
+        "subqueues-sync",
+        schema_version="1.0",
+        status="ok",
+        source_state="ok",
+        checked_at=datetime(2026, 11, 30, 5, 49, tzinfo=KYIV_TZ),
+        details={"new_streets_count": 1, "ambiguous_deferred_count": 27, "guard_failed": False},
+    )
+    ok_rep = evaluate_contour_health(tmp_path, "subqueues-sync", cfg, now=now)
+    assert ok_rep.healthy is True
+
+    # 2. Degraded (5xx/timeout) alerts only on consecutive_failures >= 3
+    for _ in range(2):
+        update_contour_status(
+            tmp_path,
+            "subqueues-sync",
+            schema_version="1.0",
+            status="degraded",
+            source_state="http_error",
+            checked_at=now,
+            error="HTTP 503",
+        )
+    assert evaluate_contour_health(tmp_path, "subqueues-sync", cfg, now=now).healthy is True
+    update_contour_status(
+        tmp_path,
+        "subqueues-sync",
+        schema_version="1.0",
+        status="degraded",
+        source_state="http_error",
+        checked_at=now,
+        error="HTTP 503",
+    )
+    deg_rep = evaluate_contour_health(tmp_path, "subqueues-sync", cfg, now=now)
+    assert deg_rep.healthy is False
+    assert deg_rep.severity == "degraded"
+
+    # 3. guard_failed -> immediate error + detailed GitHub Issue body
+    update_contour_status(
+        tmp_path,
+        "subqueues-sync",
+        schema_version="1.0",
+        status="error",
+        source_state="ok",
+        checked_at=now,
+        error="Guards failed",
+        details={
+            "guard_failed": True,
+            "failed_guards": ["settlements_coverage", "max_churn_ratio"],
+            "guards_summary": {
+                "checks": {
+                    "settlements_coverage": {
+                        "details": {
+                            "missing_settlements": [
+                                {
+                                    "settlement_id": "UA68040390030028388",
+                                    "display_name": "с. Баглаї",
+                                    "suggestions": ["с. Баглаи"],
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+        },
+    )
+    guard_rep = evaluate_contour_health(tmp_path, "subqueues-sync", cfg, now=now)
+    assert guard_rep.healthy is False
+    assert guard_rep.severity == "error"
+    assert guard_rep.reason == "guard_failed:settlements_coverage,max_churn_ratio"
+
+    gh = FakeGitHubClient()
+    sync_github_issues([guard_rep], gh, checked_at=now)
+    assert len(gh.issues) == 1
+    body = gh.issues[1]["body"]
+    assert "settlements_coverage" in body
+    assert "--accept-mass-change" in body
+    assert "с. Баглаї" in body
+
+    # 4. Stale after 05:48 + 60m deadline when last checked previous day
+    update_contour_status(
+        tmp_path,
+        "subqueues-sync",
+        schema_version="1.0",
+        status="ok",
+        source_state="ok",
+        checked_at=datetime(2026, 11, 29, 14, 48, tzinfo=KYIV_TZ),
+    )
+    stale_sq = evaluate_contour_health(tmp_path, "subqueues-sync", cfg, now=now)
+    assert stale_sq.healthy is False
+    assert stale_sq.reason == "stale_contour"

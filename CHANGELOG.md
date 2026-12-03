@@ -2,6 +2,18 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Етап 5: інтеграція `subqueues-sync` у `watchdog`, панель і CI — 2026-12-03
+
+### Додано
+- **GitHub Actions:** [`.github/workflows/subqueues-sync.yml`](.github/workflows/subqueues-sync.yml) (`cron: "48 3,12 * * *"`, `workflow_dispatch` із `accept_mass_change`/`dry_run`, коректна обробка exit-коду `10` без збою кроку, публікація `data/status/*` при збоях без копіювання `subqueues_rules/`).
+- **Панель моніторингу:** секція `6. Довідник підчерг (subqueues)` у [`src/core/panel.py`](src/core/panel.py) з віком даних, покриттям, останніми змінами `changes.json` та виводом `subqueues-review.json` у блоці уваги.
+
+### Змінено
+- **[`src/core/watchdog.py`](src/core/watchdog.py):** додано 7-й контур `"subqueues-sync"` у `WATCHDOG_CONTOURS` і `_slots_for_day()`; спеціальний алерт `guard_failed` із підказками по зниклих н.п. та `--accept-mass-change`.
+- **[`src/core/panel.py`](src/core/panel.py):** картка `"subqueues-sync"` у світлофорі та копіювання вітрин `subqueues/` у Pages-сайт із фільтрацією внутрішнього `state.json`.
+- **[`.github/workflows/panel.yml`](.github/workflows/panel.yml):** додано тригер `"Subqueues Directory Sync"` до `workflow_run.workflows`.
+- **Тести:** оновлено [`tests/unit/test_watchdog.py`](tests/unit/test_watchdog.py), [`tests/unit/test_panel.py`](tests/unit/test_panel.py), [`tests/unit/test_workflows.py`](tests/unit/test_workflows.py) і [`tests/integration/test_acceptance.py`](tests/integration/test_acceptance.py).
+
 ## Етап 4: рушій `subqueues`, запобіжники, `run_subqueues_sync` та ротація історії — 2026-12-03
 
 ### Додано
