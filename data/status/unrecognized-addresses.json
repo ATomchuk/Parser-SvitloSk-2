@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-03T16:02:29+02:00",
+  "items": [
+    {
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "пров. Польовий",
+      "example_houses": [
+        "1"
+      ],
+      "first_seen_at": "2026-12-03T16:02:29+02:00",
+      "last_seen_at": "2026-12-03T16:02:29+02:00",
+      "occurrences": 1
+    }
+  ]
+}
