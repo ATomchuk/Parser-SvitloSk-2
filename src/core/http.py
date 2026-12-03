@@ -253,7 +253,7 @@ class HttpClient:
                     blocked_reason=block_reason,
                 )
 
-            if 200 <= response.status_code < 300:
+            if 200 <= response.status_code < 300 or response.status_code == 304:
                 return FetchResult(
                     state="ok",
                     response=response,

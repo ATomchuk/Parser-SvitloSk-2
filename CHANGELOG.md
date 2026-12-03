@@ -2,6 +2,20 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Етап 4: рушій `subqueues`, запобіжники, `run_subqueues_sync` та ротація історії — 2026-12-03
+
+### Додано
+- **Довідник і завантаження:** [`src/core/subqueues/overlay.py`](src/core/subqueues/overlay.py) (`SubqueuesOverlay`, `Base + Overlay` із `rules_sha256`) та [`src/core/subqueues/fetch.py`](src/core/subqueues/fetch.py) (discovery `.xlsx` на сторінці ГПВ без хардкоду `GPV6`, percent-encoding URL, `Referer`, `ETag`/`Last-Modified` → `304 Not Modified`).
+- **Запобіжники:** [`src/core/guards.py`](src/core/guards.py) (`evaluate_subqueue_guards` — 7 перевірок: унікальність ключів, валідність `SUBQUEUE_IDS`, покриття `67/67` н.п. з fuzzy-підказками, `min_addresses_ratio_vs_prev`, `max_vanished_streets_ratio`, `max_churn_ratio`, `max_review_ratio` і прапорець `--accept-mass-change`).
+- **Чистий рушій і серіалізатор:** [`src/core/subqueues/engine.py`](src/core/subqueues/engine.py) (імутабельний `street_id` з ескалацією `8 → 12` hex, автодетектор перейменувань вулиць `>= 80%`, 2-прогінний анти-шум `miss_count`, `bootstrap_state_from_registry`) та [`src/core/subqueues/serialize.py`](src/core/subqueues/serialize.py) (`write_subqueues_outputs`, архівація `.json.gz`).
+- **CLI-раннер:** [`src/runners/run_subqueues_sync.py`](src/runners/run_subqueues_sync.py) (`--local-xlsx`, `--dry-run`, `--accept-mass-change`, exit-коди `0`/`10`/`1`/`2`).
+- **Тести:** [`tests/unit/test_subqueues_fetch.py`](tests/unit/test_subqueues_fetch.py), [`tests/unit/test_subqueues_guards.py`](tests/unit/test_subqueues_guards.py), [`tests/unit/test_subqueues_engine.py`](tests/unit/test_subqueues_engine.py).
+
+### Змінено
+- **HTTP і вітрини:** [`src/core/http.py`](src/core/http.py) (підтримка HTTP `304 Not Modified`), [`src/core/storage.py`](src/core/storage.py) (реєстрація `subqueues/{tree,registry,changes}` у `SHOWCASE_DATASETS`).
+- **Ротація історії:** [`src/core/rollover.py`](src/core/rollover.py) (`prune_subqueues_history` — обрізання `changes.json` > 30 днів зі збереженням притриманої останньої хвилі та очищення `archive/subqueues/*.json.gz` із мінімум 2 версіями).
+- **Термінологія:** переведено `process.subqueues_sync` у `canonical` у [`terminology/terms.yaml`](terminology/terms.yaml), регенеровано [`docs/14`](docs/14-terminology.md), оновлено [`docs/07`](docs/07-data-contracts.md) §13.
+
 ## Етап 3: контракти `subqueues`, OOXML-читач і єдиний класифікатор будинків — 2026-12-03
 
 ### Додано

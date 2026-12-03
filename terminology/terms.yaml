@@ -1113,9 +1113,9 @@ terms:
     code_refs: [src/runners/run_subqueues_sync.py]
     data_paths: [data/subqueues/, data/status/subqueues-sync.json]
     data_branch: true
-    status: proposed
+    status: canonical
     since: "1.0"
-    notes: Заплановано docs/17 (Етапи 3–5); зовнішній ID — subqueues-sync.
+    notes: Контур status/subqueues-sync.json; єдиний writer — run_subqueues_sync (зовнішній ID — subqueues-sync).
 
   - id: process.stats
     kind: process

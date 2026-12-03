@@ -289,6 +289,102 @@ def prune_retention(
     return pruned
 
 
+def _recompute_subqueues_summary(
+    items: Sequence[Mapping[str, Any]],
+    prev_summary: Any,
+) -> dict[str, Any]:
+    street_renamed = 0
+    mass_changes: list[Any] = []
+    if isinstance(prev_summary, Mapping):
+        raw_sr = prev_summary.get("street_renamed", 0)
+        if isinstance(raw_sr, int):
+            street_renamed = raw_sr
+        raw_mc = prev_summary.get("mass_changes", [])
+        if isinstance(raw_mc, list):
+            mass_changes = list(raw_mc)
+    return {
+        "total_events": len(items),
+        "subqueue_changed": sum(1 for it in items if it.get("change_type") == "subqueue_changed"),
+        "added": sum(1 for it in items if it.get("change_type") == "added"),
+        "removed": sum(1 for it in items if it.get("change_type") == "removed"),
+        "street_renamed": street_renamed,
+        "mass_changes": mass_changes,
+    }
+
+
+def prune_subqueues_history(
+    data_dir: Path,
+    target_date: date,
+    *,
+    changes_window_days: int = 30,
+    archive_days: int = 30,
+    now: datetime,
+) -> tuple[bool, list[str]]:
+    """Prune stale changes.json entries (keeping pinned latest batch) and old subqueue archives."""
+    changes_changed = False
+    changes_path = data_dir / "subqueues" / "changes.json"
+    changes_payload = read_json(changes_path)
+    if isinstance(changes_payload, Mapping) and isinstance(changes_payload.get("items"), list):
+        latest_ref = changes_payload.get("latest_reference_version")
+        policy = changes_payload.get("retention_policy")
+        pinned = (
+            bool(policy.get("pinned_latest_batch_if_stale", True))
+            if isinstance(policy, Mapping)
+            else True
+        )
+        cutoff = target_date - timedelta(days=changes_window_days)
+        raw_items = [it for it in changes_payload["items"] if isinstance(it, Mapping)]
+        kept_items: list[dict[str, Any]] = []
+        for item in raw_items:
+            raw_det = item.get("detected_at")
+            raw_ref = item.get("reference_version")
+            item_date: date | None = None
+            if isinstance(raw_det, str) and len(raw_det) >= 10:
+                item_date = _parse_iso_date_stem(raw_det[:10])
+            if item_date is None and isinstance(raw_ref, str) and len(raw_ref) >= 10:
+                item_date = _parse_iso_date_stem(raw_ref[:10])
+
+            is_pinned_latest = (
+                pinned
+                and isinstance(latest_ref, str)
+                and bool(latest_ref)
+                and raw_ref == latest_ref
+            )
+            if item_date is None or item_date >= cutoff or is_pinned_latest:
+                kept_items.append(copy.deepcopy(dict(item)))
+
+        if len(kept_items) != len(raw_items):
+            updated = copy.deepcopy(dict(changes_payload))
+            updated["generated_at"] = format_iso(ensure_aware(now))
+            updated["items"] = kept_items
+            updated["summary"] = _recompute_subqueues_summary(
+                kept_items, changes_payload.get("summary")
+            )
+            changes_changed = write_json_if_changed(
+                changes_path, updated, ignore_keys=frozenset({"generated_at"})
+            )
+
+    pruned_archives: list[str] = []
+    archive_dir = data_dir / "archive" / "subqueues"
+    if archive_dir.is_dir():
+        candidates: list[tuple[date, str, Path]] = []
+        for arch_file in archive_dir.glob("*.json.gz"):
+            prefix = arch_file.name.split("_", 1)[0]
+            parsed_date = _parse_iso_date_stem(prefix)
+            if parsed_date is not None:
+                candidates.append((parsed_date, arch_file.name, arch_file))
+        candidates.sort(key=lambda row: (row[0], row[1]), reverse=True)
+        archive_cutoff = target_date - timedelta(days=archive_days)
+        for idx, (file_date, _name, path) in enumerate(candidates):
+            if idx < 2:
+                continue
+            if file_date < archive_cutoff:
+                path.unlink()
+                pruned_archives.append(path.relative_to(data_dir).as_posix())
+
+    return changes_changed, pruned_archives
+
+
 def _archive_today_slice(
     data_dir: Path,
     dataset: Literal["emergency", "planned", "gpv"],
@@ -1113,6 +1209,14 @@ def run_rollover(
         stats_days=config.retention.stats_days,
         stats_weekly_weeks=config.retention.stats_weekly_weeks,
     )
+    changes_pruned, subq_pruned = prune_subqueues_history(
+        data_dir,
+        effective_date,
+        changes_window_days=config.retention.subqueues_changes_days,
+        archive_days=config.retention.subqueues_archive_days,
+        now=now,
+    )
+    pruned_paths.extend(subq_pruned)
     refresh_manifest(data_dir, now)
 
     update_contour_status(
@@ -1122,7 +1226,7 @@ def run_rollover(
         status="ok",
         source_state=None,
         checked_at=now,
-        data_changed=bool(archived_paths or advanced_paths or pruned_paths),
+        data_changed=bool(archived_paths or advanced_paths or pruned_paths or changes_pruned),
         last_rollover_date=effective_date,
         archived=archived_paths,
         advanced=advanced_paths,

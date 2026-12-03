@@ -38,7 +38,7 @@
 | `process.gpv_tomorrow` | контур ГПВ «Завтра» | GPV tomorrow contour | `src/runners/run_gpv_tomorrow.py` | data/gpv/tomorrow.json |
 | `process.rollover` | естафета доби | daily rollover | `src/runners/run_daily_rollover.py` | data/archive/ |
 | `process.watchdog` | watchdog | watchdog | `src/runners/run_watchdog.py` | — |
-| `process.subqueues_sync` *(proposed)* | контур довідника підчерг | subqueue directory contour | `src/runners/run_subqueues_sync.py` | data/subqueues/, data/status/subqueues-sync.json |
+| `process.subqueues_sync` | контур довідника підчерг | subqueue directory contour | `src/runners/run_subqueues_sync.py` | data/subqueues/, data/status/subqueues-sync.json |
 | `process.stats` | контур аналітики | analytics contour | `src/core/analytics.py` | data/stats/, data/archive/stats/ |
 
 ---

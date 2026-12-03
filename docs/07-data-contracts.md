@@ -709,8 +709,6 @@ data/
 
 ---
 
-## 13. Статус контрактів (`proposed` vs `canonical`)
+## 13. Статус контрактів (`canonical`)
 
-> Усі **16 JSON Schema** (`address-slice`, `gpv-slice`, `status`, `unrecognized-addresses`, `manifest`, `stats-{daily,weekly}`, `subqueue-{tree,registry,changes,state,review,excluded}`, `community-profile`, `address-rules`, `exclusions`) створені та мають статус **`canonical`**.
-
-У реєстрі `terminology/terms.yaml` у статусі `proposed` залишається лише `process.subqueues_sync` до реалізації runner-а `src/runners/run_subqueues_sync.py` на Етапі 4 (`docs/17`). Після створення runner-а: `status: proposed` → `canonical` та оновлення [`CHANGELOG.md`](../CHANGELOG.md).
+> Усі **16 JSON Schema** (`address-slice`, `gpv-slice`, `status`, `unrecognized-addresses`, `manifest`, `stats-{daily,weekly}`, `subqueue-{tree,registry,changes,state,review,excluded}`, `community-profile`, `address-rules`, `exclusions`) та всі процеси й терміни в `terminology/terms.yaml` (включно з `process.subqueues_sync` → [`run_subqueues_sync.py`](../src/runners/run_subqueues_sync.py)) мають статус **`canonical`**.

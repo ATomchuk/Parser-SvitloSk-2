@@ -24,6 +24,9 @@ SHOWCASE_DATASETS: tuple[tuple[str, str, tuple[str, str]], ...] = (
     ("gpv/tomorrow", "gpv", ("gpv", "tomorrow.json")),
     ("stats/daily", "stats", ("stats", "daily.json")),
     ("stats/weekly", "stats", ("stats", "weekly.json")),
+    ("subqueues/tree", "subqueues", ("subqueues", "tree.json")),
+    ("subqueues/registry", "subqueues", ("subqueues", "registry.json")),
+    ("subqueues/changes", "subqueues", ("subqueues", "changes.json")),
 )
 
 
@@ -71,7 +74,10 @@ def write_json_if_changed(
     ignore_keys: frozenset[str] = frozenset({"generated_at"}),
 ) -> bool:
     """Write JSON atomically only when semantic payload differs from existing file."""
-    existing = read_json(path)
+    try:
+        existing = read_json(path)
+    except json.JSONDecodeError:
+        existing = None
     if isinstance(existing, Mapping):
         prev_bytes = canonical_json_bytes(_strip_ignored(existing, ignore_keys))
         next_bytes = canonical_json_bytes(_strip_ignored(payload, ignore_keys))
