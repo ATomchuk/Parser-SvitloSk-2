@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-03T11:20:40+02:00",
+  "generated_at": "2026-12-03T12:02:29+02:00",
   "datasets": {
     "emergency/today": {
       "path": "data/emergency/today.json",
@@ -56,6 +56,14 @@
       "sha256": "8885fec012a3e5b9e5404c4b5b23ead00ecccd5793ad2d6780a42380cfacff86",
       "generated_at": "2026-12-03T06:20:40+02:00",
       "date": null,
+      "status": "ok"
+    },
+    "stats/daily": {
+      "path": "data/stats/daily.json",
+      "schema_version": "1.0",
+      "sha256": "5a2f153f5e3074a2eeffd9f8335f2a6b7247207f0cecb10513eabd0662de33ac",
+      "generated_at": "2026-12-03T12:02:29+02:00",
+      "date": "2026-12-02",
       "status": "ok"
     }
   }
