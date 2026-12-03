@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-03T16:02:29+02:00",
+  "generated_at": "2026-12-03T16:20:43+02:00",
   "datasets": {
     "emergency/today": {
       "path": "data/emergency/today.json",
@@ -37,16 +37,16 @@
     "planned/today": {
       "path": "data/planned/today.json",
       "schema_version": "1.0",
-      "sha256": "6e493950c4dcd91158fd499dbcfa8d415ea22d919a2e58eb16b45103d877dc62",
-      "generated_at": "2026-12-03T13:45:17+02:00",
+      "sha256": "b8b03a36a496bc27ce6c5194fd77005c85154788860078c5fd30afd9f4f6ff65",
+      "generated_at": "2026-12-03T16:20:43+02:00",
       "date": "2026-12-03",
       "status": "ok"
     },
     "planned/tomorrow": {
       "path": "data/planned/tomorrow.json",
       "schema_version": "1.0",
-      "sha256": "29605a93ada6441daf83890f2984ae9c43a7ff56f0cc71c058113bbd7c1f797a",
-      "generated_at": "2026-12-03T13:45:17+02:00",
+      "sha256": "14a86cb6b0b54301ba54643b876f13c02afdbc125807f912e496b2d317174a74",
+      "generated_at": "2026-12-03T16:20:43+02:00",
       "date": "2026-12-04",
       "status": "ok"
     },
