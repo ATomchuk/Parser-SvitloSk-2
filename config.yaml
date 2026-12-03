@@ -70,6 +70,19 @@ retention:
 stats:
   weekly_recompute_weeks: 4
 
+subqueues:
+  timeout_seconds: 30
+  retries: 3
+  max_compressed_bytes: 8388608
+  max_uncompressed_bytes: 41943040
+  max_zip_entries: 500
+  overlay_dir: "data/reference/subqueues_rules"
+  guards:
+    min_addresses_ratio_vs_prev: 0.90
+    max_vanished_streets_ratio: 0.01
+    max_churn_ratio: 0.30
+    max_review_ratio: 0.05
+
 watchdog:
   emergency:
     day_window: ["06:00", "23:00"]
@@ -96,3 +109,6 @@ watchdog:
   stats:
     scheduled_run: "00:03"
     grace_minutes: 120
+  subqueues-sync:
+    scheduled_runs: ["05:48", "14:48"]
+    grace_minutes: 60

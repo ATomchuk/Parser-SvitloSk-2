@@ -124,6 +124,25 @@ class StatsConfig:
 
 
 @dataclass(frozen=True, slots=True)
+class SubqueuesGuardsConfig:
+    min_addresses_ratio_vs_prev: float = 0.90
+    max_vanished_streets_ratio: float = 0.01
+    max_churn_ratio: float = 0.30
+    max_review_ratio: float = 0.05
+
+
+@dataclass(frozen=True, slots=True)
+class SubqueuesConfig:
+    timeout_seconds: int = 30
+    retries: int = 3
+    max_compressed_bytes: int = 8 * 1024 * 1024
+    max_uncompressed_bytes: int = 40 * 1024 * 1024
+    max_zip_entries: int = 500
+    overlay_dir: str = "data/reference/subqueues_rules"
+    guards: SubqueuesGuardsConfig = field(default_factory=SubqueuesGuardsConfig)
+
+
+@dataclass(frozen=True, slots=True)
 class EmergencyWatchdogConfig:
     day_window: tuple[str, str]
     day_interval_minutes: int
@@ -167,6 +186,12 @@ class StatsWatchdogConfig:
 
 
 @dataclass(frozen=True, slots=True)
+class SubqueuesSyncWatchdogConfig:
+    scheduled_runs: tuple[str, ...] = ("05:48", "14:48")
+    grace_minutes: int = 60
+
+
+@dataclass(frozen=True, slots=True)
 class WatchdogConfig:
     emergency: EmergencyWatchdogConfig
     planned: PlannedWatchdogConfig
@@ -174,6 +199,7 @@ class WatchdogConfig:
     gpv_tomorrow: GpvTomorrowWatchdogConfig
     rollover: RolloverWatchdogConfig
     stats: StatsWatchdogConfig = field(default_factory=StatsWatchdogConfig)
+    subqueues_sync: SubqueuesSyncWatchdogConfig = field(default_factory=SubqueuesSyncWatchdogConfig)
 
 
 @dataclass(frozen=True, slots=True)
@@ -187,6 +213,7 @@ class AppConfig:
     retention: RetentionConfig
     watchdog: WatchdogConfig
     stats: StatsConfig = field(default_factory=StatsConfig)
+    subqueues: SubqueuesConfig = field(default_factory=SubqueuesConfig)
 
 
 def _require_mapping(parent: Mapping[str, Any], key: str) -> Mapping[str, Any]:
@@ -214,6 +241,15 @@ def _optional_int(parent: Mapping[str, Any], key: str, default: int, *, minimum:
     if key not in parent:
         return default
     return _require_int(parent, key, minimum=minimum)
+
+
+def _optional_float_ratio(parent: Mapping[str, Any], key: str, default: float) -> float:
+    if key not in parent:
+        return default
+    ratio = _require_float(parent, key, minimum=0.0)
+    if ratio > 1.0:
+        raise ConfigError(f"Expected {key} <= 1.0, got {ratio}")
+    return ratio
 
 
 def _require_float(parent: Mapping[str, Any], key: str, *, minimum: float = 0.0) -> float:
@@ -371,6 +407,35 @@ def load_config(path: Path) -> AppConfig:
         weekly_recompute_weeks=_optional_int(stats_raw, "weekly_recompute_weeks", 4, minimum=1)
     )
 
+    sq_raw = _require_mapping(raw, "subqueues") if "subqueues" in raw else {}
+    sq_guards_raw = _require_mapping(sq_raw, "guards") if "guards" in sq_raw else {}
+    subqueues_cfg = SubqueuesConfig(
+        timeout_seconds=_optional_int(sq_raw, "timeout_seconds", 30, minimum=1),
+        retries=_optional_int(sq_raw, "retries", 3, minimum=0),
+        max_compressed_bytes=_optional_int(
+            sq_raw, "max_compressed_bytes", 8 * 1024 * 1024, minimum=1
+        ),
+        max_uncompressed_bytes=_optional_int(
+            sq_raw, "max_uncompressed_bytes", 40 * 1024 * 1024, minimum=1
+        ),
+        max_zip_entries=_optional_int(sq_raw, "max_zip_entries", 500, minimum=1),
+        overlay_dir=(
+            _require_str(sq_raw, "overlay_dir")
+            if "overlay_dir" in sq_raw
+            else "data/reference/subqueues_rules"
+        ),
+        guards=SubqueuesGuardsConfig(
+            min_addresses_ratio_vs_prev=_optional_float_ratio(
+                sq_guards_raw, "min_addresses_ratio_vs_prev", 0.90
+            ),
+            max_vanished_streets_ratio=_optional_float_ratio(
+                sq_guards_raw, "max_vanished_streets_ratio", 0.01
+            ),
+            max_churn_ratio=_optional_float_ratio(sq_guards_raw, "max_churn_ratio", 0.30),
+            max_review_ratio=_optional_float_ratio(sq_guards_raw, "max_review_ratio", 0.05),
+        ),
+    )
+
     wd_raw = _require_mapping(raw, "watchdog")
     wd_em_raw = _require_mapping(wd_raw, "emergency")
     wd_pl_raw = _require_mapping(wd_raw, "planned")
@@ -378,6 +443,7 @@ def load_config(path: Path) -> AppConfig:
     wd_gtm_raw = _require_mapping(wd_raw, "gpv-tomorrow")
     wd_ro_raw = _require_mapping(wd_raw, "rollover")
     wd_st_raw = _require_mapping(wd_raw, "stats") if "stats" in wd_raw else {}
+    wd_sq_raw = _require_mapping(wd_raw, "subqueues-sync") if "subqueues-sync" in wd_raw else {}
     watchdog = WatchdogConfig(
         emergency=EmergencyWatchdogConfig(
             day_window=_require_str_pair(wd_em_raw, "day_window"),
@@ -412,6 +478,12 @@ def load_config(path: Path) -> AppConfig:
             else "00:03",
             grace_minutes=_optional_int(wd_st_raw, "grace_minutes", 120, minimum=0),
         ),
+        subqueues_sync=SubqueuesSyncWatchdogConfig(
+            scheduled_runs=_require_str_tuple(wd_sq_raw, "scheduled_runs")
+            if "scheduled_runs" in wd_sq_raw
+            else ("05:48", "14:48"),
+            grace_minutes=_optional_int(wd_sq_raw, "grace_minutes", 60, minimum=0),
+        ),
     )
 
     return AppConfig(
@@ -424,4 +496,5 @@ def load_config(path: Path) -> AppConfig:
         retention=retention,
         watchdog=watchdog,
         stats=stats_cfg,
+        subqueues=subqueues_cfg,
     )

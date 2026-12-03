@@ -1,0 +1,345 @@
+{
+  "schema_version": "1.0",
+  "community_id": "UA68040390000011141",
+  "settlements": [
+    {
+      "settlement_id": "UA68040390010084208",
+      "display_name": "м. Старокостянтинів",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390020018624",
+      "display_name": "с. Андронівка",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390030028388",
+      "display_name": "с. Баглаї",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390040075077",
+      "display_name": "с. Березне",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390050060240",
+      "display_name": "с. Бовкуни",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390060084212",
+      "display_name": "с. Бутівці",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390070077235",
+      "display_name": "с. Великий Чернятин",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390080057321",
+      "display_name": "с. Великі Мацевичі",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390090027981",
+      "display_name": "с. Вербівочка",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390100055340",
+      "display_name": "с. Вербородинці",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390110078230",
+      "display_name": "с. Веснянка",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390120024451",
+      "display_name": "с. Волиця-Керекешина",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390130030445",
+      "display_name": "с. Воронківці",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390140039734",
+      "display_name": "с. Гнатки",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390150091945",
+      "display_name": "с. Грибенинка",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390160065898",
+      "display_name": "с. Григорівка",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390170061862",
+      "display_name": "с. Громівка",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390180015357",
+      "display_name": "с. Губча",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390190072798",
+      "display_name": "с. Демківці",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390200058016",
+      "display_name": "с. Драчі",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390210094737",
+      "display_name": "с. Дубина",
+      "ambiguous_in_rem": true,
+      "note": "Одноіменне село в Старокостянтинівському РЕМ: 2 вулиці громади vs 2 чужих у XLSX"
+    },
+    {
+      "settlement_id": "UA68040390220087696",
+      "display_name": "с. Ємці",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390230066077",
+      "display_name": "с. Жабче",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390240069418",
+      "display_name": "с. Загірне",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390250049887",
+      "display_name": "с. Залісся",
+      "ambiguous_in_rem": true,
+      "note": "Одноіменне село в Старокостянтинівському РЕМ: 1 вулиця громади vs 18 чужих вулиць у XLSX"
+    },
+    {
+      "settlement_id": "UA68040390260024774",
+      "display_name": "с. Зеленці",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390270037207",
+      "display_name": "с. Іршики",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390280064590",
+      "display_name": "с. Капустин",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390290019433",
+      "display_name": "с. Караїмівка",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390300062873",
+      "display_name": "с. Киселі",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390310046602",
+      "display_name": "с. Костянець",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390320027104",
+      "display_name": "с. Красносілка",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390330040669",
+      "display_name": "с. Криниця",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390340060015",
+      "display_name": "с. Круча",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390350044106",
+      "display_name": "с. Кучівка",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390360028046",
+      "display_name": "с. Лажева",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390370046600",
+      "display_name": "с. Ланок",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390380041157",
+      "display_name": "с. Лисинці",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390390071245",
+      "display_name": "с. Малий Чернятин",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390400069739",
+      "display_name": "с. Малишівка",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390410025607",
+      "display_name": "с. Малі Мацевичі",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390420060446",
+      "display_name": "с. Мальки",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390430040223",
+      "display_name": "с. Нападівка",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390440017228",
+      "display_name": "с. Немирівка",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390450080708",
+      "display_name": "с. Огіївці",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390460075932",
+      "display_name": "с. Оріхівка",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390470071335",
+      "display_name": "с. Партинці",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390480061964",
+      "display_name": "с. Пашківці",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390490030928",
+      "display_name": "с. Пеньки",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390500019596",
+      "display_name": "с. Березівка",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390510029429",
+      "display_name": "с. Писарівка",
+      "ambiguous_in_rem": true,
+      "note": "Одноіменне село в Старокостянтинівському РЕМ: 9 вулиць громади vs 4 чужих у XLSX"
+    },
+    {
+      "settlement_id": "UA68040390520057066",
+      "display_name": "с. Пихтії",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390530012474",
+      "display_name": "с. Половинники",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390540018842",
+      "display_name": "с. Попівці",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390550010228",
+      "display_name": "с. Прохорівка",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390560094489",
+      "display_name": "с. Радківці",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390570015583",
+      "display_name": "с. Раштівка",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390580063555",
+      "display_name": "с. Решнівка",
+      "ambiguous_in_rem": true,
+      "note": "Одноіменне село в Старокостянтинівському РЕМ: 9 вулиць громади vs 3 чужих у XLSX"
+    },
+    {
+      "settlement_id": "UA68040390590038275",
+      "display_name": "с. Росолівці",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390600099719",
+      "display_name": "с. Самчики",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390610077858",
+      "display_name": "с. Сахнівці",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390620067554",
+      "display_name": "с. Степок",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390630024202",
+      "display_name": "с. Стецьки",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390640019591",
+      "display_name": "с. Хижники",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390650033566",
+      "display_name": "с. Хутори",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390660032910",
+      "display_name": "с. Червона Семенівка",
+      "ambiguous_in_rem": false
+    },
+    {
+      "settlement_id": "UA68040390670086041",
+      "display_name": "с. Яремичі",
+      "ambiguous_in_rem": false
+    }
+  ]
+}

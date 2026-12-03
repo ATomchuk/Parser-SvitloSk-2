@@ -22,6 +22,7 @@ REQUIRED_CONFIG_KEYS = (
     "outages",
     "retention",
     "stats",
+    "subqueues",
     "watchdog",
 )
 
@@ -75,6 +76,12 @@ def main() -> int:
         "unrecognized-addresses.schema.json",
         "stats-daily.schema.json",
         "stats-weekly.schema.json",
+        "subqueue-tree.schema.json",
+        "subqueue-registry.schema.json",
+        "subqueue-changes.schema.json",
+        "subqueue-state.schema.json",
+        "subqueue-review.schema.json",
+        "subqueue-excluded.schema.json",
     ]
     if len(docs07_blocks) != len(expected_07):
         print(

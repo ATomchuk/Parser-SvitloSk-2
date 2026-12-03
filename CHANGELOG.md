@@ -2,6 +2,20 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Етап 3: контракти `subqueues`, OOXML-читач і єдиний класифікатор будинків — 2026-12-03
+
+### Додано
+- **JSON-схеми:** [`schemas/subqueue-tree.schema.json`](schemas/subqueue-tree.schema.json), [`schemas/subqueue-registry.schema.json`](schemas/subqueue-registry.schema.json), [`schemas/subqueue-changes.schema.json`](schemas/subqueue-changes.schema.json), [`schemas/subqueue-state.schema.json`](schemas/subqueue-state.schema.json), [`schemas/subqueue-review.schema.json`](schemas/subqueue-review.schema.json), [`schemas/subqueue-excluded.schema.json`](schemas/subqueue-excluded.schema.json) (Draft 2020-12).
+- **Довідник правил `Overlay` (лише `main`):** [`data/reference/subqueues_rules/settlement-overlay.json`](data/reference/subqueues_rules/settlement-overlay.json) (67 н.п., прапорці `ambiguous_in_rem` для 4 сіл-тезок) та [`data/reference/subqueues_rules/house-rules.json`](data/reference/subqueues_rules/house-rules.json).
+- **Безпечний OOXML-читач:** [`src/core/subqueues/xlsx.py`](src/core/subqueues/xlsx.py) на чистому stdlib `zipfile` + `lxml.etree` (ліміти zip-bomb/XXE, sparse `r`, `sharedStrings`, `inlineStr`, numeric `<v>` і порожні плейсхолдери, сувора перевірка заголовка й підчерги).
+- **Єдиний класифікатор будинків:** [`src/core/houses.py`](src/core/houses.py) (5 житлових класів `house`, `house_frac`, `block`, `entrance`, `apartment` + `excluded` + `review`, контекстні правила `HouseRules`).
+- **Тести:** [`tests/unit/test_subqueues_xlsx.py`](tests/unit/test_subqueues_xlsx.py) та [`tests/unit/test_houses.py`](tests/unit/test_houses.py) (параметризовані + Hypothesis).
+
+### Змінено
+- **Уніфікація парсерів адрес:** [`src/core/normalize.py`](src/core/normalize.py) (`normalize_houses`) делеговано до [`src/core/houses.py`](src/core/houses.py) зі збереженням повної об'єктивності та `ambiguous_range`; оновлено [`docs/04`](docs/04-address-editorial-rules.md) §2.3 та [`tests/unit/test_normalize.py`](tests/unit/test_normalize.py).
+- **Контур і конфігурація:** додано контур `subqueues-sync` у [`schemas/status.schema.json`](schemas/status.schema.json) та [`src/core/status.py`](src/core/status.py); додано секції `subqueues` і `watchdog.subqueues-sync` у [`config.yaml`](config.yaml) та [`src/core/config.py`](src/core/config.py) зі зворотно-сумісними дефолтами.
+- **Контракти та термінологія:** у [`terminology/terms.yaml`](terminology/terms.yaml) переведено 10 термінів/enum-ів `subqueues` у `canonical`; регенеровано [`docs/14`](docs/14-terminology.md); додано приклади всіх 6 схем у [`docs/07`](docs/07-data-contracts.md) §9.2; оновлено [`schemas/README.md`](schemas/README.md), [`tools/term_lint.py`](tools/term_lint.py), [`tools/validate_schemas.py`](tools/validate_schemas.py) і [`tests/unit/test_contracts.py`](tests/unit/test_contracts.py).
+
 ## Етап 2: інтеграція модуля `stats` у `rollover`, `watchdog` і `panel` — 2026-12-03
 
 ### Додано

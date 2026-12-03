@@ -88,6 +88,8 @@ def main() -> int:
     status_schema = load_json(ROOT / "schemas" / "status.schema.json")
     stats_daily_schema = load_json(ROOT / "schemas" / "stats-daily.schema.json")
     stats_weekly_schema = load_json(ROOT / "schemas" / "stats-weekly.schema.json")
+    subqueue_registry_schema = load_json(ROOT / "schemas" / "subqueue-registry.schema.json")
+    subqueue_changes_schema = load_json(ROOT / "schemas" / "subqueue-changes.schema.json")
 
     schema_checks: list[tuple[str, set[str]]] = [
         ("enum.slice.status", set(addr_schema["$defs"]["sliceStatus"]["enum"])),
@@ -102,6 +104,12 @@ def main() -> int:
             {str(v) for v in status_schema["properties"]["source_state"]["enum"] if v is not None},
         ),
         ("enum.coverage", set(stats_daily_schema["$defs"]["coverage"]["enum"])),
+        ("enum.street_match", set(subqueue_registry_schema["$defs"]["streetMatch"]["enum"])),
+        ("enum.house_kind", set(subqueue_registry_schema["$defs"]["houseKind"]["enum"])),
+        (
+            "enum.subqueue_change_type",
+            set(subqueue_changes_schema["$defs"]["subqueueChangeType"]["enum"]),
+        ),
     ]
     if set(stats_weekly_schema["$defs"]["coverage"]["enum"]) != set(
         stats_daily_schema["$defs"]["coverage"]["enum"]

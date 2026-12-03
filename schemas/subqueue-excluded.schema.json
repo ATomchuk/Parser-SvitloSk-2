@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://parser-svitlosk2.local/schemas/subqueue-excluded.schema.json",
+  "title": "Subqueues excluded non-residential tokens log",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "updated_at", "reference_version", "counts", "items"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "reference_version": { "type": ["string", "null"], "format": "date" },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "by_reason"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "by_reason": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/excludedItem" }
+    }
+  },
+  "$defs": {
+    "excludedItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason",
+        "settlement_id",
+        "settlement",
+        "raw_street",
+        "raw_token",
+        "first_seen_at",
+        "last_seen_at",
+        "count"
+      ],
+      "properties": {
+        "reason": { "type": "string", "minLength": 1 },
+        "settlement_id": { "type": "string", "minLength": 1 },
+        "settlement": { "type": "string", "minLength": 1 },
+        "raw_street": { "type": "string", "minLength": 1 },
+        "raw_token": { "type": "string", "minLength": 1 },
+        "first_seen_at": { "type": "string", "format": "date-time" },
+        "last_seen_at": { "type": "string", "format": "date-time" },
+        "count": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

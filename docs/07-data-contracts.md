@@ -488,6 +488,198 @@ data/
 }
 ```
 
+### 9.2. Довідник «адреса → підчерга» (`subqueues/*`, `status/subqueues-*.json`)
+
+Схеми [`schemas/subqueue-tree.schema.json`](../schemas/subqueue-tree.schema.json), [`schemas/subqueue-registry.schema.json`](../schemas/subqueue-registry.schema.json), [`schemas/subqueue-changes.schema.json`](../schemas/subqueue-changes.schema.json), [`schemas/subqueue-state.schema.json`](../schemas/subqueue-state.schema.json), [`schemas/subqueue-review.schema.json`](../schemas/subqueue-review.schema.json) та [`schemas/subqueue-excluded.schema.json`](../schemas/subqueue-excluded.schema.json) описують ізольований довідник підчерг, його внутрішній стан, ручну чергу й журнал відсіяних токенів:
+
+```json
+{
+  "schema_version": "1.0",
+  "status": "ok",
+  "community_id": "UA68040390000011141",
+  "reference_version": "2026-11-23",
+  "source_sha256": "3e1098b3f7907c809bb1f11bdd5371b09aae4620f8228e900dfb6e4b7e835abf",
+  "generated_at": "2026-12-02T14:48:05+02:00",
+  "counts": { "settlements": 67, "streets": 699, "addresses": 14508 },
+  "administrative_center": {
+    "settlement_id": "UA68040390010084208",
+    "settlement": "м. Старокостянтинів",
+    "streets": {
+      "вул. Авіаторів": {
+        "street_id": "st-a1b2c3d4",
+        "aliases": [],
+        "houses": {
+          "28": ["2.1", "2.2", "4.1"],
+          "28 кв.2": ["2.1"],
+          "28 блок 62": ["2.1"]
+        }
+      }
+    }
+  },
+  "starostynski_okruhy": [
+    {
+      "okruh_id": "okr-babine",
+      "settlements": [
+        {
+          "settlement_id": "UA68040390030011223",
+          "settlement": "с. Бабине",
+          "streets": {
+            "вул. Івана Богуна": {
+              "street_id": "st-e5f60718",
+              "aliases": [],
+              "houses": { "10": ["1.1"] }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
+```json
+{
+  "schema_version": "1.0",
+  "status": "ok",
+  "community_id": "UA68040390000011141",
+  "reference_version": "2026-11-23",
+  "source_sha256": "3e1098b3f7907c809bb1f11bdd5371b09aae4620f8228e900dfb6e4b7e835abf",
+  "generated_at": "2026-12-02T14:48:05+02:00",
+  "source": {
+    "url": "https://hoe.com.ua/Content/Uploads/GPV6/xls/file.xlsx",
+    "filename": "Черги_на_відключення_Старокостянтинівський_РЕМ_23112026.xlsx",
+    "reference_version": "2026-11-23"
+  },
+  "counts": { "addresses": 14508, "multi_subqueue": 96 },
+  "items": [
+    {
+      "address_key": "UA68040390010084208|st-a1b2c3d4|2 блок 4",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-a1b2c3d4",
+      "id_derivation": { "settlement_id": "UA68040390010084208", "key_at_creation": "вул. Ессенська" },
+      "canonical_street": "вул. Ессенська",
+      "aliases": [],
+      "street_match": "exact",
+      "house_key": "2 блок 4",
+      "raw_house": "2 б.4",
+      "base_house": "2",
+      "kind": "block",
+      "subqueues": ["3.2"],
+      "source_rows": [1770]
+    }
+  ]
+}
+```
+
+```json
+{
+  "schema_version": "1.0",
+  "status": "ok",
+  "community_id": "UA68040390000011141",
+  "generated_at": "2026-12-02T14:48:05+02:00",
+  "latest_reference_version": "2026-12-01",
+  "retention_policy": { "window_days": 30, "pinned_latest_batch_if_stale": true },
+  "summary": {
+    "total_events": 2,
+    "subqueue_changed": 1,
+    "added": 1,
+    "removed": 0,
+    "street_renamed": 0,
+    "mass_changes": []
+  },
+  "items": [
+    {
+      "change_id": "chg-20261201-sta1b2c3d4-15",
+      "detected_at": "2026-12-01T14:48:05+02:00",
+      "reference_version": "2026-12-01",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-a1b2c3d4",
+      "street": "вул. Миру",
+      "house": "15",
+      "old_subqueues": ["5.1"],
+      "new_subqueues": ["4.2"]
+    }
+  ]
+}
+```
+
+```json
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-02T14:48:05+02:00",
+  "last_xlsx_sha256": "3e1098b3f7907c809bb1f11bdd5371b09aae4620f8228e900dfb6e4b7e835abf",
+  "last_reference_version": "2026-11-23",
+  "etag": null,
+  "last_modified": null,
+  "street_registry": {
+    "st-a1b2c3d4": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Ессенська",
+      "current_key": "вул. Ессенська",
+      "aliases": [],
+      "created_at": "2026-12-02T14:48:05+02:00"
+    }
+  },
+  "missing_houses": {
+    "UA68040390010084208|st-a1b2c3d4|99": {
+      "miss_count": 1,
+      "first_missing_at": "2026-12-02T14:48:05+02:00",
+      "last_payload": { "house_key": "99", "raw_house": "99", "kind": "house", "subqueues": ["3.2"] }
+    }
+  },
+  "renamed_streets": []
+}
+```
+
+```json
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-02T14:48:05+02:00",
+  "reference_version": "2026-11-23",
+  "counts": { "total": 1, "by_reason": { "ambiguous_in_rem": 1 } },
+  "items": [
+    {
+      "reason": "ambiguous_in_rem",
+      "settlement_id": "UA68040390250049887",
+      "settlement": "с. Залісся",
+      "raw_street": "вул. Лугова",
+      "sample_houses": ["1", "3"],
+      "source_rows": [412],
+      "fix_template": {
+        "type": "profile_or_exclusion",
+        "target_file": "data/reference/community-profile.json",
+        "hint": "Перевірити належність до с. Залісся Старокостянтинівської громади"
+      }
+    }
+  ]
+}
+```
+
+```json
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-02T14:48:05+02:00",
+  "reference_version": "2026-11-23",
+  "counts": { "total": 1, "by_reason": { "garage": 1 } },
+  "items": [
+    {
+      "reason": "garage",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Залізнична",
+      "raw_token": "4гараж",
+      "first_seen_at": "2026-12-02T14:48:05+02:00",
+      "last_seen_at": "2026-12-02T14:48:05+02:00",
+      "count": 1
+    }
+  ]
+}
+```
+
 ---
 
 ## 10. Формат і сумісність (`schema_version`)
@@ -517,21 +709,8 @@ data/
 
 ---
 
-## 13. Заплановані контракти (`proposed`)
+## 13. Статус контрактів (`proposed` vs `canonical`)
 
-> Статус: **заплановано** (`docs/17`, Етапи 1–5); **не нормативно** до створення відповідних схем. У реєстрі `terminology/terms.yaml` ці терміни мають `status: proposed`, тому `term_lint` не вимагає наявності їхнього коду/шляхів.
+> Усі **16 JSON Schema** (`address-slice`, `gpv-slice`, `status`, `unrecognized-addresses`, `manifest`, `stats-{daily,weekly}`, `subqueue-{tree,registry,changes,state,review,excluded}`, `community-profile`, `address-rules`, `exclusions`) створені та мають статус **`canonical`**.
 
-| Схема (план) | Дані | Етап |
-|---|---|---|
-| `subqueue-tree.schema.json` | `data/subqueues/tree.json` | 3 |
-| `subqueue-registry.schema.json` | `data/subqueues/registry.json` | 3 |
-| `subqueue-changes.schema.json` | `data/subqueues/changes.json` | 3 |
-| `subqueue-state.schema.json` | `data/subqueues/state.json` | 4 |
-| `subqueue-review.schema.json` | `data/status/subqueues-review.json` | 4 |
-| `subqueue-excluded.schema.json` | `data/status/subqueues-excluded.json` | 4 |
-
-*(Схеми `stats-daily.schema.json` та `stats-weekly.schema.json` уже створено й переведено в статус `canonical` на Етапі 1.)*
-
-Заплановані терміни (реєстр): `enum.street_match`, `enum.subqueue_change_type`, `enum.house_kind`; поля `house_key`, `street_match`, `reference_version`, `source_sha256`, `age_days`; `term.address_subqueue_index`; набір `dataset.subqueues`; процес `process.subqueues_sync`.
-
-Після створення кожної схеми: `status: proposed` → `canonical`, приклад JSON у цьому документі, оновлення `CHANGELOG` і `term_lint`-перевірок (див. `docs/19` W2).
+У реєстрі `terminology/terms.yaml` у статусі `proposed` залишається лише `process.subqueues_sync` до реалізації runner-а `src/runners/run_subqueues_sync.py` на Етапі 4 (`docs/17`). Після створення runner-а: `status: proposed` → `canonical` та оновлення [`CHANGELOG.md`](../CHANGELOG.md).

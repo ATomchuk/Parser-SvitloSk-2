@@ -107,8 +107,20 @@ def test_load_real_config_and_reject_invalid(tmp_path: Path) -> None:
     assert cfg.retention.subqueues_changes_days == 30
     assert cfg.retention.subqueues_archive_days == 30
     assert cfg.stats.weekly_recompute_weeks == 4
+    assert cfg.subqueues.timeout_seconds == 30
+    assert cfg.subqueues.retries == 3
+    assert cfg.subqueues.max_compressed_bytes == 8 * 1024 * 1024
+    assert cfg.subqueues.max_uncompressed_bytes == 40 * 1024 * 1024
+    assert cfg.subqueues.max_zip_entries == 500
+    assert cfg.subqueues.overlay_dir == "data/reference/subqueues_rules"
+    assert cfg.subqueues.guards.min_addresses_ratio_vs_prev == 0.90
+    assert cfg.subqueues.guards.max_vanished_streets_ratio == 0.01
+    assert cfg.subqueues.guards.max_churn_ratio == 0.30
+    assert cfg.subqueues.guards.max_review_ratio == 0.05
     assert cfg.watchdog.stats.scheduled_run == "00:03"
     assert cfg.watchdog.stats.grace_minutes == 120
+    assert cfg.watchdog.subqueues_sync.scheduled_runs == ("05:48", "14:48")
+    assert cfg.watchdog.subqueues_sync.grace_minutes == 60
 
     with pytest.raises(ConfigError, match="not found"):
         load_config(tmp_path / "missing.yaml")
@@ -130,11 +142,34 @@ def test_load_real_config_and_reject_invalid(tmp_path: Path) -> None:
         '  stats:\n    scheduled_run: "00:03"\n    grace_minutes: 120',
         "",
     )
+    legacy_raw = legacy_raw.replace(
+        '  subqueues-sync:\n    scheduled_runs: ["05:48", "14:48"]\n    grace_minutes: 60',
+        "",
+    )
+    legacy_raw = legacy_raw.replace(
+        """subqueues:
+  timeout_seconds: 30
+  retries: 3
+  max_compressed_bytes: 8388608
+  max_uncompressed_bytes: 41943040
+  max_zip_entries: 500
+  overlay_dir: "data/reference/subqueues_rules"
+  guards:
+    min_addresses_ratio_vs_prev: 0.90
+    max_vanished_streets_ratio: 0.01
+    max_churn_ratio: 0.30
+    max_review_ratio: 0.05
+""",
+        "",
+    )
     legacy_cfg_path.write_text(legacy_raw, encoding="utf-8")
     legacy_cfg = load_config(legacy_cfg_path)
     assert legacy_cfg.stats.weekly_recompute_weeks == 4
     assert legacy_cfg.retention.stats_days == 30
     assert legacy_cfg.watchdog.stats.scheduled_run == "00:03"
+    assert legacy_cfg.subqueues.max_zip_entries == 500
+    assert legacy_cfg.subqueues.guards.max_churn_ratio == 0.30
+    assert legacy_cfg.watchdog.subqueues_sync.scheduled_runs == ("05:48", "14:48")
 
     bad_stats_cfg = tmp_path / "bad_stats.yaml"
     bad_stats_cfg.write_text(
@@ -143,6 +178,14 @@ def test_load_real_config_and_reject_invalid(tmp_path: Path) -> None:
     )
     with pytest.raises(ConfigError, match="weekly_recompute_weeks"):
         load_config(bad_stats_cfg)
+
+    bad_guard_cfg = tmp_path / "bad_guard.yaml"
+    bad_guard_cfg.write_text(
+        raw.replace("max_churn_ratio: 0.30", "max_churn_ratio: 1.50"),
+        encoding="utf-8",
+    )
+    with pytest.raises(ConfigError, match="max_churn_ratio"):
+        load_config(bad_guard_cfg)
 
 
 def test_html_extraction_and_gpv_fixture_split() -> None:

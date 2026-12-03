@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://parser-svitlosk2.local/schemas/subqueue-registry.schema.json",
+  "title": "Subqueues flat canonical address registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "community_id",
+    "reference_version",
+    "source_sha256",
+    "generated_at",
+    "source",
+    "counts",
+    "items"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "status": { "enum": ["ok", "waiting", "stale", "canceled", "error"] },
+    "community_id": { "type": "string", "minLength": 1 },
+    "reference_version": { "type": "string", "format": "date" },
+    "source_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "filename", "reference_version"],
+      "properties": {
+        "url": { "type": "string", "minLength": 1 },
+        "filename": { "type": "string", "minLength": 1 },
+        "reference_version": { "type": "string", "format": "date" }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["addresses", "multi_subqueue"],
+      "properties": {
+        "addresses": { "type": "integer", "minimum": 0 },
+        "multi_subqueue": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/registryItem" }
+    }
+  },
+  "$defs": {
+    "subqueueId": {
+      "enum": ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"]
+    },
+    "streetMatch": {
+      "enum": ["exact", "new_in_xlsx", "missing_in_profile"]
+    },
+    "houseKind": {
+      "enum": ["house", "house_frac", "block", "entrance", "apartment"]
+    },
+    "idDerivation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["settlement_id", "key_at_creation"],
+      "properties": {
+        "settlement_id": { "type": "string", "minLength": 1 },
+        "key_at_creation": { "type": "string", "minLength": 1 }
+      }
+    },
+    "registryItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "address_key",
+        "settlement_id",
+        "settlement",
+        "street_id",
+        "id_derivation",
+        "canonical_street",
+        "aliases",
+        "street_match",
+        "house_key",
+        "raw_house",
+        "base_house",
+        "kind",
+        "subqueues",
+        "source_rows"
+      ],
+      "properties": {
+        "address_key": { "type": "string", "minLength": 1 },
+        "settlement_id": { "type": "string", "minLength": 1 },
+        "settlement": { "type": "string", "minLength": 1 },
+        "street_id": { "type": "string", "pattern": "^st-[0-9a-f]{8,12}$" },
+        "id_derivation": { "$ref": "#/$defs/idDerivation" },
+        "canonical_street": { "type": "string", "minLength": 1 },
+        "aliases": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "street_match": { "$ref": "#/$defs/streetMatch" },
+        "house_key": { "type": "string", "minLength": 1 },
+        "raw_house": { "type": "string", "minLength": 1 },
+        "base_house": { "type": "string", "minLength": 1 },
+        "kind": { "$ref": "#/$defs/houseKind" },
+        "subqueues": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/subqueueId" }
+        },
+        "source_rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  }
+}

@@ -14,35 +14,7 @@ from src.core.community import (
     canonicalize_street_prefix,
     normalize_lookup_text,
 )
-
-_TECH_HOUSE_TOKEN_RE = re.compile(
-    r"\b(?:оп\.?\s*\d+(?:/\d+)?|опора\s*\d+(?:/\d+)?)\b",
-    re.IGNORECASE,
-)
-
-# Suffix letter after leading digits (e.g. "12-а", "12 a", "10 і", "9а/1")
-# Negative lookahead avoids touching building markers like "93 к.5".
-_LETTER_SUFFIX_RE = re.compile(
-    r"^(\d+)[\s-]*([a-zа-яєіїґ])(?!\s*\.)(?=$|/)",
-    re.IGNORECASE,
-)
-_AMBIGUOUS_RANGE_RE = re.compile(r"^\d+\s*-\s*\d+$")
-_NAT_SORT_TOKEN_RE = re.compile(r"(\d+)")
-
-_LATIN_TO_CYR_UPPER: dict[str, str] = {
-    "A": "А",
-    "B": "В",
-    "C": "С",
-    "E": "Е",
-    "H": "Н",
-    "I": "І",
-    "K": "К",
-    "M": "М",
-    "O": "О",
-    "P": "Р",
-    "T": "Т",
-    "X": "Х",
-}
+from src.core.houses import normalize_houses as normalize_houses
 
 
 @dataclass(frozen=True, slots=True)
@@ -87,61 +59,6 @@ class NormalizedAddress:
             "raw_street": self.raw_street,
             "transformations": [t.to_dict() for t in self.transformations],
         }
-
-
-def _clean_house_letter(letter: str) -> str:
-    up = letter.upper()
-    return _LATIN_TO_CYR_UPPER.get(up, up)
-
-
-def _natural_sort_key(house: str) -> tuple[tuple[int, int | str], ...]:
-    parts = _NAT_SORT_TOKEN_RE.split(house)
-    key: list[tuple[int, int | str]] = []
-    for part in parts:
-        if not part:
-            continue
-        if part.isdigit():
-            key.append((0, int(part)))
-        else:
-            key.append((1, part.lower()))
-    return tuple(key)
-
-
-def normalize_houses(raw_houses: str) -> tuple[list[str], str, bool]:
-    """Normalize REM house list string into (houses, houses_display, has_ambiguous_range)."""
-    if not raw_houses or not raw_houses.strip():
-        return [], "", False
-
-    text = unicodedata.normalize("NFC", raw_houses)
-    text = re.sub(r"[’ʼ‘`]", "'", text)
-    text = re.sub(r"[—–−]", "-", text)
-    text = _TECH_HOUSE_TOKEN_RE.sub("", text)
-
-    seen: set[str] = set()
-    normalized: list[str] = []
-    has_ambiguous_range = False
-
-    for chunk in re.split(r"[,;]+", text):
-        token = re.sub(r"\s+", " ", chunk).strip()
-        if not token:
-            continue
-        if _AMBIGUOUS_RANGE_RE.match(token):
-            compact_range = re.sub(r"\s*-\s*", "-", token)
-            has_ambiguous_range = True
-            item = compact_range
-        else:
-            item = _LETTER_SUFFIX_RE.sub(
-                lambda m: f"{m.group(1)}{_clean_house_letter(m.group(2))}",
-                token,
-            )
-            item = re.sub(r"\s*/\s*", "/", item)
-
-        if item and item not in seen:
-            seen.add(item)
-            normalized.append(item)
-
-    normalized.sort(key=_natural_sort_key)
-    return normalized, ", ".join(normalized), has_ambiguous_range
 
 
 class AddressNormalizer:

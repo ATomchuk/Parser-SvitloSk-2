@@ -877,9 +877,9 @@ terms:
     code_refs: [src/core/subqueues/]
     data_paths: [data/subqueues/]
     data_branch: true
-    status: proposed
+    status: canonical
     since: "1.0"
-    notes: Заплановано docs/17 (Етапи 3–5); до реалізації не діє.
+    notes: Схеми subqueue-tree.schema.json, subqueue-registry.schema.json та subqueue-changes.schema.json.
 
   - id: field.data_available
     kind: field
@@ -906,7 +906,7 @@ terms:
     en: data age in days
     definition_uk: Скільки днів минуло від reference_version XLSX до публікації.
     definition_en: Days between the XLSX reference_version and publication.
-    status: proposed
+    status: canonical
     since: "1.0"
 
   - id: field.house_key
@@ -915,7 +915,8 @@ terms:
     en: house key
     definition_uk: Нормалізований будинковий токен довідника (напр. «2 блок 4»).
     definition_en: Normalized house token of the directory (e.g. "2 блок 4").
-    status: proposed
+    code_refs: [src/core/houses.py]
+    status: canonical
     since: "1.0"
 
   - id: field.street_match
@@ -924,7 +925,7 @@ terms:
     en: street match
     definition_uk: Результат зіставлення сирої вулиці XLSX із профілем громади (enum.street_match).
     definition_en: Result of matching a raw XLSX street against the community profile (enum.street_match).
-    status: proposed
+    status: canonical
     since: "1.0"
 
   - id: field.reference_version
@@ -933,7 +934,7 @@ terms:
     en: reference version
     definition_uk: Дата версії офіційного XLSX (YYYY-MM-DD), до якої прив'язаний довідник.
     definition_en: Date of the official XLSX version (YYYY-MM-DD) the directory is pinned to.
-    status: proposed
+    status: canonical
     since: "1.0"
 
   - id: field.source_sha256
@@ -942,7 +943,7 @@ terms:
     en: source sha256
     definition_uk: SHA-256 байтів офіційного XLSX, з якого побудований довідник.
     definition_en: SHA-256 of the official XLSX bytes the directory was built from.
-    status: proposed
+    status: canonical
     since: "1.0"
 
   - id: enum.subqueue_id
@@ -1009,7 +1010,7 @@ terms:
       - value: missing_in_profile
         uk: відсутня в профілі
         en: missing in profile
-    status: proposed
+    status: canonical
     since: "1.0"
 
   - id: enum.subqueue_change_type
@@ -1028,7 +1029,7 @@ terms:
       - value: removed
         uk: вилучено
         en: removed
-    status: proposed
+    status: canonical
     since: "1.0"
 
   - id: enum.house_kind
@@ -1053,7 +1054,8 @@ terms:
       - value: apartment
         uk: квартира
         en: apartment
-    status: proposed
+    code_refs: [src/core/houses.py]
+    status: canonical
     since: "1.0"
 
   - id: enum.coverage
@@ -1086,9 +1088,9 @@ terms:
     definition_en: The isolated address-to-subqueue directory and its change log.
     data_paths: [data/subqueues/, data/status/subqueues-sync.json, data/status/subqueues-review.json, data/status/subqueues-excluded.json]
     data_branch: true
-    status: proposed
+    status: canonical
     since: "1.0"
-    notes: Заплановано docs/17 (Етапи 3–5).
+    notes: Схеми subqueue-{tree,registry,changes,state,review,excluded}.schema.json.
 
   - id: dataset.stats
     kind: dataset

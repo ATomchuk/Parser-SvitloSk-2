@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://parser-svitlosk2.local/schemas/subqueue-review.schema.json",
+  "title": "Subqueues manual review queue",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "updated_at", "reference_version", "counts", "items"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "reference_version": { "type": ["string", "null"], "format": "date" },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "by_reason"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "by_reason": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/reviewItem" }
+    }
+  },
+  "$defs": {
+    "reviewItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason",
+        "settlement_id",
+        "settlement",
+        "raw_street",
+        "sample_houses",
+        "source_rows",
+        "fix_template"
+      ],
+      "properties": {
+        "reason": { "type": "string", "minLength": 1 },
+        "settlement_id": { "type": "string", "minLength": 1 },
+        "settlement": { "type": "string", "minLength": 1 },
+        "raw_street": { "type": "string", "minLength": 1 },
+        "sample_houses": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "source_rows": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "fix_template": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "target_file", "hint"],
+          "properties": {
+            "type": { "type": "string", "minLength": 1 },
+            "target_file": { "type": "string", "minLength": 1 },
+            "hint": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  }
+}
