@@ -2,15 +2,15 @@
   "schema_version": "1.0",
   "contour": "stats",
   "status": "ok",
-  "last_checked_at": "2026-12-03T23:59:51+02:00",
-  "last_success_at": "2026-12-03T23:59:51+02:00",
-  "last_data_change_at": "2026-12-03T12:02:29+02:00",
+  "last_checked_at": "2026-12-04T00:03:33+02:00",
+  "last_success_at": "2026-12-04T00:03:33+02:00",
+  "last_data_change_at": "2026-12-04T00:03:33+02:00",
   "source_state": null,
   "consecutive_failures": 0,
   "last_error": null,
   "details": {
-    "target_date": "2026-12-03",
-    "stats_day": "2026-12-02",
+    "target_date": "2026-12-04",
+    "stats_day": "2026-12-03",
     "missing_raw": false
   }
 }

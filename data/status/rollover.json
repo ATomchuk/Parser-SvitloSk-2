@@ -2,13 +2,25 @@
   "schema_version": "1.0",
   "contour": "rollover",
   "status": "ok",
-  "last_checked_at": "2026-12-03T23:59:51+02:00",
-  "last_success_at": "2026-12-03T23:59:51+02:00",
-  "last_data_change_at": "2026-12-03T00:03:31+02:00",
+  "last_checked_at": "2026-12-04T00:03:33+02:00",
+  "last_success_at": "2026-12-04T00:03:33+02:00",
+  "last_data_change_at": "2026-12-04T00:03:33+02:00",
   "source_state": null,
   "consecutive_failures": 0,
   "last_error": null,
-  "last_rollover_date": "2026-12-03",
-  "archived": [],
-  "advanced": []
+  "last_rollover_date": "2026-12-04",
+  "archived": [
+    "archive/emergency/2026-12-03.json",
+    "archive/planned/2026-12-03.json",
+    "archive/gpv/2026-12-03.json"
+  ],
+  "advanced": [
+    "emergency/today.json",
+    "emergency/tomorrow.json",
+    "planned/today.json",
+    "planned/tomorrow.json",
+    "planned/upcoming.json",
+    "gpv/today.json",
+    "gpv/tomorrow.json"
+  ]
 }

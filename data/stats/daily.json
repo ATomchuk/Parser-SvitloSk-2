@@ -1,42 +1,212 @@
 {
   "schema_version": "1.0",
   "community_id": "UA68040390000011141",
-  "date": "2026-12-02",
-  "generated_at": "2026-12-03T12:02:29+02:00",
-  "finalized_at": "2026-12-03T12:02:29+02:00",
+  "date": "2026-12-03",
+  "generated_at": "2026-12-04T00:03:33+02:00",
+  "finalized_at": "2026-12-04T00:03:33+02:00",
   "revision": 1,
   "status": "ok",
   "is_final": true,
   "emergency": {
     "data_available": true,
     "coverage": "complete",
-    "observed_until_at": "2026-12-02T12:02:26+02:00",
-    "events_count": 13,
+    "observed_until_at": "2026-12-03T21:32:26+02:00",
+    "events_count": 55,
     "canceled_count": 0,
-    "affected_settlements": 13,
-    "unique_streets": 95,
-    "unique_houses": 1524,
-    "house_outage_occurrences": 1524,
-    "streets_without_house_numbers": 0,
+    "affected_settlements": 38,
+    "unique_streets": 484,
+    "unique_houses": 10598,
+    "house_outage_occurrences": 10662,
+    "streets_without_house_numbers": 2,
     "has_open_ended_events": false,
     "open_ended_events_count": 0,
     "open_ended_unique_houses": 0,
     "estimated_open_ended_house_hours": 0,
-    "avg_hours_per_house": 4.2,
-    "max_hours": 5.6,
-    "max_hours_settlement": "с. Баглаї",
-    "active_window_hours": 5.6,
-    "total_house_hours": 6466.3,
+    "avg_hours_per_house": 0.8,
+    "max_hours": 5.1,
+    "max_hours_settlement": "с. Росолівці",
+    "active_window_hours": 7.2,
+    "total_house_hours": 8459.2,
     "by_settlement": [
       {
         "settlement_id": "UA68040390010084208",
         "settlement": "м. Старокостянтинів",
+        "events_count": 7,
+        "unique_streets": 187,
+        "unique_houses": 4947,
+        "avg_hours_per_house": 0.6,
+        "max_hours": 2.1,
+        "total_house_hours": 2850.5
+      },
+      {
+        "settlement_id": "UA68040390590038275",
+        "settlement": "с. Росолівці",
+        "events_count": 2,
+        "unique_streets": 8,
+        "unique_houses": 255,
+        "avg_hours_per_house": 4.4,
+        "max_hours": 5.1,
+        "total_house_hours": 1134.6
+      },
+      {
+        "settlement_id": "UA68040390480061964",
+        "settlement": "с. Пашківці",
+        "events_count": 3,
+        "unique_streets": 15,
+        "unique_houses": 407,
+        "avg_hours_per_house": 1.2,
+        "max_hours": 1.2,
+        "total_house_hours": 478.0
+      },
+      {
+        "settlement_id": "UA68040390600099719",
+        "settlement": "с. Самчики",
         "events_count": 1,
-        "unique_streets": 21,
-        "unique_houses": 358,
-        "avg_hours_per_house": 4.1,
-        "max_hours": 4.1,
-        "total_house_hours": 1464.9
+        "unique_streets": 18,
+        "unique_houses": 552,
+        "avg_hours_per_house": 0.7,
+        "max_hours": 0.7,
+        "total_house_hours": 372.4
+      },
+      {
+        "settlement_id": "UA68040390070077235",
+        "settlement": "с. Великий Чернятин",
+        "events_count": 1,
+        "unique_streets": 15,
+        "unique_houses": 271,
+        "avg_hours_per_house": 1.2,
+        "max_hours": 1.2,
+        "total_house_hours": 318.3
+      },
+      {
+        "settlement_id": "UA68040390160065898",
+        "settlement": "с. Григорівка",
+        "events_count": 2,
+        "unique_streets": 26,
+        "unique_houses": 496,
+        "avg_hours_per_house": 0.6,
+        "max_hours": 0.6,
+        "total_house_hours": 284.9
+      },
+      {
+        "settlement_id": "UA68040390390071245",
+        "settlement": "с. Малий Чернятин",
+        "events_count": 2,
+        "unique_streets": 13,
+        "unique_houses": 227,
+        "avg_hours_per_house": 1.1,
+        "max_hours": 1.2,
+        "total_house_hours": 246.8
+      },
+      {
+        "settlement_id": "UA68040390610077858",
+        "settlement": "с. Сахнівці",
+        "events_count": 3,
+        "unique_streets": 16,
+        "unique_houses": 347,
+        "avg_hours_per_house": 0.7,
+        "max_hours": 0.7,
+        "total_house_hours": 233.8
+      },
+      {
+        "settlement_id": "UA68040390130030445",
+        "settlement": "с. Воронківці",
+        "events_count": 1,
+        "unique_streets": 16,
+        "unique_houses": 404,
+        "avg_hours_per_house": 0.6,
+        "max_hours": 0.6,
+        "total_house_hours": 232.1
+      },
+      {
+        "settlement_id": "UA68040390540018842",
+        "settlement": "с. Попівці",
+        "events_count": 1,
+        "unique_streets": 9,
+        "unique_houses": 192,
+        "avg_hours_per_house": 1.2,
+        "max_hours": 1.2,
+        "total_house_hours": 225.5
+      },
+      {
+        "settlement_id": "UA68040390110078230",
+        "settlement": "с. Веснянка",
+        "events_count": 1,
+        "unique_streets": 10,
+        "unique_houses": 322,
+        "avg_hours_per_house": 0.6,
+        "max_hours": 0.6,
+        "total_house_hours": 185.0
+      },
+      {
+        "settlement_id": "UA68040390320027104",
+        "settlement": "с. Красносілка",
+        "events_count": 3,
+        "unique_streets": 11,
+        "unique_houses": 314,
+        "avg_hours_per_house": 0.6,
+        "max_hours": 1.2,
+        "total_house_hours": 181.6
+      },
+      {
+        "settlement_id": "UA68040390120024451",
+        "settlement": "с. Волиця-Керекешина",
+        "events_count": 1,
+        "unique_streets": 10,
+        "unique_houses": 142,
+        "avg_hours_per_house": 1.2,
+        "max_hours": 1.2,
+        "total_house_hours": 166.8
+      },
+      {
+        "settlement_id": "UA68040390490030928",
+        "settlement": "с. Пеньки",
+        "events_count": 1,
+        "unique_streets": 9,
+        "unique_houses": 173,
+        "avg_hours_per_house": 0.9,
+        "max_hours": 0.9,
+        "total_house_hours": 159.9
+      },
+      {
+        "settlement_id": "UA68040390150091945",
+        "settlement": "с. Грибенинка",
+        "events_count": 2,
+        "unique_streets": 9,
+        "unique_houses": 136,
+        "avg_hours_per_house": 1.2,
+        "max_hours": 1.2,
+        "total_house_hours": 159.7
+      },
+      {
+        "settlement_id": "UA68040390280064590",
+        "settlement": "с. Капустин",
+        "events_count": 2,
+        "unique_streets": 12,
+        "unique_houses": 129,
+        "avg_hours_per_house": 1.1,
+        "max_hours": 1.2,
+        "total_house_hours": 144.3
+      },
+      {
+        "settlement_id": "UA68040390060084212",
+        "settlement": "с. Бутівці",
+        "events_count": 1,
+        "unique_streets": 8,
+        "unique_houses": 128,
+        "avg_hours_per_house": 0.9,
+        "max_hours": 0.9,
+        "total_house_hours": 118.3
+      },
+      {
+        "settlement_id": "UA68040390200058016",
+        "settlement": "с. Драчі",
+        "events_count": 1,
+        "unique_streets": 8,
+        "unique_houses": 125,
+        "avg_hours_per_house": 0.9,
+        "max_hours": 0.9,
+        "total_house_hours": 115.6
       },
       {
         "settlement_id": "UA68040390360028046",
@@ -44,9 +214,29 @@
         "events_count": 1,
         "unique_streets": 7,
         "unique_houses": 159,
-        "avg_hours_per_house": 5.6,
-        "max_hours": 5.6,
-        "total_house_hours": 886.5
+        "avg_hours_per_house": 0.7,
+        "max_hours": 0.7,
+        "total_house_hours": 107.3
+      },
+      {
+        "settlement_id": "UA68040390460075932",
+        "settlement": "с. Оріхівка",
+        "events_count": 1,
+        "unique_streets": 14,
+        "unique_houses": 88,
+        "avg_hours_per_house": 1.2,
+        "max_hours": 1.2,
+        "total_house_hours": 103.4
+      },
+      {
+        "settlement_id": "UA68040390630024202",
+        "settlement": "с. Стецьки",
+        "events_count": 1,
+        "unique_streets": 6,
+        "unique_houses": 103,
+        "avg_hours_per_house": 0.9,
+        "max_hours": 0.9,
+        "total_house_hours": 95.2
       },
       {
         "settlement_id": "UA68040390030028388",
@@ -54,69 +244,59 @@
         "events_count": 1,
         "unique_streets": 9,
         "unique_houses": 126,
-        "avg_hours_per_house": 5.6,
-        "max_hours": 5.6,
-        "total_house_hours": 702.5
+        "avg_hours_per_house": 0.7,
+        "max_hours": 0.7,
+        "total_house_hours": 85.0
       },
       {
-        "settlement_id": "UA68040390270037207",
-        "settlement": "с. Іршики",
-        "events_count": 1,
-        "unique_streets": 9,
-        "unique_houses": 181,
-        "avg_hours_per_house": 3.3,
-        "max_hours": 3.3,
-        "total_house_hours": 592.9
-      },
-      {
-        "settlement_id": "UA68040390100055340",
-        "settlement": "с. Вербородинці",
-        "events_count": 1,
-        "unique_streets": 7,
-        "unique_houses": 91,
-        "avg_hours_per_house": 5.6,
-        "max_hours": 5.6,
-        "total_house_hours": 507.4
-      },
-      {
-        "settlement_id": "UA68040390300062873",
-        "settlement": "с. Киселі",
-        "events_count": 1,
-        "unique_streets": 8,
-        "unique_houses": 126,
-        "avg_hours_per_house": 3.3,
-        "max_hours": 3.3,
-        "total_house_hours": 412.7
-      },
-      {
-        "settlement_id": "UA68040390640019591",
-        "settlement": "с. Хижники",
-        "events_count": 1,
-        "unique_streets": 7,
-        "unique_houses": 110,
-        "avg_hours_per_house": 3.3,
-        "max_hours": 3.3,
-        "total_house_hours": 360.3
-      },
-      {
-        "settlement_id": "UA68040390140039734",
-        "settlement": "с. Гнатки",
+        "settlement_id": "UA68040390380041157",
+        "settlement": "с. Лисинці",
         "events_count": 1,
         "unique_streets": 4,
-        "unique_houses": 60,
-        "avg_hours_per_house": 5.6,
-        "max_hours": 5.6,
-        "total_house_hours": 334.5
+        "unique_houses": 63,
+        "avg_hours_per_house": 0.9,
+        "max_hours": 0.9,
+        "total_house_hours": 58.2
       },
       {
         "settlement_id": "UA68040390580063555",
         "settlement": "с. Решнівка",
         "events_count": 1,
-        "unique_streets": 5,
-        "unique_houses": 98,
-        "avg_hours_per_house": 3.3,
-        "max_hours": 3.3,
-        "total_house_hours": 321.0
+        "unique_streets": 6,
+        "unique_houses": 79,
+        "avg_hours_per_house": 0.7,
+        "max_hours": 0.7,
+        "total_house_hours": 53.3
+      },
+      {
+        "settlement_id": "UA68040390040075077",
+        "settlement": "с. Березне",
+        "events_count": 1,
+        "unique_streets": 4,
+        "unique_houses": 53,
+        "avg_hours_per_house": 0.9,
+        "max_hours": 0.9,
+        "total_house_hours": 49.0
+      },
+      {
+        "settlement_id": "UA68040390520057066",
+        "settlement": "с. Пихтії",
+        "events_count": 1,
+        "unique_streets": 4,
+        "unique_houses": 48,
+        "avg_hours_per_house": 0.9,
+        "max_hours": 0.9,
+        "total_house_hours": 44.4
+      },
+      {
+        "settlement_id": "UA68040390430040223",
+        "settlement": "с. Нападівка",
+        "events_count": 1,
+        "unique_streets": 4,
+        "unique_houses": 39,
+        "avg_hours_per_house": 0.9,
+        "max_hours": 0.9,
+        "total_house_hours": 36.1
       },
       {
         "settlement_id": "UA68040390220087696",
@@ -124,193 +304,173 @@
         "events_count": 1,
         "unique_streets": 5,
         "unique_houses": 50,
-        "avg_hours_per_house": 5.6,
-        "max_hours": 5.6,
-        "total_house_hours": 278.8
+        "avg_hours_per_house": 0.7,
+        "max_hours": 0.7,
+        "total_house_hours": 33.7
       },
       {
-        "settlement_id": "UA68040390400069739",
-        "settlement": "с. Малишівка",
+        "settlement_id": "UA68040390050060240",
+        "settlement": "с. Бовкуни",
+        "events_count": 1,
+        "unique_streets": 3,
+        "unique_houses": 36,
+        "avg_hours_per_house": 0.9,
+        "max_hours": 0.9,
+        "total_house_hours": 33.3
+      },
+      {
+        "settlement_id": "UA68040390550010228",
+        "settlement": "с. Прохорівка",
         "events_count": 1,
         "unique_streets": 4,
-        "unique_houses": 72,
-        "avg_hours_per_house": 3.3,
-        "max_hours": 3.3,
-        "total_house_hours": 235.8
+        "unique_houses": 34,
+        "avg_hours_per_house": 0.9,
+        "max_hours": 0.9,
+        "total_house_hours": 31.4
       },
       {
-        "settlement_id": "UA68040390670086041",
-        "settlement": "с. Яремичі",
+        "settlement_id": "UA68040390370046600",
+        "settlement": "с. Ланок",
         "events_count": 1,
-        "unique_streets": 5,
-        "unique_houses": 65,
-        "avg_hours_per_house": 3.3,
-        "max_hours": 3.3,
-        "total_house_hours": 212.9
+        "unique_streets": 3,
+        "unique_houses": 44,
+        "avg_hours_per_house": 0.6,
+        "max_hours": 0.6,
+        "total_house_hours": 25.3
       },
       {
-        "settlement_id": "UA68040390240069418",
-        "settlement": "с. Загірне",
+        "settlement_id": "UA68040390210094737",
+        "settlement": "с. Дубина",
         "events_count": 1,
-        "unique_streets": 4,
-        "unique_houses": 28,
-        "avg_hours_per_house": 5.6,
-        "max_hours": 5.6,
-        "total_house_hours": 156.1
+        "unique_streets": 2,
+        "unique_houses": 24,
+        "avg_hours_per_house": 0.9,
+        "max_hours": 0.9,
+        "total_house_hours": 22.2
+      },
+      {
+        "settlement_id": "UA68040390250049887",
+        "settlement": "с. Залісся",
+        "events_count": 1,
+        "unique_streets": 1,
+        "unique_houses": 18,
+        "avg_hours_per_house": 0.9,
+        "max_hours": 0.9,
+        "total_house_hours": 16.6
+      },
+      {
+        "settlement_id": "UA68040390500019596",
+        "settlement": "с. Березівка",
+        "events_count": 1,
+        "unique_streets": 1,
+        "unique_houses": 16,
+        "avg_hours_per_house": 0.9,
+        "max_hours": 0.9,
+        "total_house_hours": 14.8
+      },
+      {
+        "settlement_id": "UA68040390090027981",
+        "settlement": "с. Вербівочка",
+        "events_count": 1,
+        "unique_streets": 2,
+        "unique_houses": 14,
+        "avg_hours_per_house": 0.9,
+        "max_hours": 0.9,
+        "total_house_hours": 12.9
+      },
+      {
+        "settlement_id": "UA68040390020018624",
+        "settlement": "с. Андронівка",
+        "events_count": 1,
+        "unique_streets": 1,
+        "unique_houses": 12,
+        "avg_hours_per_house": 0.9,
+        "max_hours": 0.9,
+        "total_house_hours": 11.1
+      },
+      {
+        "settlement_id": "UA68040390660032910",
+        "settlement": "с. Червона Семенівка",
+        "events_count": 1,
+        "unique_streets": 1,
+        "unique_houses": 10,
+        "avg_hours_per_house": 0.9,
+        "max_hours": 0.9,
+        "total_house_hours": 9.2
+      },
+      {
+        "settlement_id": "UA68040390290019433",
+        "settlement": "с. Караїмівка",
+        "events_count": 1,
+        "unique_streets": 3,
+        "unique_houses": 15,
+        "avg_hours_per_house": 0.6,
+        "max_hours": 0.6,
+        "total_house_hours": 8.6
       }
     ],
-    "summary_text": "Аварійні за 02.12.2026: 13 н.п., 95 вулиць, 1 524 будинків; підтверджено в середньому 4.2 год без світла."
+    "summary_text": "Аварійні за 03.12.2026: 38 н.п., 484 вулиць, 10 598 будинків (+ 2 вул. без номерів); підтверджено в середньому 0.8 год без світла."
   },
   "planned": {
     "data_available": true,
     "coverage": "state_at_rollover",
-    "observed_until_at": "2026-12-02T16:20:41+02:00",
-    "events_count": 16,
+    "observed_until_at": "2026-12-03T16:20:43+02:00",
+    "events_count": 7,
     "canceled_count": 0,
-    "affected_settlements": 14,
-    "unique_streets": 47,
-    "unique_houses": 856,
-    "house_outage_occurrences": 856,
-    "streets_without_house_numbers": 1,
+    "affected_settlements": 5,
+    "unique_streets": 48,
+    "unique_houses": 694,
+    "house_outage_occurrences": 694,
+    "streets_without_house_numbers": 0,
     "has_open_ended_events": false,
     "open_ended_events_count": 0,
     "open_ended_unique_houses": 0,
     "estimated_open_ended_house_hours": 0,
-    "avg_hours_per_house": 7.8,
+    "avg_hours_per_house": 11.9,
     "max_hours": 12.3,
     "max_hours_settlement": "м. Старокостянтинів",
     "active_window_hours": 12.3,
-    "total_house_hours": 6693.1,
+    "total_house_hours": 8226.2,
     "by_settlement": [
       {
         "settlement_id": "UA68040390010084208",
         "settlement": "м. Старокостянтинів",
         "events_count": 3,
-        "unique_streets": 9,
-        "unique_houses": 166,
-        "avg_hours_per_house": 9.6,
+        "unique_streets": 32,
+        "unique_houses": 496,
+        "avg_hours_per_house": 11.7,
         "max_hours": 12.3,
-        "total_house_hours": 1599.2
+        "total_house_hours": 5782.0
       },
       {
-        "settlement_id": "UA68040390180015357",
-        "settlement": "с. Губча",
+        "settlement_id": "UA68040390450080708",
+        "settlement": "с. Огіївці",
         "events_count": 1,
         "unique_streets": 6,
-        "unique_houses": 162,
-        "avg_hours_per_house": 7.3,
-        "max_hours": 7.3,
-        "total_house_hours": 1189.8
-      },
-      {
-        "settlement_id": "UA68040390230066077",
-        "settlement": "с. Жабче",
-        "events_count": 1,
-        "unique_streets": 10,
-        "unique_houses": 95,
-        "avg_hours_per_house": 10.3,
-        "max_hours": 10.3,
-        "total_house_hours": 982.8
-      },
-      {
-        "settlement_id": "UA68040390260024774",
-        "settlement": "с. Зеленці",
-        "events_count": 1,
-        "unique_streets": 2,
         "unique_houses": 101,
-        "avg_hours_per_house": 7.3,
-        "max_hours": 7.3,
-        "total_house_hours": 741.8
+        "avg_hours_per_house": 12.3,
+        "max_hours": 12.3,
+        "total_house_hours": 1246.8
       },
       {
-        "settlement_id": "UA68040390480061964",
-        "settlement": "с. Пашківці",
+        "settlement_id": "UA68040390390071245",
+        "settlement": "с. Малий Чернятин",
         "events_count": 1,
-        "unique_streets": 2,
-        "unique_houses": 93,
-        "avg_hours_per_house": 5.3,
-        "max_hours": 5.3,
-        "total_house_hours": 497.1
+        "unique_streets": 8,
+        "unique_houses": 95,
+        "avg_hours_per_house": 12.3,
+        "max_hours": 12.3,
+        "total_house_hours": 1172.7
       },
       {
-        "settlement_id": "UA68040390330040669",
-        "settlement": "с. Криниця",
-        "events_count": 1,
-        "unique_streets": 2,
-        "unique_houses": 50,
-        "avg_hours_per_house": 7.3,
-        "max_hours": 7.3,
-        "total_house_hours": 367.2
-      },
-      {
-        "settlement_id": "UA68040390350044106",
-        "settlement": "с. Кучівка",
-        "events_count": 1,
-        "unique_streets": 2,
-        "unique_houses": 49,
-        "avg_hours_per_house": 7.3,
-        "max_hours": 7.3,
-        "total_house_hours": 359.9
-      },
-      {
-        "settlement_id": "UA68040390420060446",
-        "settlement": "с. Мальки",
-        "events_count": 1,
-        "unique_streets": 2,
-        "unique_houses": 44,
-        "avg_hours_per_house": 7.3,
-        "max_hours": 7.3,
-        "total_house_hours": 323.2
-      },
-      {
-        "settlement_id": "UA68040390470071335",
-        "settlement": "с. Партинці",
-        "events_count": 1,
-        "unique_streets": 2,
-        "unique_houses": 38,
-        "avg_hours_per_house": 7.3,
-        "max_hours": 7.3,
-        "total_house_hours": 279.1
-      },
-      {
-        "settlement_id": "UA68040390560094489",
-        "settlement": "с. Радківці",
-        "events_count": 1,
-        "unique_streets": 5,
-        "unique_houses": 46,
-        "avg_hours_per_house": 5.3,
-        "max_hours": 5.3,
-        "total_house_hours": 245.9
-      },
-      {
-        "settlement_id": "UA68040390060084212",
-        "settlement": "с. Бутівці",
-        "events_count": 1,
-        "unique_streets": 1,
-        "unique_houses": 8,
-        "avg_hours_per_house": 10.3,
-        "max_hours": 10.3,
-        "total_house_hours": 82.8
-      },
-      {
-        "settlement_id": "UA68040390130030445",
-        "settlement": "с. Воронківці",
-        "events_count": 1,
-        "unique_streets": 2,
-        "unique_houses": 2,
-        "avg_hours_per_house": 7.3,
-        "max_hours": 7.3,
-        "total_house_hours": 14.7
-      },
-      {
-        "settlement_id": "UA68040390540018842",
-        "settlement": "с. Попівці",
+        "settlement_id": "UA68040390320027104",
+        "settlement": "с. Красносілка",
         "events_count": 1,
         "unique_streets": 1,
         "unique_houses": 1,
-        "avg_hours_per_house": 7.3,
-        "max_hours": 7.3,
-        "total_house_hours": 7.3
+        "avg_hours_per_house": 12.3,
+        "max_hours": 12.3,
+        "total_house_hours": 12.3
       },
       {
         "settlement_id": "UA68040390590038275",
@@ -318,12 +478,12 @@
         "events_count": 1,
         "unique_streets": 1,
         "unique_houses": 1,
-        "avg_hours_per_house": 2.3,
-        "max_hours": 2.3,
-        "total_house_hours": 2.3
+        "avg_hours_per_house": 12.3,
+        "max_hours": 12.3,
+        "total_house_hours": 12.3
       }
     ],
-    "summary_text": "Планові за 02.12.2026 (зафіксовано до закриття доби): 14 н.п., 47 вулиць, 856 будинків (+ 1 вул. без номерів); підтверджено в середньому 7.8 год без світла."
+    "summary_text": "Планові за 03.12.2026 (зафіксовано до закриття доби): 5 н.п., 48 вулиць, 694 будинків; підтверджено в середньому 11.9 год без світла."
   },
   "gpv": {
     "data_available": true,
@@ -334,27 +494,27 @@
     "revision": 1,
     "avg_outage_hours": 7.4,
     "min_outage_hours": 6.0,
-    "max_outage_hours": 9.0,
+    "max_outage_hours": 10.0,
     "by_subqueue": {
       "1.1": {
-        "outage_hours": 8.0,
-        "light_hours": 16.0
+        "outage_hours": 9.0,
+        "light_hours": 15.0
       },
       "1.2": {
         "outage_hours": 8.0,
         "light_hours": 16.0
       },
       "2.1": {
-        "outage_hours": 8.0,
-        "light_hours": 16.0
+        "outage_hours": 10.0,
+        "light_hours": 14.0
       },
       "2.2": {
-        "outage_hours": 7.0,
-        "light_hours": 17.0
-      },
-      "3.1": {
         "outage_hours": 6.0,
         "light_hours": 18.0
+      },
+      "3.1": {
+        "outage_hours": 7.0,
+        "light_hours": 17.0
       },
       "3.2": {
         "outage_hours": 8.0,
@@ -365,8 +525,8 @@
         "light_hours": 18.0
       },
       "4.2": {
-        "outage_hours": 8.0,
-        "light_hours": 16.0
+        "outage_hours": 7.0,
+        "light_hours": 17.0
       },
       "5.1": {
         "outage_hours": 7.0,
@@ -377,14 +537,14 @@
         "light_hours": 17.0
       },
       "6.1": {
-        "outage_hours": 9.0,
-        "light_hours": 15.0
+        "outage_hours": 8.0,
+        "light_hours": 16.0
       },
       "6.2": {
-        "outage_hours": 7.0,
-        "light_hours": 17.0
+        "outage_hours": 6.0,
+        "light_hours": 18.0
       }
     },
-    "summary_text": "ГПВ за 02.12.2026 (ред. №1): у середньому 7.4 капсуло-год без світла (від 6.0 до 9.0 по підчергах)."
+    "summary_text": "ГПВ за 03.12.2026 (ред. №1): у середньому 7.4 капсуло-год без світла (від 6.0 до 10.0 по підчергах)."
   }
 }
