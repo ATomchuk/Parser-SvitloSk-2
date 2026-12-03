@@ -3,7 +3,7 @@
   "dataset": "planned",
   "slice": "tomorrow",
   "date": "2026-12-04",
-  "generated_at": "2026-12-03T11:20:40+02:00",
+  "generated_at": "2026-12-03T13:45:17+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
   "status": "ok",
   "events": [
@@ -19,7 +19,7 @@
       "ends_at": "2026-12-04T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-03T11:20:40+02:00",
-      "last_seen_at": "2026-12-03T11:20:40+02:00",
+      "last_seen_at": "2026-12-03T13:45:17+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "administrative_center",
@@ -159,7 +159,7 @@
           "transformations": []
         },
         {
-          "street": "вул. Кріпосний вал.",
+          "street": "вул. Кріпосний вал",
           "houses": [
             "1",
             "1гараж",
@@ -194,7 +194,7 @@
           ],
           "houses_display": "1, 1гараж, 2, 3, 5, 5А, 6, 7, 8, 10, 11, 11/2, 12, 13, 14, 15, 16, 16/1, 16/2, 18, 19, 20, 21, 23, 23/2, 29/4, 29/7, 29/10, 29/18, 29/22",
           "address_status": "verified",
-          "raw_street": null,
+          "raw_street": "вул. Кріпосний вал.",
           "transformations": []
         },
         {
@@ -306,7 +306,7 @@
             "7/1",
             "8",
             "9",
-            "9/а",
+            "9А",
             "10",
             "11/1",
             "12",
@@ -320,7 +320,7 @@
             "22",
             "24"
           ],
-          "houses_display": "1, 1/1, 2, 3, 3/2, 3А, 4, 5, 6, 7, 7/1, 8, 9, 9/а, 10, 11/1, 12, 13/1, 14, 16, 16/1, 16/2, 18, 18/1, 22, 24",
+          "houses_display": "1, 1/1, 2, 3, 3/2, 3А, 4, 5, 6, 7, 7/1, 8, 9, 9А, 10, 11/1, 12, 13/1, 14, 16, 16/1, 16/2, 18, 18/1, 22, 24",
           "address_status": "verified",
           "raw_street": null,
           "transformations": []
@@ -363,6 +363,10 @@
         {
           "at": "2026-12-03T11:20:40+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-03T13:45:17+02:00",
+          "type": "addresses_changed"
         }
       ],
       "work_type_label": "Планові"
@@ -379,7 +383,7 @@
       "ends_at": "2026-12-04T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-03T11:20:40+02:00",
-      "last_seen_at": "2026-12-03T11:20:40+02:00",
+      "last_seen_at": "2026-12-03T13:45:17+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -470,7 +474,7 @@
       "ends_at": "2026-12-04T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-03T11:20:40+02:00",
-      "last_seen_at": "2026-12-03T11:20:40+02:00",
+      "last_seen_at": "2026-12-03T13:45:17+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -583,7 +587,7 @@
       "ends_at": "2026-12-04T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-03T11:20:40+02:00",
-      "last_seen_at": "2026-12-03T11:20:40+02:00",
+      "last_seen_at": "2026-12-03T13:45:17+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -624,7 +628,7 @@
       "ends_at": "2026-12-04T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-03T11:20:40+02:00",
-      "last_seen_at": "2026-12-03T11:20:40+02:00",
+      "last_seen_at": "2026-12-03T13:45:17+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
