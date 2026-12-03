@@ -3,7 +3,7 @@
   "dataset": "emergency",
   "slice": "today",
   "date": "2026-12-03",
-  "generated_at": "2026-12-03T21:32:26+02:00",
+  "generated_at": "2026-12-03T22:02:29+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
   "status": "ok",
   "events": [
@@ -15291,12 +15291,12 @@
       "event_uid": "em-UA68040390590038275-20261203T1731-a60439",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "restored",
       "is_overdue": false,
       "created_at_source": "03.12.2026",
       "starts_at": "2026-12-03T17:31:00+02:00",
       "ends_at": "2026-12-03T23:31:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-03T22:02:29+02:00",
       "first_seen_at": "2026-12-03T18:02:32+02:00",
       "last_seen_at": "2026-12-03T21:32:26+02:00",
       "territory": {
@@ -15626,6 +15626,10 @@
         {
           "at": "2026-12-03T18:02:32+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-03T22:02:29+02:00",
+          "type": "restored"
         }
       ],
       "work_type_label": "Аварійні"
@@ -17361,7 +17365,7 @@
   ],
   "summary": {
     "total_events": 55,
-    "active_or_upcoming": 1,
+    "active_or_upcoming": 0,
     "affected_settlements": 38
   }
 }
