@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from datetime import datetime
 from pathlib import Path
+from typing import Any
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -84,7 +85,7 @@ def test_build_manifest_validates_against_schema() -> None:
         "source_url": "https://hoe.com.ua/page/pogodinni-vidkljuchennja",
         "subqueues": {},
     }
-    planned_upcoming = {
+    planned_upcoming: dict[str, Any] = {
         "schema_version": "1.0",
         "dataset": "planned",
         "slice": "upcoming",

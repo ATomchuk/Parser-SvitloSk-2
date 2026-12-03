@@ -694,13 +694,16 @@
 
 ```powershell
 .venv\Scripts\python.exe -m pytest
-.venv\Scripts\python.exe -m ruff check src tests tools local-inspector
+.venv\Scripts\python.exe -m ruff check src tests tools
+.venv\Scripts\python.exe -m ruff format --check src tests tools
 .venv\Scripts\python.exe -m mypy --strict src tests
 .venv\Scripts\python.exe tools/validate_schemas.py
 .venv\Scripts\python.exe tools/term_lint.py
 .venv\Scripts\python.exe tools/term_render.py --check
 .venv\Scripts\python.exe tools/check_links.py
 ```
+
+> **Політика `local-inspector` (рішення D3):** це окремий пакет із власним `.venv` і власним git-репозиторієм; він **не входить** до CI та DoD проєкту (ruff/mypy/pytest вище його не покривають). За потреби для нього створюється окремий workflow; його правки не блокують етапи `docs/17`.
 
 ---
 

@@ -1,6 +1,6 @@
 # 09. Тестування та контроль якості
 
-> Актуально · Оновлено: 2026-11-30 · Джерело істини: цей документ для QA
+> Актуально · Оновлено: 2026-12-03 · Джерело істини: цей документ для QA
 
 ---
 
@@ -19,12 +19,15 @@
 tests/
   unit/           нормалізація, виключення, event identity, GPV-граматика, watchdog, панель, workflows
   integration/    повний прогін контурів на фікстурах і приймальний набір
+  golden/         синтетичні бінарні фікстури (мінімальний .xlsx для `subqueues`)
   fixtures/
     gpv/          блоки ГПВ (база, дельта, оновлення, скасування, шум)
     raw/          сирі знімки (shutdown_page, eventlist, gpv_page, news_list, news_gpv_item) з meta.json
 ```
 
 Метадані фікстури (`fixtures/<name>/meta.json`): `url`, `fetched_at`, `sha256`, `expected`.
+
+**Синтетичний XLSX:** у git комітиться лише мінімальний `.xlsx`, згенерований тестовим хелпером на `zipfile + lxml` (не `openpyxl`); реальний файл — лише локально в `tmp/subqueues_audit/` (ігнорується) і ніколи не комітиться (`docProps` містить ПІБ).
 
 ---
 
@@ -51,6 +54,18 @@ tests/
 - багатоденна подія;
 - зсув часу завершення.
 
+**Підчерги / XLSX (`subqueues`, план — Етапи 3–5):**
+- `sharedStrings`, `inlineStr`, числові клітинки без `<v>` (301 значення + 7 порожніх), sparse `r`;
+- HTML-замість-XLSX, `.xls`/`.ods`, zip-bomb (> 8 МБ / > 40 МБ / > 500 записів), XXE;
+- 67/67 н.п., 4 села-тезки (`Залісся`, `Писарівка`, `Решнівка`, `Дубина`);
+- `бул.Острозького`, `вул. Красносільська`, `урочищеНовики`, `алея Хохтіф`;
+- ідемпотентність (той самий XLSX → `exit 10`, `sha256` не змінюється), `miss_count` 2-прогінний, `changes.json` > 30 днів.
+
+**`stats` (план — Етапи 1–2):**
+- `ends_at: null`, `canceled`, `waiting` ≠ `0`, `interval union`, `houses: []`, `coverage`/`data_available`;
+- DST-доби `2026-03-29` (23 год) і `2026-10-25` (25 год);
+- тижнева агрегація `Пн–Нд`, `unique_houses_week` як set union, `recompute_frozen`.
+
 ---
 
 ## 4. Рівні тестування
@@ -76,17 +91,21 @@ tests/
 5. Rollover ідемпотентний (`run; run` = `run`).
 6. Event identity: повторний прогін не створює дублів.
 7. Відсікання чужих громад — 100% на фікстурах.
+8. `subqueues`: `SUBQUEUE_IDS == enum.subqueue_id`; повторний XLSX → `exit 10`, 0 змін вітрин.
+9. `changes.json`: зникнення 1 прогін → запис живий (`miss_count=1`); 2 прогони → `removed`.
+10. `stats`: `grid_48`-капсули ↔ години; `ends_at: null` не завищує точні години; DST 23/25 год.
 
 ---
 
 ## 6. CI-гейти
 
-- `ruff check`, `ruff format --check`, `mypy src tools` (strict), `pytest`.
+- `ruff check src tests tools`, `ruff format --check src tests tools`, `mypy --strict src tests`, `pytest`.
 - Валідація всіх схем, прикладів, конфігу і довідників (`tools/validate_schemas.py`).
-- `tools/term_lint.py` та `tools/term_render.py --check`: терміни в `docs/` і enum-и в `schemas/` відповідають `terminology/terms.yaml`.
+- `tools/term_lint.py` та `tools/term_render.py --check`: терміни в `docs/` і enum-и в `schemas/` відповідають `terminology/terms.yaml`; окремо перевіряються `SUBQUEUE_IDS == enum.subqueue_id`, `code_refs`, `data_paths` і статус-літерали в `src/`.
 - `tools/check_links.py`: перевірка всіх відносних Markdown-посилань у репозиторії.
 - Покриття ключових модулів (нормалізатор, GPV-двигун, identity) — ціль ≥ 85%.
 - CI запускається на PR і на push у `main` (workflow `ci.yml`).
+- **`local-inspector` — поза CI та DoD:** окремий пакет із власним `.venv`/git-репозиторієм (див. §8).
 
 ---
 
@@ -96,3 +115,11 @@ tests/
 2. Усі тести зелені; валідація схем проходить.
 3. Оновлено відповідний документ `docs/`, якщо змінено поведінку/контракт.
 4. Replay демонструє відтворюваність.
+
+---
+
+## 8. Окремий пакет `local-inspector`
+
+- Не входить до `src/`, `tests/` і CI (окремий `.venv`, окремий git-репозиторій, прихований через `.git/info/exclude`).
+- Його `ruff`/`mypy`/`pytest` не блокують DoD `docs/17`; за потреби — окремий workflow.
+- Після Етапів 1–5 він читає нові контури (`subqueues-sync`, `stats`) і 4-сегментні архіви (`archive/stats/weekly/YYYY-Www.json`).

@@ -1,6 +1,6 @@
 # 13. Технічне завдання (ТЗ)
 
-> Актуально · Оновлено: 2026-12-02 · Джерело істини: цей документ для вимог і критеріїв приймання · Зміна скоупу: `ADR-009`
+> Актуально · Оновлено: 2026-12-03 · Джерело істини: цей документ для вимог і критеріїв приймання · Зміна скоупу: `ADR-009`
 
 Це технічне завдання описує **що** має бути реалізовано і **за якими критеріями приймається**.
 Порядок виконання — у [`docs/12-implementation-roadmap.md`](12-implementation-roadmap.md).
@@ -66,6 +66,8 @@
 | **NFR-09** | Git-гігієна: код у `main`, бойові дані у гілці `data`, коміти лише за реальної зміни даних; `runs/*.jsonl` — у GitHub Actions Artifacts. |
 | **NFR-10** | Єдина `concurrency.group: data-branch` для всіх записів у гілку `data`; окремий `panel.yml` для Pages не частіше 1 разу на 15–30 хв. |
 | **NFR-11** | Термінологія — за `terminology/terms.yaml`; `term_lint` у CI; ID не перекладаються. |
+| **NFR-12** | `subqueues`-fetch: discovery посилання на XLSX щоразу (старі файли → 404), `ETag`/`Last-Modified` + `304`, `urllib.parse.quote` для кириличного шляху, ≤ 2 GET/запуск, `--local-xlsx` fallback; **без** CAPTCHA/WAF-обходу. |
+| **NFR-13** | OOXML без `openpyxl`: лише `zipfile + lxml` з `resolve_entities=False`, `no_network=True`; ліміти zip-bomb (≤ 8 МБ / ≤ 40 МБ / ≤ 500 записів); HTML/`.xls`/`.ods` → `layout_changed`. |
 
 ---
 

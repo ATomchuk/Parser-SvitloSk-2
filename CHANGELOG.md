@@ -2,6 +2,24 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## W3: операції, DoD/CI та приклади пошуку — 2026-12-03
+
+### Додано
+- **`docs/08`:** рядки `subqueues-sync` (`05:48`/`14:48`) і `stats` (у складі rollover); §4.1 **контракт `exit`-кодів** (`0`/`10`/`1`/`2`, коміт статусу завжди); watchdog-вікна, retention `archive/subqueues`/`archive/stats`, runbook XLSX-інцидентів.
+- **`docs/09`:** синтетичний XLSX і XLSX/`stats`-фікстури, DST-доби `2026-03-29`/`2026-10-25`, property-інваріанти, оновлені CI-гейти, §8 — `local-inspector` поза CI/DoD.
+- **`docs/10` §9.1:** приклади контракту пошуку (мультипідчерга, alias, село-тезка, `not_found`).
+- **`docs/13`:** NFR-12 (XLSX-fetch: discovery/`ETag`/`--local-xlsx`), NFR-13 (OOXML без `openpyxl`).
+
+### Змінено
+- **`docs/17` V.2:** DoD вирівняно з фактичним CI (`mypy --strict src tests`, `ruff src tests tools`); `local-inspector` прибрано з DoD.
+- **`tests/unit/test_manifest.py:87`:** анотація `dict[str, Any]` → `mypy --strict src tests` зелений.
+- **`.gitignore`:** `pytest-of-*/`.
+- `local-inspector/README.md` (контури, поза CI), `docs/19` (W3 → виконано), `docs/README`.
+- Код `src/`, бойові схеми та `config.yaml` — **не змінювалися**.
+
+### Перевірки
+- `ruff check`/`format`, `mypy src tools`, `mypy src tests`, `pytest tests/unit/test_contracts.py` + `test_manifest.py`, `term_lint`, `term_render --check`, `validate_schemas`, `check_links` — зелені (повний `pytest` у пісочниці частково обмежений ACL тимчасових каталогів, не логікою).
+
 ## W2: терміни та контрактний фундамент — 2026-12-03
 
 ### Додано

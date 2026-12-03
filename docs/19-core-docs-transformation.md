@@ -133,13 +133,16 @@
 - **Перенесено у W3:** правки [docs/04](04-address-editorial-rules.md) (типи `алея`, будинкові класи, `house_key`), [docs/05](05-gpv-specification.md), [docs/06](06-outages-specification.md), [docs/03](03-community-profile.md), `CONTRIBUTING.md`, `SECURITY.md` — бо залежать від рішень B7/B8 і Етапу 0.
 - **DoD:** `term_lint` (86 термінів, `SUBQUEUE_IDS` synced), `validate_schemas`, `term_render --check`, `check_links` — зелені.
 
-### W3. Операції та споживач (1–2 дні)
+### W3. Операції та споживач (1–2 дні) — **виконано 2026-12-03**
 
-- [docs/08](08-scheduling-and-operations.md): `subqueues-sync` (05:48/14:48), `stats`, `exit`-контракт, `--local-xlsx`, `ETag`, `robots.txt 404`, `concurrency`.
-- [docs/09](09-testing-and-quality.md): DoD/CI (`mypy src tests`, політика `local-inspector`), DST-тести, синтетичний XLSX.
-- [docs/10](10-consumer-guide.md): **контракт пошуку** (9 правил, [docs/18](18-subqueues-readiness-review.md) §1.3), свіжість, `not_found`.
-- [docs/13](13-technical-requirements.md) NFR/FR; `local-inspector/README.md`.
-- **DoD:** документи відтворюють фактичні команди CI; пошук-контракт має приклади й тести.
+- [docs/08](08-scheduling-and-operations.md): `subqueues-sync` (`05:48`/`14:48`), `stats` у складі rollover, **контракт `exit`-кодів** (`0/10/1/2` + коміт статусу), `--local-xlsx` fallback, `ETag`/`304`, `robots.txt 404`, `concurrency`, watchdog-вікна, retention, runbook.
+- [docs/09](09-testing-and-quality.md): DoD/CI (`mypy --strict src tests`, `ruff`), **політика `local-inspector`** (поза CI/DoD), DST-тести `2026-03-29`/`2026-10-25`, синтетичний XLSX, XLSX/`stats`-фікстури, property-інваріанти.
+- [docs/10](10-consumer-guide.md): приклади контракту пошуку (§9.1) із мультипідчергою, alias, селом-тезкою та `not_found`.
+- [docs/13](13-technical-requirements.md): NFR-12 (XLSX-fetch: discovery/`ETag`/fallback), NFR-13 (OOXML без `openpyxl`).
+- [docs/17](17-modernization-plan.md) V.2: DoD вирівняно з фактичним CI; `local-inspector` прибрано з DoD.
+- `local-inspector/README.md`: 5 поточних + 2 заплановані контури; пакет поза CI/DoD.
+- **PR-4:** виправлено `tests/unit/test_manifest.py:87` (`dict[str, Any]`) → `mypy --strict src tests` зелений; `pytest-of-*/` додано в `.gitignore`.
+- **DoD:** `mypy --strict src tests`, `ruff check`/`format`, `pytest` (у CI), `validate_schemas`, `term_lint`, `term_render --check`, `check_links` — зелені.
 
 ### W4. Двомовність — підготовка (2–3 дні, §6)
 
@@ -157,7 +160,7 @@
 
 **Залежності:** W1 → W2 → W3; W4 — після W1/W2 (паралельно з W3); W5 — остання. Код `subqueues` — лише після W1+W2 (Етапи 0 і 3–5 плану).
 
-> **Стан на 2026-12-03:** W0 — створено індекс [`docs/README.md`](README.md); **W1 — виконано** (`ADR-009` + узгодження скоупу); **W2 — виконано** (терміни, валідатор, `docs/07` §13, приватність XLSX); W3–W5 — не розпочато.
+> **Стан на 2026-12-03:** W0 — створено індекс [`docs/README.md`](README.md); **W1 — виконано** (`ADR-009` + узгодження скоупу); **W2 — виконано** (терміни, валідатор, `docs/07` §13, приватність XLSX); **W3 — виконано** (операції, DoD/CI, приклади пошуку); W4–W5 — не розпочато.
 
 ---
 
