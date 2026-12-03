@@ -24,7 +24,7 @@
 
 Зафіксовані архітектурні рішення структури (`docs/16` §7):
 - Runner-и лишаються самодостатніми скриптами з `argparse` без окремого `cli.py`.
-- ADR-рішення зберігаються консолідовано у [`docs/adr/0001-architecture-and-owner-decisions.md`](adr/0001-architecture-and-owner-decisions.md) (ADR-001…009; ADR-009 — ізольований довідник `subqueues` і похідний `stats`, див. `docs/17`).
+- ADR-рішення зберігаються консолідовано у [`docs/adr/0001-architecture-and-owner-decisions.md`](adr/0001-architecture-and-owner-decisions.md) (ADR-001…010; ADR-009 — ізольований довідник `subqueues` і похідний `stats`; ADR-010 — мовна політика, див. `docs/17`).
 - Службові документи репозиторію (`SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`) додаються на Етапі 7 (Hardening).
 - `docs/12` є єдиним актуальним джерелом структури коду (архівний скелет у `docs/15` §5.2 не є нормативним).
 
@@ -144,6 +144,7 @@ property-тести (`intervals ↔ grid_48`, `base + delta`, зацементо
 | 1.2 | 2026-11-30 | Виконано Етапи 4 (адресні), 5 (ГПВ) і 6 (7 workflows, `watchdog.py`, `panel.py`, orphan-гілка `data`) |
 | 1.3 | 2026-11-30 | Виконано Етап 7 (`quality_metrics.py`, `replay_day.py`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `test_acceptance.py`, `README.md` v1.0.0) |
 | 1.4 | 2026-12-02 | Додано `ADR-009` і скоуп `subqueues`/`stats`; Етап 0.8 (перегляд основної документації) і Етапи 1–5 — у `docs/17`; ревізія — `docs/18`; план трансформації документації — `docs/19` |
+| 1.5 | 2026-12-03 | **Етап 0.8 завершено** (хвилі W0–W5 за `docs/19`): `ADR-009`/`ADR-010`, узгоджений скоуп, терміни/валідатор, операції/DoD, двомовний каркас (en-пілот) |
 
 ---
 
