@@ -2,7 +2,7 @@
 
 > Статус: **сервісний індекс (навігація)** · Оновлено: 2026-12-02 · Мова: uk (en — похідна, див. [docs/19 §6](19-core-docs-transformation.md#6-двомовність-uk--en))
 > Джерело істини: `schemas/*.schema.json` > [`terminology/terms.yaml`](../terminology/terms.yaml) + [naming-rules](../terminology/naming-rules.md) > [docs/01](01-charter-and-scope.md) + [ADR-0001](adr/0001-architecture-and-owner-decisions.md).
-> **Публікація:** архівні оцінки (`docs/15`, `docs/16`) та AI-інструкції (`AGENTS.md`, `.agents/`) у публічному репозиторії **не публікуються** (див. `.gitignore`); решта документів, включно з `docs/adr/`, доступна публічно.
+> **Публікація:** архівні оцінки (`docs/15`, `docs/16`) та окремий пакет `local-inspector/` у публічному репозиторії **не публікуються** (див. `.gitignore`); решта документів, включно з `docs/adr/`, `AGENTS.md` та `.agents/skills/`, доступна публічно.
 > Цей файл **не переозначує факти** — він лише показує, де вони живуть. Правило «один факт — один власник» — [docs/19 §4](19-core-docs-transformation.md#4-карта-власників-фактів-single-source-of-truth).
 
 ---
@@ -72,7 +72,7 @@
 | [NOTICE](../NOTICE), [SECURITY.md](../SECURITY.md), [LICENSE](../LICENSE), [LICENSE-DATA](../LICENSE-DATA) | Ліцензії, безпека, повідомлення |
 | [`config.yaml`](../config.yaml) | Конфігурація рантайму |
 | [`.github/workflows/`](../.github/workflows/) | CI та бойові крони |
-| [`local-inspector/README.md`](../local-inspector/README.md) | Локальний інспектор даних (окремий пакет) |
+| `local-inspector/README.md` | Локальний інспектор даних (окремий локальний пакет) |
 
 ---
 

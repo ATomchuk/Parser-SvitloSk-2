@@ -4,7 +4,7 @@
 > Роль: деталізує **Етап 0.8** плану модернізації (`docs/17`) — «перегляд та внесення змін в основну документацію проєкту».
 > Цей документ **не змінює** код, схеми, `config.yaml`, `terminology/` і чинні нормативні документи; він описує, як і в якому порядку їх змінювати.
 > Термінологія: джерело істини — [`terminology/terms.yaml`](../terminology/terms.yaml) + [naming-rules](../terminology/naming-rules.md); цільова модель — **двомовна** (uk — джерело, en — похідний переклад, див. §6).
-> Публікація: архівні оцінки (`docs/15`, `docs/16`) та AI-інструкції (`AGENTS.md`, `.agents/`) у публічному репозиторії не публікуються (див. `.gitignore`); решта документів, включно з `docs/adr/`, доступна публічно.
+> Публікація: архівні оцінки (`docs/15`, `docs/16`) та окремий пакет `local-inspector/` у публічному репозиторії не публікуються (див. `.gitignore`); решта документів, включно з `docs/adr/`, `AGENTS.md` і `.agents/`, доступна публічно.
 
 ---
 
@@ -155,7 +155,7 @@
 
 ### W5. Прибирання і статуси (0,5–1 дня) — **виконано 2026-12-03**
 
-- [docs/15](15-readiness-assessment.md)/[docs/16](16-implementation-review.md): банер `superseded by docs/17` (локальні, не публікуються).
+- `docs/15` / `docs/16`: банер `superseded by docs/17` (локальні, не публікуються).
 - `docs/17` (Етап 0.8 → виконано), `docs/18` §11 (стан після Етапу 0.8), `docs/12` (changelog 1.5), `docs/README` (індекс і статуси) — актуалізовано.
 - Фінальний аудит «жодних суперечностей» (`docs/13` §9.1) для `docs/00–14` + `README`; `check_links`, `term_lint`, `term_render --check`, `validate_schemas`, `check_i18n` — зелені.
 - **DoD:** усі критерії §11 виконані → **Етап 0.8 завершено**.
@@ -284,8 +284,8 @@ B0–B1 — частина Етапу 0.8; B2–B3 — окрема ініціа
 | [docs/12](12-implementation-roadmap.md) | нормативний | ADR, контури, changelog, `docs/17` | W1 | Один ADR-реєстр |
 | [docs/13](13-technical-requirements.md) | нормативний | §2, §3, §5, §6, §7, §9.1, §10 | W1–W3 | 9 критеріїв приймання |
 | [docs/14](14-terminology.md) | похідний | регенерація; en-режим (B2) | W2 | `term_render --check` |
-| [docs/15](15-readiness-assessment.md) | історичний | лише банер `superseded` | W5 | Незмінний зміст |
-| [docs/16](16-implementation-review.md) | історичний | лише банер `superseded` | W5 | Незмінний зміст |
+| `docs/15` (`15-readiness-assessment.md`) | історичний | лише банер `superseded` | W5 | Незмінний зміст |
+| `docs/16` (`16-implementation-review.md`) | історичний | лише банер `superseded` | W5 | Незмінний зміст |
 | [docs/17](17-modernization-plan.md) | робочий | Етап 0.8, посилання на `docs/19` | W0 | Узгоджений з цим планом |
 | [docs/18](18-subqueues-readiness-review.md) | робочий | статус, посилання на `docs/19` | W0 | — |
 | [docs/19](19-core-docs-transformation.md) | робочий | цей документ; статус | — | — |

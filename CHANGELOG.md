@@ -2,6 +2,13 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## CI fix (Варіант А): публікація `AGENTS.md`/`.agents/` та контроль `.gitignore` у `check_links.py` — 2026-12-03
+
+### Змінено
+- **[`.gitignore`](.gitignore):** прибрано `AGENTS.md` і `.agents/` (відтепер відстежуються в `main`), явно закріплено `local-inspector/` разом із `docs/15` та `docs/16` як локальні.
+- **[`docs/README.md`](docs/README.md), [`docs/17`](docs/17-modernization-plan.md), [`docs/19`](docs/19-core-docs-transformation.md):** замінено відносні посилання на локальні файли (`local-inspector/*`, `docs/15`, `docs/16`) на текстові згадки кодом та оновлено примітку про публікацію.
+- **[`tools/check_links.py`](tools/check_links.py):** додано перевірку через `git check-ignore`, щоб локальний лінтер ловив посилання на gitignored-цілі так само строго, як GitHub Actions CI.
+
 ## Етап 5: інтеграція `subqueues-sync` у `watchdog`, панель і CI — 2026-12-03
 
 ### Додано

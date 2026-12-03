@@ -33,8 +33,7 @@ data/status/index.html
 tmp/
 pytest-of-*/
 
-# Local-only historical review docs and AI agent instructions
-AGENTS.md
-.agents/
+# Local-only historical review docs and standalone sub-project
 docs/15-readiness-assessment.md
 docs/16-implementation-review.md
+local-inspector/
