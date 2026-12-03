@@ -2,15 +2,15 @@
   "schema_version": "1.0",
   "contour": "gpv-tomorrow",
   "status": "ok",
-  "last_checked_at": "2026-12-02T23:45:37+02:00",
-  "last_success_at": "2026-12-02T23:45:37+02:00",
+  "last_checked_at": "2026-12-03T18:01:10+02:00",
+  "last_success_at": "2026-12-03T18:01:10+02:00",
   "last_data_change_at": "2026-12-02T21:45:42+02:00",
-  "source_state": "ok",
+  "source_state": "empty",
   "consecutive_failures": 0,
   "last_error": null,
   "details": {
-    "target_date": "2026-12-03",
-    "revision": 1,
-    "slice_status": "initial"
+    "target_date": "2026-12-04",
+    "revision": 0,
+    "slice_status": "waiting"
   }
 }
