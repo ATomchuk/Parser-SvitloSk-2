@@ -3,7 +3,7 @@
   "dataset": "planned",
   "slice": "today",
   "date": "2026-12-04",
-  "generated_at": "2026-12-04T11:20:41+02:00",
+  "generated_at": "2026-12-04T16:20:41+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
   "status": "ok",
   "events": [
@@ -12,12 +12,12 @@
       "event_uid": "pl-UA68040390010084208-20261204T0900-40f91e",
       "previous_ids": [],
       "kind": "planned",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "04.12.2026",
       "starts_at": "2026-12-04T09:00:00+02:00",
       "ends_at": "2026-12-04T17:00:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-04T16:20:41+02:00",
       "first_seen_at": "2026-12-04T11:20:41+02:00",
       "last_seen_at": "2026-12-04T11:20:41+02:00",
       "territory": {
@@ -311,6 +311,11 @@
         {
           "at": "2026-12-04T11:20:41+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-04T16:20:41+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Планові"
@@ -320,12 +325,12 @@
       "event_uid": "pl-UA68040390010084208-20261204T0900-ab8198",
       "previous_ids": [],
       "kind": "planned",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "01.12.2026",
       "starts_at": "2026-12-04T09:00:00+02:00",
       "ends_at": "2026-12-04T17:00:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-04T16:20:41+02:00",
       "first_seen_at": "2026-12-03T11:20:40+02:00",
       "last_seen_at": "2026-12-04T11:20:41+02:00",
       "territory": {
@@ -680,6 +685,11 @@
           "at": "2026-12-04T10:40:05+02:00",
           "type": "state_changed",
           "note": "upcoming -> active"
+        },
+        {
+          "at": "2026-12-04T16:20:41+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Планові"
@@ -689,12 +699,12 @@
       "event_uid": "pl-UA68040390390071245-20261204T0900-c51338",
       "previous_ids": [],
       "kind": "planned",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "27.11.2026",
       "starts_at": "2026-12-04T09:00:00+02:00",
       "ends_at": "2026-12-04T17:00:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-04T16:20:41+02:00",
       "first_seen_at": "2026-12-03T11:20:40+02:00",
       "last_seen_at": "2026-12-04T11:20:41+02:00",
       "territory": {
@@ -776,6 +786,11 @@
           "at": "2026-12-04T10:40:05+02:00",
           "type": "state_changed",
           "note": "upcoming -> active"
+        },
+        {
+          "at": "2026-12-04T16:20:41+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Планові"
@@ -785,12 +800,12 @@
       "event_uid": "pl-UA68040390320027104-20261204T0930-c960db",
       "previous_ids": [],
       "kind": "planned",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "04.12.2026",
       "starts_at": "2026-12-04T09:30:00+02:00",
       "ends_at": "2026-12-04T12:30:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-04T16:20:41+02:00",
       "first_seen_at": "2026-12-04T11:20:41+02:00",
       "last_seen_at": "2026-12-04T11:20:41+02:00",
       "territory": {
@@ -888,6 +903,11 @@
         {
           "at": "2026-12-04T11:20:41+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-04T16:20:41+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Планові"
@@ -897,12 +917,12 @@
       "event_uid": "pl-UA68040390170061862-20261204T1000-879caa",
       "previous_ids": [],
       "kind": "planned",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "04.12.2026",
       "starts_at": "2026-12-04T10:00:00+02:00",
       "ends_at": "2026-12-04T17:00:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-04T16:20:41+02:00",
       "first_seen_at": "2026-12-04T10:40:05+02:00",
       "last_seen_at": "2026-12-04T11:20:41+02:00",
       "territory": {
@@ -988,6 +1008,11 @@
         {
           "at": "2026-12-04T10:40:05+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-04T16:20:41+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Планові"
@@ -997,12 +1022,12 @@
       "event_uid": "pl-UA68040390560094489-20261204T0900-662435",
       "previous_ids": [],
       "kind": "planned",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "26.11.2026",
       "starts_at": "2026-12-04T09:00:00+02:00",
       "ends_at": "2026-12-04T17:00:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-04T16:20:41+02:00",
       "first_seen_at": "2026-12-03T11:20:40+02:00",
       "last_seen_at": "2026-12-04T11:20:41+02:00",
       "territory": {
@@ -1106,6 +1131,11 @@
           "at": "2026-12-04T10:40:05+02:00",
           "type": "state_changed",
           "note": "upcoming -> active"
+        },
+        {
+          "at": "2026-12-04T16:20:41+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Планові"
@@ -1115,12 +1145,12 @@
       "event_uid": "pl-UA68040390590038275-20261204T0900-1a75cd",
       "previous_ids": [],
       "kind": "planned",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "26.11.2026",
       "starts_at": "2026-12-04T09:00:00+02:00",
       "ends_at": "2026-12-04T17:00:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-04T16:20:41+02:00",
       "first_seen_at": "2026-12-03T11:20:40+02:00",
       "last_seen_at": "2026-12-04T11:20:41+02:00",
       "territory": {
@@ -1152,6 +1182,11 @@
           "at": "2026-12-04T10:40:05+02:00",
           "type": "state_changed",
           "note": "upcoming -> active"
+        },
+        {
+          "at": "2026-12-04T16:20:41+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Планові"
@@ -1161,12 +1196,12 @@
       "event_uid": "pl-UA68040390590038275-20261204T0900-5d909a",
       "previous_ids": [],
       "kind": "planned",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "27.11.2026",
       "starts_at": "2026-12-04T09:00:00+02:00",
       "ends_at": "2026-12-04T17:00:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-04T16:20:41+02:00",
       "first_seen_at": "2026-12-03T11:20:40+02:00",
       "last_seen_at": "2026-12-04T11:20:41+02:00",
       "territory": {
@@ -1221,6 +1256,11 @@
           "at": "2026-12-04T10:40:05+02:00",
           "type": "state_changed",
           "note": "upcoming -> active"
+        },
+        {
+          "at": "2026-12-04T16:20:41+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Планові"
@@ -1228,7 +1268,7 @@
   ],
   "summary": {
     "total_events": 8,
-    "active_or_upcoming": 8,
+    "active_or_upcoming": 0,
     "affected_settlements": 6
   }
 }
