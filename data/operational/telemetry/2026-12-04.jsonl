@@ -233,3 +233,6 @@
 {"at":"2026-12-04T19:35:40+02:00","contour":"stats","data_changed":false,"details":{"missing_raw":false,"stats_day":"2026-12-03","target_date":"2026-12-04"},"error":null,"source_state":null,"status":"ok"}
 {"at":"2026-12-04T19:35:40+02:00","contour":"rollover","data_changed":false,"details":{},"error":null,"source_state":null,"status":"ok"}
 {"at":"2026-12-04T19:35:40+02:00","contour":"gpv-today","data_changed":false,"details":{"revision":3,"slice_status":"updated","target_date":"2026-12-04"},"error":null,"source_state":"ok","status":"ok"}
+{"at":"2026-12-04T19:45:39+02:00","contour":"stats","data_changed":false,"details":{"missing_raw":false,"stats_day":"2026-12-03","target_date":"2026-12-04"},"error":null,"source_state":null,"status":"ok"}
+{"at":"2026-12-04T19:45:39+02:00","contour":"rollover","data_changed":false,"details":{},"error":null,"source_state":null,"status":"ok"}
+{"at":"2026-12-04T19:45:39+02:00","contour":"gpv-tomorrow","data_changed":false,"details":{"revision":0,"slice_status":"waiting","target_date":"2026-12-05"},"error":null,"source_state":"empty","status":"ok"}
