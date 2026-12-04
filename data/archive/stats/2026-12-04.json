@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0",
+  "community_id": "UA68040390000011141",
+  "date": "2026-12-04",
+  "generated_at": "2026-12-05T00:00:17+02:00",
+  "finalized_at": "2026-12-05T00:00:17+02:00",
+  "revision": 1,
+  "status": "ok",
+  "is_final": true,
+  "emergency": {
+    "data_available": true,
+    "coverage": "complete",
+    "observed_until_at": "2026-12-04T00:03:33+02:00",
+    "events_count": 0,
+    "canceled_count": 0,
+    "affected_settlements": 0,
+    "unique_streets": 0,
+    "unique_houses": 0,
+    "house_outage_occurrences": 0,
+    "streets_without_house_numbers": 0,
+    "has_open_ended_events": false,
+    "open_ended_events_count": 0,
+    "open_ended_unique_houses": 0,
+    "estimated_open_ended_house_hours": 0,
+    "avg_hours_per_house": 0.0,
+    "max_hours": 0.0,
+    "max_hours_settlement": null,
+    "active_window_hours": 0.0,
+    "total_house_hours": 0,
+    "by_settlement": [],
+    "summary_text": "Аварійні за 04.12.2026: відключень не зафіксовано."
+  },
+  "planned": {
+    "data_available": true,
+    "coverage": "state_at_rollover",
+    "observed_until_at": "2026-12-04T11:20:41+02:00",
+    "events_count": 8,
+    "canceled_count": 0,
+    "affected_settlements": 6,
+    "unique_streets": 44,
+    "unique_houses": 536,
+    "house_outage_occurrences": 536,
+    "streets_without_house_numbers": 0,
+    "has_open_ended_events": false,
+    "open_ended_events_count": 0,
+    "open_ended_unique_houses": 0,
+    "estimated_open_ended_house_hours": 0,
+    "avg_hours_per_house": 7.2,
+    "max_hours": 7.3,
+    "max_hours_settlement": "м. Старокостянтинів",
+    "active_window_hours": 7.3,
+    "total_house_hours": 3863.3,
+    "by_settlement": [
+      {
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів",
+        "events_count": 2,
+        "unique_streets": 28,
+        "unique_houses": 354,
+        "avg_hours_per_house": 7.3,
+        "max_hours": 7.3,
+        "total_house_hours": 2600.0
+      },
+      {
+        "settlement_id": "UA68040390320027104",
+        "settlement": "с. Красносілка",
+        "events_count": 1,
+        "unique_streets": 2,
+        "unique_houses": 63,
+        "avg_hours_per_house": 6.8,
+        "max_hours": 6.8,
+        "total_house_hours": 431.2
+      },
+      {
+        "settlement_id": "UA68040390560094489",
+        "settlement": "с. Радківці",
+        "events_count": 1,
+        "unique_streets": 5,
+        "unique_houses": 37,
+        "avg_hours_per_house": 7.3,
+        "max_hours": 7.3,
+        "total_house_hours": 271.8
+      },
+      {
+        "settlement_id": "UA68040390170061862",
+        "settlement": "с. Громівка",
+        "events_count": 1,
+        "unique_streets": 3,
+        "unique_houses": 42,
+        "avg_hours_per_house": 6.3,
+        "max_hours": 6.3,
+        "total_house_hours": 266.5
+      },
+      {
+        "settlement_id": "UA68040390390071245",
+        "settlement": "с. Малий Чернятин",
+        "events_count": 1,
+        "unique_streets": 3,
+        "unique_houses": 33,
+        "avg_hours_per_house": 7.3,
+        "max_hours": 7.3,
+        "total_house_hours": 242.4
+      },
+      {
+        "settlement_id": "UA68040390590038275",
+        "settlement": "с. Росолівці",
+        "events_count": 2,
+        "unique_streets": 3,
+        "unique_houses": 7,
+        "avg_hours_per_house": 7.3,
+        "max_hours": 7.3,
+        "total_house_hours": 51.4
+      }
+    ],
+    "summary_text": "Планові за 04.12.2026 (зафіксовано до закриття доби): 6 н.п., 44 вулиць, 536 будинків; підтверджено в середньому 7.2 год без світла."
+  },
+  "gpv": {
+    "data_available": true,
+    "coverage": "complete",
+    "canceled": false,
+    "source_slice_status": "updated",
+    "duration_semantics": "wall_clock_capsules_30m",
+    "revision": 3,
+    "avg_outage_hours": 8.4,
+    "min_outage_hours": 7.0,
+    "max_outage_hours": 11.0,
+    "by_subqueue": {
+      "1.1": {
+        "outage_hours": 7.0,
+        "light_hours": 17.0
+      },
+      "1.2": {
+        "outage_hours": 8.0,
+        "light_hours": 16.0
+      },
+      "2.1": {
+        "outage_hours": 9.0,
+        "light_hours": 15.0
+      },
+      "2.2": {
+        "outage_hours": 9.0,
+        "light_hours": 15.0
+      },
+      "3.1": {
+        "outage_hours": 7.0,
+        "light_hours": 17.0
+      },
+      "3.2": {
+        "outage_hours": 8.0,
+        "light_hours": 16.0
+      },
+      "4.1": {
+        "outage_hours": 8.0,
+        "light_hours": 16.0
+      },
+      "4.2": {
+        "outage_hours": 8.0,
+        "light_hours": 16.0
+      },
+      "5.1": {
+        "outage_hours": 8.0,
+        "light_hours": 16.0
+      },
+      "5.2": {
+        "outage_hours": 10.0,
+        "light_hours": 14.0
+      },
+      "6.1": {
+        "outage_hours": 8.0,
+        "light_hours": 16.0
+      },
+      "6.2": {
+        "outage_hours": 11.0,
+        "light_hours": 13.0
+      }
+    },
+    "summary_text": "ГПВ за 04.12.2026 (ред. №3): у середньому 8.4 капсуло-год без світла (від 7.0 до 11.0 по підчергах)."
+  }
+}
