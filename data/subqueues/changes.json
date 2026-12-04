@@ -2,19 +2,5858 @@
   "schema_version": "1.0",
   "status": "ok",
   "community_id": "UA68040390000011141",
-  "generated_at": "2026-12-03T14:08:53+02:00",
-  "latest_reference_version": "2026-11-23",
+  "generated_at": "2026-12-04T10:12:20+02:00",
+  "latest_reference_version": "2026-12-03",
   "retention_policy": {
     "window_days": 30,
     "pinned_latest_batch_if_stale": true
   },
   "summary": {
-    "total_events": 0,
-    "subqueue_changed": 0,
-    "added": 0,
+    "total_events": 340,
+    "subqueue_changed": 198,
+    "added": 142,
     "removed": 0,
     "street_renamed": 0,
     "mass_changes": []
   },
-  "items": []
+  "items": [
+    {
+      "change_id": "chg-20261203-st052f9d85-1",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "1",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-10",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "10",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-13",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "13",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-14",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "14",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-17",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "17",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-18",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "18",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-2",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "2",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-21",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "21",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-22",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "22",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-23",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "23",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-24",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "24",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-27",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "27",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-28",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "28",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-29",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "29",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-3",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "3",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-33",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "33",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-34",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "34",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-38",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "38",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-44",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "44",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-48",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "48",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-5",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "5",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-6",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "6",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-7",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "7",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-8",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "8",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st052f9d85-9",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-052f9d85",
+      "street": "вул. 1 Південна",
+      "house": "9",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st062dd627-10",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-062dd627",
+      "street": "вул. 2 Південна",
+      "house": "10",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st062dd627-11",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-062dd627",
+      "street": "вул. 2 Південна",
+      "house": "11",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st062dd627-13",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-062dd627",
+      "street": "вул. 2 Південна",
+      "house": "13",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st062dd627-20",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-062dd627",
+      "street": "вул. 2 Південна",
+      "house": "20",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st062dd627-22",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-062dd627",
+      "street": "вул. 2 Південна",
+      "house": "22",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st062dd627-24",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-062dd627",
+      "street": "вул. 2 Південна",
+      "house": "24",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st062dd627-25",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-062dd627",
+      "street": "вул. 2 Південна",
+      "house": "25",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st062dd627-26",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-062dd627",
+      "street": "вул. 2 Південна",
+      "house": "26",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st062dd627-3",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-062dd627",
+      "street": "вул. 2 Південна",
+      "house": "3",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st062dd627-30",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-062dd627",
+      "street": "вул. 2 Південна",
+      "house": "30",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st062dd627-32",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-062dd627",
+      "street": "вул. 2 Південна",
+      "house": "32",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st062dd627-33",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-062dd627",
+      "street": "вул. 2 Південна",
+      "house": "33",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st062dd627-36",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-062dd627",
+      "street": "вул. 2 Південна",
+      "house": "36",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st062dd627-37",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-062dd627",
+      "street": "вул. 2 Південна",
+      "house": "37",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st062dd627-5",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-062dd627",
+      "street": "вул. 2 Південна",
+      "house": "5",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st062dd627-5-add",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-062dd627",
+      "street": "вул. 2 Південна",
+      "house": "5А",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st062dd627-8",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-062dd627",
+      "street": "вул. 2 Південна",
+      "house": "8",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st062dd627-9",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-062dd627",
+      "street": "вул. 2 Південна",
+      "house": "9",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st496742bb-1",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-496742bb",
+      "street": "вул. 3 Південна",
+      "house": "1",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st496742bb-10",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-496742bb",
+      "street": "вул. 3 Південна",
+      "house": "10",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st496742bb-14",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-496742bb",
+      "street": "вул. 3 Південна",
+      "house": "14",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st496742bb-17",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-496742bb",
+      "street": "вул. 3 Південна",
+      "house": "17",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st496742bb-21",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-496742bb",
+      "street": "вул. 3 Південна",
+      "house": "21",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st496742bb-22",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-496742bb",
+      "street": "вул. 3 Південна",
+      "house": "22",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st496742bb-26",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-496742bb",
+      "street": "вул. 3 Південна",
+      "house": "26",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st496742bb-36",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-496742bb",
+      "street": "вул. 3 Південна",
+      "house": "36",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st496742bb-37",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-496742bb",
+      "street": "вул. 3 Південна",
+      "house": "37",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st496742bb-4",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-496742bb",
+      "street": "вул. 3 Південна",
+      "house": "4",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st496742bb-41",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-496742bb",
+      "street": "вул. 3 Південна",
+      "house": "41",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st496742bb-6",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-496742bb",
+      "street": "вул. 3 Південна",
+      "house": "6",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-ste70534ef-18",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-e70534ef",
+      "street": "вул. 4 Південна",
+      "house": "18",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf8c11468-1-31",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-f8c11468",
+      "street": "вул. Героїв України",
+      "house": "1/31",
+      "old_subqueues": [
+        "3.2"
+      ],
+      "new_subqueues": [
+        "2.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf3ac57ab-10-1",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-f3ac57ab",
+      "street": "вул. Заслуцька",
+      "house": "10/1",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf3ac57ab-14",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-f3ac57ab",
+      "street": "вул. Заслуцька",
+      "house": "14",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf3ac57ab-18",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-f3ac57ab",
+      "street": "вул. Заслуцька",
+      "house": "18",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf3ac57ab-2-2",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-f3ac57ab",
+      "street": "вул. Заслуцька",
+      "house": "2/2",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf3ac57ab-20",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-f3ac57ab",
+      "street": "вул. Заслуцька",
+      "house": "20",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf3ac57ab-22",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-f3ac57ab",
+      "street": "вул. Заслуцька",
+      "house": "22",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf3ac57ab-24",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-f3ac57ab",
+      "street": "вул. Заслуцька",
+      "house": "24",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf3ac57ab-26",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-f3ac57ab",
+      "street": "вул. Заслуцька",
+      "house": "26",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf3ac57ab-28",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-f3ac57ab",
+      "street": "вул. Заслуцька",
+      "house": "28",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf3ac57ab-30",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-f3ac57ab",
+      "street": "вул. Заслуцька",
+      "house": "30",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf3ac57ab-36",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-f3ac57ab",
+      "street": "вул. Заслуцька",
+      "house": "36",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf3ac57ab-38",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-f3ac57ab",
+      "street": "вул. Заслуцька",
+      "house": "38",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf3ac57ab-4",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-f3ac57ab",
+      "street": "вул. Заслуцька",
+      "house": "4",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf3ac57ab-40",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-f3ac57ab",
+      "street": "вул. Заслуцька",
+      "house": "40",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf3ac57ab-42",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-f3ac57ab",
+      "street": "вул. Заслуцька",
+      "house": "42",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf3ac57ab-48",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-f3ac57ab",
+      "street": "вул. Заслуцька",
+      "house": "48",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf3ac57ab-48-2",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-f3ac57ab",
+      "street": "вул. Заслуцька",
+      "house": "48/2",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf3ac57ab-9",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-f3ac57ab",
+      "street": "вул. Заслуцька",
+      "house": "9",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st065084ff-3-10",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-065084ff",
+      "street": "вул. Ліцейна",
+      "house": "3 під.10",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "2.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st065084ff-3-2",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-065084ff",
+      "street": "вул. Ліцейна",
+      "house": "3 під.2",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "2.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st065084ff-3-4",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-065084ff",
+      "street": "вул. Ліцейна",
+      "house": "3 під.4",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "2.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st065084ff-3-7",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-065084ff",
+      "street": "вул. Ліцейна",
+      "house": "3 під.7",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "2.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std38ccf4f-2-6",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-d38ccf4f",
+      "street": "вул. Південна",
+      "house": "2/6",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st20394e59-135",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-20394e59",
+      "street": "вул. Соборна",
+      "house": "135",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "4.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st675f7d62-11",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-675f7d62",
+      "street": "вул. Софійська",
+      "house": "11",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "3.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st675f7d62-11-1",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-675f7d62",
+      "street": "вул. Софійська",
+      "house": "11/1",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "3.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st59ea3278-37-4",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-59ea3278",
+      "street": "вул. Франка",
+      "house": "37 під.4",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "2.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st59ea3278-37-9",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-59ea3278",
+      "street": "вул. Франка",
+      "house": "37 під.9",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "2.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st59ea3278-39-3",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-59ea3278",
+      "street": "вул. Франка",
+      "house": "39 під.3",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "2.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st59ea3278-39-9",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-59ea3278",
+      "street": "вул. Франка",
+      "house": "39 під.9",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "2.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st59ea3278-67",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-59ea3278",
+      "street": "вул. Франка",
+      "house": "67",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "1.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st38beaf0d-1",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-38beaf0d",
+      "street": "вул. Дружби",
+      "house": "1",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st38beaf0d-12",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-38beaf0d",
+      "street": "вул. Дружби",
+      "house": "12",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st38beaf0d-15",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-38beaf0d",
+      "street": "вул. Дружби",
+      "house": "15",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st38beaf0d-16",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-38beaf0d",
+      "street": "вул. Дружби",
+      "house": "16",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st38beaf0d-18",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-38beaf0d",
+      "street": "вул. Дружби",
+      "house": "18",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st38beaf0d-2",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-38beaf0d",
+      "street": "вул. Дружби",
+      "house": "2",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st38beaf0d-20",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-38beaf0d",
+      "street": "вул. Дружби",
+      "house": "20",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st38beaf0d-22",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-38beaf0d",
+      "street": "вул. Дружби",
+      "house": "22",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st38beaf0d-24",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-38beaf0d",
+      "street": "вул. Дружби",
+      "house": "24",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st38beaf0d-3",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-38beaf0d",
+      "street": "вул. Дружби",
+      "house": "3",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st38beaf0d-3-1",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-38beaf0d",
+      "street": "вул. Дружби",
+      "house": "3/1",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st38beaf0d-5",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-38beaf0d",
+      "street": "вул. Дружби",
+      "house": "5",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st38beaf0d-6",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-38beaf0d",
+      "street": "вул. Дружби",
+      "house": "6",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st38beaf0d-61",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-38beaf0d",
+      "street": "вул. Дружби",
+      "house": "61",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st38beaf0d-7",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-38beaf0d",
+      "street": "вул. Дружби",
+      "house": "7",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st38beaf0d-8",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-38beaf0d",
+      "street": "вул. Дружби",
+      "house": "8",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st38beaf0d-9",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-38beaf0d",
+      "street": "вул. Дружби",
+      "house": "9",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st5770a562-1",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-5770a562",
+      "street": "вул. Зарічна",
+      "house": "1",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st5770a562-10",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-5770a562",
+      "street": "вул. Зарічна",
+      "house": "10",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st5770a562-11",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-5770a562",
+      "street": "вул. Зарічна",
+      "house": "11",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st5770a562-13",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-5770a562",
+      "street": "вул. Зарічна",
+      "house": "13",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st5770a562-14",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-5770a562",
+      "street": "вул. Зарічна",
+      "house": "14",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st5770a562-16",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-5770a562",
+      "street": "вул. Зарічна",
+      "house": "16",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st5770a562-17",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-5770a562",
+      "street": "вул. Зарічна",
+      "house": "17",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st5770a562-18",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-5770a562",
+      "street": "вул. Зарічна",
+      "house": "18",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st5770a562-19",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-5770a562",
+      "street": "вул. Зарічна",
+      "house": "19",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st5770a562-2",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-5770a562",
+      "street": "вул. Зарічна",
+      "house": "2",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st5770a562-20",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-5770a562",
+      "street": "вул. Зарічна",
+      "house": "20",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st5770a562-25",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-5770a562",
+      "street": "вул. Зарічна",
+      "house": "25",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st5770a562-26",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-5770a562",
+      "street": "вул. Зарічна",
+      "house": "26",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st5770a562-27",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-5770a562",
+      "street": "вул. Зарічна",
+      "house": "27",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st5770a562-28",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-5770a562",
+      "street": "вул. Зарічна",
+      "house": "28",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st5770a562-3",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-5770a562",
+      "street": "вул. Зарічна",
+      "house": "3",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st5770a562-4",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-5770a562",
+      "street": "вул. Зарічна",
+      "house": "4",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std3a7080f-2",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-d3a7080f",
+      "street": "вул. Кругова",
+      "house": "2",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std3a7080f-3",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-d3a7080f",
+      "street": "вул. Кругова",
+      "house": "3",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std3a7080f-4",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-d3a7080f",
+      "street": "вул. Кругова",
+      "house": "4",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std3a7080f-6",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-d3a7080f",
+      "street": "вул. Кругова",
+      "house": "6",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stee21ea4d-14",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-ee21ea4d",
+      "street": "вул. Підлісна",
+      "house": "14",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stee21ea4d-15",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-ee21ea4d",
+      "street": "вул. Підлісна",
+      "house": "15",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stee21ea4d-16",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-ee21ea4d",
+      "street": "вул. Підлісна",
+      "house": "16",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stee21ea4d-18",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-ee21ea4d",
+      "street": "вул. Підлісна",
+      "house": "18",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stee21ea4d-2",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-ee21ea4d",
+      "street": "вул. Підлісна",
+      "house": "2",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stee21ea4d-20",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-ee21ea4d",
+      "street": "вул. Підлісна",
+      "house": "20",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stee21ea4d-21",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-ee21ea4d",
+      "street": "вул. Підлісна",
+      "house": "21",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stee21ea4d-23",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-ee21ea4d",
+      "street": "вул. Підлісна",
+      "house": "23",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stee21ea4d-26",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-ee21ea4d",
+      "street": "вул. Підлісна",
+      "house": "26",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stee21ea4d-27",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-ee21ea4d",
+      "street": "вул. Підлісна",
+      "house": "27",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stee21ea4d-33",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-ee21ea4d",
+      "street": "вул. Підлісна",
+      "house": "33",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stee21ea4d-9",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-ee21ea4d",
+      "street": "вул. Підлісна",
+      "house": "9",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st3abc72d0-10",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-3abc72d0",
+      "street": "вул. Садова",
+      "house": "10",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st3abc72d0-11",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-3abc72d0",
+      "street": "вул. Садова",
+      "house": "11",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st3abc72d0-12",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-3abc72d0",
+      "street": "вул. Садова",
+      "house": "12",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st3abc72d0-14",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-3abc72d0",
+      "street": "вул. Садова",
+      "house": "14",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st3abc72d0-16",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-3abc72d0",
+      "street": "вул. Садова",
+      "house": "16",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st3abc72d0-18",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-3abc72d0",
+      "street": "вул. Садова",
+      "house": "18",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st3abc72d0-2",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-3abc72d0",
+      "street": "вул. Садова",
+      "house": "2",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st3abc72d0-21",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-3abc72d0",
+      "street": "вул. Садова",
+      "house": "21",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st3abc72d0-22",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-3abc72d0",
+      "street": "вул. Садова",
+      "house": "22",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st3abc72d0-25",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-3abc72d0",
+      "street": "вул. Садова",
+      "house": "25",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st3abc72d0-4",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-3abc72d0",
+      "street": "вул. Садова",
+      "house": "4",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st3abc72d0-6",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-3abc72d0",
+      "street": "вул. Садова",
+      "house": "6",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st3abc72d0-7",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-3abc72d0",
+      "street": "вул. Садова",
+      "house": "7",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st3abc72d0-8",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-3abc72d0",
+      "street": "вул. Садова",
+      "house": "8",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st3abc72d0-9",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-3abc72d0",
+      "street": "вул. Садова",
+      "house": "9",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stdaa5897b-1",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-daa5897b",
+      "street": "вул. Світанкова",
+      "house": "1",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stdaa5897b-10",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-daa5897b",
+      "street": "вул. Світанкова",
+      "house": "10",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stdaa5897b-11",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-daa5897b",
+      "street": "вул. Світанкова",
+      "house": "11",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stdaa5897b-12",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-daa5897b",
+      "street": "вул. Світанкова",
+      "house": "12",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stdaa5897b-13",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-daa5897b",
+      "street": "вул. Світанкова",
+      "house": "13",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stdaa5897b-14",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-daa5897b",
+      "street": "вул. Світанкова",
+      "house": "14",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stdaa5897b-21",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-daa5897b",
+      "street": "вул. Світанкова",
+      "house": "21",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stdaa5897b-3",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-daa5897b",
+      "street": "вул. Світанкова",
+      "house": "3",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stdaa5897b-4",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-daa5897b",
+      "street": "вул. Світанкова",
+      "house": "4",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stdaa5897b-5",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-daa5897b",
+      "street": "вул. Світанкова",
+      "house": "5",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stdaa5897b-6",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-daa5897b",
+      "street": "вул. Світанкова",
+      "house": "6",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stdaa5897b-7",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-daa5897b",
+      "street": "вул. Світанкова",
+      "house": "7",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stdaa5897b-8",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-daa5897b",
+      "street": "вул. Світанкова",
+      "house": "8",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-1",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "1",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-1-1",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "1/1",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-10",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "10",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-11",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "11",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-12",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "12",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-13",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "13",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-14",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "14",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-15",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "15",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-16",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "16",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-17",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "17",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-18",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "18",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-19",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "19",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-2",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "2",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-20",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "20",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-22",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "22",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-24",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "24",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-25",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "25",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-27",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "27",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-28",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "28",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-29",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "29",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-3",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "3",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-30",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "30",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-4",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "4",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-5",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "5",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-6",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "6",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-7",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "7",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-8",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "8",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf6c6becc-9",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-f6c6becc",
+      "street": "вул. Центральна",
+      "house": "9",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stadd2bf4e-1",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-add2bf4e",
+      "street": "пров. Садовий",
+      "house": "1",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stadd2bf4e-11",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-add2bf4e",
+      "street": "пров. Садовий",
+      "house": "11",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stadd2bf4e-15",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-add2bf4e",
+      "street": "пров. Садовий",
+      "house": "15",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stadd2bf4e-3",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-add2bf4e",
+      "street": "пров. Садовий",
+      "house": "3",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stadd2bf4e-7",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-add2bf4e",
+      "street": "пров. Садовий",
+      "house": "7",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stadd2bf4e-9",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390280064590",
+      "settlement": "с. Капустин",
+      "street_id": "st-add2bf4e",
+      "street": "пров. Садовий",
+      "house": "9",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st5943e31f-28",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390510029429",
+      "settlement": "с. Писарівка",
+      "street_id": "st-5943e31f",
+      "street": "вул. Садова",
+      "house": "28",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "6.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stec809f83-1",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-ec809f83",
+      "street": "вул. Зарічна",
+      "house": "1",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stec809f83-1-1",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-ec809f83",
+      "street": "вул. Зарічна",
+      "house": "1/1",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stec809f83-10",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-ec809f83",
+      "street": "вул. Зарічна",
+      "house": "10",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stec809f83-3",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-ec809f83",
+      "street": "вул. Зарічна",
+      "house": "3",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stec809f83-4",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-ec809f83",
+      "street": "вул. Зарічна",
+      "house": "4",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stec809f83-6",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-ec809f83",
+      "street": "вул. Зарічна",
+      "house": "6",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stec809f83-9",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-ec809f83",
+      "street": "вул. Зарічна",
+      "house": "9",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st636a2cde-14",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-636a2cde",
+      "street": "вул. Лесі Українки",
+      "house": "14",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st636a2cde-16",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-636a2cde",
+      "street": "вул. Лесі Українки",
+      "house": "16",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st636a2cde-20",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-636a2cde",
+      "street": "вул. Лесі Українки",
+      "house": "20",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st636a2cde-21",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-636a2cde",
+      "street": "вул. Лесі Українки",
+      "house": "21",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st636a2cde-23",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-636a2cde",
+      "street": "вул. Лесі Українки",
+      "house": "23",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st636a2cde-24",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-636a2cde",
+      "street": "вул. Лесі Українки",
+      "house": "24",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st636a2cde-25",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-636a2cde",
+      "street": "вул. Лесі Українки",
+      "house": "25",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st636a2cde-27",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-636a2cde",
+      "street": "вул. Лесі Українки",
+      "house": "27",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st636a2cde-28",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-636a2cde",
+      "street": "вул. Лесі Українки",
+      "house": "28",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st636a2cde-29",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-636a2cde",
+      "street": "вул. Лесі Українки",
+      "house": "29",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st636a2cde-30",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-636a2cde",
+      "street": "вул. Лесі Українки",
+      "house": "30",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st636a2cde-32",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-636a2cde",
+      "street": "вул. Лесі Українки",
+      "house": "32",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st636a2cde-34",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-636a2cde",
+      "street": "вул. Лесі Українки",
+      "house": "34",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st636a2cde-36",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-636a2cde",
+      "street": "вул. Лесі Українки",
+      "house": "36",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st636a2cde-38",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-636a2cde",
+      "street": "вул. Лесі Українки",
+      "house": "38",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st636a2cde-40",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-636a2cde",
+      "street": "вул. Лесі Українки",
+      "house": "40",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st636a2cde-44",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-636a2cde",
+      "street": "вул. Лесі Українки",
+      "house": "44",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st636a2cde-46",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-636a2cde",
+      "street": "вул. Лесі Українки",
+      "house": "46",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st636a2cde-48",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-636a2cde",
+      "street": "вул. Лесі Українки",
+      "house": "48",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st636a2cde-52",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-636a2cde",
+      "street": "вул. Лесі Українки",
+      "house": "52",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf2e69f4f-1",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-f2e69f4f",
+      "street": "вул. Миру",
+      "house": "1",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf2e69f4f-10",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-f2e69f4f",
+      "street": "вул. Миру",
+      "house": "10",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf2e69f4f-11",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-f2e69f4f",
+      "street": "вул. Миру",
+      "house": "11",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf2e69f4f-12",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-f2e69f4f",
+      "street": "вул. Миру",
+      "house": "12",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf2e69f4f-16",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-f2e69f4f",
+      "street": "вул. Миру",
+      "house": "16",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf2e69f4f-18",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-f2e69f4f",
+      "street": "вул. Миру",
+      "house": "18",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf2e69f4f-2",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-f2e69f4f",
+      "street": "вул. Миру",
+      "house": "2",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf2e69f4f-20",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-f2e69f4f",
+      "street": "вул. Миру",
+      "house": "20",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf2e69f4f-3",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-f2e69f4f",
+      "street": "вул. Миру",
+      "house": "3",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf2e69f4f-4",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-f2e69f4f",
+      "street": "вул. Миру",
+      "house": "4",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf2e69f4f-5",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-f2e69f4f",
+      "street": "вул. Миру",
+      "house": "5",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf2e69f4f-7",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-f2e69f4f",
+      "street": "вул. Миру",
+      "house": "7",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf2e69f4f-8",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-f2e69f4f",
+      "street": "вул. Миру",
+      "house": "8",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stf2e69f4f-9",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-f2e69f4f",
+      "street": "вул. Миру",
+      "house": "9",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st31d33fcd-1",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-31d33fcd",
+      "street": "вул. Молодіжна",
+      "house": "1",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st31d33fcd-6",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-31d33fcd",
+      "street": "вул. Молодіжна",
+      "house": "6",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-10",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "10",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-11",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "11",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-12",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "12",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-13",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "13",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-14",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "14",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-15",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "15",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-16",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "16",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-17",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "17",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-19",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "19",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-2",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "2",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-20",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "20",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-21",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "21",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-22",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "22",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-23",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "23",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-24",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "24",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-26",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "26",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-28",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "28",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-3",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "3",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-34",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "34",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-36",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "36",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-38",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "38",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-4",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "4",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-55",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "55",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-6",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "6",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-7",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "7",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-8",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "8",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-9",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "9",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-staf1fd3aa-9-1",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-af1fd3aa",
+      "street": "вул. Острозького",
+      "house": "9/1",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-1",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "1",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-10",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "10",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-11",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "11",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-12",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "12",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-13",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "13",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-14",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "14",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-15",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "15",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-16",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "16",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-18",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "18",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-1-sub",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "1А",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-2",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "2",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-22",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "22",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-3",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "3",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-30",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "30",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-32",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "32",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-34",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "34",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-36",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "36",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-38",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "38",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-40",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "40",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-42",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "42",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-44",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "44",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-48",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "48",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-50",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "50",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-52",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "52",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-54",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "54",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-6",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "6",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-7",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "7",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-8",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "8",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st1e736b16-9",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-1e736b16",
+      "street": "вул. Перемоги",
+      "house": "9",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stc453117b-1",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-c453117b",
+      "street": "вул. Центральна",
+      "house": "1",
+      "old_subqueues": [
+        "5.1",
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stc453117b-20",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-c453117b",
+      "street": "вул. Центральна",
+      "house": "20",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stc453117b-28",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-c453117b",
+      "street": "вул. Центральна",
+      "house": "28",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-stc453117b-30",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "added",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-c453117b",
+      "street": "вул. Центральна",
+      "house": "30",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-1",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "1",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-10",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "10",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-11",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "11",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-13",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "13",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-14",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "14",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-15",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "15",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-16",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "16",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-17",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "17",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-18",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "18",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-19",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "19",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-2",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "2",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-20",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "20",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-21",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "21",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-23",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "23",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-24",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "24",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-25",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "25",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-26",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "26",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-28",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "28",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-3",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "3",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-30",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "30",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-32",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "32",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-34",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "34",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-36",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "36",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-4",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "4",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-5",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "5",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-6",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "6",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-7",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "7",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-8",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "8",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-std263f921-9",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-d263f921",
+      "street": "вул. Шевченка",
+      "house": "9",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-sta8d5e0a4-1",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390590038275",
+      "settlement": "с. Росолівці",
+      "street_id": "st-a8d5e0a4",
+      "street": "вул. Набережна",
+      "house": "1",
+      "old_subqueues": [
+        "4.1"
+      ],
+      "new_subqueues": [
+        "4.1",
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-sta8d5e0a4-46",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390590038275",
+      "settlement": "с. Росолівці",
+      "street_id": "st-a8d5e0a4",
+      "street": "вул. Набережна",
+      "house": "46",
+      "old_subqueues": [
+        "4.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-st4321b6e0-101",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390590038275",
+      "settlement": "с. Росолівці",
+      "street_id": "st-4321b6e0",
+      "street": "вул. Центральна",
+      "house": "101",
+      "old_subqueues": [
+        "4.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-ste1764a3e-2",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390590038275",
+      "settlement": "с. Росолівці",
+      "street_id": "st-e1764a3e",
+      "street": "пров. Центральний",
+      "house": "2",
+      "old_subqueues": [
+        "4.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-ste1764a3e-5",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390590038275",
+      "settlement": "с. Росолівці",
+      "street_id": "st-e1764a3e",
+      "street": "пров. Центральний",
+      "house": "5",
+      "old_subqueues": [
+        "4.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261203-ste1764a3e-6",
+      "detected_at": "2026-12-04T10:12:20+02:00",
+      "reference_version": "2026-12-03",
+      "previous_reference_version": "2026-11-23",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390590038275",
+      "settlement": "с. Росолівці",
+      "street_id": "st-e1764a3e",
+      "street": "пров. Центральний",
+      "house": "6",
+      "old_subqueues": [
+        "4.1"
+      ],
+      "new_subqueues": [
+        "5.1"
+      ]
+    }
+  ]
 }

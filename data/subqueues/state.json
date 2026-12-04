@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-03T14:08:53+02:00",
-  "last_xlsx_sha256": "3e1098b3f7907c809bb1f11bdd5371b09aae4620f8228e900dfb6e4b7e835abf",
-  "last_reference_version": "2026-11-23",
-  "etag": "\"2cf526aea57cdd1:0\"",
-  "last_modified": "Wed, 25 Nov 2026 06:24:52 GMT",
+  "updated_at": "2026-12-04T10:12:20+02:00",
+  "last_xlsx_sha256": "a32621f08f3e99e27d28f22bfbb7e6d790c678b9fe43d7485ec2f0753b893d1f",
+  "last_reference_version": "2026-12-03",
+  "etag": "\"442ce9e03183dd1:0\"",
+  "last_modified": "Thu, 03 Dec 2026 14:23:34 GMT",
   "rules_sha256": "c3934c750d1a28769cb8b25e07ab41d1af5fb9739aeaa55c0846262db7ab7bea",
   "street_registry": {
     "st-004bfaff": {
@@ -973,6 +973,13 @@
       "aliases": [],
       "created_at": "2026-12-03T14:08:53+02:00"
     },
+    "st-31d33fcd": {
+      "settlement_id": "UA68040390540018842",
+      "key_at_creation": "вул. Молодіжна",
+      "current_key": "вул. Молодіжна",
+      "aliases": [],
+      "created_at": "2026-12-04T10:12:20+02:00"
+    },
     "st-320dfe3f": {
       "settlement_id": "UA68040390030028388",
       "key_at_creation": "пров. Шевченка",
@@ -1756,6 +1763,13 @@
       "current_key": "вул. Залужна",
       "aliases": [],
       "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-5770a562": {
+      "settlement_id": "UA68040390280064590",
+      "key_at_creation": "вул. Зарічна",
+      "current_key": "вул. Зарічна",
+      "aliases": [],
+      "created_at": "2026-12-04T10:12:20+02:00"
     },
     "st-57939387": {
       "settlement_id": "UA68040390670086041",
@@ -4242,6 +4256,13 @@
       "aliases": [],
       "created_at": "2026-12-03T14:08:53+02:00"
     },
+    "st-daa5897b": {
+      "settlement_id": "UA68040390280064590",
+      "key_at_creation": "вул. Світанкова",
+      "current_key": "вул. Світанкова",
+      "aliases": [],
+      "created_at": "2026-12-04T10:12:20+02:00"
+    },
     "st-daba4cd2": {
       "settlement_id": "UA68040390010084208",
       "key_at_creation": "пров. Балашова",
@@ -4704,6 +4725,13 @@
       "aliases": [],
       "created_at": "2026-12-03T14:08:53+02:00"
     },
+    "st-f3ac57ab": {
+      "settlement_id": "UA68040390010084208",
+      "key_at_creation": "вул. Заслуцька",
+      "current_key": "вул. Заслуцька",
+      "aliases": [],
+      "created_at": "2026-12-04T10:12:20+02:00"
+    },
     "st-f415a1d8": {
       "settlement_id": "UA68040390510029429",
       "key_at_creation": "вул. Зелена",
@@ -4894,6 +4922,31 @@
       "created_at": "2026-12-03T14:08:53+02:00"
     }
   },
-  "missing_houses": {},
+  "missing_houses": {
+    "UA68040390010084208|st-1c0c7f7a|16/1": {
+      "miss_count": 1,
+      "first_missing_at": "2026-12-04T10:12:20+02:00",
+      "last_payload": {
+        "house_key": "16/1",
+        "raw_house": "16/1",
+        "kind": "house_frac",
+        "subqueues": [
+          "5.2"
+        ]
+      }
+    },
+    "UA68040390230066077|st-651b6cf7|12": {
+      "miss_count": 1,
+      "first_missing_at": "2026-12-04T10:12:20+02:00",
+      "last_payload": {
+        "house_key": "12",
+        "raw_house": "12",
+        "kind": "house",
+        "subqueues": [
+          "6.1"
+        ]
+      }
+    }
+  },
   "renamed_streets": []
 }

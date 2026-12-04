@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-03T14:08:53+02:00",
-  "reference_version": "2026-11-23",
+  "updated_at": "2026-12-04T10:12:20+02:00",
+  "reference_version": "2026-12-03",
   "counts": {
-    "total": 40,
+    "total": 41,
     "by_reason": {
       "ambiguous_in_rem": 27,
       "ambiguous_range": 1,
@@ -13,7 +13,7 @@
       "malformed_token": 3,
       "missing_house_number": 3,
       "new_street_in_xlsx": 1,
-      "unclassified_token": 2
+      "unclassified_token": 3
     }
   },
   "items": [
@@ -26,7 +26,7 @@
         "1"
       ],
       "source_rows": [
-        1295
+        1278
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -43,7 +43,7 @@
         "1"
       ],
       "source_rows": [
-        1297
+        1280
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -60,7 +60,7 @@
         "1"
       ],
       "source_rows": [
-        2401
+        2423
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -77,7 +77,7 @@
         "1"
       ],
       "source_rows": [
-        2402
+        2424
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -94,7 +94,7 @@
         "1"
       ],
       "source_rows": [
-        2403
+        2425
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -111,7 +111,7 @@
         "2"
       ],
       "source_rows": [
-        2404
+        2426
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -128,7 +128,7 @@
         "11"
       ],
       "source_rows": [
-        2405
+        2427
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -145,7 +145,7 @@
         "1"
       ],
       "source_rows": [
-        2406
+        2428
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -162,7 +162,7 @@
         "10"
       ],
       "source_rows": [
-        2407
+        2429
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -179,7 +179,7 @@
         "11"
       ],
       "source_rows": [
-        2408
+        2430
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -196,7 +196,7 @@
         "1"
       ],
       "source_rows": [
-        2410
+        2432
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -213,7 +213,7 @@
         "13"
       ],
       "source_rows": [
-        2411
+        2433
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -230,7 +230,7 @@
         "1"
       ],
       "source_rows": [
-        2409
+        2431
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -247,7 +247,7 @@
         "10"
       ],
       "source_rows": [
-        2412
+        2434
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -264,7 +264,7 @@
         "1"
       ],
       "source_rows": [
-        2414
+        2436
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -281,7 +281,7 @@
         "1"
       ],
       "source_rows": [
-        2413
+        2435
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -298,7 +298,7 @@
         "1"
       ],
       "source_rows": [
-        2415
+        2437
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -315,7 +315,7 @@
         "10"
       ],
       "source_rows": [
-        2416
+        2438
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -332,7 +332,7 @@
         "1"
       ],
       "source_rows": [
-        2417
+        2439
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -349,7 +349,7 @@
         "1"
       ],
       "source_rows": [
-        2418
+        2440
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -366,7 +366,7 @@
         "1"
       ],
       "source_rows": [
-        2253
+        2169
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -383,7 +383,7 @@
         "1"
       ],
       "source_rows": [
-        2254
+        2170
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -400,7 +400,7 @@
         "11"
       ],
       "source_rows": [
-        2256
+        2172
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -417,7 +417,7 @@
         "1"
       ],
       "source_rows": [
-        2258
+        2174
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -434,7 +434,7 @@
         "10"
       ],
       "source_rows": [
-        2806
+        2840
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -451,7 +451,7 @@
         "11"
       ],
       "source_rows": [
-        2807
+        2841
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -468,7 +468,7 @@
         "1"
       ],
       "source_rows": [
-        2809
+        2843
       ],
       "fix_template": {
         "type": "profile_or_exclusion",
@@ -485,7 +485,7 @@
         "45-9"
       ],
       "source_rows": [
-        2037
+        1953
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
@@ -503,7 +503,7 @@
         "78-бл 4/б8"
       ],
       "source_rows": [
-        2042
+        1958
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
@@ -520,7 +520,7 @@
         "1/1/144"
       ],
       "source_rows": [
-        2553
+        2666
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
@@ -537,7 +537,7 @@
         "47 (1)"
       ],
       "source_rows": [
-        2284
+        2203
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
@@ -554,7 +554,7 @@
         "б"
       ],
       "source_rows": [
-        1188
+        1209
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
@@ -571,7 +571,7 @@
         "4-"
       ],
       "source_rows": [
-        1413
+        1377
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
@@ -588,7 +588,7 @@
         "46-"
       ],
       "source_rows": [
-        892
+        932
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
@@ -605,7 +605,7 @@
         "бл 1"
       ],
       "source_rows": [
-        3559
+        3557
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
@@ -624,7 +624,7 @@
         "бл.15"
       ],
       "source_rows": [
-        3564
+        3562
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
@@ -641,7 +641,7 @@
         "б.1"
       ],
       "source_rows": [
-        2296
+        2215
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
@@ -658,7 +658,7 @@
         "1"
       ],
       "source_rows": [
-        3606
+        3604
       ],
       "fix_template": {
         "type": "add_to_profile",
@@ -675,12 +675,30 @@
         "8 масив 8"
       ],
       "source_rows": [
-        2544
+        2657
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
         "target_file": "data/reference/subqueues_rules/house-rules.json",
         "hint": "Перевірити токен будинку '8 масив 8' на вул. Героїв Крут"
+      }
+    },
+    {
+      "reason": "unclassified_token",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "raw_street": "вул. Франка",
+      "sample_houses": [
+        "41 п.3",
+        "41 п.9"
+      ],
+      "source_rows": [
+        1169
+      ],
+      "fix_template": {
+        "type": "house_rule_or_errata",
+        "target_file": "data/reference/subqueues_rules/house-rules.json",
+        "hint": "Перевірити токен будинку '41 п.3' на вул. Франка"
       }
     },
     {
@@ -692,7 +710,7 @@
         "квад.7буд2"
       ],
       "source_rows": [
-        2014
+        1931
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
