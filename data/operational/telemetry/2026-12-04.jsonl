@@ -87,3 +87,6 @@
 {"at":"2026-12-04T10:40:05+02:00","contour":"stats","data_changed":false,"details":{"missing_raw":false,"stats_day":"2026-12-03","target_date":"2026-12-04"},"error":null,"source_state":null,"status":"ok"}
 {"at":"2026-12-04T10:40:05+02:00","contour":"rollover","data_changed":false,"details":{},"error":null,"source_state":null,"status":"ok"}
 {"at":"2026-12-04T10:40:05+02:00","contour":"planned","data_changed":true,"details":{"events_count":6,"pages_fetched":1,"unrecognized_count":0},"error":null,"source_state":"ok","status":"ok"}
+{"at":"2026-12-04T11:02:30+02:00","contour":"stats","data_changed":false,"details":{"missing_raw":false,"stats_day":"2026-12-03","target_date":"2026-12-04"},"error":null,"source_state":null,"status":"ok"}
+{"at":"2026-12-04T11:02:30+02:00","contour":"rollover","data_changed":false,"details":{},"error":null,"source_state":null,"status":"ok"}
+{"at":"2026-12-04T11:02:30+02:00","contour":"emergency","data_changed":false,"details":{"events_count":0,"pages_fetched":1,"unrecognized_count":0},"error":null,"source_state":"empty","status":"ok"}
