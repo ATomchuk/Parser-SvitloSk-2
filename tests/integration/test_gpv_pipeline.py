@@ -28,6 +28,7 @@ class UrlRouterTransport:
 
     def __init__(self, routes: Mapping[str, HttpResponse]) -> None:
         self._routes = dict(routes)
+        self.calls: list[tuple[str, dict[str, str]]] = []
 
     def request(
         self,
@@ -39,6 +40,7 @@ class UrlRouterTransport:
         params: Mapping[str, Any] | None = None,
         timeout: int = 20,
     ) -> HttpResponse:
+        self.calls.append((url, dict(headers or {})))
         return self._routes[url]
 
 
@@ -459,3 +461,177 @@ def test_gpv_quiet_noop_skips_unchanged_and_keeps_attention(tmp_path: Path) -> N
     assert res3.source_state == "layout_changed"
     assert read_json(tmp_path / "status" / "gpv-today.json")["status"] == "error"
     assert len(tel_path.read_text(encoding="utf-8").splitlines()) == tel_lines_after_1 + 1
+
+
+def test_gpv_news_url_cache_and_conditional_304(tmp_path: Path) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    gpv_html = """
+    <div class="post">
+      <p>Графік на 04.12.2026.</p>
+      <p>Підчерга 1.1 – 10:00-12:00.</p>
+    </div>
+    """
+    news_1_url = "https://hoe.com.ua/post/gpv-04-12-1"
+    news_2_url = "https://hoe.com.ua/post/gpv-04-12-2"
+    news_list_1 = """
+    <article class="item">
+      <div class="heading"><a href="/post/gpv-04-12-1">ГПВ на 04.12.2026</a></div>
+      <div class="item-footer">04.12.2026</div>
+    </article>
+    """
+    news_item_1 = """
+    <div class="page-top"><span class="data-item">04.12.2026</span></div>
+    <div class="page-heading"><h1>ГПВ на 04.12.2026</h1></div>
+    <div class="post">
+      <p>Графік на 04.12.2026.</p>
+      <p>Підчерга 1.1 – 10:00-12:00.</p>
+    </div>
+    """
+    news_list_2 = """
+    <article class="item">
+      <div class="heading"><a href="/post/gpv-04-12-2">ГПВ на 04.12.2026 (оновлено)</a></div>
+      <div class="item-footer">04.12.2026</div>
+    </article>
+    <article class="item">
+      <div class="heading"><a href="/post/gpv-04-12-1">ГПВ на 04.12.2026</a></div>
+      <div class="item-footer">04.12.2026</div>
+    </article>
+    """
+    news_item_2 = """
+    <div class="page-top"><span class="data-item">04.12.2026</span></div>
+    <div class="page-heading"><h1>ГПВ на 04.12.2026 (оновлено з 14:00)</h1></div>
+    <div class="post">
+      <p>Графік на 04.12.2026 (оновлено з 14:00).</p>
+      <p>Підчерга 1.1 – 14:00-16:00.</p>
+    </div>
+    """
+
+    # Run 1: fetches gpv_page, news_list, and news_item_1 (1 polite_pause).
+    t0 = datetime(2026, 12, 4, 10, 5, tzinfo=KYIV_TZ)
+    sleeps_1: list[float] = []
+    tr1 = UrlRouterTransport(
+        {
+            cfg.sources.gpv_page: HttpResponse(
+                200,
+                gpv_html,
+                {"etag": '"gpv-e1"', "last-modified": "Fri, 04 Dec 2026 08:00:00 GMT"},
+                cfg.sources.gpv_page,
+            ),
+            cfg.sources.news_list: HttpResponse(
+                200,
+                news_list_1,
+                {"etag": '"nl-e1"'},
+                cfg.sources.news_list,
+            ),
+            news_1_url: HttpResponse(200, news_item_1, {}, news_1_url),
+        }
+    )
+    res1 = run_gpv_contour(
+        tmp_path,
+        cfg,
+        slice_name="today",
+        http_client=HttpClient(
+            cfg.http, transport=tr1, clock=FixedClock(t0), sleep_fn=sleeps_1.append
+        ),
+        clock=FixedClock(t0),
+        save_raw=False,
+        quiet_noop=True,
+    )
+    assert res1.data_changed is True
+    assert len(sleeps_1) == 1
+    assert [u for u, _ in tr1.calls] == [
+        cfg.sources.gpv_page,
+        cfg.sources.news_list,
+        news_1_url,
+    ]
+    st1 = read_json(tmp_path / "status" / "gpv-today.json")
+    assert st1 is not None
+    assert st1["details"]["seen_news_urls"] == [news_1_url]
+
+    # Run 2: same news_1_url -> skips news_item_1 (0 polite_pause calls, only 2 GETs).
+    t1 = datetime(2026, 12, 4, 10, 35, tzinfo=KYIV_TZ)
+    sleeps_2: list[float] = []
+    tr2 = UrlRouterTransport(
+        {
+            cfg.sources.gpv_page: HttpResponse(
+                200, gpv_html, {"etag": '"gpv-e1"'}, cfg.sources.gpv_page
+            ),
+            cfg.sources.news_list: HttpResponse(
+                200, news_list_1, {"etag": '"nl-e1"'}, cfg.sources.news_list
+            ),
+        }
+    )
+    res2 = run_gpv_contour(
+        tmp_path,
+        cfg,
+        slice_name="today",
+        http_client=HttpClient(
+            cfg.http, transport=tr2, clock=FixedClock(t1), sleep_fn=sleeps_2.append
+        ),
+        clock=FixedClock(t1),
+        save_raw=False,
+        quiet_noop=True,
+    )
+    assert res2.data_changed is False
+    assert sleeps_2 == []
+    assert [u for u, _ in tr2.calls] == [cfg.sources.gpv_page, cfg.sources.news_list]
+    assert tr2.calls[0][1].get("If-None-Match") == '"gpv-e1"'
+    assert tr2.calls[1][1].get("If-None-Match") == '"nl-e1"'
+
+    # Run 3: both endpoints return 304 Not Modified -> preserves source_state='ok', no-op.
+    t2 = datetime(2026, 12, 4, 11, 5, tzinfo=KYIV_TZ)
+    tr3 = UrlRouterTransport(
+        {
+            cfg.sources.gpv_page: HttpResponse(304, "", {}, cfg.sources.gpv_page),
+            cfg.sources.news_list: HttpResponse(304, "", {}, cfg.sources.news_list),
+        }
+    )
+    res3 = run_gpv_contour(
+        tmp_path,
+        cfg,
+        slice_name="today",
+        http_client=HttpClient(
+            cfg.http, transport=tr3, clock=FixedClock(t2), sleep_fn=lambda _: None
+        ),
+        clock=FixedClock(t2),
+        save_raw=False,
+        quiet_noop=True,
+    )
+    assert res3.source_state == "ok"
+    assert res3.data_changed is False
+    assert len(tr3.calls) == 2
+
+    # Run 4: new news_2_url appears -> fetches ONLY news_2_url and merges seen_news_urls.
+    t3 = datetime(2026, 12, 4, 14, 5, tzinfo=KYIV_TZ)
+    sleeps_4: list[float] = []
+    tr4 = UrlRouterTransport(
+        {
+            cfg.sources.gpv_page: HttpResponse(304, "", {}, cfg.sources.gpv_page),
+            cfg.sources.news_list: HttpResponse(
+                200, news_list_2, {"etag": '"nl-e2"'}, cfg.sources.news_list
+            ),
+            news_2_url: HttpResponse(200, news_item_2, {}, news_2_url),
+        }
+    )
+    res4 = run_gpv_contour(
+        tmp_path,
+        cfg,
+        slice_name="today",
+        http_client=HttpClient(
+            cfg.http, transport=tr4, clock=FixedClock(t3), sleep_fn=sleeps_4.append
+        ),
+        clock=FixedClock(t3),
+        save_raw=False,
+        quiet_noop=True,
+    )
+    assert res4.data_changed is True
+    assert res4.revision == 2
+    assert len(sleeps_4) == 1
+    assert [u for u, _ in tr4.calls] == [
+        cfg.sources.gpv_page,
+        cfg.sources.news_list,
+        news_2_url,
+    ]
+    st4 = read_json(tmp_path / "status" / "gpv-today.json")
+    assert st4 is not None
+    assert st4["details"]["seen_news_urls"] == [news_1_url, news_2_url]

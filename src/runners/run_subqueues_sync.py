@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date, datetime
@@ -170,6 +171,8 @@ def _persist_status(
     details: dict[str, Any],
     dry_run: bool,
     quiet_noop: bool = False,
+    run_id: str | None = None,
+    trigger: str | None = None,
 ) -> None:
     if dry_run:
         return
@@ -185,6 +188,8 @@ def _persist_status(
         details=details,
         record_telemetry=True,
         skip_write_if_unchanged=quiet_noop,
+        run_id=run_id,
+        trigger=trigger,
     )
 
 
@@ -197,6 +202,8 @@ def execute_subqueues_sync(
     dry_run: bool = False,
     accept_mass_change: bool = False,
     quiet_noop: bool = False,
+    run_id: str | None = None,
+    trigger: str | None = None,
     clock: Clock | None = None,
     http_client: HttpClient | None = None,
 ) -> SubqueuesSyncOutcome:
@@ -254,6 +261,8 @@ def execute_subqueues_sync(
                     "guards_summary": {},
                 },
                 dry_run=dry_run,
+                run_id=run_id,
+                trigger=trigger,
             )
             return SubqueuesSyncOutcome(
                 exit_code=2,
@@ -329,6 +338,8 @@ def execute_subqueues_sync(
             details=details,
             dry_run=dry_run,
             quiet_noop=quiet_noop,
+            run_id=run_id,
+            trigger=trigger,
         )
         return SubqueuesSyncOutcome(
             exit_code=10,
@@ -378,6 +389,8 @@ def execute_subqueues_sync(
             error=error,
             details=details,
             dry_run=dry_run,
+            run_id=run_id,
+            trigger=trigger,
         )
         return SubqueuesSyncOutcome(
             exit_code=1,
@@ -545,6 +558,8 @@ def execute_subqueues_sync(
             error=str(exc),
             details=details,
             dry_run=dry_run,
+            run_id=run_id,
+            trigger=trigger,
         )
         return SubqueuesSyncOutcome(
             exit_code=2,
@@ -614,6 +629,8 @@ def execute_subqueues_sync(
             error=err,
             details=details,
             dry_run=dry_run,
+            run_id=run_id,
+            trigger=trigger,
         )
         return SubqueuesSyncOutcome(
             exit_code=2,
@@ -662,6 +679,8 @@ def execute_subqueues_sync(
         details=details,
         dry_run=dry_run,
         quiet_noop=quiet_noop,
+        run_id=run_id,
+        trigger=trigger,
     )
 
     return SubqueuesSyncOutcome(
@@ -694,6 +713,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         dry_run=args.dry_run,
         accept_mass_change=args.accept_mass_change,
         quiet_noop=args.quiet_noop,
+        run_id=os.environ.get("GITHUB_RUN_ID") or None,
+        trigger=os.environ.get("GITHUB_EVENT_NAME") or None,
     )
     print(json.dumps(outcome.to_summary_dict(), ensure_ascii=False))
     return outcome.exit_code

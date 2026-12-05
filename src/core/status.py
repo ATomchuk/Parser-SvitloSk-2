@@ -47,6 +47,8 @@ def append_run_telemetry(
     data_changed: bool,
     details: Mapping[str, Any] | None = None,
     error: str | None = None,
+    run_id: str | None = None,
+    trigger: str | None = None,
 ) -> Path:
     """Append one compact UTF-8 LF JSON line to data/operational/telemetry/YYYY-MM-DD.jsonl."""
     aware = ensure_aware(checked_at)
@@ -60,6 +62,10 @@ def append_run_telemetry(
         "details": dict(details) if details is not None else {},
         "error": error,
     }
+    if run_id:
+        record["run_id"] = run_id
+    if trigger:
+        record["trigger"] = trigger
     line = (
         json.dumps(record, sort_keys=True, separators=(",", ":"), ensure_ascii=False) + "\n"
     ).encode("utf-8")
@@ -113,6 +119,8 @@ def update_contour_status(
     details: Mapping[str, Any] | None = None,
     record_telemetry: bool = False,
     skip_write_if_unchanged: bool = False,
+    run_id: str | None = None,
+    trigger: str | None = None,
 ) -> dict[str, Any]:
     """Update data/status/<contour>.json preserving failure history and success timestamps."""
     if contour not in ALLOWED_CONTOURS:
@@ -194,6 +202,8 @@ def update_contour_status(
             data_changed=data_changed,
             details=details,
             error=error,
+            run_id=run_id,
+            trigger=trigger,
         )
     return payload
 

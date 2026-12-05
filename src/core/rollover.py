@@ -935,6 +935,8 @@ def _sync_stats_for_date(
     now: datetime,
     tz: ZoneInfo,
     finalized_days: Sequence[date] = (),
+    run_id: str | None = None,
+    trigger: str | None = None,
 ) -> bool:
     raw_dates = _available_raw_archive_dates(data_dir)
     prev_day = effective_date - timedelta(days=1)
@@ -1013,6 +1015,8 @@ def _sync_stats_for_date(
             "missing_raw": prev_missing_raw,
         },
         record_telemetry=True,
+        run_id=run_id,
+        trigger=trigger,
     )
     return any_changed
 
@@ -1055,6 +1059,8 @@ def run_rollover(
     target_date: date | None = None,
     operational_dir: Path | None = None,
     write_noop_status: bool = True,
+    run_id: str | None = None,
+    trigger: str | None = None,
 ) -> RolloverResult:
     """Execute idempotent daily rollover and multi-day catch-up up to target_date."""
     tz = ZoneInfo(config.project.timezone)
@@ -1076,7 +1082,13 @@ def run_rollover(
     if last_rollover_date == effective_date and _all_showcase_present(data_dir):
         if not _stats_ready(data_dir, effective_date, config):
             stats_changed = _sync_stats_for_date(
-                data_dir, effective_date, config=config, now=now, tz=tz
+                data_dir,
+                effective_date,
+                config=config,
+                now=now,
+                tz=tz,
+                run_id=run_id,
+                trigger=trigger,
             )
             refresh_manifest(data_dir, now)
             update_contour_status(
@@ -1090,6 +1102,8 @@ def run_rollover(
                 last_rollover_date=effective_date,
                 archived=[],
                 advanced=[],
+                run_id=run_id,
+                trigger=trigger,
             )
             return RolloverResult(
                 target_date=effective_date,
@@ -1150,7 +1164,15 @@ def run_rollover(
 
     if last_rollover_date is None:
         advanced_paths = _initialize_showcase(data_dir, effective_date, now=now, config=config)
-        _sync_stats_for_date(data_dir, effective_date, config=config, now=now, tz=tz)
+        _sync_stats_for_date(
+            data_dir,
+            effective_date,
+            config=config,
+            now=now,
+            tz=tz,
+            run_id=run_id,
+            trigger=trigger,
+        )
     else:
         gap_days = (effective_date - last_rollover_date).days
         for offset in range(1, gap_days + 1):
@@ -1199,6 +1221,8 @@ def run_rollover(
             now=now,
             tz=tz,
             finalized_days=finalized_days,
+            run_id=run_id,
+            trigger=trigger,
         )
 
     pruned_paths = prune_retention(
@@ -1232,6 +1256,8 @@ def run_rollover(
         archived=archived_paths,
         advanced=advanced_paths,
         record_telemetry=True,
+        run_id=run_id,
+        trigger=trigger,
     )
     return RolloverResult(
         target_date=effective_date,

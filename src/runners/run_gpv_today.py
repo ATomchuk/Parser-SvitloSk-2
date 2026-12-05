@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -52,6 +53,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         slice_name="today",
         save_raw=not args.no_save_raw,
         quiet_noop=args.quiet_noop,
+        run_id=os.environ.get("GITHUB_RUN_ID") or None,
+        trigger=os.environ.get("GITHUB_EVENT_NAME") or None,
     )
     print(
         json.dumps(

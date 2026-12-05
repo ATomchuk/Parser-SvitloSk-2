@@ -435,6 +435,8 @@ def run_outages_contour(
     clock: Clock | None = None,
     save_raw: bool = True,
     quiet_noop: bool = False,
+    run_id: str | None = None,
+    trigger: str | None = None,
 ) -> ContourRunResult:
     """Execute full outage pipeline for emergency or planned contour."""
     tz = ZoneInfo(config.project.timezone)
@@ -469,6 +471,8 @@ def run_outages_contour(
             error=outcome.error,
             details={"pages_fetched": outcome.pages_fetched},
             record_telemetry=True,
+            run_id=run_id,
+            trigger=trigger,
         )
         return ContourRunResult(
             contour=kind,
@@ -585,6 +589,8 @@ def run_outages_contour(
         },
         record_telemetry=True,
         skip_write_if_unchanged=quiet_noop,
+        run_id=run_id,
+        trigger=trigger,
     )
 
     return ContourRunResult(
@@ -606,6 +612,8 @@ def execute_contour_from_paths(
     kind: Literal["emergency", "planned"],
     save_raw: bool = True,
     quiet_noop: bool = False,
+    run_id: str | None = None,
+    trigger: str | None = None,
     http_client: HttpClient | None = None,
     clock: Clock | None = None,
 ) -> ContourRunResult:
@@ -630,4 +638,6 @@ def execute_contour_from_paths(
         clock=active_clock,
         save_raw=save_raw,
         quiet_noop=quiet_noop,
+        run_id=run_id,
+        trigger=trigger,
     )

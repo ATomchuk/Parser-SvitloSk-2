@@ -359,6 +359,8 @@ def run_gpv_contour(
     clock: Clock | None = None,
     save_raw: bool = True,
     quiet_noop: bool = False,
+    run_id: str | None = None,
+    trigger: str | None = None,
 ) -> GpvRunResult:
     """Execute dual-radar GPV fetch, state update, archiving, and status write."""
     tz = ZoneInfo(config.project.timezone)
@@ -372,7 +374,51 @@ def run_gpv_contour(
 
     ensure_rollover(data_dir, config, clock=active_clock)
 
-    gpv_fetch = http_client.get(config.sources.gpv_page)
+    prev_status = read_json(data_dir / "status" / f"{contour}.json")
+    prev_details: Mapping[str, Any] = (
+        prev_status["details"]
+        if isinstance(prev_status, Mapping) and isinstance(prev_status.get("details"), Mapping)
+        else {}
+    )
+    raw_prev_ss = prev_status.get("source_state") if isinstance(prev_status, Mapping) else None
+    prev_source_state: SourceState = (
+        "empty" if raw_prev_ss == "empty" else "ok"
+    )
+    same_target_date = prev_details.get("target_date") == target_date.isoformat()
+    raw_seen_urls = prev_details.get("seen_news_urls") if same_target_date else None
+    seen_news_urls: set[str] = (
+        {u for u in raw_seen_urls if isinstance(u, str) and u}
+        if isinstance(raw_seen_urls, list)
+        else set()
+    )
+    prev_gpv_etag = (
+        prev_details.get("gpv_etag")
+        if same_target_date and isinstance(prev_details.get("gpv_etag"), str)
+        else None
+    )
+    prev_gpv_lm = (
+        prev_details.get("gpv_last_modified")
+        if same_target_date and isinstance(prev_details.get("gpv_last_modified"), str)
+        else None
+    )
+    prev_nl_etag = (
+        prev_details.get("news_list_etag")
+        if same_target_date and isinstance(prev_details.get("news_list_etag"), str)
+        else None
+    )
+    prev_nl_lm = (
+        prev_details.get("news_list_last_modified")
+        if same_target_date and isinstance(prev_details.get("news_list_last_modified"), str)
+        else None
+    )
+
+    gpv_headers: dict[str, str] = {}
+    if prev_gpv_etag:
+        gpv_headers["If-None-Match"] = prev_gpv_etag
+    if prev_gpv_lm:
+        gpv_headers["If-Modified-Since"] = prev_gpv_lm
+
+    gpv_fetch = http_client.get(config.sources.gpv_page, headers=gpv_headers or None)
     if gpv_fetch.state != "ok" or gpv_fetch.response is None:
         status_level: StatusLevel = "error" if gpv_fetch.state == "blocked" else "degraded"
         update_contour_status(
@@ -385,6 +431,8 @@ def run_gpv_contour(
             data_changed=False,
             error=gpv_fetch.error,
             record_telemetry=True,
+            run_id=run_id,
+            trigger=trigger,
         )
         existing_slice = read_json(data_dir / "gpv" / f"{slice_name}.json")
         return GpvRunResult(
@@ -401,81 +449,107 @@ def run_gpv_contour(
             error=gpv_fetch.error,
         )
 
-    gpv_html = gpv_fetch.response.text
-    try:
-        gpv_doc = parse_html(gpv_html)
-        has_post = bool(select_elements(gpv_doc, config.selectors.gpv.post_container))
-    except ValueError:
-        has_post = False
+    gpv_resp = gpv_fetch.response
+    gpv_etag = gpv_resp.headers.get("etag") or prev_gpv_etag
+    gpv_last_modified = gpv_resp.headers.get("last-modified") or prev_gpv_lm
+    gpv_not_modified = gpv_resp.status_code == 304
+    gpv_html: str | None = None
+    raw_captures: list[tuple[str, bytes]] = []
 
-    if not has_post:
-        err_msg = f"Missing post container '{config.selectors.gpv.post_container}' on gpv_page"
-        update_contour_status(
-            data_dir,
-            contour,
-            schema_version=config.project.schema_version,
-            status="error",
-            source_state="layout_changed",
-            checked_at=now,
-            data_changed=False,
-            error=err_msg,
-            record_telemetry=True,
-        )
-        existing_slice = read_json(data_dir / "gpv" / f"{slice_name}.json")
-        return GpvRunResult(
-            contour=contour,
-            target_date=target_date,
-            source_state="layout_changed",
-            status=str(existing_slice.get("status", "waiting"))
-            if isinstance(existing_slice, Mapping)
-            else "waiting",
-            revision=int(existing_slice.get("revision", 0))
-            if isinstance(existing_slice, Mapping)
-            else 0,
-            data_changed=False,
-            error=err_msg,
-        )
+    if not gpv_not_modified:
+        gpv_html = gpv_resp.text
+        try:
+            gpv_doc = parse_html(gpv_html)
+            has_post = bool(select_elements(gpv_doc, config.selectors.gpv.post_container))
+        except ValueError:
+            has_post = False
+
+        if not has_post:
+            err_msg = f"Missing post container '{config.selectors.gpv.post_container}' on gpv_page"
+            update_contour_status(
+                data_dir,
+                contour,
+                schema_version=config.project.schema_version,
+                status="error",
+                source_state="layout_changed",
+                checked_at=now,
+                data_changed=False,
+                error=err_msg,
+                record_telemetry=True,
+                run_id=run_id,
+                trigger=trigger,
+            )
+            existing_slice = read_json(data_dir / "gpv" / f"{slice_name}.json")
+            return GpvRunResult(
+                contour=contour,
+                target_date=target_date,
+                source_state="layout_changed",
+                status=str(existing_slice.get("status", "waiting"))
+                if isinstance(existing_slice, Mapping)
+                else "waiting",
+                revision=int(existing_slice.get("revision", 0))
+                if isinstance(existing_slice, Mapping)
+                else 0,
+                data_changed=False,
+                error=err_msg,
+            )
+        raw_captures.append(("gpv_page", gpv_resp.content or gpv_html.encode("utf-8")))
 
     # Secondary radar: check company news feed for articles matching target_date.
-    raw_captures: list[tuple[str, bytes]] = [
-        ("gpv_page", gpv_fetch.response.content or gpv_html.encode("utf-8"))
-    ]
-    news_pages: list[tuple[str, date | None, str | None]] = []
-    news_list_fetch = http_client.get(config.sources.news_list)
-    if news_list_fetch.state == "ok" and news_list_fetch.response is not None:
-        raw_captures.append(
-            (
-                "news_list",
-                news_list_fetch.response.content or news_list_fetch.response.text.encode("utf-8"),
-            )
-        )
-        try:
-            news_links = parse_news_list(
-                news_list_fetch.response.text,
-                config.selectors.news,
-                config.sources.base_url,
-            )
-        except ValueError:
-            news_links = []
+    news_headers: dict[str, str] = {}
+    if prev_nl_etag:
+        news_headers["If-None-Match"] = prev_nl_etag
+    if prev_nl_lm:
+        news_headers["If-Modified-Since"] = prev_nl_lm
 
-        matched_links = [
-            link
-            for link in news_links
-            if bind_date(link.title, reference_date=today, news_pub_date=link.pub_date)
-            == target_date
-        ]
-        # News list is newest-first; fetch up to 3 oldest-first.
-        for idx, link in enumerate(reversed(matched_links[:3]), start=1):
-            http_client.polite_pause()
-            item_fetch = http_client.get(link.url)
-            if item_fetch.state == "ok" and item_fetch.response is not None:
-                raw_captures.append(
-                    (
-                        f"news_item_{idx}",
-                        item_fetch.response.content or item_fetch.response.text.encode("utf-8"),
-                    )
+    news_pages: list[tuple[str, date | None, str | None]] = []
+    newly_fetched_news_urls: set[str] = set()
+    news_list_etag = prev_nl_etag
+    news_list_last_modified = prev_nl_lm
+
+    news_list_fetch = http_client.get(config.sources.news_list, headers=news_headers or None)
+    if news_list_fetch.state == "ok" and news_list_fetch.response is not None:
+        nl_resp = news_list_fetch.response
+        news_list_etag = nl_resp.headers.get("etag") or news_list_etag
+        news_list_last_modified = nl_resp.headers.get("last-modified") or news_list_last_modified
+        if nl_resp.status_code != 304:
+            raw_captures.append(
+                (
+                    "news_list",
+                    nl_resp.content or nl_resp.text.encode("utf-8"),
                 )
-                news_pages.append((item_fetch.response.text, link.pub_date, link.title))
+            )
+            try:
+                news_links = parse_news_list(
+                    nl_resp.text,
+                    config.selectors.news,
+                    config.sources.base_url,
+                )
+            except ValueError:
+                news_links = []
+
+            matched_links = [
+                link
+                for link in news_links
+                if bind_date(link.title, reference_date=today, news_pub_date=link.pub_date)
+                == target_date
+            ]
+            # News list is newest-first; fetch up to 3 oldest-first, skipping already-seen URLs.
+            for idx, link in enumerate(reversed(matched_links[:3]), start=1):
+                if link.url in seen_news_urls:
+                    continue
+                http_client.polite_pause()
+                item_fetch = http_client.get(link.url)
+                if item_fetch.state == "ok" and item_fetch.response is not None:
+                    raw_captures.append(
+                        (
+                            f"news_item_{idx}",
+                            item_fetch.response.content
+                            or item_fetch.response.text.encode("utf-8"),
+                        )
+                    )
+                    news_pages.append((item_fetch.response.text, link.pub_date, link.title))
+                    newly_fetched_news_urls.add(link.url)
 
     blocks, unparsed_notices = collect_blocks_from_sources(
         gpv_html,
@@ -499,6 +573,14 @@ def run_gpv_contour(
         tz=tz,
     )
 
+    if (
+        gpv_not_modified
+        and isinstance(existing_slice, Mapping)
+        and isinstance(existing_slice.get("unparsed_notice"), str)
+        and not updated_slice.get("unparsed_notice")
+    ):
+        updated_slice["unparsed_notice"] = existing_slice["unparsed_notice"]
+
     if unparsed_notices:
         combined = "; ".join(
             dict.fromkeys(
@@ -521,7 +603,7 @@ def run_gpv_contour(
     raw_paths: list[str] = []
     if save_raw:
         stamp = now.strftime("%H%M%S")
-        if not quiet_noop or changed or bool(unparsed_notices):
+        if raw_captures and (not quiet_noop or changed or bool(unparsed_notices)):
             raw_dir = data_dir / "operational" / "raw" / today.isoformat()
             for label, payload_bytes in raw_captures:
                 raw_file = raw_dir / f"{contour}_{stamp}_{label}.html.gz"
@@ -542,8 +624,32 @@ def run_gpv_contour(
         if isinstance(updated_slice.get("unparsed_notice"), str)
         else None
     )
-    out_source_state: SourceState = "ok" if blocks else "empty"
+    if blocks:
+        out_source_state: SourceState = "ok"
+    elif gpv_not_modified:
+        out_source_state = prev_source_state
+    else:
+        out_source_state = "empty"
+
     out_status: StatusLevel = "attention" if final_notice else "ok"
+    details_payload: dict[str, Any] = {
+        "target_date": target_date.isoformat(),
+        "revision": updated_slice["revision"],
+        "slice_status": updated_slice["status"],
+        "seen_news_urls": sorted(seen_news_urls | newly_fetched_news_urls),
+    }
+    if gpv_etag:
+        details_payload["gpv_etag"] = gpv_etag
+    if gpv_last_modified:
+        details_payload["gpv_last_modified"] = gpv_last_modified
+    if news_list_etag:
+        details_payload["news_list_etag"] = news_list_etag
+    if news_list_last_modified:
+        details_payload["news_list_last_modified"] = news_list_last_modified
+
+    etag_updated = (gpv_etag is not None and gpv_etag != prev_gpv_etag) or (
+        news_list_etag is not None and news_list_etag != prev_nl_etag
+    )
     update_contour_status(
         data_dir,
         contour,
@@ -553,13 +659,11 @@ def run_gpv_contour(
         checked_at=now,
         data_changed=changed,
         error=final_notice,
-        details={
-            "target_date": target_date.isoformat(),
-            "revision": updated_slice["revision"],
-            "slice_status": updated_slice["status"],
-        },
+        details=details_payload,
         record_telemetry=True,
-        skip_write_if_unchanged=quiet_noop,
+        skip_write_if_unchanged=quiet_noop and not newly_fetched_news_urls and not etag_updated,
+        run_id=run_id,
+        trigger=trigger,
     )
 
     return GpvRunResult(
@@ -582,6 +686,8 @@ def execute_gpv_from_paths(
     slice_name: Literal["today", "tomorrow"],
     save_raw: bool = True,
     quiet_noop: bool = False,
+    run_id: str | None = None,
+    trigger: str | None = None,
     http_client: HttpClient | None = None,
     clock: Clock | None = None,
 ) -> GpvRunResult:
@@ -598,4 +704,6 @@ def execute_gpv_from_paths(
         clock=active_clock,
         save_raw=save_raw,
         quiet_noop=quiet_noop,
+        run_id=run_id,
+        trigger=trigger,
     )

@@ -170,6 +170,8 @@ def test_schedule_advisor_analyzes_collisions_lag_and_gpv(tmp_path: Path) -> Non
             str(md_path),
             "--json-out",
             str(json_path),
+            "--min-days-for-trim",
+            "3",
         ]
     )
     assert exit_code == 0
@@ -192,3 +194,112 @@ def test_schedule_advisor_analyzes_collisions_lag_and_gpv(tmp_path: Path) -> Non
     assert "Schedule Optimization Report" in md_text
     assert "Cron overlap" in md_text
     assert "0% data changes" in md_text
+
+
+def test_schedule_advisor_fixes_a1_a2_a3_a4_a6(tmp_path: Path) -> None:
+    # 5 days of telemetry: A1 (stats + same run_id excluded), A2 (attention + http_error),
+    # A4 (run_id + trigger), A6 (5 days < 14 -> caution, no dead-hour trim).
+    for idx, day in enumerate((1, 2, 3, 4, 5)):
+        base = datetime(2026, 12, day, 10, 0, tzinfo=KYIV_TZ)
+        rid = f"run-{idx}"
+        append_run_telemetry(
+            tmp_path,
+            "stats",
+            status="ok",
+            source_state=None,
+            checked_at=base,
+            data_changed=False,
+            run_id=rid,
+            trigger="workflow_dispatch",
+        )
+        append_run_telemetry(
+            tmp_path,
+            "emergency",
+            status="ok",
+            source_state="empty",
+            checked_at=base,
+            data_changed=False,
+            run_id=rid,
+            trigger="workflow_dispatch",
+        )
+        # Same run_id different contour at same time should not count as cron collision.
+        append_run_telemetry(
+            tmp_path,
+            "gpv-today",
+            status="attention" if day == 3 else "ok",
+            source_state="ok",
+            checked_at=base,
+            data_changed=False,
+            run_id=rid,
+            trigger="workflow_dispatch",
+        )
+        if day == 4:
+            append_run_telemetry(
+                tmp_path,
+                "emergency",
+                status="degraded",
+                source_state="http_error",
+                checked_at=base.replace(hour=12),
+                data_changed=False,
+                run_id="run-err",
+                trigger="schedule",
+            )
+
+    # A3: emergency event with date-only created_at_source falls back to starts_at (lag = 29m).
+    atomic_write_json(
+        tmp_path / "archive" / "emergency" / "2026-12-03.json",
+        {
+            "schema_version": "1.0",
+            "dataset": "emergency",
+            "slice": "today",
+            "date": "2026-12-03",
+            "generated_at": "2026-12-03T08:32:00+02:00",
+            "source_url": "https://hoe.com.ua/shutdown/all",
+            "status": "ok",
+            "events": [
+                {
+                    "event_id": "em-date-only",
+                    "event_uid": "em-date-only",
+                    "kind": "emergency",
+                    "state": "completed",
+                    "is_overdue": False,
+                    "created_at_source": "03.12.2026",
+                    "starts_at": "2026-12-03T08:03:00+02:00",
+                    "ends_at": "2026-12-03T10:00:00+02:00",
+                    "resolved_at": "2026-12-03T10:00:00+02:00",
+                    "first_seen_at": "2026-12-03T08:32:00+02:00",
+                    "last_seen_at": "2026-12-03T09:32:00+02:00",
+                    "territory": {
+                        "community_id": "UA68040390000011141",
+                        "settlement_id": "UA68040390010084208",
+                        "settlement": "м. Старокостянтинів",
+                        "unit_type": "administrative_center",
+                    },
+                    "addresses": [],
+                    "changes": [{"at": "2026-12-03T08:32:00+02:00", "type": "added"}],
+                }
+            ],
+            "summary": {"total_events": 1, "active_or_upcoming": 0, "affected_settlements": 1},
+        },
+    )
+
+    report = schedule_advisor.analyze_data_dir(tmp_path)
+    assert report.telemetry_days == 5
+    assert report.collisions == ()  # A1: stats and same run_id excluded
+    assert report.triggers == {"schedule": 1, "workflow_dispatch": 15}  # A4
+
+    by_c = {c.contour: c for c in report.contours}
+    assert by_c["gpv-today"].attention_runs == 1  # A2
+    assert by_c["emergency"].error_runs == 1  # A2
+
+    em_out = next(o for o in report.outages if o.dataset == "emergency")
+    assert em_out.events_with_lag == 1  # A3
+    assert em_out.median_lag_minutes == 29.0
+
+    # A6: 5 days < 14 -> caution message, no dead-hour trim recommendation.
+    assert any("collect at least 14 full days" in r for r in report.recommendations)
+    assert not any("0% data changes" in r for r in report.recommendations)
+
+    md = schedule_advisor.render_schedule_markdown(report)
+    assert "| `gpv-today` | 5 | 0 | 0.0% | 1 | 0 |" in md
+    assert "Triggers:" in md

@@ -2,6 +2,15 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## P1-оптимізація HTTP-кешу, телеметрії та `schedule_advisor` — 2026-12-05
+
+### Додано
+- **Умовний GET і кеш URL новин у ГПВ ([`src/core/gpv/engine.py`](src/core/gpv/engine.py)):** збереження `seen_news_urls`, `gpv_etag`/`gpv_last_modified` і `news_list_etag`/`news_list_last_modified` у `status/gpv-*.json → details`; підтримка `304 Not Modified` і пропуск повторного завантаження та `polite_pause()` для вже опрацьованих новин тієї самої дати.
+- **Метадані запуску в телеметрії:** у [`src/core/status.py`](src/core/status.py) (`append_run_telemetry`, `update_contour_status`) та тонких раннерах (`run_emergency`, `run_planned`, `run_gpv_today`, `run_gpv_tomorrow`, `run_subqueues_sync`, `run_daily_rollover`) додано передачу `run_id` (`GITHUB_RUN_ID`) і `trigger` (`GITHUB_EVENT_NAME`).
+
+### Виправлено
+- **[`tools/schedule_advisor.py`](tools/schedule_advisor.py):** виключено `stats` та однакові `run_id` із колізій (A1); додано окремий облік `attention_runs` і мережевих/парсингових `source_state` в помилках (A2); додано fallback затримки виявлення для `emergency` за `starts_at` при даті без часу в `created_at_source` (A3); додано зведення за `triggers` (A4) та поріг `--min-days-for-trim` = `14` днів (A6).
+
 ## P0-оптимізація кронів і операцій (Варіант Б) — 2026-12-05
 
 ### Додано
