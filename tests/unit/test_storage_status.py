@@ -219,7 +219,9 @@ def test_skip_write_if_unchanged_behavior(tmp_path: Path) -> None:
         skip_write_if_unchanged=True,
     )
     assert res_skip["last_checked_at"] == "2026-12-04T10:00:00+02:00"
-    assert read_json(status_path)["last_checked_at"] == "2026-12-04T10:00:00+02:00"
+    st_skip = read_json(status_path)
+    assert st_skip is not None
+    assert st_skip["last_checked_at"] == "2026-12-04T10:00:00+02:00"
     assert len(tel_day1.read_text(encoding="utf-8").splitlines()) == 1
 
     # source_state change (empty -> ok) writes.
@@ -234,7 +236,9 @@ def test_skip_write_if_unchanged_behavior(tmp_path: Path) -> None:
         record_telemetry=True,
         skip_write_if_unchanged=True,
     )
-    assert read_json(status_path)["last_checked_at"] == "2026-12-04T11:00:00+02:00"
+    st_state = read_json(status_path)
+    assert st_state is not None
+    assert st_state["last_checked_at"] == "2026-12-04T11:00:00+02:00"
     assert len(tel_day1.read_text(encoding="utf-8").splitlines()) == 2
 
     # data_changed=True writes.
@@ -279,7 +283,9 @@ def test_skip_write_if_unchanged_behavior(tmp_path: Path) -> None:
         record_telemetry=True,
         skip_write_if_unchanged=True,
     )
-    assert read_json(status_path)["consecutive_failures"] == 0
+    st_rec = read_json(status_path)
+    assert st_rec is not None
+    assert st_rec["consecutive_failures"] == 0
     assert len(tel_day1.read_text(encoding="utf-8").splitlines()) == 5
 
     # New Kyiv calendar date writes at least once.
@@ -294,6 +300,8 @@ def test_skip_write_if_unchanged_behavior(tmp_path: Path) -> None:
         record_telemetry=True,
         skip_write_if_unchanged=True,
     )
-    assert read_json(status_path)["last_checked_at"] == "2026-12-05T00:05:00+02:00"
+    st_next = read_json(status_path)
+    assert st_next is not None
+    assert st_next["last_checked_at"] == "2026-12-05T00:05:00+02:00"
     tel_day2 = tmp_path / "operational" / "telemetry" / "2026-12-05.jsonl"
     assert len(tel_day2.read_text(encoding="utf-8").splitlines()) == 1

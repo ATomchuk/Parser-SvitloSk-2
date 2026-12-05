@@ -459,7 +459,9 @@ def test_gpv_quiet_noop_skips_unchanged_and_keeps_attention(tmp_path: Path) -> N
         quiet_noop=True,
     )
     assert res3.source_state == "layout_changed"
-    assert read_json(tmp_path / "status" / "gpv-today.json")["status"] == "error"
+    st_err = read_json(tmp_path / "status" / "gpv-today.json")
+    assert st_err is not None
+    assert st_err["status"] == "error"
     assert len(tel_path.read_text(encoding="utf-8").splitlines()) == tel_lines_after_1 + 1
 
 

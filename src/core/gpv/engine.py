@@ -381,9 +381,7 @@ def run_gpv_contour(
         else {}
     )
     raw_prev_ss = prev_status.get("source_state") if isinstance(prev_status, Mapping) else None
-    prev_source_state: SourceState = (
-        "empty" if raw_prev_ss == "empty" else "ok"
-    )
+    prev_source_state: SourceState = "empty" if raw_prev_ss == "empty" else "ok"
     same_target_date = prev_details.get("target_date") == target_date.isoformat()
     raw_seen_urls = prev_details.get("seen_news_urls") if same_target_date else None
     seen_news_urls: set[str] = (
@@ -544,8 +542,7 @@ def run_gpv_contour(
                     raw_captures.append(
                         (
                             f"news_item_{idx}",
-                            item_fetch.response.content
-                            or item_fetch.response.text.encode("utf-8"),
+                            item_fetch.response.content or item_fetch.response.text.encode("utf-8"),
                         )
                     )
                     news_pages.append((item_fetch.response.text, link.pub_date, link.title))

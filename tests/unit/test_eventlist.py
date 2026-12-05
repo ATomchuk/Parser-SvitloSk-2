@@ -355,5 +355,7 @@ def test_outages_quiet_noop_skips_raw_status_and_telemetry_on_unchanged_run(tmp_
         quiet_noop=True,
     )
     assert res3.source_state == "http_error"
-    assert read_json(tmp_path / "status" / "emergency.json")["status"] == "degraded"
+    st_err = read_json(tmp_path / "status" / "emergency.json")
+    assert st_err is not None
+    assert st_err["status"] == "degraded"
     assert len(tel_path.read_text(encoding="utf-8").splitlines()) == tel_lines_after_1 + 1

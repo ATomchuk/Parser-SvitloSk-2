@@ -104,8 +104,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         for wf_file in dict.fromkeys(CONTOUR_WORKFLOW_FILES.values()):
             by_workflow[wf_file] = actions_client.latest_successful_run_at(wf_file)
         workflow_last_success = {
-            contour: by_workflow.get(wf_file)
-            for contour, wf_file in CONTOUR_WORKFLOW_FILES.items()
+            contour: by_workflow.get(wf_file) for contour, wf_file in CONTOUR_WORKFLOW_FILES.items()
         }
 
     reports = evaluate_all_contours(

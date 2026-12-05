@@ -308,14 +308,9 @@ def _collect_day_address_facts(
             houses_raw = addr.get("houses", [])
             houses_list = (
                 list(
-                    dict.fromkeys(
-                        key
-                        for h in houses_raw
-                        if (key := _canonical_house_key(str(h)))
-                    )
+                    dict.fromkeys(key for h in houses_raw if (key := _canonical_house_key(str(h))))
                 )
-                if isinstance(houses_raw, Sequence)
-                and not isinstance(houses_raw, (str, bytes))
+                if isinstance(houses_raw, Sequence) and not isinstance(houses_raw, (str, bytes))
                 else []
             )
             if not houses_list:
