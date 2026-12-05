@@ -2,10 +2,10 @@
   "schema_version": "1.0",
   "contour": "emergency",
   "status": "ok",
-  "last_checked_at": "2026-12-05T14:32:25+02:00",
-  "last_success_at": "2026-12-05T14:32:25+02:00",
+  "last_checked_at": "2026-12-05T18:02:24+02:00",
+  "last_success_at": "2026-12-05T18:02:24+02:00",
   "last_data_change_at": "2026-12-05T14:32:25+02:00",
-  "source_state": "empty",
+  "source_state": "ok",
   "consecutive_failures": 0,
   "last_error": null,
   "details": {
