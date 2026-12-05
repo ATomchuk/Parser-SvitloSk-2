@@ -2,10 +2,10 @@
   "schema_version": "1.0",
   "dataset": "planned",
   "slice": "tomorrow",
-  "date": "2026-12-06",
-  "generated_at": "2026-12-05T03:54:55+02:00",
+  "date": "2026-12-07",
+  "generated_at": "2026-12-06T00:03:23+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
-  "status": "ok",
+  "status": "waiting",
   "events": [],
   "summary": {
     "total_events": 0,
