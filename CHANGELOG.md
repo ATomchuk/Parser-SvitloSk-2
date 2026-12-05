@@ -2,6 +2,26 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## P0-оптимізація кронів і операцій (Варіант Б) — 2026-12-05
+
+### Додано
+- **Quiet no-op режим (`--quiet-noop`):** у [`src/core/status.py`](src/core/status.py) (`skip_write_if_unchanged`), [`src/core/eventlist.py`](src/core/eventlist.py), [`src/core/gpv/engine.py`](src/core/gpv/engine.py) та CLI-раннерах (`run_emergency`, `run_planned`, `run_gpv_today`, `run_gpv_tomorrow`, `run_subqueues_sync`) реалізовано пропуск запису `status/*.json`, `operational/raw/*.html.gz` і телеметрії при чистому `ok`-прогоні без зміни даних чи `source_state` в межах тієї самої доби Києва.
+- **Перевірка свіжості через Actions API:** у [`src/core/watchdog.py`](src/core/watchdog.py) (`CONTOUR_WORKFLOW_FILES`, `WorkflowRunsClient`, `RequestsGitHubActionsClient`) і [`src/runners/run_watchdog.py`](src/runners/run_watchdog.py) (`--check-actions-runs`) додано звірку свіжості контурів за останнім успішним запуском workflow у GitHub Actions.
+- **Дедуплікація резервних `schedule`:** в опитувальних workflow додано крок `dedup` із cooldown-вікном (`10 хв` / `60 хв`) та зміщено резервні `cron` у [`gpv-today.yml`](.github/workflows/gpv-today.yml), [`gpv-tomorrow.yml`](.github/workflows/gpv-tomorrow.yml) і [`planned.yml`](.github/workflows/planned.yml).
+
+### Змінено
+- **[`src/core/rollover.py`](src/core/rollover.py):** fast-path у `ensure_rollover()` (`write_noop_status=False` і зняття обов'язкової вимоги `stats/weekly.json` у `_all_showcase_present()`) прибирає зайвий перерахунок `stats` і шум телеметрії `rollover`/`stats`.
+- **[`.github/workflows/panel.yml`](.github/workflows/panel.yml):** прибрано `Watchdog` із тригерів та додано перевірку `should_deploy` (деплой GitHub Pages виконується лише при реальному коміті в гілку `data`).
+- **[`config.yaml`](config.yaml) і [`docs/08-scheduling-and-operations.md`](docs/08-scheduling-and-operations.md):** узгоджено вікна `emergency` (`06:02–23:02`, ніч `01:02`/`04:02`) та `gpv-tomorrow` (`20:00–23:45`), а також задокументовано політику Варіанта Б.
+
+## Аналіз модернізації та пропозиції з оптимізації (`docs/20`) — 2026-12-04
+
+### Додано
+- **[`docs/20-modernization-analysis-and-optimization.md`](docs/20-modernization-analysis-and-optimization.md):** робочий звіт про реалізовані модулі `subqueues` і `stats`, емпірику телеметрії (30.11–04.12) та GitHub Actions, оцінку `tools/schedule_advisor.py` (дефекти A1–A6), окремий блок пропозицій для `stats` (ST-1…ST-13) та пріоритезовані пропозиції з оптимізації кронів, гілки `data`, панелі й `subqueues`. Код, схеми та `config.yaml` не змінено.
+
+### Змінено
+- **[`docs/README.md`](docs/README.md):** додано рядок `20` до індексу документів.
+
 ## CI fix (Варіант А): публікація `AGENTS.md`/`.agents/` та контроль `.gitignore` у `check_links.py` — 2026-12-03
 
 ### Змінено

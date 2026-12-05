@@ -17,10 +17,12 @@ from src.core.eventlist import (
     format_daterange,
     parse_eventlist_table,
     parse_hoe_datetime,
+    run_outages_contour,
     split_city_entries,
 )
 from src.core.http import HttpClient, HttpResponse
 from src.core.normalize import AddressNormalizer
+from src.core.storage import read_json
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 
@@ -271,3 +273,87 @@ def test_fetch_eventlist_stateless_pagination_duplicate_stop_and_error_states() 
         date_to=date(2026, 12, 1),
     )
     assert empty_outcome.state == "empty"
+
+
+def test_outages_quiet_noop_skips_raw_status_and_telemetry_on_unchanged_run(tmp_path: Path) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    idx, norm = _load_normalizer()
+    empty_html = "<div>Відключень не знайдено</div>"
+
+    t0 = datetime(2026, 12, 4, 10, 0, tzinfo=KYIV_TZ)
+    res1 = run_outages_contour(
+        tmp_path,
+        cfg,
+        kind="emergency",
+        community_index=idx,
+        normalizer=norm,
+        http_client=HttpClient(
+            cfg.http,
+            transport=ScriptedTransport(
+                [HttpResponse(200, empty_html, {}, cfg.sources.eventlist_endpoint)]
+            ),
+            clock=FixedClock(t0),
+            sleep_fn=lambda _: None,
+        ),
+        clock=FixedClock(t0),
+        save_raw=True,
+        quiet_noop=True,
+    )
+    assert res1.source_state == "empty"
+    assert res1.data_changed is True  # initial slice creation
+    raw_dir = tmp_path / "operational" / "raw" / "2026-12-04"
+    assert len(list(raw_dir.glob("*.html.gz"))) == 1
+    tel_path = tmp_path / "operational" / "telemetry" / "2026-12-04.jsonl"
+    tel_lines_after_1 = len(tel_path.read_text(encoding="utf-8").splitlines())
+
+    # Second unchanged run on same day skips raw, status, and telemetry.
+    t1 = datetime(2026, 12, 4, 10, 30, tzinfo=KYIV_TZ)
+    res2 = run_outages_contour(
+        tmp_path,
+        cfg,
+        kind="emergency",
+        community_index=idx,
+        normalizer=norm,
+        http_client=HttpClient(
+            cfg.http,
+            transport=ScriptedTransport(
+                [HttpResponse(200, empty_html, {}, cfg.sources.eventlist_endpoint)]
+            ),
+            clock=FixedClock(t1),
+            sleep_fn=lambda _: None,
+        ),
+        clock=FixedClock(t1),
+        save_raw=True,
+        quiet_noop=True,
+    )
+    assert res2.data_changed is False
+    assert res2.raw_files == ()
+    assert len(list(raw_dir.glob("*.html.gz"))) == 1
+    status_em = read_json(tmp_path / "status" / "emergency.json")
+    assert status_em is not None
+    assert status_em["last_checked_at"] == "2026-12-04T10:00:00+02:00"
+    assert len(tel_path.read_text(encoding="utf-8").splitlines()) == tel_lines_after_1
+
+    # Failure (HTTP 503) always updates status and telemetry.
+    t2 = datetime(2026, 12, 4, 11, 0, tzinfo=KYIV_TZ)
+    res3 = run_outages_contour(
+        tmp_path,
+        cfg,
+        kind="emergency",
+        community_index=idx,
+        normalizer=norm,
+        http_client=HttpClient(
+            cfg.http,
+            transport=ScriptedTransport(
+                [HttpResponse(503, "unavailable", {}, cfg.sources.eventlist_endpoint)] * 4
+            ),
+            clock=FixedClock(t2),
+            sleep_fn=lambda _: None,
+        ),
+        clock=FixedClock(t2),
+        save_raw=True,
+        quiet_noop=True,
+    )
+    assert res3.source_state == "http_error"
+    assert read_json(tmp_path / "status" / "emergency.json")["status"] == "degraded"
+    assert len(tel_path.read_text(encoding="utf-8").splitlines()) == tel_lines_after_1 + 1

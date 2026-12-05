@@ -47,11 +47,26 @@ def test_data_workflows_enforce_single_concurrency_group_and_permissions() -> No
         assert isinstance(triggers, dict)
         assert "workflow_dispatch" in triggers
         assert "schedule" in triggers
-        assert wf["permissions"] == {"contents": "write"}
+        assert wf["permissions"] == {"contents": "write", "actions": "read"}
         assert wf["concurrency"] == {
             "group": "data-branch",
             "cancel-in-progress": False,
         }
+
+
+def test_polling_workflows_have_quiet_noop_and_schedule_dedup() -> None:
+    polling = (
+        "emergency.yml",
+        "planned.yml",
+        "gpv-today.yml",
+        "gpv-tomorrow.yml",
+        "subqueues-sync.yml",
+    )
+    for name in polling:
+        raw_text = (WORKFLOWS_DIR / name).read_text(encoding="utf-8")
+        assert "--quiet-noop" in raw_text
+        assert "id: dedup" in raw_text
+        assert "steps.dedup.outputs.skip != 'true'" in raw_text
 
 
 def test_watchdog_and_panel_workflows_permissions_and_concurrency() -> None:
@@ -59,7 +74,8 @@ def test_watchdog_and_panel_workflows_permissions_and_concurrency() -> None:
     wd_triggers = wd.get(True) or wd.get("on")
     assert isinstance(wd_triggers, dict)
     assert "workflow_dispatch" in wd_triggers and "schedule" in wd_triggers
-    assert wd["permissions"] == {"contents": "read", "issues": "write"}
+    assert wd["permissions"] == {"contents": "read", "issues": "write", "actions": "read"}
+    assert "--check-actions-runs" in (WORKFLOWS_DIR / "watchdog.yml").read_text(encoding="utf-8")
 
     panel = _load_wf("panel.yml")
     panel_triggers = panel.get(True) or panel.get("on")
@@ -74,10 +90,11 @@ def test_watchdog_and_panel_workflows_permissions_and_concurrency() -> None:
         "GPV Today",
         "GPV Tomorrow",
         "Subqueues Directory Sync",
-        "Watchdog",
     }
     assert panel["permissions"] == {"contents": "read", "pages": "write", "id-token": "write"}
     assert panel["concurrency"] == {"group": "pages", "cancel-in-progress": True}
+    panel_text = (WORKFLOWS_DIR / "panel.yml").read_text(encoding="utf-8")
+    assert "should_deploy" in panel_text
 
 
 def test_subqueues_sync_workflow_contract() -> None:

@@ -70,6 +70,33 @@ def append_run_telemetry(
     return target
 
 
+def _is_same_kyiv_day_clean_noop(
+    prev_map: Mapping[str, Any],
+    *,
+    status: StatusLevel,
+    source_state: SourceState | None,
+    checked_at: datetime,
+    data_changed: bool,
+    failures_int: int,
+) -> bool:
+    if (
+        data_changed
+        or status != "ok"
+        or prev_map.get("status") != "ok"
+        or failures_int != 0
+        or prev_map.get("source_state") != source_state
+    ):
+        return False
+    prev_checked_raw = prev_map.get("last_checked_at")
+    if not isinstance(prev_checked_raw, str) or not prev_checked_raw:
+        return False
+    try:
+        prev_dt = ensure_aware(datetime.fromisoformat(prev_checked_raw))
+    except ValueError:
+        return False
+    return prev_dt.date() == ensure_aware(checked_at).date()
+
+
 def update_contour_status(
     data_dir: Path,
     contour: ContourName,
@@ -85,6 +112,7 @@ def update_contour_status(
     advanced: Sequence[str] | None = None,
     details: Mapping[str, Any] | None = None,
     record_telemetry: bool = False,
+    skip_write_if_unchanged: bool = False,
 ) -> dict[str, Any]:
     """Update data/status/<contour>.json preserving failure history and success timestamps."""
     if contour not in ALLOWED_CONTOURS:
@@ -101,6 +129,20 @@ def update_contour_status(
     checked_iso = format_iso(checked_at)
     prev_failures = prev_map.get("consecutive_failures")
     failures_int = prev_failures if isinstance(prev_failures, int) and prev_failures >= 0 else 0
+
+    if (
+        skip_write_if_unchanged
+        and isinstance(prev, Mapping)
+        and _is_same_kyiv_day_clean_noop(
+            prev_map,
+            status=status,
+            source_state=source_state,
+            checked_at=checked_at,
+            data_changed=data_changed,
+            failures_int=failures_int,
+        )
+    ):
+        return dict(prev_map)
 
     if status == "ok":
         consecutive_failures = 0

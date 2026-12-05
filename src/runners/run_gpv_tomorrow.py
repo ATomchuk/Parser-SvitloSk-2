@@ -32,6 +32,14 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Disable saving gzipped raw HTML and revision logs under operational/.",
     )
+    parser.add_argument(
+        "--quiet-noop",
+        action="store_true",
+        help=(
+            "Skip writing status/raw/telemetry files when a clean ok run has no data "
+            "or state change."
+        ),
+    )
     return parser
 
 
@@ -43,6 +51,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         args.data_dir,
         slice_name="tomorrow",
         save_raw=not args.no_save_raw,
+        quiet_noop=args.quiet_noop,
     )
     print(
         json.dumps(

@@ -434,6 +434,7 @@ def run_outages_contour(
     http_client: HttpClient,
     clock: Clock | None = None,
     save_raw: bool = True,
+    quiet_noop: bool = False,
 ) -> ContourRunResult:
     """Execute full outage pipeline for emergency or planned contour."""
     tz = ZoneInfo(config.project.timezone)
@@ -477,15 +478,6 @@ def run_outages_contour(
             unrecognized_count=0,
             error=outcome.error,
         )
-
-    raw_paths: list[str] = []
-    if save_raw and outcome.raw_pages:
-        raw_dir = data_dir / "operational" / "raw" / today.isoformat()
-        stamp = now.strftime("%H%M%S")
-        for page_idx, raw_bytes in enumerate(outcome.raw_pages, start=1):
-            raw_file = raw_dir / f"{kind}_{stamp}_p{page_idx}.html.gz"
-            write_gzip_bytes(raw_file, raw_bytes)
-            raw_paths.append(raw_file.relative_to(data_dir).as_posix())
 
     observed_events, unrecognized = build_observed_events(
         outcome.rows,
@@ -566,6 +558,15 @@ def run_outages_contour(
         if write_json_if_changed(data_dir / "planned" / "upcoming.json", upcoming_payload):
             changed = True
 
+    raw_paths: list[str] = []
+    if save_raw and outcome.raw_pages and (not quiet_noop or changed or bool(unrecognized)):
+        raw_dir = data_dir / "operational" / "raw" / today.isoformat()
+        stamp = now.strftime("%H%M%S")
+        for page_idx, raw_bytes in enumerate(outcome.raw_pages, start=1):
+            raw_file = raw_dir / f"{kind}_{stamp}_p{page_idx}.html.gz"
+            write_gzip_bytes(raw_file, raw_bytes)
+            raw_paths.append(raw_file.relative_to(data_dir).as_posix())
+
     if changed or not (data_dir / "manifest.json").is_file():
         refresh_manifest(data_dir, now)
 
@@ -583,6 +584,7 @@ def run_outages_contour(
             "unrecognized_count": len(unrecognized),
         },
         record_telemetry=True,
+        skip_write_if_unchanged=quiet_noop,
     )
 
     return ContourRunResult(
@@ -603,6 +605,7 @@ def execute_contour_from_paths(
     *,
     kind: Literal["emergency", "planned"],
     save_raw: bool = True,
+    quiet_noop: bool = False,
     http_client: HttpClient | None = None,
     clock: Clock | None = None,
 ) -> ContourRunResult:
@@ -626,4 +629,5 @@ def execute_contour_from_paths(
         http_client=client,
         clock=active_clock,
         save_raw=save_raw,
+        quiet_noop=quiet_noop,
     )

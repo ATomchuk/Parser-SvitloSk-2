@@ -368,3 +368,86 @@ def test_watchdog_subqueues_sync_guard_failed_degraded_and_stale(tmp_path: Path)
     stale_sq = evaluate_contour_health(tmp_path, "subqueues-sync", cfg, now=now)
     assert stale_sq.healthy is False
     assert stale_sq.reason == "stale_contour"
+
+
+def test_watchdog_workflow_last_success_freshness_override(tmp_path: Path) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    now = datetime(2026, 11, 30, 12, 0, tzinfo=KYIV_TZ)
+    _seed_healthy_contours(tmp_path, now)
+
+    # Stale emergency status (09:02) becomes healthy when Actions API shows 11:32 success.
+    update_contour_status(
+        tmp_path,
+        "emergency",
+        schema_version="1.0",
+        status="ok",
+        source_state="empty",
+        checked_at=datetime(2026, 11, 30, 9, 2, tzinfo=KYIV_TZ),
+    )
+    stale_without_actions = evaluate_contour_health(tmp_path, "emergency", cfg, now=now)
+    assert stale_without_actions.healthy is False
+    assert stale_without_actions.reason == "stale_contour"
+
+    fresh_actions_rep = evaluate_contour_health(
+        tmp_path,
+        "emergency",
+        cfg,
+        now=now,
+        workflow_last_success_at=datetime(2026, 11, 30, 11, 32, tzinfo=KYIV_TZ),
+    )
+    assert fresh_actions_rep.healthy is True
+    assert fresh_actions_rep.details.get("checked_via") == "github_actions"
+    assert fresh_actions_rep.last_checked_at == "2026-11-30T11:32:00+02:00"
+
+    # Error/attention in status.json still alerts even when workflow_last_success_at is fresh.
+    update_contour_status(
+        tmp_path,
+        "gpv-today",
+        schema_version="1.0",
+        status="attention",
+        source_state="ok",
+        checked_at=datetime(2026, 11, 30, 9, 5, tzinfo=KYIV_TZ),
+        error="Unparsed GPV block",
+    )
+    att_rep = evaluate_contour_health(
+        tmp_path,
+        "gpv-today",
+        cfg,
+        now=now,
+        workflow_last_success_at=datetime(2026, 11, 30, 11, 35, tzinfo=KYIV_TZ),
+    )
+    assert att_rep.healthy is False
+    assert att_rep.severity == "attention"
+
+    # Rollover with old last_rollover_date still triggers stale_rollover even if Actions ran.
+    update_contour_status(
+        tmp_path,
+        "rollover",
+        schema_version="1.0",
+        status="ok",
+        source_state=None,
+        checked_at=datetime(2026, 11, 29, 0, 3, tzinfo=KYIV_TZ),
+        last_rollover_date=datetime(2026, 11, 29, 0, 3, tzinfo=KYIV_TZ).date(),
+        archived=[],
+        advanced=[],
+    )
+    roll_rep = evaluate_contour_health(
+        tmp_path,
+        "rollover",
+        cfg,
+        now=now,
+        workflow_last_success_at=datetime(2026, 11, 30, 0, 3, tzinfo=KYIV_TZ),
+    )
+    assert roll_rep.healthy is False
+    assert roll_rep.reason == "stale_rollover"
+
+    # evaluate_all_contours forwards workflow_last_success mapping.
+    all_reps = evaluate_all_contours(
+        tmp_path,
+        cfg,
+        clock=FixedClock(now),
+        workflow_last_success={"emergency": datetime(2026, 11, 30, 11, 32, tzinfo=KYIV_TZ)},
+    )
+    by_c = {r.contour: r for r in all_reps}
+    assert by_c["emergency"].healthy is True
+    assert by_c["emergency"].details.get("checked_via") == "github_actions"

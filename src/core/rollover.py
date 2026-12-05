@@ -1042,7 +1042,6 @@ def _all_showcase_present(data_dir: Path) -> bool:
         data_dir / "gpv" / "today.json",
         data_dir / "gpv" / "tomorrow.json",
         data_dir / "stats" / "daily.json",
-        data_dir / "stats" / "weekly.json",
         data_dir / "manifest.json",
     )
     return all(path.is_file() for path in required_paths)
@@ -1055,6 +1054,7 @@ def run_rollover(
     clock: Clock | None = None,
     target_date: date | None = None,
     operational_dir: Path | None = None,
+    write_noop_status: bool = True,
 ) -> RolloverResult:
     """Execute idempotent daily rollover and multi-day catch-up up to target_date."""
     tz = ZoneInfo(config.project.timezone)
@@ -1098,18 +1098,19 @@ def run_rollover(
                 advanced=(),
                 pruned=(),
             )
-        update_contour_status(
-            data_dir,
-            "rollover",
-            schema_version=config.project.schema_version,
-            status="ok",
-            source_state=None,
-            checked_at=now,
-            data_changed=False,
-            last_rollover_date=effective_date,
-            archived=[],
-            advanced=[],
-        )
+        if write_noop_status:
+            update_contour_status(
+                data_dir,
+                "rollover",
+                schema_version=config.project.schema_version,
+                status="ok",
+                source_state=None,
+                checked_at=now,
+                data_changed=False,
+                last_rollover_date=effective_date,
+                archived=[],
+                advanced=[],
+            )
         return RolloverResult(
             target_date=effective_date,
             rolled_over=False,
@@ -1255,4 +1256,5 @@ def ensure_rollover(
         clock=clock,
         target_date=None,
         operational_dir=operational_dir,
+        write_noop_status=False,
     )

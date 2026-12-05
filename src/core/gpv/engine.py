@@ -358,6 +358,7 @@ def run_gpv_contour(
     http_client: HttpClient,
     clock: Clock | None = None,
     save_raw: bool = True,
+    quiet_noop: bool = False,
 ) -> GpvRunResult:
     """Execute dual-radar GPV fetch, state update, archiving, and status write."""
     tz = ZoneInfo(config.project.timezone)
@@ -513,14 +514,19 @@ def run_gpv_contour(
         )
         updated_slice["unparsed_notice"] = combined
 
+    changed = write_json_if_changed(slice_path, updated_slice)
+    if changed or not (data_dir / "manifest.json").is_file():
+        refresh_manifest(data_dir, now)
+
     raw_paths: list[str] = []
     if save_raw:
-        raw_dir = data_dir / "operational" / "raw" / today.isoformat()
         stamp = now.strftime("%H%M%S")
-        for label, payload_bytes in raw_captures:
-            raw_file = raw_dir / f"{contour}_{stamp}_{label}.html.gz"
-            write_gzip_bytes(raw_file, payload_bytes)
-            raw_paths.append(raw_file.relative_to(data_dir).as_posix())
+        if not quiet_noop or changed or bool(unparsed_notices):
+            raw_dir = data_dir / "operational" / "raw" / today.isoformat()
+            for label, payload_bytes in raw_captures:
+                raw_file = raw_dir / f"{contour}_{stamp}_{label}.html.gz"
+                write_gzip_bytes(raw_file, payload_bytes)
+                raw_paths.append(raw_file.relative_to(data_dir).as_posix())
 
         if new_revisions:
             rev_dir = data_dir / "operational" / "revisions" / target_date.isoformat()
@@ -530,10 +536,6 @@ def run_gpv_contour(
             ).encode("utf-8")
             write_gzip_bytes(rev_file, jsonl_bytes)
             raw_paths.append(rev_file.relative_to(data_dir).as_posix())
-
-    changed = write_json_if_changed(slice_path, updated_slice)
-    if changed or not (data_dir / "manifest.json").is_file():
-        refresh_manifest(data_dir, now)
 
     final_notice = (
         str(updated_slice["unparsed_notice"])
@@ -557,6 +559,7 @@ def run_gpv_contour(
             "slice_status": updated_slice["status"],
         },
         record_telemetry=True,
+        skip_write_if_unchanged=quiet_noop,
     )
 
     return GpvRunResult(
@@ -578,6 +581,7 @@ def execute_gpv_from_paths(
     *,
     slice_name: Literal["today", "tomorrow"],
     save_raw: bool = True,
+    quiet_noop: bool = False,
     http_client: HttpClient | None = None,
     clock: Clock | None = None,
 ) -> GpvRunResult:
@@ -593,4 +597,5 @@ def execute_gpv_from_paths(
         http_client=client,
         clock=active_clock,
         save_raw=save_raw,
+        quiet_noop=quiet_noop,
     )

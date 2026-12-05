@@ -18,6 +18,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: data-branch
@@ -27,10 +28,30 @@ jobs:
   subqueues-sync:
     runs-on: ubuntu-latest
     steps:
+      - name: Skip duplicate schedule run
+        id: dedup
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          LATEST_TS="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/subqueues-sync.yml/runs?status=completed&per_page=10" --jq '[.workflow_runs[] | select(.conclusion == "success")][0].updated_at // empty' || true)"
+          if [ -n "${LATEST_TS}" ]; then
+            NOW_SEC="$(date -u +%s)"
+            LAST_SEC="$(date -u -d "${LATEST_TS}" +%s)"
+            if [ $((NOW_SEC - LAST_SEC)) -lt 3600 ]; then
+              echo "Duplicate schedule run within cooldown window; skipping."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
       - name: Checkout code (main)
+        if: steps.dedup.outputs.skip != 'true'
         uses: actions/checkout@v4
 
       - name: Checkout data branch
+        if: steps.dedup.outputs.skip != 'true'
         uses: actions/checkout@v4
         with:
           ref: data
@@ -38,26 +59,30 @@ jobs:
           fetch-depth: 1
 
       - name: Set up uv and Python 3.12
+        if: steps.dedup.outputs.skip != 'true'
         uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
           python-version: "3.12"
 
       - name: Install runtime dependencies
+        if: steps.dedup.outputs.skip != 'true'
         run: uv sync --frozen --no-dev
 
       - name: Sync base reference dictionaries to data branch
+        if: steps.dedup.outputs.skip != 'true'
         run: |
           mkdir -p data_branch/data/reference
           cp -f data/reference/*.json data_branch/data/reference/
 
       - name: Run subqueues sync parser
         id: sync
+        if: steps.dedup.outputs.skip != 'true'
         shell: bash
         run: |
           mkdir -p tmp/runs
           RUN_DATE="$(TZ=Europe/Kyiv date +%Y-%m-%d)"
-          EXTRA_ARGS=()
+          EXTRA_ARGS=(--quiet-noop)
           if [ "${{ inputs.accept_mass_change }}" = "true" ]; then
             EXTRA_ARGS+=(--accept-mass-change)
           fi
@@ -75,7 +100,7 @@ jobs:
           echo "exit_code=${RC}" >> "$GITHUB_OUTPUT"
 
       - name: Upload operational run log artifact
-        if: always()
+        if: always() && steps.dedup.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: run-log-subqueues-sync
@@ -84,7 +109,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Commit and push data and status changes
-        if: always() && inputs.dry_run != true
+        if: always() && inputs.dry_run != true && steps.dedup.outputs.skip != 'true'
         run: |
           cd data_branch
           git config user.name "github-actions[bot]"
@@ -105,6 +130,7 @@ jobs:
           exit 1
 
       - name: Evaluate sync exit code
+        if: steps.dedup.outputs.skip != 'true'
         run: |
           RC="${{ steps.sync.outputs.exit_code }}"
           echo "run_subqueues_sync exit_code=${RC}"

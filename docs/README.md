@@ -49,6 +49,7 @@
 | 17 | [17-modernization-plan.md](17-modernization-plan.md) | робочий | актуальний | Майстер-план `subqueues` + `stats`; **Етап 0.8** — перегляд основної документації |
 | 18 | [18-subqueues-readiness-review.md](18-subqueues-readiness-review.md) | робочий | актуальний | Ревізія готовності: факти, блокери, рекомендації |
 | 19 | [19-core-docs-transformation.md](19-core-docs-transformation.md) | робочий | актуальний | План трансформації документації (W0–W5), двомовність |
+| 20 | [20-modernization-analysis-and-optimization.md](20-modernization-analysis-and-optimization.md) | робочий | пропозиція | Аналіз модернізації (`subqueues` + `stats`), емпірика кронів, пропозиції з оптимізації |
 | — | [`adr/0001-architecture-and-owner-decisions.md`](adr/0001-architecture-and-owner-decisions.md) | нормативний | актуальний | Консолідовані ADR-001…010 |
 | — | [`en/README.md`](en/README.md) | похідний | B1-пілот | Англомовний інформативний шар (`docs/en/00`, `docs/en/01`); uk — джерело |
 

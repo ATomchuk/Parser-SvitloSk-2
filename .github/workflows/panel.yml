@@ -11,7 +11,6 @@ on:
       - "GPV Today"
       - "GPV Tomorrow"
       - "Subqueues Directory Sync"
-      - "Watchdog"
     types:
       - completed
   workflow_dispatch:
@@ -28,6 +27,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      should_deploy: ${{ steps.check.outputs.should_deploy }}
     steps:
       - name: Checkout code (main)
         uses: actions/checkout@v4
@@ -39,16 +40,37 @@ jobs:
           path: data_branch
           fetch-depth: 1
 
+      - name: Check whether data branch changed
+        id: check
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" != "workflow_run" ]; then
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          COMMIT_TS="$(git -C data_branch log -1 --format=%ct)"
+          RUN_START_TS="$(date -u -d "${{ github.event.workflow_run.run_started_at }}" +%s)"
+          if [ "${COMMIT_TS}" -ge $((RUN_START_TS - 5)) ]; then
+            echo "Data branch updated during triggering run; proceeding with build & deploy."
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No new commit on data branch; skipping panel build & deploy."
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Set up uv and Python 3.12
+        if: steps.check.outputs.should_deploy == 'true'
         uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
           python-version: "3.12"
 
       - name: Install runtime dependencies
+        if: steps.check.outputs.should_deploy == 'true'
         run: uv sync --frozen --no-dev
 
       - name: Build static Pages panel and data mirror
+        if: steps.check.outputs.should_deploy == 'true'
         run: |
           uv run python -m src.runners.build_panel \
             --config config.yaml \
@@ -56,14 +78,17 @@ jobs:
             --output-dir _site
 
       - name: Setup GitHub Pages
+        if: steps.check.outputs.should_deploy == 'true'
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
+        if: steps.check.outputs.should_deploy == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
   deploy:
+    if: needs.build.outputs.should_deploy == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

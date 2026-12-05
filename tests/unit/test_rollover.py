@@ -425,3 +425,29 @@ def test_parse_iso_week_stem_validation() -> None:
     assert _parse_iso_week_stem("2026-W00") is None
     assert _parse_iso_week_stem("2026-12-01") is None
     assert _parse_iso_week_stem("not-a-week") is None
+
+
+def test_ensure_rollover_same_day_zero_write_without_weekly(tmp_path: Path) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    t0 = datetime(2026, 11, 30, 0, 3, tzinfo=KYIV_TZ)
+    first = run_rollover(tmp_path, cfg, clock=FixedClock(t0))
+    assert first.rolled_over is True
+
+    # Simulate pre-weekly state (before first completed ISO week exists).
+    weekly_path = tmp_path / "stats" / "weekly.json"
+    if weekly_path.exists():
+        weekly_path.unlink()
+
+    rollover_status_path = tmp_path / "status" / "rollover.json"
+    stats_status_path = tmp_path / "status" / "stats.json"
+    tel_path = tmp_path / "operational" / "telemetry" / "2026-11-30.jsonl"
+    before_rollover_bytes = rollover_status_path.read_bytes()
+    before_stats_bytes = stats_status_path.read_bytes()
+    before_tel_lines = tel_path.read_text(encoding="utf-8").splitlines()
+
+    t1 = datetime(2026, 11, 30, 10, 2, tzinfo=KYIV_TZ)
+    res = ensure_rollover(tmp_path, cfg, clock=FixedClock(t1))
+    assert res.rolled_over is False
+    assert rollover_status_path.read_bytes() == before_rollover_bytes
+    assert stats_status_path.read_bytes() == before_stats_bytes
+    assert tel_path.read_text(encoding="utf-8").splitlines() == before_tel_lines

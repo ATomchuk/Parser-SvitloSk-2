@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   issues: write
+  actions: read
 
 concurrency:
   group: watchdog
@@ -45,4 +46,5 @@ jobs:
             --config config.yaml \
             --data-dir data_branch/data \
             --sync-issues \
+            --check-actions-runs \
             --summary-md "$GITHUB_STEP_SUMMARY"

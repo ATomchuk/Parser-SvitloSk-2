@@ -180,3 +180,120 @@ def test_contour_status_transitions_and_unrecognized_addresses(tmp_path: Path) -
     _validate("unrecognized-addresses.schema.json", unrec2)
     assert unrec2["items"][0]["occurrences"] == 2
     assert unrec2["items"][0]["example_houses"] == ["1", "3", "5"]
+
+
+def test_skip_write_if_unchanged_behavior(tmp_path: Path) -> None:
+    t0 = datetime(2026, 12, 4, 10, 0, tzinfo=KYIV_TZ)
+    t1 = datetime(2026, 12, 4, 10, 30, tzinfo=KYIV_TZ)
+    t2 = datetime(2026, 12, 4, 11, 0, tzinfo=KYIV_TZ)
+    t3 = datetime(2026, 12, 4, 11, 30, tzinfo=KYIV_TZ)
+    t4 = datetime(2026, 12, 4, 12, 0, tzinfo=KYIV_TZ)
+    t_next_day = datetime(2026, 12, 5, 0, 5, tzinfo=KYIV_TZ)
+
+    # First write always persists status and telemetry.
+    update_contour_status(
+        tmp_path,
+        "emergency",
+        schema_version="1.0",
+        status="ok",
+        source_state="empty",
+        checked_at=t0,
+        data_changed=False,
+        record_telemetry=True,
+        skip_write_if_unchanged=True,
+    )
+    status_path = tmp_path / "status" / "emergency.json"
+    tel_day1 = tmp_path / "operational" / "telemetry" / "2026-12-04.jsonl"
+    assert len(tel_day1.read_text(encoding="utf-8").splitlines()) == 1
+
+    # Same-day identical clean ok no-op is skipped.
+    res_skip = update_contour_status(
+        tmp_path,
+        "emergency",
+        schema_version="1.0",
+        status="ok",
+        source_state="empty",
+        checked_at=t1,
+        data_changed=False,
+        record_telemetry=True,
+        skip_write_if_unchanged=True,
+    )
+    assert res_skip["last_checked_at"] == "2026-12-04T10:00:00+02:00"
+    assert read_json(status_path)["last_checked_at"] == "2026-12-04T10:00:00+02:00"
+    assert len(tel_day1.read_text(encoding="utf-8").splitlines()) == 1
+
+    # source_state change (empty -> ok) writes.
+    update_contour_status(
+        tmp_path,
+        "emergency",
+        schema_version="1.0",
+        status="ok",
+        source_state="ok",
+        checked_at=t2,
+        data_changed=False,
+        record_telemetry=True,
+        skip_write_if_unchanged=True,
+    )
+    assert read_json(status_path)["last_checked_at"] == "2026-12-04T11:00:00+02:00"
+    assert len(tel_day1.read_text(encoding="utf-8").splitlines()) == 2
+
+    # data_changed=True writes.
+    update_contour_status(
+        tmp_path,
+        "emergency",
+        schema_version="1.0",
+        status="ok",
+        source_state="ok",
+        checked_at=t3,
+        data_changed=True,
+        record_telemetry=True,
+        skip_write_if_unchanged=True,
+    )
+    assert len(tel_day1.read_text(encoding="utf-8").splitlines()) == 3
+
+    # Non-ok status (degraded/attention) always writes, and recovery writes too.
+    update_contour_status(
+        tmp_path,
+        "emergency",
+        schema_version="1.0",
+        status="attention",
+        source_state="ok",
+        checked_at=t4,
+        data_changed=False,
+        error="warning",
+        record_telemetry=True,
+        skip_write_if_unchanged=True,
+    )
+    assert len(tel_day1.read_text(encoding="utf-8").splitlines()) == 4
+
+    # Recovery to ok resets consecutive_failures and writes.
+    t4b = datetime(2026, 12, 4, 12, 30, tzinfo=KYIV_TZ)
+    update_contour_status(
+        tmp_path,
+        "emergency",
+        schema_version="1.0",
+        status="ok",
+        source_state="ok",
+        checked_at=t4b,
+        data_changed=False,
+        record_telemetry=True,
+        skip_write_if_unchanged=True,
+    )
+    assert read_json(status_path)["consecutive_failures"] == 0
+    assert len(tel_day1.read_text(encoding="utf-8").splitlines()) == 5
+
+    # New Kyiv calendar date writes at least once.
+    update_contour_status(
+        tmp_path,
+        "emergency",
+        schema_version="1.0",
+        status="ok",
+        source_state="ok",
+        checked_at=t_next_day,
+        data_changed=False,
+        record_telemetry=True,
+        skip_write_if_unchanged=True,
+    )
+    assert read_json(status_path)["last_checked_at"] == "2026-12-05T00:05:00+02:00"
+    tel_day2 = tmp_path / "operational" / "telemetry" / "2026-12-05.jsonl"
+    assert len(tel_day2.read_text(encoding="utf-8").splitlines()) == 1

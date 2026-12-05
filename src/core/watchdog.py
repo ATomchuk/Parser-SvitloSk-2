@@ -25,6 +25,16 @@ WATCHDOG_CONTOURS: tuple[str, ...] = (
     "gpv-tomorrow",
 )
 
+CONTOUR_WORKFLOW_FILES: Mapping[str, str] = {
+    "emergency": "emergency.yml",
+    "planned": "planned.yml",
+    "gpv-today": "gpv-today.yml",
+    "gpv-tomorrow": "gpv-tomorrow.yml",
+    "rollover": "daily-rollover.yml",
+    "stats": "daily-rollover.yml",
+    "subqueues-sync": "subqueues-sync.yml",
+}
+
 
 @dataclass(frozen=True, slots=True)
 class ScheduledSlot:
@@ -55,6 +65,70 @@ class IssueSyncAction:
     contour: str
     action: Literal["opened", "updated", "closed", "noop"]
     issue_number: int | None = None
+
+
+class WorkflowRunsClient(Protocol):
+    """Minimal GitHub Actions API protocol for checking workflow run freshness."""
+
+    def latest_successful_run_at(self, workflow_file: str) -> datetime | None:
+        """Return UTC/aware timestamp of the most recent successful completed run."""
+
+
+class RequestsGitHubActionsClient:
+    """Production GitHub REST API v3 Actions workflow-runs client."""
+
+    def __init__(
+        self,
+        repo: str,
+        token: str,
+        *,
+        user_agent: str = "Parser-SvitloSk2-Watchdog/1.0",
+        timeout_seconds: int = 15,
+    ) -> None:
+        self._base_url = f"https://api.github.com/repos/{repo}/actions/workflows"
+        self._timeout = timeout_seconds
+        self._session = requests.Session()
+        self._session.headers.update(
+            {
+                "Authorization": f"Bearer {token}",
+                "Accept": "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28",
+                "User-Agent": user_agent,
+            }
+        )
+
+    def latest_successful_run_at(self, workflow_file: str) -> datetime | None:
+        """Fetch latest completed run with conclusion='success' for workflow_file."""
+        try:
+            resp = self._session.get(
+                f"{self._base_url}/{workflow_file}/runs",
+                params={"status": "completed", "per_page": "10"},
+                timeout=self._timeout,
+            )
+            resp.raise_for_status()
+            payload = resp.json()
+        except (requests.RequestException, ValueError):
+            return None
+
+        if not isinstance(payload, Mapping):
+            return None
+        runs = payload.get("workflow_runs")
+        if not isinstance(runs, list):
+            return None
+        for run in runs:
+            if not isinstance(run, Mapping):
+                continue
+            if run.get("conclusion") != "success":
+                continue
+            raw_ts = run.get("updated_at") or run.get("run_started_at")
+            if not isinstance(raw_ts, str) or not raw_ts:
+                continue
+            try:
+                parsed = datetime.fromisoformat(raw_ts.replace("Z", "+00:00"))
+                return ensure_aware(parsed, ZoneInfo("UTC"))
+            except ValueError:
+                continue
+        return None
 
 
 class GitHubIssueClient(Protocol):
@@ -292,6 +366,7 @@ def evaluate_contour_health(
     config: AppConfig,
     *,
     now: datetime,
+    workflow_last_success_at: datetime | None = None,
 ) -> ContourHealthReport:
     """Evaluate health of one contour against schedule windows, status, and errors."""
     tz = ZoneInfo(config.project.timezone)
@@ -385,6 +460,22 @@ def evaluate_contour_health(
             details=details,
         )
 
+    last_checked_dt: datetime | None = None
+    if last_checked_str:
+        try:
+            last_checked_dt = ensure_aware(datetime.fromisoformat(last_checked_str), tz)
+        except ValueError:
+            last_checked_dt = None
+
+    effective_checked_dt = last_checked_dt
+    effective_checked_str = last_checked_str
+    if workflow_last_success_at is not None:
+        wf_dt = ensure_aware(workflow_last_success_at, tz)
+        if effective_checked_dt is None or wf_dt > effective_checked_dt:
+            effective_checked_dt = wf_dt
+            effective_checked_str = format_iso(wf_dt, tz)
+            details["checked_via"] = "github_actions"
+
     if due is not None:
         if (
             contour == "rollover"
@@ -396,26 +487,19 @@ def evaluate_contour_health(
                 healthy=False,
                 severity="error",
                 reason="stale_rollover",
-                last_checked_at=last_checked_str,
+                last_checked_at=effective_checked_str,
                 expected_by=expected_by,
                 consecutive_failures=failures,
                 details=details,
             )
 
-        last_checked_dt: datetime | None = None
-        if last_checked_str:
-            try:
-                last_checked_dt = ensure_aware(datetime.fromisoformat(last_checked_str), tz)
-            except ValueError:
-                last_checked_dt = None
-
-        if last_checked_dt is None or last_checked_dt < due.run_at:
+        if effective_checked_dt is None or effective_checked_dt < due.run_at:
             return ContourHealthReport(
                 contour=contour,
                 healthy=False,
                 severity="error",
                 reason="stale_contour",
-                last_checked_at=last_checked_str,
+                last_checked_at=effective_checked_str,
                 expected_by=expected_by,
                 consecutive_failures=failures,
                 details=details,
@@ -426,7 +510,7 @@ def evaluate_contour_health(
         healthy=True,
         severity="ok",
         reason=None,
-        last_checked_at=last_checked_str,
+        last_checked_at=effective_checked_str,
         expected_by=expected_by,
         consecutive_failures=failures,
         details=details,
@@ -438,13 +522,23 @@ def evaluate_all_contours(
     config: AppConfig,
     *,
     clock: Clock | None = None,
+    workflow_last_success: Mapping[str, datetime | None] | None = None,
 ) -> list[ContourHealthReport]:
     """Evaluate all operational contours using an injected Clock."""
     tz = ZoneInfo(config.project.timezone)
     active_clock = clock or SystemClock(tz=tz)
     now = ensure_aware(active_clock.now(), tz)
     return [
-        evaluate_contour_health(data_dir, contour, config, now=now) for contour in WATCHDOG_CONTOURS
+        evaluate_contour_health(
+            data_dir,
+            contour,
+            config,
+            now=now,
+            workflow_last_success_at=(
+                workflow_last_success.get(contour) if workflow_last_success else None
+            ),
+        )
+        for contour in WATCHDOG_CONTOURS
     ]
 
 

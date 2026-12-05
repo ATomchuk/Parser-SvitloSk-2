@@ -85,10 +85,10 @@ subqueues:
 
 watchdog:
   emergency:
-    day_window: ["06:00", "23:00"]
+    day_window: ["06:02", "23:02"]
     day_interval_minutes: 30
     day_grace_minutes: 20
-    night_runs: ["01:00", "04:00"]
+    night_runs: ["01:02", "04:02"]
     night_grace_minutes: 30
   planned:
     scheduled_runs: ["06:20", "11:20", "16:20", "21:20"]
@@ -100,7 +100,7 @@ watchdog:
   gpv-tomorrow:
     early_window: ["18:00", "19:30"]
     early_interval_minutes: 30
-    late_window: ["19:45", "23:55"]
+    late_window: ["20:00", "23:45"]
     late_interval_minutes: 15
     grace_minutes: 20
   rollover:

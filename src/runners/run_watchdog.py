@@ -7,13 +7,16 @@ import json
 import os
 from collections.abc import Sequence
 from dataclasses import asdict
+from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from src.core.clock import SystemClock
 from src.core.config import load_config
 from src.core.watchdog import (
+    CONTOUR_WORKFLOW_FILES,
     IssueSyncAction,
+    RequestsGitHubActionsClient,
     RequestsGitHubIssueClient,
     evaluate_all_contours,
     ping_healthcheck,
@@ -43,6 +46,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--sync-issues",
         action="store_true",
         help="Open/update/close GitHub Issues for unhealthy/recovered contours.",
+    )
+    parser.add_argument(
+        "--check-actions-runs",
+        action="store_true",
+        help=(
+            "Check GitHub Actions API for latest successful workflow runs when evaluating "
+            "freshness."
+        ),
     )
     parser.add_argument(
         "--repo",
@@ -79,20 +90,40 @@ def main(argv: Sequence[str] | None = None) -> int:
     clock = SystemClock(tz=tz)
     now = clock.now()
 
-    reports = evaluate_all_contours(args.data_dir, config, clock=clock)
+    repo = args.repo or os.environ.get("GITHUB_REPOSITORY")
+    token = os.environ.get(args.token_env)
+
+    workflow_last_success: dict[str, datetime | None] | None = None
+    if args.check_actions_runs and repo and token:
+        actions_client = RequestsGitHubActionsClient(
+            repo,
+            token,
+            user_agent=config.http.user_agent,
+        )
+        by_workflow: dict[str, datetime | None] = {}
+        for wf_file in dict.fromkeys(CONTOUR_WORKFLOW_FILES.values()):
+            by_workflow[wf_file] = actions_client.latest_successful_run_at(wf_file)
+        workflow_last_success = {
+            contour: by_workflow.get(wf_file)
+            for contour, wf_file in CONTOUR_WORKFLOW_FILES.items()
+        }
+
+    reports = evaluate_all_contours(
+        args.data_dir,
+        config,
+        clock=clock,
+        workflow_last_success=workflow_last_success,
+    )
     all_healthy = all(r.healthy for r in reports)
 
     issue_actions: list[IssueSyncAction] = []
-    if args.sync_issues:
-        repo = args.repo or os.environ.get("GITHUB_REPOSITORY")
-        token = os.environ.get(args.token_env)
-        if repo and token:
-            client = RequestsGitHubIssueClient(
-                repo,
-                token,
-                user_agent=config.http.user_agent,
-            )
-            issue_actions = sync_github_issues(reports, client, checked_at=now)
+    if args.sync_issues and repo and token:
+        client = RequestsGitHubIssueClient(
+            repo,
+            token,
+            user_agent=config.http.user_agent,
+        )
+        issue_actions = sync_github_issues(reports, client, checked_at=now)
 
     ping_ok: bool | None = None
     if args.healthcheck_url and all_healthy:

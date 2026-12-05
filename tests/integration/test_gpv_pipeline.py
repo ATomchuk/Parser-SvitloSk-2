@@ -366,3 +366,96 @@ def test_gpv_failure_isolation_unparsed_attention_and_cli_smoke(
     assert tm_out["contour"] == "gpv-tomorrow"
     tm_json = read_json(tmp_path / "cli_tm" / "gpv" / "tomorrow.json")
     assert tm_json is not None and tm_json["subqueues"]["1.1"]["grid_48"] == ALL_LIGHT_GRID_48
+
+
+def test_gpv_quiet_noop_skips_unchanged_and_keeps_attention(tmp_path: Path) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    valid_html = """
+    <div class="post">
+      <p>Графік на 04.12.2026.</p>
+      <p>Години відсутності електроенергії:<br/>
+      Підчерга 1.1 – 10:00-12:00.</p>
+    </div>
+    """
+    t0 = datetime(2026, 12, 4, 10, 5, tzinfo=KYIV_TZ)
+    res1 = run_gpv_contour(
+        tmp_path,
+        cfg,
+        slice_name="today",
+        http_client=HttpClient(
+            cfg.http,
+            transport=UrlRouterTransport(
+                {
+                    cfg.sources.gpv_page: HttpResponse(200, valid_html, {}, cfg.sources.gpv_page),
+                    cfg.sources.news_list: HttpResponse(404, "", {}, cfg.sources.news_list),
+                }
+            ),
+            clock=FixedClock(t0),
+            sleep_fn=lambda _: None,
+        ),
+        clock=FixedClock(t0),
+        save_raw=True,
+        quiet_noop=True,
+    )
+    assert res1.data_changed is True
+    assert res1.unparsed_notice is None
+    raw_dir = tmp_path / "operational" / "raw" / "2026-12-04"
+    raw_count_after_1 = len(list(raw_dir.glob("*.html.gz")))
+    assert raw_count_after_1 >= 1
+    tel_path = tmp_path / "operational" / "telemetry" / "2026-12-04.jsonl"
+    tel_lines_after_1 = len(tel_path.read_text(encoding="utf-8").splitlines())
+
+    # Unchanged second run on same day skips raw, status rewrite, and telemetry.
+    t1 = datetime(2026, 12, 4, 10, 35, tzinfo=KYIV_TZ)
+    res2 = run_gpv_contour(
+        tmp_path,
+        cfg,
+        slice_name="today",
+        http_client=HttpClient(
+            cfg.http,
+            transport=UrlRouterTransport(
+                {
+                    cfg.sources.gpv_page: HttpResponse(200, valid_html, {}, cfg.sources.gpv_page),
+                    cfg.sources.news_list: HttpResponse(404, "", {}, cfg.sources.news_list),
+                }
+            ),
+            clock=FixedClock(t1),
+            sleep_fn=lambda _: None,
+        ),
+        clock=FixedClock(t1),
+        save_raw=True,
+        quiet_noop=True,
+    )
+    assert res2.data_changed is False
+    assert res2.raw_files == ()
+    assert len(list(raw_dir.glob("*.html.gz"))) == raw_count_after_1
+    status_gpv = read_json(tmp_path / "status" / "gpv-today.json")
+    assert status_gpv is not None
+    assert status_gpv["last_checked_at"] == "2026-12-04T10:05:00+02:00"
+    assert len(tel_path.read_text(encoding="utf-8").splitlines()) == tel_lines_after_1
+
+    # layout_changed error always writes status and telemetry.
+    t2 = datetime(2026, 12, 4, 11, 5, tzinfo=KYIV_TZ)
+    res3 = run_gpv_contour(
+        tmp_path,
+        cfg,
+        slice_name="today",
+        http_client=HttpClient(
+            cfg.http,
+            transport=UrlRouterTransport(
+                {
+                    cfg.sources.gpv_page: HttpResponse(
+                        200, "<div>broken</div>", {}, cfg.sources.gpv_page
+                    )
+                }
+            ),
+            clock=FixedClock(t2),
+            sleep_fn=lambda _: None,
+        ),
+        clock=FixedClock(t2),
+        save_raw=True,
+        quiet_noop=True,
+    )
+    assert res3.source_state == "layout_changed"
+    assert read_json(tmp_path / "status" / "gpv-today.json")["status"] == "error"
+    assert len(tel_path.read_text(encoding="utf-8").splitlines()) == tel_lines_after_1 + 1

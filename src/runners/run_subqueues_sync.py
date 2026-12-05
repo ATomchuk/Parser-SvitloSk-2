@@ -113,6 +113,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Override ratio/churn/vanished-street guards after manual verification.",
     )
+    parser.add_argument(
+        "--quiet-noop",
+        action="store_true",
+        help="Skip writing status/telemetry files when a clean ok run has no data or state change.",
+    )
     return parser
 
 
@@ -164,6 +169,7 @@ def _persist_status(
     error: str | None,
     details: dict[str, Any],
     dry_run: bool,
+    quiet_noop: bool = False,
 ) -> None:
     if dry_run:
         return
@@ -178,6 +184,7 @@ def _persist_status(
         error=error,
         details=details,
         record_telemetry=True,
+        skip_write_if_unchanged=quiet_noop,
     )
 
 
@@ -189,6 +196,7 @@ def execute_subqueues_sync(
     local_xlsx_path: Path | None = None,
     dry_run: bool = False,
     accept_mass_change: bool = False,
+    quiet_noop: bool = False,
     clock: Clock | None = None,
     http_client: HttpClient | None = None,
 ) -> SubqueuesSyncOutcome:
@@ -320,6 +328,7 @@ def execute_subqueues_sync(
             error=None,
             details=details,
             dry_run=dry_run,
+            quiet_noop=quiet_noop,
         )
         return SubqueuesSyncOutcome(
             exit_code=10,
@@ -652,6 +661,7 @@ def execute_subqueues_sync(
         error=None,
         details=details,
         dry_run=dry_run,
+        quiet_noop=quiet_noop,
     )
 
     return SubqueuesSyncOutcome(
@@ -683,6 +693,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         local_xlsx_path=args.local_xlsx,
         dry_run=args.dry_run,
         accept_mass_change=args.accept_mass_change,
+        quiet_noop=args.quiet_noop,
     )
     print(json.dumps(outcome.to_summary_dict(), ensure_ascii=False))
     return outcome.exit_code
