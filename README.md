@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/ATomchuk/Parser-SvitloSk-2/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ATomchuk/Parser-SvitloSk-2/actions/workflows/ci.yml)
 
-> Стан: базова робоча ітерація (працює в production) · Оновлено: 2026-12-02 · Python 3.12 · GitHub Actions · GitHub Pages · Наступні етапи: [docs/17](docs/17-modernization-plan.md)
+> Стан: production (7 контурів + `subqueues` + `stats`, P0/P1 оптимізації) · Оновлено: 2026-12-05 · Python 3.12 · GitHub Actions · GitHub Pages · Беклог: [`docs/20`](docs/20-modernization-analysis-and-optimization.md)
 
 Незалежний відкритий комплекс із **трьох мережевих парсерів**, ізольованого довідника адрес і похідної аналітики, що перетворює офіційні публікації
 АТ «Хмельницькобленерго» на чисті, структуровані JSON-дані про електропостачання у
@@ -24,17 +24,17 @@
 | **Аварійні знеструмлення** | адреси громади (аварії) | `data/emergency/{today,tomorrow}.json` |
 | **Планові знеструмлення** | адреси громади (ремонти) | `data/planned/{today,tomorrow,upcoming}.json` |
 | **ГПВ** | текстові повідомлення, 12 підчерг, без адрес | `data/gpv/{today,tomorrow}.json` |
-| **Довідник підчерг** *(у плані, [`docs/17`](docs/17-modernization-plan.md))* | офіційний XLSX «Черги на відключення» → житлова адреса → підчерга | `data/subqueues/{tree,registry,changes}.json` |
-| **Аналітика** *(у плані, [`docs/17`](docs/17-modernization-plan.md))* | похідні добові/тижневі зведення з архівів, без нових HTTP | `data/stats/{daily,weekly}.json` |
+| **Довідник підчерг** | офіційний XLSX «Черги на відключення» → житлова адреса → підчерга | `data/subqueues/{tree,registry,changes}.json` |
+| **Аналітика** | похідні добові/тижневі зведення з архівів, без нових HTTP | `data/stats/{daily,weekly}.json` |
 
 Контури виконання (окремі зовнішні крони):
 
-1. **Emergency** — кожні 30 хв удень + нічні перевірки.
-2. **Planned** — 4 рази на добу (повний конвеєр `upcoming → tomorrow → today`).
-3. **ГПВ — Сьогодні** — 01:05, 06:05, далі о `:05`/`:35` до 22:35.
-4. **ГПВ — Завтра** — 18:00, 18:30; далі 19:00–23:45 (кожні 15 хв).
-5. **`subqueues-sync`** *(у плані)* — 05:48 / 14:48, довідник адрес із XLSX.
-6. **`stats`** *(у плані)* — у складі `run_daily_rollover` о `00:03`.
+1. **Emergency** — `06:02–23:02` кожні 30 хв + нічні перевірки (`01:02`, `04:02`).
+2. **Planned** — 4 рази на добу (`06:20`, `11:20`, `16:20`, `21:20`; повний конвеєр `upcoming → tomorrow → today`).
+3. **ГПВ — Сьогодні** — `01:05`, `06:05`, далі о `:05`/`:35` до `22:35`.
+4. **ГПВ — Завтра** — `18:00–19:30` кожні 30 хв; далі `20:00–23:45` кожні 15 хв.
+5. **`subqueues-sync`** — `05:48` / `14:48`, довідник адрес із XLSX.
+6. **`stats`** — у складі `run_daily_rollover` о `00:03`.
 
 Плюс **естафета доби** (`00:03`): ротація `tomorrow → today`, архів, `upcoming → tomorrow`, очищення 10/30 днів.
 
@@ -91,12 +91,13 @@ flowchart LR
 | [`docs/17-modernization-plan.md`](docs/17-modernization-plan.md) | Майстер-план модернізації (`subqueues`, `stats`) |
 | [`docs/18-subqueues-readiness-review.md`](docs/18-subqueues-readiness-review.md) | Ревізія готовності до реалізації |
 | [`docs/19-core-docs-transformation.md`](docs/19-core-docs-transformation.md) | План трансформації документації |
+| [`docs/20-modernization-analysis-and-optimization.md`](docs/20-modernization-analysis-and-optimization.md) | Аналіз модернізації та беклог оптимізації |
 | [`docs/README.md`](docs/README.md) | Індекс усієї документації |
 | [`docs/en/README.md`](docs/en/README.md) | Англомовний інформативний шар (пілот B1; uk — джерело) |
-| [`schemas/`](schemas/) | Нормативні JSON Schema контрактів (8 зараз; +8 за `docs/17`) |
+| [`schemas/`](schemas/) | 16 нормативних JSON Schema Draft 2020-12 |
 | [`terminology/`](terminology/) | Машинний реєстр термінів (`terms.yaml`) і правила найменування |
 
-> Внутрішні документи (`docs/15`, `docs/16` — архівні оцінки; `AGENTS.md`, `.agents/`) у публічному репозиторії не публікуються (див. [`.gitignore`](.gitignore)); вони доступні лише в локальному клоні.
+> Внутрішні документи (`docs/15`, `docs/16` — архівні оцінки; `local-inspector/` — локальний пакет інспектора) у публічному репозиторії не публікуються (див. [`.gitignore`](.gitignore)); решта документації, включно з `AGENTS.md` та `.agents/skills/`, доступна публічно.
 
 ---
 
@@ -109,7 +110,9 @@ uv run python -m src.runners.run_emergency --config config.yaml --data-dir data
 uv run python -m src.runners.run_planned --config config.yaml --data-dir data
 uv run python -m src.runners.run_gpv_today --config config.yaml --data-dir data
 uv run python -m src.runners.run_gpv_tomorrow --config config.yaml --data-dir data
+uv run python -m src.runners.run_subqueues_sync --config config.yaml --data-dir data
 uv run python tools/quality_metrics.py --data-dir data
+uv run python tools/schedule_advisor.py --data-dir data
 ```
 
 Див. також [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), [`CHANGELOG.md`](CHANGELOG.md), [`NOTICE`](NOTICE) і [`SOURCES.md`](SOURCES.md).
@@ -118,12 +121,12 @@ uv run python tools/quality_metrics.py --data-dir data
 
 ## Поточний статус
 
-Система працює в автономному production-режимі (початкова робоча ітерація):
-спільне ядро й `run_daily_rollover`, адресні парсери (`run_emergency`, `run_planned`),
-ГПВ-двигун 12×48 (`run_gpv_today`, `run_gpv_tomorrow`), віконний `watchdog`,
-автоматична статична панель GitHub Pages (`panel.yml`) та утиліти перевірки якості й replay
-(`tools/quality_metrics.py`, `tools/replay_day.py`).
+Система працює в автономному production-режимі з усіма **7 контурами** (`emergency`, `planned`, `gpv-today`, `gpv-tomorrow`, `subqueues-sync`, `rollover`, `stats`):
+спільне ядро й ідемпотентний `run_daily_rollover`, адресні парсери (`run_emergency`, `run_planned`),
+ГПВ-двигун 12×48 (`run_gpv_today`, `run_gpv_tomorrow`) із кешем URL новин і умовним GET `304`,
+синхронізатор довідника підчерг із XLSX (`run_subqueues_sync`), похідна аналітика (`stats`),
+віконний `watchdog` із перевіркою свіжості через GitHub Actions API (`--check-actions-runs`),
+дедупліковані `schedule`-запуски, quiet no-op коміти (`--quiet-noop`), умовний деплой панелі GitHub Pages (`panel.yml`) та утиліти перевірки якості, replay і аналізу кронів
+(`tools/quality_metrics.py`, `tools/replay_day.py`, `tools/schedule_advisor.py`).
 
-Наступні модулі — ізольований довідник підчерг (`subqueues`, з офіційного XLSX) і похідна
-аналітика (`stats`) — заплановані у [`docs/17`](docs/17-modernization-plan.md); реалізацію
-ще не розпочато (стан і блокери — [`docs/18`](docs/18-subqueues-readiness-review.md)).
+Модулі `subqueues` і `stats` (Етапи 0–5 плану [`docs/17`](docs/17-modernization-plan.md)) та P0/P1 оптимізації вже в бою; подальший розвиток точності `stats` і архітектурні покращення відстежуються в [`docs/20`](docs/20-modernization-analysis-and-optimization.md).

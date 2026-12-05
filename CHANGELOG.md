@@ -2,6 +2,12 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Ревізія й синхронізація документації — 2026-12-05
+
+### Змінено
+- **[`README.md`](README.md), [`docs/02-source-analysis.md`](docs/02-source-analysis.md), [`docs/05-gpv-specification.md`](docs/05-gpv-specification.md), [`docs/08-scheduling-and-operations.md`](docs/08-scheduling-and-operations.md), [`docs/README.md`](docs/README.md), [`AGENTS.md`](AGENTS.md):** синхронізовано статус 7 діючих контурів (`subqueues-sync`, `stats`), оновлений розклад `emergency`/`gpv-tomorrow`, P1-кеш новин/умовний GET `304`, публікацію `AGENTS.md`/`.agents/` і посилання на `docs/20`.
+- **[`docs/20-modernization-analysis-and-optimization.md`](docs/20-modernization-analysis-and-optimization.md):** позначено пункти, виконані в P0 (`5a53d91`) і P1 (`8973b0d`), збережено відкритий беклог для точності `stats` і подальших оптимізацій.
+
 ## P1-оптимізація HTTP-кешу, телеметрії та `schedule_advisor` — 2026-12-05
 
 ### Додано

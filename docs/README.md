@@ -1,6 +1,6 @@
 # Документи проєкту Parser-SvitloSk 2 — індекс
 
-> Статус: **сервісний індекс (навігація)** · Оновлено: 2026-12-02 · Мова: uk (en — похідна, див. [docs/19 §6](19-core-docs-transformation.md#6-двомовність-uk--en))
+> Статус: **сервісний індекс (навігація)** · Оновлено: 2026-12-05 · Мова: uk (en — похідна, див. [docs/19 §6](19-core-docs-transformation.md#6-двомовність-uk--en))
 > Джерело істини: `schemas/*.schema.json` > [`terminology/terms.yaml`](../terminology/terms.yaml) + [naming-rules](../terminology/naming-rules.md) > [docs/01](01-charter-and-scope.md) + [ADR-0001](adr/0001-architecture-and-owner-decisions.md).
 > **Публікація:** архівні оцінки (`docs/15`, `docs/16`) та окремий пакет `local-inspector/` у публічному репозиторії **не публікуються** (див. `.gitignore`); решта документів, включно з `docs/adr/`, `AGENTS.md` та `.agents/skills/`, доступна публічно.
 > Цей файл **не переозначує факти** — він лише показує, де вони живуть. Правило «один факт — один власник» — [docs/19 §4](19-core-docs-transformation.md#4-карта-власників-фактів-single-source-of-truth).
@@ -25,7 +25,7 @@
 
 ---
 
-## 2. Основні документи `docs/00..19`
+## 2. Основні документи `docs/00..20`
 
 | № | Файл | Клас | Статус | Роль / джерело істини |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@
 | 17 | [17-modernization-plan.md](17-modernization-plan.md) | робочий | актуальний | Майстер-план `subqueues` + `stats`; **Етап 0.8** — перегляд основної документації |
 | 18 | [18-subqueues-readiness-review.md](18-subqueues-readiness-review.md) | робочий | актуальний | Ревізія готовності: факти, блокери, рекомендації |
 | 19 | [19-core-docs-transformation.md](19-core-docs-transformation.md) | робочий | актуальний | План трансформації документації (W0–W5), двомовність |
-| 20 | [20-modernization-analysis-and-optimization.md](20-modernization-analysis-and-optimization.md) | робочий | пропозиція | Аналіз модернізації (`subqueues` + `stats`), емпірика кронів, пропозиції з оптимізації |
+| 20 | [20-modernization-analysis-and-optimization.md](20-modernization-analysis-and-optimization.md) | робочий | актуальний (частково реалізовано P0/P1) | Аналіз модернізації (`subqueues` + `stats`), емпірика кронів, беклог оптимізації |
 | — | [`adr/0001-architecture-and-owner-decisions.md`](adr/0001-architecture-and-owner-decisions.md) | нормативний | актуальний | Консолідовані ADR-001…010 |
 | — | [`en/README.md`](en/README.md) | похідний | B1-пілот | Англомовний інформативний шар (`docs/en/00`, `docs/en/01`); uk — джерело |
 
@@ -95,7 +95,7 @@
 | Порядок робіт і структура коду | [docs/12](12-implementation-roadmap.md) |
 | Вимоги й критерії приймання | [docs/13](13-technical-requirements.md) |
 | Терміни та `enum`-и | [`terms.yaml`](../terminology/terms.yaml) + [docs/14](14-terminology.md) |
-| Що планується далі | [docs/17](17-modernization-plan.md) + [docs/18](18-subqueues-readiness-review.md) + [docs/19](19-core-docs-transformation.md) |
+| Що планується далі | [docs/17](17-modernization-plan.md) + [docs/18](18-subqueues-readiness-review.md) + [docs/19](19-core-docs-transformation.md) + [docs/20](20-modernization-analysis-and-optimization.md) |
 
 ---
 
@@ -120,7 +120,7 @@
 
 ## 6. Стан індексу
 
-- Індекс охоплює `docs/00..19`, ADR, схеми, реєстр термінів і службові файли.
+- Індекс охоплює `docs/00..20`, ADR, схеми, реєстр термінів і службові файли.
 - Повнота перевіряється вручну; у W5 ([docs/19](19-core-docs-transformation.md#5-хвилі-трансформації)) планується `tools/docs_index_check.py`.
-- Станом на 2026-12-03 **Етап 0.8 завершено** (W0–W5): індекс, `ADR-009`/`ADR-010`, скоуп, терміни/валідатор, приватність XLSX, операції/DoD, двомовний каркас (en-пілот), статуси й фінальний аудит. Далі — **Етап 0** плану [`docs/17`](17-modernization-plan.md).
+- Станом на 2026-12-05 **Етап 0.8** і **Етапи 0–5** плану [`docs/17`](17-modernization-plan.md) (`subqueues` + `stats`), а також пакети **P0/P1** з [`docs/20`](20-modernization-analysis-and-optimization.md) реалізовано; відкриті задачі точності `stats` і подальших оптимізацій відстежуються в [`docs/20`](20-modernization-analysis-and-optimization.md).
 - Історія: створено 2026-12-02 як крок **W0** плану [docs/19](19-core-docs-transformation.md).

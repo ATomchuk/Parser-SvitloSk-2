@@ -108,7 +108,8 @@ Fallback при стійкому `403`/WAF — `workflow_dispatch` з `--local-x
    нечітких циклів або онлайн-запитів до карт під час роботи.
 3. **Умовна пагінація:** наступні сторінки запитуються лише за наявності блоку переходів;
    плановий контур за один прохід оновлює `today`, `tomorrow`, `upcoming`.
-4. **Мінімум залежностей** і кеш GitHub Actions — час виконання кожного workflow — секунди.
+4. **Умовний GET і кеш URL новин ГПВ:** у `status/gpv-*.json → details` зберігаються `seen_news_urls`, `gpv_etag`/`gpv_last_modified` і `news_list_etag`/`news_list_last_modified` для поточної `target_date`. Повторні запуски надсилають `If-None-Match` / `If-Modified-Since` (підтримка `304 Not Modified`) і пропускають повторне завантаження вже опрацьованих новин.
+5. **Мінімум залежностей** і кеш GitHub Actions — час виконання кожного workflow — секунди.
 
 ---
 
