@@ -635,3 +635,49 @@ def test_gpv_news_url_cache_and_conditional_304(tmp_path: Path) -> None:
     st4 = read_json(tmp_path / "status" / "gpv-today.json")
     assert st4 is not None
     assert st4["details"]["seen_news_urls"] == [news_1_url, news_2_url]
+
+
+def test_gpv_ignores_stale_d_minus_2_archive_block_without_attention(tmp_path: Path) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    # Reproduces 2026-12-03 hoe.com.ua page with D, D-1, D-2 (textual), and D-2 (explicit).
+    gpv_html = """
+    <div class="post">
+      <p>За розпорядженням НЕК «Укренерго» 03.12.2026 р. Години відсутності електроенергії:</p>
+      <p>Підчерга 1.1 – 08:00-12:00.</p>
+      <hr />
+      <p>За розпорядженням НЕК «Укренерго» 02.12.2026 р. Години відсутності електроенергії:</p>
+      <p>Підчерга 1.1 – 11:00-15:00.</p>
+      <hr />
+      <p>Оновлено ГПВ на 1 грудня (оновлено з 23:45).</p>
+      <p>Додаткові години відсутності електроенергії:<br/>
+      Підчерга 2.2 - 00:00 - 02:00</p>
+      <hr />
+      <p>За розпорядженням НЕК «Укренерго» 01.12.2026 р. Години відсутності електроенергії:</p>
+      <p>Підчерга 1.1 – 06:00-08:00.</p>
+    </div>
+    """
+    t0 = datetime(2026, 12, 3, 1, 5, tzinfo=KYIV_TZ)
+    res = run_gpv_contour(
+        tmp_path,
+        cfg,
+        slice_name="today",
+        http_client=HttpClient(
+            cfg.http,
+            transport=UrlRouterTransport(
+                {
+                    cfg.sources.gpv_page: HttpResponse(200, gpv_html, {}, cfg.sources.gpv_page),
+                    cfg.sources.news_list: HttpResponse(404, "", {}, cfg.sources.news_list),
+                }
+            ),
+            clock=FixedClock(t0),
+            sleep_fn=lambda _: None,
+        ),
+        clock=FixedClock(t0),
+        save_raw=False,
+    )
+    assert res.unparsed_notice is None
+    assert res.revision == 1
+    assert res.status == "initial"
+    st = read_json(tmp_path / "status" / "gpv-today.json")
+    assert st is not None
+    assert st["status"] == "ok"

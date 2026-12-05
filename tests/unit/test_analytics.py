@@ -477,3 +477,101 @@ def test_weekly_stats_set_union_missing_days_and_frozen() -> None:
     assert empty_weekly["status"] == "waiting"
     assert empty_weekly["emergency"]["data_available"] is False
     assert empty_weekly["gpv"]["data_available"] is False
+
+
+def test_st1_completed_duration_capped_at_ends_at() -> None:
+    d_day = date(2026, 12, 3)
+    planned_slice = _addr_slice(
+        "planned",
+        d_day,
+        [
+            # Completed event where polling resolved 3h+ after scheduled ends_at -> capped at 09:27.
+            _addr_event(
+                "pl-late-poll",
+                kind="planned",
+                state="completed",
+                starts_at="2026-12-03T08:27:00+02:00",
+                ends_at="2026-12-03T09:27:00+02:00",
+                resolved_at="2026-12-03T12:32:00+02:00",
+                last_seen_at="2026-12-03T09:00:00+02:00",
+                houses=["1"],
+            ),
+            # Completed event resolved early (before ends_at) -> uses resolved_at (1.5h).
+            _addr_event(
+                "pl-early-resolved",
+                kind="planned",
+                state="completed",
+                starts_at="2026-12-03T13:00:00+02:00",
+                ends_at="2026-12-03T16:00:00+02:00",
+                resolved_at="2026-12-03T14:30:00+02:00",
+                last_seen_at="2026-12-03T14:00:00+02:00",
+                houses=["2"],
+            ),
+        ],
+    )
+    emergency_slice = _addr_slice(
+        "emergency",
+        d_day,
+        [
+            # Restored event still uses resolved_at even if later than ends_at.
+            _addr_event(
+                "em-restored",
+                kind="emergency",
+                state="restored",
+                starts_at="2026-12-03T10:00:00+02:00",
+                ends_at="2026-12-03T11:00:00+02:00",
+                resolved_at="2026-12-03T12:00:00+02:00",
+                last_seen_at="2026-12-03T11:30:00+02:00",
+                houses=["3"],
+            ),
+        ],
+    )
+    daily = build_daily_stats(
+        d_day,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2026, 12, 4, 0, 3, tzinfo=KYIV_TZ),
+        emergency_slice=emergency_slice,
+        planned_slice=planned_slice,
+        gpv_slice=None,
+    )
+    _validate("stats-daily.schema.json", daily)
+    assert daily["planned"]["total_house_hours"] == 2.5
+    assert daily["emergency"]["total_house_hours"] == 2.0
+
+
+def test_st4_house_key_normalization_deduplicates_variants() -> None:
+    d_day = date(2026, 12, 3)
+    em_slice = _addr_slice(
+        "emergency",
+        d_day,
+        [
+            _addr_event(
+                "em-v1",
+                starts_at="2026-12-03T08:00:00+02:00",
+                ends_at="2026-12-03T10:00:00+02:00",
+                resolved_at="2026-12-03T10:00:00+02:00",
+                last_seen_at="2026-12-03T09:30:00+02:00",
+                houses=["28/1", "28 / 1", "5a"],
+            ),
+            _addr_event(
+                "em-v2",
+                starts_at="2026-12-03T09:00:00+02:00",
+                ends_at="2026-12-03T11:00:00+02:00",
+                resolved_at="2026-12-03T11:00:00+02:00",
+                last_seen_at="2026-12-03T10:30:00+02:00",
+                houses=["28/1 ", "5А"],
+            ),
+        ],
+    )
+    daily = build_daily_stats(
+        d_day,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2026, 12, 4, 0, 3, tzinfo=KYIV_TZ),
+        emergency_slice=em_slice,
+        planned_slice=None,
+        gpv_slice=None,
+    )
+    _validate("stats-daily.schema.json", daily)
+    # 28/1 and 5а -> 2 unique houses, merged [08:00, 11:00] = 3h each -> 6.0 house-hours.
+    assert daily["emergency"]["unique_houses"] == 2
+    assert daily["emergency"]["total_house_hours"] == 6.0

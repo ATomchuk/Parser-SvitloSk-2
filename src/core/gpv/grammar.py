@@ -222,7 +222,7 @@ def bind_date(
     reference_date: date,
     news_pub_date: date | None = None,
 ) -> date | None:
-    """Bind GPV block text to a calendar date (explicit year first, then [anchor-1, anchor+8])."""
+    """Bind GPV block text to a calendar date (explicit year first, then [anchor-14, anchor+8])."""
     explicit_dates: list[date] = []
     for match in _EXPLICIT_DATE_RE.finditer(text):
         day, month, year = (int(part) for part in match.groups())
@@ -239,7 +239,7 @@ def bind_date(
     day = int(text_match.group(1))
     month = _GENITIVE_MONTHS[text_match.group(2).lower()]
     anchor = news_pub_date or reference_date
-    win_start = anchor - timedelta(days=1)
+    win_start = anchor - timedelta(days=14)
     win_end = anchor + timedelta(days=8)
 
     candidates: list[date] = []

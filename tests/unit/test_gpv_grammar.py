@@ -59,6 +59,15 @@ def test_bind_date_and_news_date_including_year_rollover() -> None:
         reference_date=date(2026, 12, 30),
         news_pub_date=date(2026, 12, 30),
     ) == date(2027, 1, 2)
+    # Lingering D-2 archive block on gpv_page (2026-12-03 -> "на 1 грудня") binds cleanly.
+    assert bind_date(
+        "За розпорядженням НЕК «Укренерго» оновлено ГПВ на 1 грудня (оновлено з 23:45).",
+        reference_date=date(2026, 12, 3),
+    ) == date(2026, 12, 1)
+    assert bind_date(
+        "Оновлено ГПВ на 28 грудня",
+        reference_date=date(2027, 1, 2),
+    ) == date(2026, 12, 28)
     assert bind_date("без дати взагалі", reference_date=date(2026, 11, 29)) is None
 
 

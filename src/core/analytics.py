@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 from src.core.clock import KYIV_TZ, day_bounds, ensure_aware, format_iso
 from src.core.community import normalize_lookup_text
 from src.core.constants import ALL_LIGHT_GRID_48, SUBQUEUE_IDS
+from src.core.houses import classify_house_token
 
 _UNAVAILABLE_SLICE_STATUSES: frozenset[str] = frozenset({"waiting", "stale", "error"})
 _CLOSED_STATES: frozenset[str] = frozenset({"restored", "completed"})
@@ -176,6 +177,17 @@ def _unavailable_address_facts(target_date: date) -> _DayAddressFacts:
     )
 
 
+def _canonical_house_key(raw_house: str) -> str:
+    """Normalize a house token via unified houses.classify_house_token()."""
+    stripped = raw_house.strip()
+    if not stripped:
+        return ""
+    classified = classify_house_token(stripped)
+    if classified.house_key:
+        return classified.house_key
+    return normalize_lookup_text(stripped) or stripped
+
+
 def _collect_day_address_facts(
     target_date: date,
     slice_payload: Mapping[str, Any] | None,
@@ -232,11 +244,21 @@ def _collect_day_address_facts(
             continue
 
         state_str = str(ev.get("state") or "")
-        end_dt = (
+        resolved_dt = (
             _parse_iso_aware(ev.get("resolved_at"), tz) if state_str in _CLOSED_STATES else None
         )
-        if end_dt is None:
-            end_dt = _parse_iso_aware(ev.get("ends_at"), tz)
+        ends_dt = _parse_iso_aware(ev.get("ends_at"), tz)
+        if state_str == "completed":
+            if resolved_dt is not None and ends_dt is not None:
+                end_dt: datetime | None = min(
+                    resolved_dt, ends_dt, key=lambda dt: dt.astimezone(UTC)
+                )
+            else:
+                end_dt = ends_dt if ends_dt is not None else resolved_dt
+        elif state_str == "restored":
+            end_dt = resolved_dt if resolved_dt is not None else ends_dt
+        else:
+            end_dt = ends_dt
 
         clipped_closed: tuple[datetime, datetime] | None = None
         clipped_open: tuple[datetime, datetime] | None = None
@@ -285,8 +307,15 @@ def _collect_day_address_facts(
 
             houses_raw = addr.get("houses", [])
             houses_list = (
-                [str(h).strip() for h in houses_raw if str(h).strip()]
+                list(
+                    dict.fromkeys(
+                        key
+                        for h in houses_raw
+                        if (key := _canonical_house_key(str(h)))
+                    )
+                )
                 if isinstance(houses_raw, Sequence)
+                and not isinstance(houses_raw, (str, bytes))
                 else []
             )
             if not houses_list:

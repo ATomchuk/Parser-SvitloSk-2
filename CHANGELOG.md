@@ -2,6 +2,13 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Хвиля 1 точності `stats` (`ST-1`, `ST-4`) та фікс `bind_date` — 2026-12-05
+
+### Змінено
+- **[`src/core/analytics.py`](src/core/analytics.py):** реалізовано `ST-1` (для `state == "completed"` верхня межа інтервалу обмежується `min(resolved_at, ends_at)`) та `ST-4` (уніфікація ключів будинків через `houses.classify_house_token()` для усунення дублів на кшталт `28/1` і `28 / 1`).
+- **[`src/core/gpv/grammar.py`](src/core/gpv/grammar.py):** розширено нижнє вікно `bind_date()` до `[anchor-14, anchor+8]`, щоб застарілі архівні сегменти `D-2` на сторінці ГПВ (інцидент `2026-12-03`) прив'язувалися до своєї минулої дати й не спричиняли хибні `attention`-алерти.
+- **Тести та беклог:** додано unit/regression тести у [`tests/unit/test_analytics.py`](tests/unit/test_analytics.py), [`tests/unit/test_gpv_grammar.py`](tests/unit/test_gpv_grammar.py) і [`tests/integration/test_gpv_pipeline.py`](tests/integration/test_gpv_pipeline.py); оновлено статус `ST-1`, `ST-4` та інциденту `03.12` у [`docs/20-modernization-analysis-and-optimization.md`](docs/20-modernization-analysis-and-optimization.md).
+
 ## Ревізія й синхронізація документації — 2026-12-05
 
 ### Змінено

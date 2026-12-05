@@ -152,10 +152,10 @@
 
 | ID | Пропозиція | Пріоритет | Контракт |
 |---|---|---|---|
-| **ST-1** | Для `state = completed`: `end = min(resolved_at, ends_at)`; для `restored`: `end = resolved_at`, але публікувати і **нижню межу** `last_seen_at` → оцінка середньою точкою `(last_seen_at + resolved_at)/2` | P1 | лише методика (`docs/17` III.2); поле `duration_method` — через `contract-sync-checklist` |
+| **ST-1 ✅** | Для `state = completed`: `end = min(resolved_at, ends_at)` (`✅ виконано`: прибирає +11 % зміщення `planned`); для `restored`: `end = resolved_at`, а нижня межа `last_seen_at` і поле `duration_method` — опційно в Хвилі 2 через `contract-sync-checklist` | P1 | базова формула без зміни схеми (`duration_method` — у майбутньому) |
 | **ST-2** | Додати `precision_minutes` (= крок опитування контуру в цьому інтервалі доби) у секції `emergency`/`planned` | P2 | нове поле схеми `stats-daily` |
 | **ST-3** | `coverage = partial` (або новий `enum` `sparse_night`) для годин із кроком > 60 хв і для годин зі станом контуру ≠ `ok` за телеметрією | P1 | `enum` → `terms.yaml`, `docs/07`, `docs/14` |
-| **ST-4** | Ключ будинку через `houses.classify_house_token()` → `house_key` (як у `registry`) | P1 | без зміни схеми |
+| **ST-4 ✅** | Ключ будинку через `houses.classify_house_token()` → `house_key` (`✅ виконано`) | P1 | без зміни схеми |
 
 ### 6.4. Пропозиції (нова цінність завдяки `subqueues`)
 
@@ -217,7 +217,7 @@
 
 - Телеметрія: додати `run_id`, `event`, `duration_ms`, `http_requests` (A4) — дає точну вартість кожного контуру.
 - `CI`: 11 з 12 push-запусків 02–03.12 падали до `4401ce8` — додати `pre-commit` з `check_links.py` локально (вже оновлено), щоб не накопичувати «червоні» коміти.
-- `attention` «Could not bind GPV block to a calendar date» (03.12, 7 разів) — додати фікстуру з цього `raw` у `tests/fixtures/` і regression-тест.
+- `attention` «Could not bind GPV block to a calendar date» (03.12, 7 разів) — `✅ виконано`: причина в архівному блоці `D-2` («на 1 грудня») на `gpv_page`; розширено вікно `bind_date` до `[anchor-14, anchor+8]` і додано регресійні тести.
 
 ---
 
