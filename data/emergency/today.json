@@ -3,7 +3,7 @@
   "dataset": "emergency",
   "slice": "today",
   "date": "2026-12-05",
-  "generated_at": "2026-12-05T14:02:28+02:00",
+  "generated_at": "2026-12-05T14:32:25+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
   "status": "ok",
   "events": [
@@ -57,12 +57,12 @@
       "event_uid": "em-UA68040390010084208-20261205T1221-da85b0",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "restored",
       "is_overdue": false,
       "created_at_source": "05.12.2026",
       "starts_at": "2026-12-05T12:21:00+02:00",
       "ends_at": "2026-12-05T18:21:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-05T14:32:25+02:00",
       "first_seen_at": "2026-12-05T12:32:24+02:00",
       "last_seen_at": "2026-12-05T14:02:28+02:00",
       "territory": {
@@ -239,6 +239,10 @@
         {
           "at": "2026-12-05T12:32:24+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-05T14:32:25+02:00",
+          "type": "restored"
         }
       ],
       "work_type_label": "Аварійні"
@@ -248,12 +252,12 @@
       "event_uid": "em-UA68040390010084208-20261205T1221-ecaa01",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "restored",
       "is_overdue": false,
       "created_at_source": "05.12.2026",
       "starts_at": "2026-12-05T12:21:00+02:00",
       "ends_at": "2026-12-05T18:21:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-05T14:32:25+02:00",
       "first_seen_at": "2026-12-05T12:32:24+02:00",
       "last_seen_at": "2026-12-05T14:02:28+02:00",
       "territory": {
@@ -450,6 +454,10 @@
         {
           "at": "2026-12-05T12:32:24+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-05T14:32:25+02:00",
+          "type": "restored"
         }
       ],
       "work_type_label": "Аварійні"
@@ -6418,7 +6426,7 @@
   ],
   "summary": {
     "total_events": 34,
-    "active_or_upcoming": 2,
+    "active_or_upcoming": 0,
     "affected_settlements": 26
   }
 }
