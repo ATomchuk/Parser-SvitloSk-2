@@ -1,0 +1,381 @@
+{
+  "schema_version": "1.0",
+  "community_id": "UA68040390000011141",
+  "iso_week": "2026-W49",
+  "period": {
+    "from": "2026-11-30",
+    "to": "2026-12-06",
+    "covered_days": 7,
+    "expected_days": 7,
+    "missing_days": [],
+    "recompute_frozen": false
+  },
+  "generated_at": "2026-12-07T00:03:24+02:00",
+  "finalized_at": "2026-12-07T00:03:24+02:00",
+  "revision": 1,
+  "status": "ok",
+  "emergency": {
+    "data_available": true,
+    "coverage": "complete",
+    "events_count": 103,
+    "canceled_count": 0,
+    "affected_settlements": 56,
+    "unique_houses_week": 12201,
+    "house_outage_occurrences": 15372,
+    "total_house_hours": 16958.1,
+    "avg_hours_per_affected_house": 1.4,
+    "open_ended_events_count": 0,
+    "estimated_open_ended_house_hours": 0,
+    "peak_day": {
+      "date": "2026-12-03",
+      "unique_houses": 10598,
+      "total_house_hours": 8459.2
+    },
+    "top_settlements": [
+      {
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів",
+        "events_count": 12,
+        "unique_houses_week": 4947,
+        "total_house_hours": 3699.3
+      },
+      {
+        "settlement_id": "UA68040390590038275",
+        "settlement": "с. Росолівці",
+        "events_count": 2,
+        "unique_houses_week": 255,
+        "total_house_hours": 1134.6
+      },
+      {
+        "settlement_id": "UA68040390480061964",
+        "settlement": "с. Пашківці",
+        "events_count": 6,
+        "unique_houses_week": 407,
+        "total_house_hours": 962.7
+      },
+      {
+        "settlement_id": "UA68040390360028046",
+        "settlement": "с. Лажева",
+        "events_count": 2,
+        "unique_houses_week": 159,
+        "total_house_hours": 907.6
+      },
+      {
+        "settlement_id": "UA68040390270037207",
+        "settlement": "с. Іршики",
+        "events_count": 2,
+        "unique_houses_week": 181,
+        "total_house_hours": 724.0
+      },
+      {
+        "settlement_id": "UA68040390030028388",
+        "settlement": "с. Баглаї",
+        "events_count": 2,
+        "unique_houses_week": 126,
+        "total_house_hours": 719.2
+      },
+      {
+        "settlement_id": "UA68040390070077235",
+        "settlement": "с. Великий Чернятин",
+        "events_count": 2,
+        "unique_houses_week": 271,
+        "total_house_hours": 640.7
+      },
+      {
+        "settlement_id": "UA68040390300062873",
+        "settlement": "с. Киселі",
+        "events_count": 2,
+        "unique_houses_week": 126,
+        "total_house_hours": 504.0
+      },
+      {
+        "settlement_id": "UA68040390390071245",
+        "settlement": "с. Малий Чернятин",
+        "events_count": 3,
+        "unique_houses_week": 227,
+        "total_house_hours": 477.6
+      },
+      {
+        "settlement_id": "UA68040390100055340",
+        "settlement": "с. Вербородинці",
+        "events_count": 1,
+        "unique_houses_week": 91,
+        "total_house_hours": 458.0
+      }
+    ],
+    "days": [
+      {
+        "date": "2026-11-30",
+        "data_available": true,
+        "events_count": 0,
+        "unique_houses": 0,
+        "avg_hours_per_house": 0.0,
+        "total_house_hours": 0
+      },
+      {
+        "date": "2026-12-01",
+        "data_available": true,
+        "events_count": 0,
+        "unique_houses": 0,
+        "avg_hours_per_house": 0.0,
+        "total_house_hours": 0
+      },
+      {
+        "date": "2026-12-02",
+        "data_available": true,
+        "events_count": 13,
+        "unique_houses": 1524,
+        "avg_hours_per_house": 3.3,
+        "total_house_hours": 5080.8
+      },
+      {
+        "date": "2026-12-03",
+        "data_available": true,
+        "events_count": 55,
+        "unique_houses": 10598,
+        "avg_hours_per_house": 0.8,
+        "total_house_hours": 8459.2
+      },
+      {
+        "date": "2026-12-04",
+        "data_available": true,
+        "events_count": 0,
+        "unique_houses": 0,
+        "avg_hours_per_house": 0.0,
+        "total_house_hours": 0
+      },
+      {
+        "date": "2026-12-05",
+        "data_available": true,
+        "events_count": 34,
+        "unique_houses": 3180,
+        "avg_hours_per_house": 1.1,
+        "total_house_hours": 3413.3
+      },
+      {
+        "date": "2026-12-06",
+        "data_available": true,
+        "events_count": 1,
+        "unique_houses": 1,
+        "avg_hours_per_house": 4.8,
+        "total_house_hours": 4.8
+      }
+    ],
+    "summary_text": "Аварійні за тиждень 30.11–06.12.2026: 103 подій у 56 н.п., зачеплено 12 201 унікальних будинків (16958.1 будинко-годин)."
+  },
+  "planned": {
+    "data_available": true,
+    "coverage": "state_at_rollover",
+    "events_count": 42,
+    "canceled_count": 0,
+    "affected_settlements": 18,
+    "unique_houses_week": 2299,
+    "house_outage_occurrences": 2412,
+    "total_house_hours": 16519.1,
+    "avg_hours_per_affected_house": 7.2,
+    "open_ended_events_count": 0,
+    "estimated_open_ended_house_hours": 0,
+    "peak_day": {
+      "date": "2026-12-02",
+      "unique_houses": 856,
+      "total_house_hours": 5915.4
+    },
+    "top_settlements": [
+      {
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів",
+        "events_count": 14,
+        "unique_houses_week": 1229,
+        "total_house_hours": 8875.7
+      },
+      {
+        "settlement_id": "UA68040390180015357",
+        "settlement": "с. Губча",
+        "events_count": 1,
+        "unique_houses_week": 162,
+        "total_house_hours": 1189.8
+      },
+      {
+        "settlement_id": "UA68040390390071245",
+        "settlement": "с. Малий Чернятин",
+        "events_count": 2,
+        "unique_houses_week": 128,
+        "total_house_hours": 1002.4
+      },
+      {
+        "settlement_id": "UA68040390450080708",
+        "settlement": "с. Огіївці",
+        "events_count": 1,
+        "unique_houses_week": 101,
+        "total_house_hours": 808.0
+      },
+      {
+        "settlement_id": "UA68040390260024774",
+        "settlement": "с. Зеленці",
+        "events_count": 1,
+        "unique_houses_week": 101,
+        "total_house_hours": 741.8
+      },
+      {
+        "settlement_id": "UA68040390170061862",
+        "settlement": "с. Громівка",
+        "events_count": 2,
+        "unique_houses_week": 42,
+        "total_house_hours": 602.5
+      },
+      {
+        "settlement_id": "UA68040390230066077",
+        "settlement": "с. Жабче",
+        "events_count": 1,
+        "unique_houses_week": 95,
+        "total_house_hours": 570.0
+      },
+      {
+        "settlement_id": "UA68040390560094489",
+        "settlement": "с. Радківці",
+        "events_count": 2,
+        "unique_houses_week": 81,
+        "total_house_hours": 517.6
+      },
+      {
+        "settlement_id": "UA68040390480061964",
+        "settlement": "с. Пашківці",
+        "events_count": 1,
+        "unique_houses_week": 93,
+        "total_house_hours": 497.1
+      },
+      {
+        "settlement_id": "UA68040390330040669",
+        "settlement": "с. Криниця",
+        "events_count": 1,
+        "unique_houses_week": 50,
+        "total_house_hours": 367.2
+      }
+    ],
+    "days": [
+      {
+        "date": "2026-11-30",
+        "data_available": true,
+        "events_count": 4,
+        "unique_houses": 55,
+        "avg_hours_per_house": 7.2,
+        "total_house_hours": 397.0
+      },
+      {
+        "date": "2026-12-01",
+        "data_available": true,
+        "events_count": 6,
+        "unique_houses": 214,
+        "avg_hours_per_house": 5.9,
+        "total_house_hours": 1260.7
+      },
+      {
+        "date": "2026-12-02",
+        "data_available": true,
+        "events_count": 16,
+        "unique_houses": 856,
+        "avg_hours_per_house": 6.9,
+        "total_house_hours": 5915.4
+      },
+      {
+        "date": "2026-12-03",
+        "data_available": true,
+        "events_count": 7,
+        "unique_houses": 694,
+        "avg_hours_per_house": 7.5,
+        "total_house_hours": 5211.0
+      },
+      {
+        "date": "2026-12-04",
+        "data_available": true,
+        "events_count": 8,
+        "unique_houses": 536,
+        "avg_hours_per_house": 6.8,
+        "total_house_hours": 3621.1
+      },
+      {
+        "date": "2026-12-05",
+        "data_available": true,
+        "events_count": 0,
+        "unique_houses": 0,
+        "avg_hours_per_house": 0.0,
+        "total_house_hours": 0
+      },
+      {
+        "date": "2026-12-06",
+        "data_available": true,
+        "events_count": 1,
+        "unique_houses": 57,
+        "avg_hours_per_house": 2.0,
+        "total_house_hours": 114.0
+      }
+    ],
+    "summary_text": "Планові за тиждень 30.11–06.12.2026 (зафіксовано до закриття діб): 42 подій у 18 н.п., зачеплено 2 299 унікальних будинків (16519.1 будинко-годин)."
+  },
+  "gpv": {
+    "data_available": true,
+    "coverage": "complete",
+    "duration_semantics": "wall_clock_capsules_30m",
+    "covered_days": 7,
+    "avg_daily_outage_hours": 6.9,
+    "total_hours_by_subqueue": {
+      "1.1": 49.0,
+      "1.2": 46.0,
+      "2.1": 53.0,
+      "2.2": 53.0,
+      "3.1": 41.0,
+      "3.2": 45.5,
+      "4.1": 46.0,
+      "4.2": 51.0,
+      "5.1": 50.0,
+      "5.2": 47.5,
+      "6.1": 48.0,
+      "6.2": 53.0
+    },
+    "days": [
+      {
+        "date": "2026-11-30",
+        "data_available": true,
+        "canceled": false,
+        "avg_outage_hours": 7.4
+      },
+      {
+        "date": "2026-12-01",
+        "data_available": true,
+        "canceled": false,
+        "avg_outage_hours": 8.4
+      },
+      {
+        "date": "2026-12-02",
+        "data_available": true,
+        "canceled": false,
+        "avg_outage_hours": 7.4
+      },
+      {
+        "date": "2026-12-03",
+        "data_available": true,
+        "canceled": false,
+        "avg_outage_hours": 7.4
+      },
+      {
+        "date": "2026-12-04",
+        "data_available": true,
+        "canceled": false,
+        "avg_outage_hours": 8.4
+      },
+      {
+        "date": "2026-12-05",
+        "data_available": true,
+        "canceled": false,
+        "avg_outage_hours": 5.1
+      },
+      {
+        "date": "2026-12-06",
+        "data_available": true,
+        "canceled": false,
+        "avg_outage_hours": 4.4
+      }
+    ],
+    "summary_text": "ГПВ за тиждень 30.11–06.12.2026: у середньому 6.9 капсуло-год/добу по громаді (7/7 діб)."
+  }
+}

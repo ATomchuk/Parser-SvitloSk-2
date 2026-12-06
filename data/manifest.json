@@ -1,69 +1,77 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-06T23:59:30+02:00",
+  "generated_at": "2026-12-07T00:03:24+02:00",
   "datasets": {
     "emergency/today": {
       "path": "data/emergency/today.json",
       "schema_version": "1.0",
-      "sha256": "70c7062983bf9f636c180652b5be86127185d92434632e747a98ad7e2aa11a07",
-      "generated_at": "2026-12-06T23:32:25+02:00",
-      "date": "2026-12-06",
+      "sha256": "9b481d3db7ba5789ba4cb36ad5f99847de458d78e476048266a0270587d85bdb",
+      "generated_at": "2026-12-07T00:03:24+02:00",
+      "date": "2026-12-07",
       "status": "ok"
     },
     "emergency/tomorrow": {
       "path": "data/emergency/tomorrow.json",
       "schema_version": "1.0",
-      "sha256": "cfe105b1fe31009588046808f7bc787414c77681d4630522e6a37b9bba8c36c1",
-      "generated_at": "2026-12-06T23:32:25+02:00",
-      "date": "2026-12-07",
+      "sha256": "2b65c88111e8799d1e0e3466107499994c105a9a77484c03cda0536cf90ade35",
+      "generated_at": "2026-12-07T00:03:24+02:00",
+      "date": "2026-12-08",
       "status": "ok"
     },
     "gpv/today": {
       "path": "data/gpv/today.json",
       "schema_version": "1.0",
-      "sha256": "f4a93bd978702eb6446b56bd082338c890a5dcdc4b95ad87a78528eb7193b884",
-      "generated_at": "2026-12-06T07:05:36+02:00",
-      "date": "2026-12-06",
+      "sha256": "a5ea13b3cfccbc2894a453a61c9a63c30eccbf9986027190c3a752a28af738f9",
+      "generated_at": "2026-12-07T00:03:24+02:00",
+      "date": "2026-12-07",
       "status": "ok"
     },
     "gpv/tomorrow": {
       "path": "data/gpv/tomorrow.json",
       "schema_version": "1.0",
-      "sha256": "f9f2921cd524c8dc903543ee392a5f753b47a85f01e17f0752a10b1b37d09603",
-      "generated_at": "2026-12-06T20:01:04+02:00",
-      "date": "2026-12-07",
-      "status": "ok"
+      "sha256": "6cf6db2948f1a6a3773ce583b12d4860c08aa1951c3196a423ebe17346d6a13f",
+      "generated_at": "2026-12-07T00:03:24+02:00",
+      "date": "2026-12-08",
+      "status": "waiting"
     },
     "planned/today": {
       "path": "data/planned/today.json",
       "schema_version": "1.0",
-      "sha256": "a69d07312002bc52e98e29ede2b3c96858f962c514943fb3ffab6ef8fa06162b",
-      "generated_at": "2026-12-06T15:47:12+02:00",
-      "date": "2026-12-06",
+      "sha256": "2c74e98f95bf9e891255cac86920d522c44c92bf01ec2d58a10e16f1ed916e58",
+      "generated_at": "2026-12-07T00:03:24+02:00",
+      "date": "2026-12-07",
       "status": "ok"
     },
     "planned/tomorrow": {
       "path": "data/planned/tomorrow.json",
       "schema_version": "1.0",
-      "sha256": "85e7d889a523122ad3aa4274cc526837575b7c265b67e8fc76c0033088193116",
-      "generated_at": "2026-12-06T23:59:30+02:00",
-      "date": "2026-12-07",
-      "status": "ok"
+      "sha256": "be363f481f67d6b97a8d5f39e5e8a8db1f75c05528b9beb35b6dec031ea4e0f2",
+      "generated_at": "2026-12-07T00:03:24+02:00",
+      "date": "2026-12-08",
+      "status": "waiting"
     },
     "planned/upcoming": {
       "path": "data/planned/upcoming.json",
       "schema_version": "1.0",
-      "sha256": "de6ed479969601f7c7313c42e767d1fa2fdc673c3de7f26bf3330fa296fdcab0",
-      "generated_at": "2026-12-06T03:04:20+02:00",
+      "sha256": "eb0f9add28ed1085c8810516d6e114bbc9e2b86466fdda863f3a13572c5c9317",
+      "generated_at": "2026-12-07T00:03:24+02:00",
       "date": null,
-      "status": "ok"
+      "status": "waiting"
     },
     "stats/daily": {
       "path": "data/stats/daily.json",
       "schema_version": "1.0",
-      "sha256": "80a6e481924f51bcae78c7822b11f1c9492d8d93d80b6dec7129105de54e8c7b",
-      "generated_at": "2026-12-06T00:03:23+02:00",
-      "date": "2026-12-05",
+      "sha256": "87acc2fb7bc409356f846e58afd8159767ea176f759724697a0afaf24f218c49",
+      "generated_at": "2026-12-07T00:03:24+02:00",
+      "date": "2026-12-06",
+      "status": "ok"
+    },
+    "stats/weekly": {
+      "path": "data/stats/weekly.json",
+      "schema_version": "1.0",
+      "sha256": "01c88813250e040cfba60d6f812fc27473768791af27adcdf534ec58a6f66f18",
+      "generated_at": "2026-12-07T00:03:24+02:00",
+      "date": null,
       "status": "ok"
     },
     "subqueues/changes": {

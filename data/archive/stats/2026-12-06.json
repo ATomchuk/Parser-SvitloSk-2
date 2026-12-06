@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "community_id": "UA68040390000011141",
+  "date": "2026-12-06",
+  "generated_at": "2026-12-07T00:03:24+02:00",
+  "finalized_at": "2026-12-07T00:03:24+02:00",
+  "revision": 1,
+  "status": "ok",
+  "is_final": true,
+  "emergency": {
+    "data_available": true,
+    "coverage": "complete",
+    "observed_until_at": "2026-12-06T23:32:25+02:00",
+    "events_count": 1,
+    "canceled_count": 0,
+    "affected_settlements": 1,
+    "unique_streets": 1,
+    "unique_houses": 1,
+    "house_outage_occurrences": 1,
+    "streets_without_house_numbers": 0,
+    "has_open_ended_events": false,
+    "open_ended_events_count": 0,
+    "open_ended_unique_houses": 0,
+    "estimated_open_ended_house_hours": 0,
+    "avg_hours_per_house": 4.8,
+    "max_hours": 4.8,
+    "max_hours_settlement": "с. Великі Мацевичі",
+    "active_window_hours": 4.8,
+    "total_house_hours": 4.8,
+    "by_settlement": [
+      {
+        "settlement_id": "UA68040390080057321",
+        "settlement": "с. Великі Мацевичі",
+        "events_count": 1,
+        "unique_streets": 1,
+        "unique_houses": 1,
+        "avg_hours_per_house": 4.8,
+        "max_hours": 4.8,
+        "total_house_hours": 4.8
+      }
+    ],
+    "summary_text": "Аварійні за 06.12.2026: 1 н.п., 1 вулиць, 1 будинків; підтверджено в середньому 4.8 год без світла."
+  },
+  "planned": {
+    "data_available": true,
+    "coverage": "state_at_rollover",
+    "observed_until_at": "2026-12-06T11:20:39+02:00",
+    "events_count": 1,
+    "canceled_count": 0,
+    "affected_settlements": 1,
+    "unique_streets": 13,
+    "unique_houses": 57,
+    "house_outage_occurrences": 57,
+    "streets_without_house_numbers": 0,
+    "has_open_ended_events": false,
+    "open_ended_events_count": 0,
+    "open_ended_unique_houses": 0,
+    "estimated_open_ended_house_hours": 0,
+    "avg_hours_per_house": 2.0,
+    "max_hours": 2.0,
+    "max_hours_settlement": "м. Старокостянтинів",
+    "active_window_hours": 2.0,
+    "total_house_hours": 114.0,
+    "by_settlement": [
+      {
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів",
+        "events_count": 1,
+        "unique_streets": 13,
+        "unique_houses": 57,
+        "avg_hours_per_house": 2.0,
+        "max_hours": 2.0,
+        "total_house_hours": 114.0
+      }
+    ],
+    "summary_text": "Планові за 06.12.2026 (зафіксовано до закриття доби): 1 н.п., 13 вулиць, 57 будинків; підтверджено в середньому 2.0 год без світла."
+  },
+  "gpv": {
+    "data_available": true,
+    "coverage": "complete",
+    "canceled": false,
+    "source_slice_status": "updated",
+    "duration_semantics": "wall_clock_capsules_30m",
+    "revision": 2,
+    "avg_outage_hours": 4.4,
+    "min_outage_hours": 3.0,
+    "max_outage_hours": 6.0,
+    "by_subqueue": {
+      "1.1": {
+        "outage_hours": 5.0,
+        "light_hours": 19.0
+      },
+      "1.2": {
+        "outage_hours": 4.0,
+        "light_hours": 20.0
+      },
+      "2.1": {
+        "outage_hours": 4.0,
+        "light_hours": 20.0
+      },
+      "2.2": {
+        "outage_hours": 6.0,
+        "light_hours": 18.0
+      },
+      "3.1": {
+        "outage_hours": 4.0,
+        "light_hours": 20.0
+      },
+      "3.2": {
+        "outage_hours": 3.0,
+        "light_hours": 21.0
+      },
+      "4.1": {
+        "outage_hours": 3.0,
+        "light_hours": 21.0
+      },
+      "4.2": {
+        "outage_hours": 5.0,
+        "light_hours": 19.0
+      },
+      "5.1": {
+        "outage_hours": 6.0,
+        "light_hours": 18.0
+      },
+      "5.2": {
+        "outage_hours": 4.0,
+        "light_hours": 20.0
+      },
+      "6.1": {
+        "outage_hours": 3.0,
+        "light_hours": 21.0
+      },
+      "6.2": {
+        "outage_hours": 6.0,
+        "light_hours": 18.0
+      }
+    },
+    "summary_text": "ГПВ за 06.12.2026 (ред. №2): у середньому 4.4 капсуло-год без світла (від 3.0 до 6.0 по підчергах)."
+  }
+}
