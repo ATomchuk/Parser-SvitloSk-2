@@ -3,7 +3,7 @@
   "dataset": "emergency",
   "slice": "today",
   "date": "2026-12-06",
-  "generated_at": "2026-12-06T22:32:24+02:00",
+  "generated_at": "2026-12-06T23:02:25+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
   "status": "ok",
   "events": [
@@ -19,7 +19,7 @@
       "ends_at": "2026-12-07T01:10:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-06T19:32:24+02:00",
-      "last_seen_at": "2026-12-06T22:32:24+02:00",
+      "last_seen_at": "2026-12-06T23:02:25+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
