@@ -2,18 +2,18 @@
   "schema_version": "1.0",
   "contour": "gpv-today",
   "status": "ok",
-  "last_checked_at": "2026-12-06T07:05:36+02:00",
-  "last_success_at": "2026-12-06T07:05:36+02:00",
+  "last_checked_at": "2026-12-07T01:05:33+02:00",
+  "last_success_at": "2026-12-07T01:05:33+02:00",
   "last_data_change_at": "2026-12-06T07:05:36+02:00",
   "source_state": "ok",
   "consecutive_failures": 0,
   "last_error": null,
   "details": {
-    "target_date": "2026-12-06",
-    "revision": 2,
-    "slice_status": "updated",
+    "target_date": "2026-12-07",
+    "revision": 1,
+    "slice_status": "initial",
     "seen_news_urls": [
-      "https://hoe.com.ua/post/prognoz-gpv-na-6-grudnja.html"
+      "https://hoe.com.ua/post/prognoz-gpv-na-7-grudnja.html"
     ]
   }
 }
