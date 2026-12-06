@@ -3,9 +3,9 @@
   "dataset": "planned",
   "slice": "upcoming",
   "date": null,
-  "generated_at": "2026-12-06T00:03:23+02:00",
+  "generated_at": "2026-12-06T03:04:20+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
-  "status": "waiting",
+  "status": "ok",
   "events": [],
   "summary": {
     "total_events": 0,
