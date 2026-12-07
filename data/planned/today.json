@@ -3,7 +3,7 @@
   "dataset": "planned",
   "slice": "today",
   "date": "2026-12-07",
-  "generated_at": "2026-12-07T06:20:42+02:00",
+  "generated_at": "2026-12-07T11:20:40+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
   "status": "ok",
   "events": [
@@ -12,14 +12,14 @@
       "event_uid": "pl-UA68040390010084208-20261207T0900-88460b",
       "previous_ids": [],
       "kind": "planned",
-      "state": "upcoming",
+      "state": "active",
       "is_overdue": false,
       "created_at_source": "03.12.2026",
       "starts_at": "2026-12-07T09:00:00+02:00",
       "ends_at": "2026-12-07T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-06T11:20:39+02:00",
-      "last_seen_at": "2026-12-07T06:20:42+02:00",
+      "last_seen_at": "2026-12-07T11:20:40+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "administrative_center",
@@ -281,6 +281,11 @@
         {
           "at": "2026-12-06T11:20:39+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-07T11:20:40+02:00",
+          "type": "state_changed",
+          "note": "upcoming -> active"
         }
       ],
       "work_type_label": "Планові"
@@ -290,14 +295,14 @@
       "event_uid": "pl-UA68040390010084208-20261207T1000-f9d78b",
       "previous_ids": [],
       "kind": "planned",
-      "state": "upcoming",
+      "state": "active",
       "is_overdue": false,
       "created_at_source": "02.12.2026",
       "starts_at": "2026-12-07T10:00:00+02:00",
       "ends_at": "2026-12-07T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-06T11:20:39+02:00",
-      "last_seen_at": "2026-12-07T06:20:42+02:00",
+      "last_seen_at": "2026-12-07T11:20:40+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "administrative_center",
@@ -430,6 +435,11 @@
         {
           "at": "2026-12-06T11:20:39+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-07T11:20:40+02:00",
+          "type": "state_changed",
+          "note": "upcoming -> active"
         }
       ],
       "work_type_label": "Планові"
@@ -439,12 +449,12 @@
       "event_uid": "pl-UA68040390080057321-20261207T1000-040f22",
       "previous_ids": [],
       "kind": "planned",
-      "state": "upcoming",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "03.12.2026",
       "starts_at": "2026-12-07T10:00:00+02:00",
       "ends_at": "2026-12-07T17:00:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-07T11:20:40+02:00",
       "first_seen_at": "2026-12-06T11:20:39+02:00",
       "last_seen_at": "2026-12-07T06:20:42+02:00",
       "territory": {
@@ -539,6 +549,11 @@
         {
           "at": "2026-12-06T11:20:39+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-07T11:20:40+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Планові"
@@ -548,14 +563,14 @@
       "event_uid": "pl-UA68040390190072798-20261207T0900-185956",
       "previous_ids": [],
       "kind": "planned",
-      "state": "upcoming",
+      "state": "active",
       "is_overdue": false,
       "created_at_source": "01.12.2026",
       "starts_at": "2026-12-07T09:00:00+02:00",
       "ends_at": "2026-12-07T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-06T11:20:39+02:00",
-      "last_seen_at": "2026-12-07T06:20:42+02:00",
+      "last_seen_at": "2026-12-07T11:20:40+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -670,6 +685,11 @@
         {
           "at": "2026-12-06T11:20:39+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-07T11:20:40+02:00",
+          "type": "state_changed",
+          "note": "upcoming -> active"
         }
       ],
       "work_type_label": "Планові"
@@ -679,14 +699,14 @@
       "event_uid": "pl-UA68040390590038275-20261207T0900-9b2caa",
       "previous_ids": [],
       "kind": "planned",
-      "state": "upcoming",
+      "state": "active",
       "is_overdue": false,
       "created_at_source": "02.12.2026",
       "starts_at": "2026-12-07T09:00:00+02:00",
       "ends_at": "2026-12-07T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-06T11:20:39+02:00",
-      "last_seen_at": "2026-12-07T06:20:42+02:00",
+      "last_seen_at": "2026-12-07T11:20:40+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -711,6 +731,11 @@
         {
           "at": "2026-12-06T11:20:39+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-07T11:20:40+02:00",
+          "type": "state_changed",
+          "note": "upcoming -> active"
         }
       ],
       "work_type_label": "Планові"
@@ -718,7 +743,7 @@
   ],
   "summary": {
     "total_events": 5,
-    "active_or_upcoming": 5,
+    "active_or_upcoming": 4,
     "affected_settlements": 4
   }
 }
