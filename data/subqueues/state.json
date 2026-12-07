@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-04T10:12:20+02:00",
-  "last_xlsx_sha256": "a32621f08f3e99e27d28f22bfbb7e6d790c678b9fe43d7485ec2f0753b893d1f",
-  "last_reference_version": "2026-12-03",
-  "etag": "\"442ce9e03183dd1:0\"",
-  "last_modified": "Thu, 03 Dec 2026 14:23:34 GMT",
+  "updated_at": "2026-12-07T14:48:30+02:00",
+  "last_xlsx_sha256": "a9a957f398d49e78a0c0089967676533bd839daea1432ba8c7fc3ea1cd46b83a",
+  "last_reference_version": "2026-12-07",
+  "etag": "\"b7bde433e86dd1:0\"",
+  "last_modified": "Mon, 07 Dec 2026 11:28:00 GMT",
   "rules_sha256": "c3934c750d1a28769cb8b25e07ab41d1af5fb9739aeaa55c0846262db7ab7bea",
   "street_registry": {
     "st-004bfaff": {
@@ -4923,27 +4923,15 @@
     }
   },
   "missing_houses": {
-    "UA68040390010084208|st-1c0c7f7a|16/1": {
+    "UA68040390010084208|st-2667bc42|3/1": {
       "miss_count": 1,
-      "first_missing_at": "2026-12-04T10:12:20+02:00",
+      "first_missing_at": "2026-12-07T14:48:30+02:00",
       "last_payload": {
-        "house_key": "16/1",
-        "raw_house": "16/1",
+        "house_key": "3/1",
+        "raw_house": "3/1",
         "kind": "house_frac",
         "subqueues": [
-          "5.2"
-        ]
-      }
-    },
-    "UA68040390230066077|st-651b6cf7|12": {
-      "miss_count": 1,
-      "first_missing_at": "2026-12-04T10:12:20+02:00",
-      "last_payload": {
-        "house_key": "12",
-        "raw_house": "12",
-        "kind": "house",
-        "subqueues": [
-          "6.1"
+          "6.2"
         ]
       }
     }

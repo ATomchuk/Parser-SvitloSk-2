@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "status": "ok",
   "community_id": "UA68040390000011141",
-  "generated_at": "2026-12-04T10:12:20+02:00",
-  "latest_reference_version": "2026-12-03",
+  "generated_at": "2026-12-07T14:48:30+02:00",
+  "latest_reference_version": "2026-12-07",
   "retention_policy": {
     "window_days": 30,
     "pinned_latest_batch_if_stale": true
   },
   "summary": {
-    "total_events": 340,
+    "total_events": 344,
     "subqueue_changed": 198,
-    "added": 142,
-    "removed": 0,
+    "added": 144,
+    "removed": 2,
     "street_renamed": 0,
     "mass_changes": []
   },
@@ -5854,6 +5854,70 @@
       "new_subqueues": [
         "5.1"
       ]
+    },
+    {
+      "change_id": "chg-20261207-st1c0c7f7a-12",
+      "detected_at": "2026-12-07T14:48:30+02:00",
+      "reference_version": "2026-12-07",
+      "previous_reference_version": "2026-12-03",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-1c0c7f7a",
+      "street": "пров. Вербицького",
+      "house": "12",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "5.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261207-st1c0c7f7a-16-1",
+      "detected_at": "2026-12-07T14:48:30+02:00",
+      "reference_version": "2026-12-07",
+      "previous_reference_version": "2026-12-03",
+      "change_type": "removed",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-1c0c7f7a",
+      "street": "пров. Вербицького",
+      "house": "16/1",
+      "old_subqueues": [
+        "5.2"
+      ],
+      "new_subqueues": []
+    },
+    {
+      "change_id": "chg-20261207-st2667bc42-3",
+      "detected_at": "2026-12-07T14:48:30+02:00",
+      "reference_version": "2026-12-07",
+      "previous_reference_version": "2026-12-03",
+      "change_type": "added",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-2667bc42",
+      "street": "пров. Лебединий",
+      "house": "3А",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "6.2"
+      ]
+    },
+    {
+      "change_id": "chg-20261207-st651b6cf7-12",
+      "detected_at": "2026-12-07T14:48:30+02:00",
+      "reference_version": "2026-12-07",
+      "previous_reference_version": "2026-12-03",
+      "change_type": "removed",
+      "settlement_id": "UA68040390230066077",
+      "settlement": "с. Жабче",
+      "street_id": "st-651b6cf7",
+      "street": "вул. Польова",
+      "house": "12",
+      "old_subqueues": [
+        "6.1"
+      ],
+      "new_subqueues": []
     }
   ]
 }
