@@ -1,6 +1,6 @@
 # 08. Розклади, операції та супровід
 
-> Актуально · Оновлено: 2026-12-05 · Джерело істини: цей документ для операцій
+> Актуально · Оновлено: 2026-12-07 · Джерело істини: цей документ для операцій
 
 ---
 
@@ -26,9 +26,9 @@
 | **Planned** | `planned.yml` | `06:20`, `11:20`, `16:20`, `21:20` | `today`/`tomorrow`/`upcoming` |
 | **Watchdog** | `watchdog.yml` | щогодини | Контроль свіжості, Issue |
 | **Subqueues** | `subqueues-sync.yml` | `05:48`, `14:48` | XLSX → довідник; `exit`-контракт (§4.1) |
-| **Stats** | у складі `daily-rollover.yml` | `00:03` | Похідна аналітика з архівів, без нових HTTP |
+| **Stats** | у складі `daily-rollover.yml` | `00:03` | Похідна аналітика ([docs/21](21-stats-specification.md)) з архівів, без нових HTTP |
 
-> **Дедуплікація резервного `schedule`:** усі 5 опитувальних workflow (`emergency`, `planned`, `gpv-today`, `gpv-tomorrow`, `subqueues-sync`) при запуску з тригером `schedule` перевіряють через GitHub Actions API останній успішний запуск і пропускають дублікат, якщо він відбувся в межах cooldown-вікна (10 хв для `emergency`/`gpv-*`, 60 хв для `planned`/`subqueues-sync`). Резервні `cron` у `.github/workflows/*.yml` зсунуто відносно слотів `cron-job.org`.
+> **Дедуплікація резервного `schedule`:** усі 5 опитувальних workflow (`emergency`, `planned`, `gpv-today`, `gpv-tomorrow`, `subqueues-sync`) та `daily-rollover.yml` при запуску з тригером `schedule` перевіряють через GitHub Actions API останній успішний запуск і пропускають дублікат у межах cooldown-вікна (10 хв для `emergency`/`gpv-*`, 60 хв для `planned`/`subqueues-sync`, та `3600` с у межах тієї самої доби `Europe/Kyiv` для `daily-rollover.yml` — щоб уникати повторних запусків на кшталт `04:21`, але не пропустити `00:05` після `23:05` узимку). Резервні `cron` у `.github/workflows/*.yml` зсунуто відносно слотів `cron-job.org`.
 
 ---
 
@@ -97,7 +97,7 @@ Fallback при стійкому `403`/WAF — `workflow_dispatch` з `--local-x
 - **Блок уваги редактора:** `unverified_street`, нестандартні діапазони будинків, текстові
   примітки джерела.
 - **Журнал останніх змін** із 10-денного вікна контролю.
-- **Картки `subqueues-sync` і `stats`** *(після Етапів 1–5)*: `reference_version` XLSX, `age_days`, кількість адрес/вулиць, `guard_failed`, свіжість аналітики.
+- **Картки `subqueues-sync` і `stats`:** `reference_version` XLSX, `age_days`, кількість адрес/вулиць, `guard_failed`, свіжість аналітики.
 
 ### 5.2. Оптимізація запитів
 
@@ -162,8 +162,8 @@ write rollover status (last_rollover_date = today)
 | Вітрина | `emergency/`, `planned/`, `gpv/`, `status/` | постійно |
 | Контроль | `operational/` | 10 календарних днів |
 | Архів | `archive/` | 30 календарних днів |
-| Архів `subqueues` *(план)* | `archive/subqueues/` | 30 днів (мін. 2 останні версії) |
-| Архів `stats` *(план)* | `archive/stats/`, `archive/stats/weekly/` | 30 днів / 12 тижнів |
+| Архів `subqueues` | `archive/subqueues/` | 30 днів (мін. 2 останні версії) |
+| Архів `stats` | `archive/stats/`, `archive/stats/weekly/` | 30 днів / 12 тижнів |
 | Довідники | `reference/` | безстроково |
 
 **Залізне правило:** видалення лише після успішного збору й перевірки цілісності; ніколи під час помилки.

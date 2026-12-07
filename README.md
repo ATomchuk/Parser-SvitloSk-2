@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/ATomchuk/Parser-SvitloSk-2/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ATomchuk/Parser-SvitloSk-2/actions/workflows/ci.yml)
 
-> Стан: production (7 контурів + `subqueues` + `stats`, P0/P1 оптимізації) · Оновлено: 2026-12-05 · Python 3.12 · GitHub Actions · GitHub Pages · Беклог: [`docs/20`](docs/20-modernization-analysis-and-optimization.md)
+> Стан: production (7 контурів + `subqueues` + `stats`, P0/P1 та Хвилі 1–2) · Оновлено: 2026-12-07 · Python 3.12 · GitHub Actions · GitHub Pages · Беклог: [`docs/20`](docs/20-modernization-analysis-and-optimization.md)
 
 Незалежний відкритий комплекс із **трьох мережевих парсерів**, ізольованого довідника адрес і похідної аналітики, що перетворює офіційні публікації
 АТ «Хмельницькобленерго» на чисті, структуровані JSON-дані про електропостачання у
@@ -52,7 +52,7 @@ flowchart LR
   C5 --> O5["subqueues/*"]
   C1 & C2 & C3 & C4 --> R["run_daily_rollover 00:03"]
   R --> AR["archive/*"]
-  R --> ST["stats/*"]
+  AR & O5 --> ST["stats/*"]
 ```
 
 ---
@@ -92,6 +92,7 @@ flowchart LR
 | [`docs/18-subqueues-readiness-review.md`](docs/18-subqueues-readiness-review.md) | Ревізія готовності до реалізації |
 | [`docs/19-core-docs-transformation.md`](docs/19-core-docs-transformation.md) | План трансформації документації |
 | [`docs/20-modernization-analysis-and-optimization.md`](docs/20-modernization-analysis-and-optimization.md) | Аналіз модернізації та беклог оптимізації |
+| [`docs/21-stats-specification.md`](docs/21-stats-specification.md) | Специфікація модуля аналітики (`stats`) |
 | [`docs/README.md`](docs/README.md) | Індекс усієї документації |
 | [`docs/en/README.md`](docs/en/README.md) | Англомовний інформативний шар (пілот B1; uk — джерело) |
 | [`schemas/`](schemas/) | 16 нормативних JSON Schema Draft 2020-12 |

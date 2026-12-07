@@ -1,0 +1,148 @@
+# 21. Специфікація модуля аналітики (`stats`)
+
+> Статус: **актуально** · Клас: **нормативний** · Оновлено: 2026-12-07 · Джерело істини: цей документ + [`schemas/stats-daily.schema.json`](../schemas/stats-daily.schema.json) + [`schemas/stats-weekly.schema.json`](../schemas/stats-weekly.schema.json) · Мова: uk
+
+---
+
+## 1. Призначення та межі модуля
+
+Модуль **`stats`** формує похідну добову (`data/stats/daily.json`) і тижневу (`data/stats/weekly.json`) аналітику електропостачання у **Старокостянтинівській міській територіальній громаді** (`UA68040390000011141`, 67 н.п. — м. Старокостянтинів і 22 старостинські округи).
+
+Ключові межі за [`ADR-009`](adr/0001-architecture-and-owner-decisions.md):
+
+1. **Без нових HTTP-запитів:** аналітика будується виключно з наявних архівів, статусів, телеметрії та довідників.
+2. **Без зміни первинних зрізів:** модуль не модифікує `data/emergency/*`, `data/planned/*`, `data/gpv/*` і `data/subqueues/*`.
+3. **Єдиний writer:** фіналізацію та ротацію архівів виконує лише `run_daily_rollover` (у складі [`daily-rollover.yml`](../.github/workflows/daily-rollover.yml), а також самовідновлення `ensure_rollover()` за пропущеної доби).
+4. **Розділення відповідальностей (`ST-13`):**
+   - [`src/core/analytics.py`](../src/core/analytics.py) — **чисте ядро**: не звертається до файлової системи, мережі чи `datetime.now()`; приймає розпарсені словники й часову зону `Europe/Kyiv`.
+   - [`src/core/stats_pipeline.py`](../src/core/stats_pipeline.py) — **I/O-пайплайн**: читає сирі архіви, підбирає історичну версію `subqueues` на добу `D`, завантажує телеметрію та профіль округів, записує `data/archive/stats/*`, вітрини `data/stats/*` і статус `data/status/stats.json`.
+
+---
+
+## 2. Вхідні джерела та історична відтворюваність (`ST-12`)
+
+Для обчислення аналітики доби `D` (`YYYY-MM-DD`) пайплайн використовує чотири джерела:
+
+| Джерело | Шлях у гілці `data` / `main` | Призначення |
+|---|---|---|
+| Сирі зліпки доби `D` | `archive/{emergency,planned,gpv}/YYYY-MM-DD.json` | Події аварійних/планових і 48-капсульний ГПВ |
+| Історичний довідник підчерг | `archive/subqueues/<YYYY-MM-DD>_<sha8>.json.gz` (або `subqueues/registry.json`) | Мапінг адрес у 12 підчерг, що діяв на добу `D` |
+| Телеметрія контурів | `operational/telemetry/YYYY-MM-DD.jsonl` | Фактичні збої джерела/парсингу для оцінки `coverage` |
+| Профіль громади | `reference/community-profile.json` | Прив'язка `settlement_id` до 23 одиниць (`okrug_id`, `okrug_name`) |
+
+### Правило вибору версії довідника підчерг для доби `D`
+
+Щоб перерахунок попередніх тижнів (`weekly_recompute_weeks`) лишався детермінованим і не переносив майбутні правки XLSX на минулі доби:
+
+1. Із `archive/subqueues/*.json.gz` та `subqueues/registry.json` (за його `reference_version`) формується набір кандидатів `(ref_date, path)`.
+2. Обирається найпізніший знімок, у якого `ref_date <= D`.
+3. Якщо доба `D` передує найпершому збереженому архівному знімку (`ref_date <= D` відсутні), як fallback використовується найранніший доступний знімок (для уникнення порожніх тижневих метрик на стику запуску архіву).
+4. Якщо довідника `subqueues` взагалі немає (`registry_index is None`), секції `emergency`/`planned`/`gpv` обчислюються без полів `subqueues`, а опційна коренева секція `combined` не формується.
+
+---
+
+## 3. Модель часу, інтервалів та DST (`ST-1`)
+
+Усі часові обчислення ведуться в часовому поясі **`Europe/Kyiv`** із урахуванням переходів на літній/зимовий час (доби тривалістю `23`, `24` або `25` годин).
+
+### 3.1. Кліппінг і стани подій
+
+Кожна подія адресного зрізу переводиться в інтервал `[starts_at, end_dt)`, який обрізається межами доби `day_bounds(D, tz)` = `[D 00:00, D+1 00:00)`:
+
+| `event.state` | Верхня межа `end_dt` | Участь у метриках |
+|---|---|---|
+| `completed` (`ST-1`) | `min(resolved_at, ends_at)` (якщо обидва є; інакше наявне поле) | Входить у `total_house_hours` і `combined`. Обрізання по `resolved_at` прибирає завищення, коли світло повернули раніше планового строку. |
+| `restored` | `resolved_at` (fallback: `ends_at`) | Входить у `total_house_hours` і `combined`. |
+| `active` / `upcoming` з відомим `ends_at` | `ends_at` | Входить у підтверджені/зафіксовані `total_house_hours` (для `planned` — `coverage: "state_at_rollover"`). |
+| Відкрита подія (`end_dt is None`) | оцінка `last_seen_at` (fallback: `starts_at`) | **Не входить** у `total_house_hours` і `combined`; фіксується окремо в `open_ended_events_count`, `open_ended_unique_houses` та `estimated_open_ended_house_hours`. |
+| `canceled` | — | Враховується лише у `canceled_count`. |
+
+### 3.2. Перетин і злиття інтервалів
+
+Для кожного будинку `HouseKey` усі його інтервали в межах доби `D` сортуються й зливаються функцією `merge_intervals()` до непорожніх інтервалів без перетину, після чого тривалість сумується в годинах (`UTC`-різниця в секундах / `3600`). Завдяки цьому кілька одночасних або накладених подій на одному будинку не подвоюють його тривалість без світла.
+
+---
+
+## 4. Адреси, ключі та виключення (`ST-4`)
+
+1. **Уніфікація будинку:** кожен токен із `houses[]` пропускається через [`houses.classify_house_token()`](../src/core/houses.py), що усуває різночитання форматування на кшталт `"28/1"` і `"28 / 1"` або `"5a"` (латиниця) і `"5А"` (кирилиця).
+2. **Канонічний ключ будинку (`HouseKey`):** `(settlement_id, normalize_lookup_text(street), house_key)`.
+3. **Матчинг із `subqueues` через аліаси:** `SubqueuesRegistryIndex` індексує кожен будинок довідника не лише за `canonical_street`, а й за всіма його `aliases` (`lookup_to_canonical`), тому події зі старою або варіантною назвою вулиці точно потрапляють на той самий запис довідника в `combined`.
+4. **Нежитлові об'єкти (`disposition == "excluded"`):** технічні токени (гаражі, бокси, опори, приміщення тощо), які класифікувалися як `"excluded"`, відфільтровуються з лічильника незіставлених житлових будинків `unmatched_event_houses`.
+
+---
+
+## 5. ГПВ у будинко-годинах (`ST-5`)
+
+Оскільки первинні зрізи `gpv` містять лише 12 підчерг (без адрес), оцінка впливу ГПВ на житловий фонд будується в `stats` через активний знімок `SubqueuesRegistryIndex`:
+
+1. **Семантика тривалості:** `duration_semantics = "wall_clock_capsules_30m"`; кожен символ `"0"` у 48-символьному `grid_48` дорівнює `0.5` год.
+2. **Мультипідчергові будинки:** якщо в довіднику для будинку вказано кілька підчерг (наприклад, `["2.1", "2.2", "4.1"]`), для нього будується об'єднана сітка (`_combine_subqueue_grids`): слот вважається знеструмленим (`"0"`), якщо знеструмлена **хоча б одна** з його підчерг.
+3. **Метрики секції `gpv`:**
+   - у `daily.json`: `affected_houses` (кількість будинків реєстру з `> 0` год ГПВ за добу), `total_house_hours`, `avg_hours_per_house`, `registry_reference_version`;
+   - у `weekly.json`: `affected_houses_week` (унікальні будинки реєстру, що мали `> 0` год ГПВ хоча б в одну добу тижня), сумарне `total_house_hours`, `avg_hours_per_affected_house`, `registry_reference_version`.
+
+---
+
+## 6. Сукупна метрика `combined`, округи `by_okruh` і частка громади (`ST-6`, `ST-7`, `ST-8`)
+
+### 6.1. Сукупне об'єднання `combined` (`ST-6`)
+
+Для кожної доби `D` формується інтервальне об'єднання трьох джерел без подвійного підрахунку:
+
+$$\text{Union}_D(h) = \text{merge\_intervals}\big(\text{GPV}_D(h) \cup \text{Emergency}_D(h) \cup \text{Planned}_D(h)\big)$$
+
+- **Скасований ГПВ:** якщо `gpv.canceled == true`, його графік до скасування **не включається** у `combined`, адже ГПВ у підсумку було скасовано.
+- **Перетин (`overlap_house_hours`):**
+  $$\text{overlap} = \max\Big(0,\; \Sigma_{\text{окремих}} (\text{GPV} + \text{Emergency} + \text{Planned}) - \text{Union}\Big)$$
+  Показує, скільки будинко-годин було б пораховано двічі при простому додаванні секцій `emergency + planned + gpv`.
+- **Зіставлені vs незіставлені будинки:**
+  - `affected_houses` / `affected_houses_week` у `combined` рахує **лише зіставлені з реєстром будинки**, завдяки чому частка громади гарантовано перебуває в межах `0..100 %`.
+  - Реальні житлові будинки з `emergency`/`planned`, яких немає в реєстрі `subqueues` і які не мають `disposition == "excluded"`, виносяться в `unmatched_event_houses`, а їхні об'єднані інтервали (`Emergency ∪ Planned`) додаються до сумарного `total_house_hours` та `overlap_house_hours`.
+
+### 6.2. Розріз за старостинськими округами (`ST-7`, `by_okruh`)
+
+Кожен зіставлений будинок реєстру належить до однієї з **23** територіальних одиниць (м. Старокостянтинів — `okruh_id = "city_center"` + 22 старостинські округи з `community-profile.json`). У `combined.by_okruh` для кожного округу формуються:
+`okruh_id`, `okruh_name`, `total_houses`, `affected_houses`, `affected_addresses_pct`, `total_house_hours`, `avg_hours_per_house`. Масив сортується за спаданням `total_house_hours`, далі `-affected_houses`, далі `okruh_id`.
+
+### 6.3. Частка зачеплених адрес (`ST-8`)
+
+Для `emergency`, `planned`, `combined` і кожного округу в `by_okruh` обчислюється:
+
+$$\text{affected\_addresses\_pct} = \text{round}\!\left(\min\!\left(100.0,\; \frac{\text{affected}}{\text{total\_registry\_houses}} \cdot 100\right), 1\right)$$
+
+---
+
+## 7. Покриття даних, телеметрія та життєвий цикл (`ST-3`)
+
+### 7.1. Семантика `data_available` і `coverage`
+
+- `data_available: false` завжди означає **«дані відсутні»** (`coverage: "missing"`), а не «відключень було 0». Якщо зріз доступний, але подій справді не було, маємо `data_available: true` і `events_count: 0`.
+- Значення `enum.coverage`:
+  - `complete` — повні архівні дані за період без збоїв телеметрії;
+  - `state_at_rollover` — типова полнота для `planned` (знімок вітрини на момент закриття доби `00:03`, адже планові події не мають архіву кожної інтраденної зміни);
+  - `partial` — дані неповні (ГПВ `canceled`, неповний тиждень `< 7` діб, або зафіксовані збої телеметрії);
+  - `missing` — сирі архіви за добу/тиждень відсутні.
+
+### 7.2. Вплив телеметрії (`ST-3`)
+
+Для кожної секції підраховується `telemetry_issues_count` за записами `operational/telemetry/YYYY-MM-DD.jsonl` відповідного контуру (`emergency`, `planned`, `gpv-today`/`gpv`):
+
+- Запис вважається збоєм, якщо `source_state` не входить у `{"ok", "empty", null}` (тобто `blocked`, `layout_changed`, `http_error`) **або** `status` входить у `{"degraded", "error"}`.
+- Нормальний стан `source_state: "empty"` (`status: "ok"`) означає, що сайт відповів коректно і подій не було — **збоєм не вважається**.
+- Якщо `telemetry_issues_count > 0`, то `coverage = "complete"` автоматично знижується до `"partial"` (стани `"state_at_rollover"`, `"partial"` і `"missing"` зберігаються).
+
+### 7.3. Статуси, retention і заморозка тижнів
+
+- **`data/status/stats.json`:** `ok` (усе обчислено без пропусків), `attention` (відсутній один із сирих архівів за `D-1`, валідний JSON не затирається), `error` (пошкоджений JSON сирого архіву; попередня вітрина зберігається недоторканною).
+- **Retention ([`config.yaml`](../config.yaml)):** добові архіви `archive/stats/` зберігаються **30 днів**, тижневі `archive/stats/weekly/` — **12 тижнів**.
+- **Заморозка тижнів:** тижні, чий понеділок старіший за `reference_date − archive_days` (30 дн.) і які вже мають `period.recompute_frozen = true`, повторно не перераховуються після вилучення сирих добових архівів.
+- **Тижневі перерахунки:** при кожній ротації перераховуються останні `weekly_recompute_weeks` завершені тижні (за замовчуванням `2`), вітрина `data/stats/weekly.json` містить останній завершений ISO-тиждень (`Пн–Нд`).
+
+---
+
+## 8. Архітектура коду, схеми та розвиток
+
+- **Схеми контрактів:** [`schemas/stats-daily.schema.json`](../schemas/stats-daily.schema.json), [`schemas/stats-weekly.schema.json`](../schemas/stats-weekly.schema.json), приклади `#6–#7` у [`docs/07-data-contracts.md`](07-data-contracts.md), терміни у [`terminology/terms.yaml`](../terminology/terms.yaml) і [`docs/14-terminology.md`](14-terminology.md).
+- **Модулі Python:** [`src/core/analytics.py`](../src/core/analytics.py) (чисте ядро), [`src/core/stats_pipeline.py`](../src/core/stats_pipeline.py) (I/O-пайплайн), [`src/core/rollover.py`](../src/core/rollover.py) (виклик `_sync_stats_for_date` і зворотна сумісність експортів).
+- **Плановий розвиток (Хвиля 3 у [`docs/20`](20-modernization-analysis-and-optimization.md)):** `ST-9` (крос-чек незіставлених адрес із `subqueues` у `status/unrecognized-addresses.json`) та `ST-11` (автоматизована операційна тижнева статистика `ops-weekly.json` на базі [`tools/schedule_advisor.py`](../tools/schedule_advisor.py)).

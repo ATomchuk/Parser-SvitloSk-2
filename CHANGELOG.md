@@ -2,6 +2,14 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Специфікація статистики та синхронізація документації — 2026-12-07
+
+### Додано
+- **[`docs/21-stats-specification.md`](docs/21-stats-specification.md):** створено окрему нормативну специфікацію модуля аналітики `stats` (історичний підбір `archive/subqueues/`, інтервальна модель `ST-1` і DST, уніфікація адрес `ST-4`, ГПВ у будинко-годинах `ST-5`, формули `combined`/`by_okruh`/`affected_addresses_pct` `ST-6..ST-8`, деградація `coverage` за телеметрією `ST-3` та архітектура `analytics.py` + `stats_pipeline.py` `ST-13`).
+
+### Змінено
+- **Синхронізація документів проєкту:** оновлено [`docs/05-gpv-specification.md`](docs/05-gpv-specification.md) (`bind_date` `[anchor−14д, anchor+8д]`), [`docs/08-scheduling-and-operations.md`](docs/08-scheduling-and-operations.md) (`dedup` для `daily-rollover.yml` та зняття застарілих позначок плану), [`docs/09-testing-and-quality.md`](docs/09-testing-and-quality.md) (інваріанти Хвиль 1–2), [`docs/10-consumer-guide.md`](docs/10-consumer-guide.md) (новий розділ §10 для читання `stats` і зняття позначок «у плані»), [`docs/12-implementation-roadmap.md`](docs/12-implementation-roadmap.md), [`docs/01-charter-and-scope.md`](docs/01-charter-and-scope.md), [`docs/13-technical-requirements.md`](docs/13-technical-requirements.md), [`docs/README.md`](docs/README.md) та [`README.md`](README.md).
+
 ## Хвиля 2 аналітики `stats`: інтеграція `subqueues`, `combined`, округи та `stats_pipeline` — 2026-12-07
 
 ### Додано

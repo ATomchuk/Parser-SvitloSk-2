@@ -1,10 +1,10 @@
 # 13. Технічне завдання (ТЗ)
 
-> Актуально · Оновлено: 2026-12-03 · Джерело істини: цей документ для вимог і критеріїв приймання · Зміна скоупу: `ADR-009`
+> Актуально · Оновлено: 2026-12-07 · Джерело істини: цей документ для вимог і критеріїв приймання · Зміна скоупу: `ADR-009`
 
 Це технічне завдання описує **що** має бути реалізовано і **за якими критеріями приймається**.
 Порядок виконання — у [`docs/12-implementation-roadmap.md`](12-implementation-roadmap.md).
-Деталі алгоритмів — у `docs/05` (ГПВ), `docs/06` (адреси), `docs/07` (контракти), `docs/08` (операції).
+Деталі алгоритмів — у `docs/05` (ГПВ), `docs/06` (адреси), `docs/07` (контракти), `docs/08` (операції), `docs/21` (аналітика `stats`).
 
 ---
 
@@ -47,7 +47,7 @@
 | **FR-16** | Replay: відтворення доби з `operational/raw` і `operational/revisions`. |
 | **FR-17** | `subqueues`: офіційний XLSX «Черги на відключення» (Старокостянтинівський РЕМ №12) → `data/subqueues/{tree,registry,changes}.json` + `state.json`; лише `.xlsx`, лише 67 н.п. громади, без домислювання підчерг (`ADR-009`). |
 | **FR-18** | `subqueues`-контракт: імутабельний `street_id`, `street_match`, журнал `changes.json` із 30-денним вікном, `state.json`, `subqueues-review.json`/`subqueues-excluded.json`; окремий контур `subqueues-sync` (2 запуски/добу). |
-| **FR-19** | `stats`: добова/тижнева аналітика з наявних зрізів і 30-денних архівів, без нових HTTP-запитів; єдиний writer — `run_daily_rollover`; контракти — `docs/17` Частина III. |
+| **FR-19** | `stats`: добова/тижнева аналітика з наявних архівів, історичних знімків `archive/subqueues/` і телеметрії (включно з `combined` і `by_okruh`), без нових HTTP-запитів; ядро `analytics.py` + `stats_pipeline.py`, єдиний writer — `run_daily_rollover`; специфікація — `docs/21`. |
 
 ---
 
@@ -82,7 +82,7 @@
 
 ## 6. Вимоги до операцій
 
-- 7 контурів після Етапів 1–5: поточні 5 (`emergency`, `planned`, `gpv-today`, `gpv-tomorrow`, `rollover`) + `subqueues-sync` і `stats`; watchdog — окремо; розклад — `docs/08`.
+- 7 діючих контурів у production: `emergency`, `planned`, `gpv-today`, `gpv-tomorrow`, `rollover`, `subqueues-sync` і `stats`; watchdog — окремо; розклад — `docs/08`.
 - Self-healing ротація; watchdog з порогами свіжості.
 - Свіжість панелі — через Pages artifact deploy, без коміту кожного запуску.
 - Ротація PAT; резервний GitHub `schedule`.

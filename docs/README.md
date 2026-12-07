@@ -1,6 +1,6 @@
 # Документи проєкту Parser-SvitloSk 2 — індекс
 
-> Статус: **сервісний індекс (навігація)** · Оновлено: 2026-12-05 · Мова: uk (en — похідна, див. [docs/19 §6](19-core-docs-transformation.md#6-двомовність-uk--en))
+> Статус: **сервісний індекс (навігація)** · Оновлено: 2026-12-07 · Мова: uk (en — похідна, див. [docs/19 §6](19-core-docs-transformation.md#6-двомовність-uk--en))
 > Джерело істини: `schemas/*.schema.json` > [`terminology/terms.yaml`](../terminology/terms.yaml) + [naming-rules](../terminology/naming-rules.md) > [docs/01](01-charter-and-scope.md) + [ADR-0001](adr/0001-architecture-and-owner-decisions.md).
 > **Публікація:** архівні оцінки (`docs/15`, `docs/16`) та окремий пакет `local-inspector/` у публічному репозиторії **не публікуються** (див. `.gitignore`); решта документів, включно з `docs/adr/`, `AGENTS.md` та `.agents/skills/`, доступна публічно.
 > Цей файл **не переозначує факти** — він лише показує, де вони живуть. Правило «один факт — один власник» — [docs/19 §4](19-core-docs-transformation.md#4-карта-власників-фактів-single-source-of-truth).
@@ -49,7 +49,8 @@
 | 17 | [17-modernization-plan.md](17-modernization-plan.md) | робочий | актуальний | Майстер-план `subqueues` + `stats`; **Етап 0.8** — перегляд основної документації |
 | 18 | [18-subqueues-readiness-review.md](18-subqueues-readiness-review.md) | робочий | актуальний | Ревізія готовності: факти, блокери, рекомендації |
 | 19 | [19-core-docs-transformation.md](19-core-docs-transformation.md) | робочий | актуальний | План трансформації документації (W0–W5), двомовність |
-| 20 | [20-modernization-analysis-and-optimization.md](20-modernization-analysis-and-optimization.md) | робочий | актуальний (частково реалізовано P0/P1) | Аналіз модернізації (`subqueues` + `stats`), емпірика кронів, беклог оптимізації |
+| 20 | [20-modernization-analysis-and-optimization.md](20-modernization-analysis-and-optimization.md) | робочий | актуальний (P0/P1 + Хвилі 1–2 виконано) | Аналіз модернізації (`subqueues` + `stats`), емпірика кронів, беклог оптимізації |
+| 21 | [21-stats-specification.md](21-stats-specification.md) | нормативний | актуальний | Специфікація модуля аналітики (`stats`: `ST-1`..`ST-13`) |
 | — | [`adr/0001-architecture-and-owner-decisions.md`](adr/0001-architecture-and-owner-decisions.md) | нормативний | актуальний | Консолідовані ADR-001…010 |
 | — | [`en/README.md`](en/README.md) | похідний | B1-пілот | Англомовний інформативний шар (`docs/en/00`, `docs/en/01`); uk — джерело |
 
@@ -87,6 +88,7 @@
 | Як чистяться адреси, що виключається | [docs/04](04-address-editorial-rules.md) + `data/reference/*.json` |
 | Формат ГПВ (12 підчерг × 48 капсул) | [docs/05](05-gpv-specification.md) |
 | Формат аварійних і планових | [docs/06](06-outages-specification.md) |
+| Як обчислюється аналітика (`stats`, `combined`, `by_okruh`, `coverage`) | [docs/21](21-stats-specification.md) |
 | Точні поля JSON і схеми | [docs/07](07-data-contracts.md) + `schemas/` |
 | Крони, concurrency, retention, `exit`-коди | [docs/08](08-scheduling-and-operations.md) |
 | Тести, DoD, CI | [docs/09](09-testing-and-quality.md) |

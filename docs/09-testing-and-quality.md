@@ -1,6 +1,6 @@
 # 09. Тестування та контроль якості
 
-> Актуально · Оновлено: 2026-12-03 · Джерело істини: цей документ для QA
+> Актуально · Оновлено: 2026-12-07 · Джерело істини: цей документ для QA
 
 ---
 
@@ -54,16 +54,19 @@ tests/
 - багатоденна подія;
 - зсув часу завершення.
 
-**Підчерги / XLSX (`subqueues`, план — Етапи 3–5):**
+**Підчерги / XLSX (`subqueues`):**
 - `sharedStrings`, `inlineStr`, числові клітинки без `<v>` (301 значення + 7 порожніх), sparse `r`;
 - HTML-замість-XLSX, `.xls`/`.ods`, zip-bomb (> 8 МБ / > 40 МБ / > 500 записів), XXE;
 - 67/67 н.п., 4 села-тезки (`Залісся`, `Писарівка`, `Решнівка`, `Дубина`);
 - `бул.Острозького`, `вул. Красносільська`, `урочищеНовики`, `алея Хохтіф`;
 - ідемпотентність (той самий XLSX → `exit 10`, `sha256` не змінюється), `miss_count` 2-прогінний, `changes.json` > 30 днів.
 
-**`stats` (план — Етапи 1–2):**
-- `ends_at: null`, `canceled`, `waiting` ≠ `0`, `interval union`, `houses: []`, `coverage`/`data_available`;
+**`stats` ([docs/21](21-stats-specification.md)):**
+- `ends_at: null`, `completed -> min(resolved_at, ends_at)` (`ST-1`), `canceled`, `waiting` ≠ `0`, `interval union`, `houses: []`, `coverage`/`data_available`;
+- уніфікація ключів через `classify_house_token()` (`ST-4`), матчинг за аліасами вулиць та виключення `disposition == "excluded"`;
 - DST-доби `2026-03-29` (23 год) і `2026-10-25` (25 год);
+- інтеграція з історичним `archive/subqueues/<date>_<sha>.json.gz` (`ST-5`, `ST-12`), OR-сітка мультипідчерг, `combined` і `by_okruh` (`ST-6`, `ST-7`, `ST-8`);
+- зниження `coverage` при збоях телеметрії (`ST-3`), без хибних спрацювань на `source_state: "empty"`;
 - тижнева агрегація `Пн–Нд`, `unique_houses_week` як set union, `recompute_frozen`.
 
 ---
@@ -93,7 +96,8 @@ tests/
 7. Відсікання чужих громад — 100% на фікстурах.
 8. `subqueues`: `SUBQUEUE_IDS == enum.subqueue_id`; повторний XLSX → `exit 10`, 0 змін вітрин.
 9. `changes.json`: зникнення 1 прогін → запис живий (`miss_count=1`); 2 прогони → `removed`.
-10. `stats`: `grid_48`-капсули ↔ години; `ends_at: null` не завищує точні години; DST 23/25 год.
+10. `stats`: `grid_48`-капсули ↔ години; `completed` обмежено `min(resolved_at, ends_at)` (`ST-1`); `ends_at: null` не завищує точні години; `combined.total_house_hours <= Σ(gpv + emergency + planned)`; `affected_addresses_pct` у `[0, 100]`; DST 23/25 год.
+11. `workflows`: усі опитувальні workflow і `daily-rollover.yml` мають `id: dedup` для `schedule`.
 
 ---
 
