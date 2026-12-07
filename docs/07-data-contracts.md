@@ -354,6 +354,8 @@ data/
     "max_hours_settlement": "с. Іршики",
     "active_window_hours": 7.3,
     "total_house_hours": 4897.2,
+    "affected_addresses_pct": 8.0,
+    "telemetry_issues_count": 0,
     "by_settlement": [],
     "summary_text": "Аварійні за 01.12.2026: 12 н.п., 74 вулиці, 1 166 будинків; підтверджено в середньому 4.2 год без світла (+ 1 незакрита подія без часу завершення)."
   },
@@ -377,6 +379,8 @@ data/
     "max_hours_settlement": "м. Старокостянтинів",
     "active_window_hours": 8.0,
     "total_house_hours": 4304.0,
+    "affected_addresses_pct": 3.7,
+    "telemetry_issues_count": 0,
     "by_settlement": [],
     "summary_text": "Планові за 01.12.2026 (зафіксовано до закриття доби): 10 н.п., 26 вулиць, 538 будинків (+ 1 вулиця без номерів); тривалість 8.0 год."
   },
@@ -404,7 +408,36 @@ data/
       "6.1": { "outage_hours": 7.5, "light_hours": 16.5 },
       "6.2": { "outage_hours": 7.5, "light_hours": 16.5 }
     },
+    "affected_houses": 14654,
+    "total_house_hours": 109905.0,
+    "avg_hours_per_house": 7.5,
+    "registry_reference_version": "2026-12-01",
+    "telemetry_issues_count": 0,
     "summary_text": "ГПВ за 01.12.2026 (ред. №2): у середньому 7.5 капсуло-год без світла (від 7.5 до 7.5 по підчергах)."
+  },
+  "combined": {
+    "data_available": true,
+    "coverage": "state_at_rollover",
+    "total_registry_houses": 14654,
+    "affected_houses": 14654,
+    "affected_addresses_pct": 100.0,
+    "total_house_hours": 115200.5,
+    "avg_hours_per_house": 7.86,
+    "overlap_house_hours": 3905.7,
+    "unmatched_event_houses": 42,
+    "registry_reference_version": "2026-12-01",
+    "by_okruh": [
+      {
+        "okruh_id": "city_center",
+        "okruh_name": "м. Старокостянтинів",
+        "total_houses": 8200,
+        "affected_houses": 8200,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 64200.0,
+        "avg_hours_per_house": 7.83
+      }
+    ],
+    "summary_text": "Сукупно за 01.12.2026: 14 654 з 14 654 будинків (100.0%) зачеплено; 115 200.5 будинко-год (у т.ч. перетин 3 905.7 будинко-год)."
   }
 }
 ```
@@ -438,6 +471,8 @@ data/
     "avg_hours_per_affected_house": 6.1,
     "open_ended_events_count": 1,
     "estimated_open_ended_house_hours": 36.0,
+    "affected_addresses_pct": 12.6,
+    "telemetry_issues_count": 0,
     "peak_day": { "date": "2026-12-02", "unique_houses": 1166, "total_house_hours": 4897.2 },
     "top_settlements": [],
     "days": [
@@ -457,6 +492,8 @@ data/
     "avg_hours_per_affected_house": 10.4,
     "open_ended_events_count": 0,
     "estimated_open_ended_house_hours": 0.0,
+    "affected_addresses_pct": 9.0,
+    "telemetry_issues_count": 0,
     "peak_day": { "date": "2026-12-02", "unique_houses": 538, "total_house_hours": 4304.0 },
     "top_settlements": [],
     "days": [],
@@ -483,7 +520,36 @@ data/
       "6.2": 50.5
     },
     "days": [],
+    "affected_houses_week": 14654,
+    "total_house_hours": 740027.0,
+    "avg_hours_per_affected_house": 50.5,
+    "registry_reference_version": "2026-12-01",
+    "telemetry_issues_count": 0,
     "summary_text": "ГПВ за тиждень 30.11–06.12.2026: у середньому 7.2 капсуло-год/добу по громаді."
+  },
+  "combined": {
+    "data_available": true,
+    "coverage": "state_at_rollover",
+    "total_registry_houses": 14654,
+    "affected_houses_week": 14654,
+    "affected_addresses_pct": 100.0,
+    "total_house_hours": 755120.5,
+    "avg_hours_per_affected_house": 51.53,
+    "overlap_house_hours": 9827.0,
+    "unmatched_event_houses": 118,
+    "registry_reference_version": "2026-12-01",
+    "by_okruh": [
+      {
+        "okruh_id": "city_center",
+        "okruh_name": "м. Старокостянтинів",
+        "total_houses": 8200,
+        "affected_houses": 8200,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 421000.0,
+        "avg_hours_per_house": 51.34
+      }
+    ],
+    "summary_text": "Сукупно за тиждень 30.11–06.12.2026: 14 654 з 14 654 будинків (100.0%) зачеплено; 755 120.5 будинко-год."
   }
 }
 ```

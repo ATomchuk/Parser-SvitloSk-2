@@ -2,6 +2,17 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Хвиля 2 аналітики `stats`: інтеграція `subqueues`, `combined`, округи та `stats_pipeline` — 2026-12-07
+
+### Додано
+- **Схеми та контракти (`schema_version: "1.0"`):** розширено [`schemas/stats-daily.schema.json`](schemas/stats-daily.schema.json) і [`schemas/stats-weekly.schema.json`](schemas/stats-weekly.schema.json) полями `affected_addresses_pct` (`ST-8`), `telemetry_issues_count` (`ST-3`), ГПВ будинко-годинами (`affected_houses` / `affected_houses_week`, `total_house_hours`, `avg_hours_per_house` / `avg_hours_per_affected_house`, `registry_reference_version` — `ST-5`), та опційною секцією `combined` (`ST-6`) з `by_okruh` (`ST-7`). Синхронізовано [`terminology/terms.yaml`](terminology/terms.yaml), [`docs/14-terminology.md`](docs/14-terminology.md) і [`docs/07-data-contracts.md`](docs/07-data-contracts.md).
+- **[`src/core/analytics.py`](src/core/analytics.py):** реалізовано `SubqueuesRegistryIndex` і чистий розрахунок `ST-5` (з урахуванням мультипідчергових будинків), `ST-6` (`GPV ∪ emergency ∪ planned` без подвійного підрахунку), `ST-7` (`by_okruh`), `ST-8` (`affected_addresses_pct`), та `ST-3` (`telemetry_issues_count` і зниження `coverage` з `complete` до `partial` при збоях телеметрії).
+- **[`src/core/stats_pipeline.py`](src/core/stats_pipeline.py) (`ST-13`):** винесено I/O-пайплайн аналітики з [`src/core/rollover.py`](src/core/rollover.py) із завантаженням історичної версії `archive/subqueues/<date>_<sha>.json.gz` на добу `D` (`ST-12`), `operational/telemetry/<date>.jsonl` і профілю старостинських округів (`community-profile.json`).
+
+### Змінено
+- **[`.github/workflows/daily-rollover.yml`](.github/workflows/daily-rollover.yml):** додано крок дедуплікації `id: dedup` для тригера `schedule` (cooldown `3600` с у межах тієї самої доби Києва), щоб прибрати повторні запуски після перенесення часу крону без ризику пропуску `00:05` після `23:05`.
+- **Тести:** додано інтеграційні й регресійні тести Хвилі 2 у [`tests/unit/test_analytics.py`](tests/unit/test_analytics.py), [`tests/unit/test_analytics_rollover.py`](tests/unit/test_analytics_rollover.py) та [`tests/unit/test_workflows.py`](tests/unit/test_workflows.py).
+
 ## Хвиля 1 точності `stats` (`ST-1`, `ST-4`) та фікс `bind_date` — 2026-12-05
 
 ### Змінено

@@ -68,6 +68,10 @@ def test_polling_workflows_have_quiet_noop_and_schedule_dedup() -> None:
         assert "id: dedup" in raw_text
         assert "steps.dedup.outputs.skip != 'true'" in raw_text
 
+    rollover_text = (WORKFLOWS_DIR / "daily-rollover.yml").read_text(encoding="utf-8")
+    assert "id: dedup" in rollover_text
+    assert "steps.dedup.outputs.skip != 'true'" in rollover_text
+
 
 def test_watchdog_and_panel_workflows_permissions_and_concurrency() -> None:
     wd = _load_wf("watchdog.yml")

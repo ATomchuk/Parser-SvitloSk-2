@@ -28,7 +28,8 @@
     "is_final": { "type": "boolean" },
     "emergency": { "$ref": "#/$defs/addressStats" },
     "planned": { "$ref": "#/$defs/addressStats" },
-    "gpv": { "$ref": "#/$defs/gpvStats" }
+    "gpv": { "$ref": "#/$defs/gpvStats" },
+    "combined": { "$ref": "#/$defs/combinedDailyStats" }
   },
   "$defs": {
     "coverage": {
@@ -104,6 +105,8 @@
         "max_hours_settlement": { "type": ["string", "null"] },
         "active_window_hours": { "type": ["number", "null"], "minimum": 0 },
         "total_house_hours": { "type": ["number", "null"], "minimum": 0 },
+        "affected_addresses_pct": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "telemetry_issues_count": { "type": ["integer", "null"], "minimum": 0 },
         "by_settlement": {
           "type": "array",
           "items": { "$ref": "#/$defs/settlementDailyStats" }
@@ -173,6 +176,68 @@
               }
             }
           ]
+        },
+        "affected_houses": { "type": ["integer", "null"], "minimum": 0 },
+        "total_house_hours": { "type": ["number", "null"], "minimum": 0 },
+        "avg_hours_per_house": { "type": ["number", "null"], "minimum": 0, "maximum": 24 },
+        "registry_reference_version": { "type": ["string", "null"], "format": "date" },
+        "telemetry_issues_count": { "type": ["integer", "null"], "minimum": 0 },
+        "summary_text": { "type": "string", "minLength": 1 }
+      }
+    },
+    "okruhStats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "okruh_id",
+        "okruh_name",
+        "total_houses",
+        "affected_houses",
+        "affected_addresses_pct",
+        "total_house_hours",
+        "avg_hours_per_house"
+      ],
+      "properties": {
+        "okruh_id": { "type": "string", "minLength": 1 },
+        "okruh_name": { "type": "string", "minLength": 1 },
+        "total_houses": { "type": "integer", "minimum": 0 },
+        "affected_houses": { "type": "integer", "minimum": 0 },
+        "affected_addresses_pct": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "total_house_hours": { "type": "number", "minimum": 0 },
+        "avg_hours_per_house": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "combinedDailyStats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "data_available",
+        "coverage",
+        "total_registry_houses",
+        "affected_houses",
+        "affected_addresses_pct",
+        "total_house_hours",
+        "avg_hours_per_house",
+        "overlap_house_hours",
+        "unmatched_event_houses",
+        "registry_reference_version",
+        "by_okruh",
+        "summary_text"
+      ],
+      "properties": {
+        "data_available": { "type": "boolean" },
+        "coverage": { "$ref": "#/$defs/coverage" },
+        "total_registry_houses": { "type": ["integer", "null"], "minimum": 0 },
+        "affected_houses": { "type": ["integer", "null"], "minimum": 0 },
+        "affected_addresses_pct": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "total_house_hours": { "type": ["number", "null"], "minimum": 0 },
+        "avg_hours_per_house": { "type": ["number", "null"], "minimum": 0, "maximum": 24 },
+        "overlap_house_hours": { "type": ["number", "null"], "minimum": 0 },
+        "unmatched_event_houses": { "type": ["integer", "null"], "minimum": 0 },
+        "registry_reference_version": { "type": ["string", "null"], "format": "date" },
+        "by_okruh": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/okruhStats" }
         },
         "summary_text": { "type": "string", "minLength": 1 }
       }

@@ -1,5 +1,5 @@
 schema_version: "1.0"
-updated_at: "2026-12-03"
+updated_at: "2026-12-07"
 
 # Канонічний реєстр термінології Parser-SvitloSk 2.
 # id — незмінний ASCII-ключ; uk/en — лише відображення.
@@ -945,6 +945,61 @@ terms:
     definition_en: SHA-256 of the official XLSX bytes the directory was built from.
     status: canonical
     since: "1.0"
+
+  - id: field.affected_addresses_pct
+    kind: field
+    uk: частка зачеплених адрес, %
+    en: affected addresses percentage
+    definition_uk: Відсоток унікальних будинків у зрізі аналітики відносно загальної кількості будинків у довіднику підчерг (0..100).
+    definition_en: Percentage of unique houses affected in the analytics slice relative to total registry houses (0..100).
+    code_refs: [src/core/analytics.py]
+    status: canonical
+    since: "1.0"
+    notes: Використовується у stats/daily.json та stats/weekly.json (ST-8).
+
+  - id: field.telemetry_issues_count
+    kind: field
+    uk: кількість збоїв телеметрії
+    en: telemetry issues count
+    definition_uk: Кількість пропусків у телеметрії контуру із source_state у {blocked, layout_changed, http_error} або status у {degraded, error} (нормальний стан empty без подій не вважається збоєм).
+    definition_en: Number of runs in contour telemetry with source_state in {blocked, layout_changed, http_error} or status in {degraded, error} (healthy empty state without events is excluded).
+    code_refs: [src/core/analytics.py]
+    status: canonical
+    since: "1.0"
+    notes: Понад 0 знижує coverage з complete до partial (ST-3).
+
+  - id: field.combined_outage_stats
+    kind: field
+    uk: сукупна статистика відключень
+    en: combined outage statistics
+    definition_uk: Секція combined у stats/daily.json та stats/weekly.json, що об'єднує інтервали ГПВ, аварійних і планових відключень без подвійного підрахунку.
+    definition_en: Combined section in stats/daily.json and stats/weekly.json merging GPV, emergency, and planned intervals without double counting.
+    code_refs: [src/core/analytics.py]
+    status: canonical
+    since: "1.0"
+    notes: Додано в хвилі 2 (ST-6).
+
+  - id: field.by_okruh
+    kind: field
+    uk: розбивка по старостинських округах
+    en: breakdown by starosta okruhs
+    definition_uk: Масив метрик у секції combined по старостинських округах громади та окремо для м. Старокостянтинів.
+    definition_en: Array of metrics in the combined section grouped by starosta okruhs and Starokostiantyniv city.
+    code_refs: [src/core/analytics.py, src/core/community.py]
+    status: canonical
+    since: "1.0"
+    notes: Додано в хвилі 2 (ST-7).
+
+  - id: field.registry_reference_version
+    kind: field
+    uk: версія довідника в аналітиці
+    en: analytics registry reference version
+    definition_uk: Дата версії довідника підчерг (YYYY-MM-DD), застосованої при розрахунку добової або тижневої аналітики.
+    definition_en: Date of the subqueue directory version (YYYY-MM-DD) used for daily or weekly analytics.
+    code_refs: [src/core/analytics.py, src/core/stats_pipeline.py]
+    status: canonical
+    since: "1.0"
+    notes: Фіксує архівну версію довідника для відтворюваності історії (ST-12).
 
   - id: enum.subqueue_id
     kind: enum_set

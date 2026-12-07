@@ -17,6 +17,7 @@ from src.core.rollover import (
     build_empty_address_slice,
     build_empty_gpv_slice,
     ensure_rollover,
+    finalize_daily_stats,
     finalize_weekly_stats,
     run_rollover,
 )
@@ -404,3 +405,90 @@ def test_stats_retention_and_frozen_week_protection(tmp_path: Path) -> None:
     assert not expired_weekly.exists()
     assert keep_daily.exists()
     assert frozen_path.exists()
+
+
+def test_wave2_historical_subqueues_snapshot_selection_and_telemetry(tmp_path: Path) -> None:
+    import gzip
+
+    cfg = load_config(ROOT / "config.yaml")
+    ref_dir = tmp_path / "reference"
+    ref_dir.mkdir(parents=True, exist_ok=True)
+    (ref_dir / "community-profile.json").write_text(
+        (ROOT / "data" / "reference" / "community-profile.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+
+    # Create two historical subqueue snapshots (2026-12-01 with 2 houses, 2026-12-05 with 3 houses)
+    sub_arch = tmp_path / "archive" / "subqueues"
+    sub_arch.mkdir(parents=True, exist_ok=True)
+    base_items = [
+        {
+            "address_key": "UA68040390010018125|шевченка|1",
+            "settlement_id": "UA68040390010018125",
+            "settlement": "м. Старокостянтинів",
+            "canonical_street": "Шевченка",
+            "aliases": [],
+            "house_key": "1",
+            "subqueues": ["1.1"],
+        },
+        {
+            "address_key": "UA68040390010018125|шевченка|2",
+            "settlement_id": "UA68040390010018125",
+            "settlement": "м. Старокостянтинів",
+            "canonical_street": "Шевченка",
+            "aliases": [],
+            "house_key": "2",
+            "subqueues": ["1.1"],
+        },
+    ]
+    snap_dec01 = {"schema_version": "1.0", "reference_version": "2026-12-01", "items": base_items}
+    snap_dec05 = {
+        "schema_version": "1.0",
+        "reference_version": "2026-12-05",
+        "items": [
+            *base_items,
+            {
+                "address_key": "UA68040390010018125|шевченка|3",
+                "settlement_id": "UA68040390010018125",
+                "settlement": "м. Старокостянтинів",
+                "canonical_street": "Шевченка",
+                "aliases": [],
+                "house_key": "3",
+                "subqueues": ["1.1"],
+            },
+        ],
+    }
+    (sub_arch / "2026-12-01_aaaa1111.json.gz").write_bytes(
+        gzip.compress(json.dumps(snap_dec01).encode("utf-8"))
+    )
+    (sub_arch / "2026-12-05_bbbb2222.json.gz").write_bytes(
+        gzip.compress(json.dumps(snap_dec05).encode("utf-8"))
+    )
+
+    tel_dir = tmp_path / "operational" / "telemetry"
+    tel_dir.mkdir(parents=True, exist_ok=True)
+    (tel_dir / "2026-12-03.jsonl").write_text(
+        json.dumps({"contour": "emergency", "source_state": "http_error", "status": "error"})
+        + "\n",
+        encoding="utf-8",
+    )
+
+    d3 = date(2026, 12, 3)
+    _seed_raw_day(
+        tmp_path,
+        d3,
+        em_events=[_sample_event("e1", "emergency", d3, "08:00", "10:00", ["1"])],
+    )
+    now = datetime(2026, 12, 4, 0, 3, tzinfo=KYIV_TZ)
+    changed, missing_raw, corrupt = finalize_daily_stats(
+        tmp_path, d3, config=cfg, now=now, tz=KYIV_TZ, write_showcase_daily=True
+    )
+    assert changed is True and missing_raw is False and corrupt is False
+
+    daily = read_json(tmp_path / "stats" / "daily.json")
+    assert daily is not None
+    _validate("stats-daily.schema.json", daily)
+    assert daily["gpv"]["registry_reference_version"] == "2026-12-01"
+    assert daily["combined"]["total_registry_houses"] == 2
+    assert daily["emergency"]["coverage"] == "partial"
+    assert daily["emergency"]["telemetry_issues_count"] == 1

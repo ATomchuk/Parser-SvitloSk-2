@@ -1,6 +1,6 @@
 # 14. Термінологія та правила найменування
 
-> Актуально · Оновлено: 2026-12-03 · Джерело істини: `terminology/terms.yaml`
+> Актуально · Оновлено: 2026-12-07 · Джерело істини: `terminology/terms.yaml`
 
 Цей довідник **сформований** з машинного реєстру `terminology/terms.yaml`.
 Його генерує `tools/term_render.py`.
@@ -109,6 +109,11 @@
 | `field.street_match` | зіставлення вулиці | street match | Результат зіставлення сирої вулиці XLSX із профілем громади (enum.street_match). |
 | `field.reference_version` | версія довідника | reference version | Дата версії офіційного XLSX (YYYY-MM-DD), до якої прив'язаний довідник. |
 | `field.source_sha256` | хеш джерела | source sha256 | SHA-256 байтів офіційного XLSX, з якого побудований довідник. |
+| `field.affected_addresses_pct` | частка зачеплених адрес, % | affected addresses percentage | Відсоток унікальних будинків у зрізі аналітики відносно загальної кількості будинків у довіднику підчерг (0..100). |
+| `field.telemetry_issues_count` | кількість збоїв телеметрії | telemetry issues count | Кількість пропусків у телеметрії контуру із source_state у {blocked, layout_changed, http_error} або status у {degraded, error} (нормальний стан empty без подій не вважається збоєм). |
+| `field.combined_outage_stats` | сукупна статистика відключень | combined outage statistics | Секція combined у stats/daily.json та stats/weekly.json, що об'єднує інтервали ГПВ, аварійних і планових відключень без подвійного підрахунку. |
+| `field.by_okruh` | розбивка по старостинських округах | breakdown by starosta okruhs | Масив метрик у секції combined по старостинських округах громади та окремо для м. Старокостянтинів. |
+| `field.registry_reference_version` | версія довідника в аналітиці | analytics registry reference version | Дата версії довідника підчерг (YYYY-MM-DD), застосованої при розрахунку добової або тижневої аналітики. |
 
 ### 4.1. Застарілі позначення
 

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import copy
-import json
 import re
 import shutil
 from collections.abc import Mapping, Sequence
@@ -13,16 +12,33 @@ from pathlib import Path
 from typing import Any, Literal
 from zoneinfo import ZoneInfo
 
-from src.core.analytics import (
-    build_daily_stats,
-    build_waiting_stats_placeholders,
-    build_weekly_stats,
-)
+from src.core.analytics import build_waiting_stats_placeholders
 from src.core.clock import KYIV_TZ, Clock, SystemClock, day_bounds, ensure_aware, format_iso
 from src.core.config import AppConfig
 from src.core.constants import ALL_LIGHT_GRID_48 as ALL_LIGHT_GRID_48
 from src.core.constants import SUBQUEUE_IDS as SUBQUEUE_IDS
-from src.core.status import StatusLevel, update_contour_status
+from src.core.stats_pipeline import (
+    _available_raw_archive_dates as _available_raw_archive_dates,
+)
+from src.core.stats_pipeline import (
+    _last_completed_iso_week as _last_completed_iso_week,
+)
+from src.core.stats_pipeline import (
+    _read_archive_safe as _read_archive_safe,
+)
+from src.core.stats_pipeline import (
+    _stats_ready as _stats_ready,
+)
+from src.core.stats_pipeline import (
+    _sync_stats_for_date as _sync_stats_for_date,
+)
+from src.core.stats_pipeline import (
+    finalize_daily_stats as finalize_daily_stats,
+)
+from src.core.stats_pipeline import (
+    finalize_weekly_stats as finalize_weekly_stats,
+)
+from src.core.status import update_contour_status
 from src.core.storage import (
     atomic_write_json,
     read_json,
@@ -732,293 +748,6 @@ def _initialize_showcase(
         )
         advanced.append(file_path.relative_to(data_dir).as_posix())
     return advanced
-
-
-def _last_completed_iso_week(effective_date: date) -> tuple[int, int]:
-    prev_sunday = effective_date - timedelta(days=effective_date.weekday() + 1)
-    iso = prev_sunday.isocalendar()
-    return iso.year, iso.week
-
-
-def _read_archive_safe(path: Path) -> tuple[Mapping[str, Any] | None, bool]:
-    if not path.is_file():
-        return None, False
-    try:
-        loaded = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return None, True
-    if not isinstance(loaded, Mapping):
-        return None, True
-    return loaded, False
-
-
-def _available_raw_archive_dates(data_dir: Path) -> set[date]:
-    dates: set[date] = set()
-    for ds in ("emergency", "planned", "gpv"):
-        ds_dir = data_dir / "archive" / ds
-        if not ds_dir.is_dir():
-            continue
-        for item in ds_dir.glob("*.json"):
-            parsed = _parse_iso_date_stem(item.stem)
-            if parsed is not None:
-                dates.add(parsed)
-    return dates
-
-
-def finalize_daily_stats(
-    data_dir: Path,
-    day: date,
-    *,
-    config: AppConfig,
-    now: datetime,
-    tz: ZoneInfo,
-    write_showcase_daily: bool,
-) -> tuple[bool, bool, bool]:
-    """Compute and persist daily stats from raw D-1 archives without altering raw slices."""
-    day_iso = day.isoformat()
-    em_path = data_dir / "archive" / "emergency" / f"{day_iso}.json"
-    pl_path = data_dir / "archive" / "planned" / f"{day_iso}.json"
-    gpv_path = data_dir / "archive" / "gpv" / f"{day_iso}.json"
-
-    em_payload, em_corrupt = _read_archive_safe(em_path)
-    pl_payload, pl_corrupt = _read_archive_safe(pl_path)
-    gpv_payload, gpv_corrupt = _read_archive_safe(gpv_path)
-    if em_corrupt or pl_corrupt or gpv_corrupt:
-        return False, False, True
-
-    missing_raw = any(not p.is_file() for p in (em_path, pl_path, gpv_path))
-    stats_payload = build_daily_stats(
-        day,
-        community_id=config.community.community_id,
-        generated_at=now,
-        emergency_slice=em_payload,
-        planned_slice=pl_payload,
-        gpv_slice=gpv_payload,
-        tz=tz,
-        schema_version=config.project.schema_version,
-        is_final=True,
-        finalized_at=now,
-    )
-    ignore = frozenset({"generated_at", "finalized_at"})
-    arch_changed = write_json_if_changed(
-        data_dir / "archive" / "stats" / f"{day_iso}.json",
-        stats_payload,
-        ignore_keys=ignore,
-    )
-    showcase_changed = False
-    if write_showcase_daily:
-        showcase_changed = write_json_if_changed(
-            data_dir / "stats" / "daily.json",
-            stats_payload,
-            ignore_keys=ignore,
-        )
-    return arch_changed or showcase_changed, missing_raw, False
-
-
-def finalize_weekly_stats(
-    data_dir: Path,
-    iso_year: int,
-    iso_week: int,
-    *,
-    config: AppConfig,
-    now: datetime,
-    tz: ZoneInfo,
-    write_showcase_weekly: bool,
-    reference_date: date,
-) -> tuple[bool, bool]:
-    """Compute and persist ISO-week stats from raw archives, respecting frozen weeks."""
-    monday = date.fromisocalendar(iso_year, iso_week, 1)
-    week_id = f"{iso_year:04d}-W{iso_week:02d}"
-    archive_path = data_dir / "archive" / "stats" / "weekly" / f"{week_id}.json"
-    showcase_path = data_dir / "stats" / "weekly.json"
-    freeze_cutoff = reference_date - timedelta(days=config.retention.archive_days)
-    is_frozen_window = monday < freeze_cutoff
-    ignore = frozenset({"generated_at", "finalized_at"})
-
-    if is_frozen_window and archive_path.is_file():
-        existing = read_json(archive_path)
-        if isinstance(existing, Mapping):
-            period = existing.get("period")
-            if isinstance(period, Mapping) and period.get("recompute_frozen") is True:
-                showcase_changed = False
-                if write_showcase_weekly and not showcase_path.is_file():
-                    showcase_changed = write_json_if_changed(
-                        showcase_path, existing, ignore_keys=ignore
-                    )
-                return showcase_changed, False
-
-    raw_archives: dict[date, dict[str, Mapping[str, Any] | None]] = {}
-    for offset in range(7):
-        day = monday + timedelta(days=offset)
-        day_iso = day.isoformat()
-        em_payload, em_corrupt = _read_archive_safe(
-            data_dir / "archive" / "emergency" / f"{day_iso}.json"
-        )
-        pl_payload, pl_corrupt = _read_archive_safe(
-            data_dir / "archive" / "planned" / f"{day_iso}.json"
-        )
-        gpv_payload, gpv_corrupt = _read_archive_safe(
-            data_dir / "archive" / "gpv" / f"{day_iso}.json"
-        )
-        if em_corrupt or pl_corrupt or gpv_corrupt:
-            return False, True
-        if em_payload is not None or pl_payload is not None or gpv_payload is not None:
-            raw_archives[day] = {
-                "emergency": em_payload,
-                "planned": pl_payload,
-                "gpv": gpv_payload,
-            }
-
-    weekly_payload = build_weekly_stats(
-        iso_year,
-        iso_week,
-        community_id=config.community.community_id,
-        generated_at=now,
-        daily_raw_archives=raw_archives,
-        tz=tz,
-        schema_version=config.project.schema_version,
-        recompute_frozen=is_frozen_window,
-        finalized_at=now,
-    )
-    arch_changed = write_json_if_changed(archive_path, weekly_payload, ignore_keys=ignore)
-    showcase_changed = False
-    if write_showcase_weekly:
-        showcase_changed = write_json_if_changed(showcase_path, weekly_payload, ignore_keys=ignore)
-    return arch_changed or showcase_changed, False
-
-
-def _stats_ready(data_dir: Path, effective_date: date, config: AppConfig) -> bool:
-    if not (data_dir / "status" / "stats.json").is_file():
-        return False
-
-    raw_dates = _available_raw_archive_dates(data_dir)
-    prev_day = effective_date - timedelta(days=1)
-    if prev_day in raw_dates:
-        if not (data_dir / "archive" / "stats" / f"{prev_day.isoformat()}.json").is_file():
-            return False
-        daily_showcase = read_json(data_dir / "stats" / "daily.json")
-        if not (
-            isinstance(daily_showcase, Mapping)
-            and daily_showcase.get("date") == prev_day.isoformat()
-            and daily_showcase.get("is_final") is True
-        ):
-            return False
-
-    backfill_floor = effective_date - timedelta(days=config.retention.stats_days)
-    for raw_day in raw_dates:
-        if backfill_floor <= raw_day < effective_date and not (
-            (data_dir / "archive" / "stats" / f"{raw_day.isoformat()}.json").is_file()
-        ):
-            return False
-
-    wy, wn = _last_completed_iso_week(effective_date)
-    monday = date.fromisocalendar(wy, wn, 1)
-    week_dates = {monday + timedelta(days=offset) for offset in range(7)}
-    if raw_dates & week_dates:
-        week_id = f"{wy:04d}-W{wn:02d}"
-        if not (data_dir / "archive" / "stats" / "weekly" / f"{week_id}.json").is_file():
-            return False
-        weekly_showcase = read_json(data_dir / "stats" / "weekly.json")
-        if not (
-            isinstance(weekly_showcase, Mapping) and weekly_showcase.get("iso_week") == week_id
-        ):
-            return False
-
-    return True
-
-
-def _sync_stats_for_date(
-    data_dir: Path,
-    effective_date: date,
-    *,
-    config: AppConfig,
-    now: datetime,
-    tz: ZoneInfo,
-    finalized_days: Sequence[date] = (),
-    run_id: str | None = None,
-    trigger: str | None = None,
-) -> bool:
-    raw_dates = _available_raw_archive_dates(data_dir)
-    prev_day = effective_date - timedelta(days=1)
-    backfill_floor = effective_date - timedelta(days=config.retention.stats_days)
-
-    days_to_finalize: set[date] = set(finalized_days)
-    for raw_day in raw_dates:
-        if backfill_floor <= raw_day < effective_date and not (
-            (data_dir / "archive" / "stats" / f"{raw_day.isoformat()}.json").is_file()
-        ):
-            days_to_finalize.add(raw_day)
-    if prev_day in raw_dates:
-        days_to_finalize.add(prev_day)
-
-    any_changed = False
-    any_corrupt = False
-    prev_missing_raw = False
-
-    for day in sorted(days_to_finalize):
-        is_prev = day == prev_day
-        changed, missing_raw, corrupt = finalize_daily_stats(
-            data_dir,
-            day,
-            config=config,
-            now=now,
-            tz=tz,
-            write_showcase_daily=is_prev,
-        )
-        any_changed = any_changed or changed
-        any_corrupt = any_corrupt or corrupt
-        if is_prev and missing_raw:
-            prev_missing_raw = True
-
-    last_wy, last_wn = _last_completed_iso_week(effective_date)
-    last_monday = date.fromisocalendar(last_wy, last_wn, 1)
-    for week_offset in range(config.stats.weekly_recompute_weeks):
-        target_monday = last_monday - timedelta(weeks=week_offset)
-        iso = target_monday.isocalendar()
-        week_dates = {target_monday + timedelta(days=d) for d in range(7)}
-        if not (raw_dates & week_dates) and not (days_to_finalize & week_dates):
-            continue
-        w_changed, w_corrupt = finalize_weekly_stats(
-            data_dir,
-            iso.year,
-            iso.week,
-            config=config,
-            now=now,
-            tz=tz,
-            write_showcase_weekly=(week_offset == 0),
-            reference_date=effective_date,
-        )
-        any_changed = any_changed or w_changed
-        any_corrupt = any_corrupt or w_corrupt
-
-    stats_status: StatusLevel = "ok"
-    stats_error: str | None = None
-    if any_corrupt:
-        stats_status = "error"
-        stats_error = "Corrupt raw archive encountered during stats finalization"
-    elif prev_missing_raw:
-        stats_status = "attention"
-        stats_error = f"Missing raw archive for {prev_day.isoformat()}"
-
-    update_contour_status(
-        data_dir,
-        "stats",
-        schema_version=config.project.schema_version,
-        status=stats_status,
-        source_state=None,
-        checked_at=now,
-        data_changed=any_changed,
-        error=stats_error,
-        details={
-            "target_date": effective_date.isoformat(),
-            "stats_day": prev_day.isoformat(),
-            "missing_raw": prev_missing_raw,
-        },
-        record_telemetry=True,
-        run_id=run_id,
-        trigger=trigger,
-    )
-    return any_changed
 
 
 def _infer_existing_today_date(data_dir: Path) -> date | None:
