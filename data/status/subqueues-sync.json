@@ -2,84 +2,22 @@
   "schema_version": "1.0",
   "contour": "subqueues-sync",
   "status": "ok",
-  "last_checked_at": "2026-12-07T14:48:30+02:00",
-  "last_success_at": "2026-12-07T14:48:30+02:00",
+  "last_checked_at": "2026-12-08T05:48:28+02:00",
+  "last_success_at": "2026-12-08T05:48:28+02:00",
   "last_data_change_at": "2026-12-07T14:48:30+02:00",
   "source_state": "ok",
   "consecutive_failures": 0,
   "last_error": null,
   "details": {
     "reference_version": "2026-12-07",
-    "age_days": 0,
+    "age_days": 1,
     "xlsx_sha256": "a9a957f398d49e78a0c0089967676533bd839daea1432ba8c7fc3ea1cd46b83a",
     "addresses_total": 14654,
     "streets_total": 702,
-    "new_streets_count": 1,
-    "ambiguous_deferred_count": 27,
+    "new_streets_count": 0,
+    "ambiguous_deferred_count": 0,
     "guard_failed": false,
     "failed_guards": [],
-    "guards_summary": {
-      "addresses_total": 14654,
-      "streets_total": 702,
-      "prev_addresses_total": 14654,
-      "prev_streets_total": 702,
-      "vanished_streets_count": 0,
-      "churn_events_count": 5,
-      "review_tokens_count": 17,
-      "total_house_tokens_count": 14916,
-      "accept_mass_change": false,
-      "overridden_guards": [],
-      "checks": {
-        "unique_address_keys": {
-          "passed": true,
-          "overridden": false,
-          "value": 0,
-          "threshold": 0,
-          "message": "All address keys are unique"
-        },
-        "valid_subqueue_ids": {
-          "passed": true,
-          "overridden": false,
-          "value": 0,
-          "threshold": 0,
-          "message": "All records have valid non-empty SUBQUEUE_IDS"
-        },
-        "settlements_coverage": {
-          "passed": true,
-          "overridden": false,
-          "value": 67,
-          "threshold": 67,
-          "message": "All 67/67 community settlements covered"
-        },
-        "min_addresses_ratio_vs_prev": {
-          "passed": true,
-          "overridden": false,
-          "value": 1.0,
-          "threshold": 0.9,
-          "message": "Addresses ratio 1.0000 vs threshold 0.90"
-        },
-        "max_vanished_streets_ratio": {
-          "passed": true,
-          "overridden": false,
-          "value": 0.0,
-          "threshold": 0.01,
-          "message": "Vanished streets ratio 0.0000 vs threshold 0.01"
-        },
-        "max_churn_ratio": {
-          "passed": true,
-          "overridden": false,
-          "value": 0.000341,
-          "threshold": 0.3,
-          "message": "Churn ratio 0.0003 (5 events) vs threshold 0.30"
-        },
-        "max_review_ratio": {
-          "passed": true,
-          "overridden": false,
-          "value": 0.00114,
-          "threshold": 0.05,
-          "message": "Review ratio 0.0011 (17/14916) vs threshold 0.05"
-        }
-      }
-    }
+    "guards_summary": {}
   }
 }
