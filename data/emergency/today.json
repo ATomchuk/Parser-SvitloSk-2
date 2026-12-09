@@ -3,7 +3,7 @@
   "dataset": "emergency",
   "slice": "today",
   "date": "2026-12-09",
-  "generated_at": "2026-12-09T17:32:31+02:00",
+  "generated_at": "2026-12-09T18:02:29+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
   "status": "ok",
   "events": [
@@ -418,6 +418,152 @@
       "work_type_label": "Аварійні"
     },
     {
+      "event_id": "em-UA68040390010084208-20261209T1624-466e68",
+      "event_uid": "em-UA68040390010084208-20261209T1624-466e68",
+      "previous_ids": [],
+      "kind": "emergency",
+      "state": "active",
+      "is_overdue": false,
+      "created_at_source": "09.12.2026",
+      "starts_at": "2026-12-09T16:24:00+02:00",
+      "ends_at": "2026-12-09T21:00:00+02:00",
+      "resolved_at": null,
+      "first_seen_at": "2026-12-09T18:02:29+02:00",
+      "last_seen_at": "2026-12-09T18:02:29+02:00",
+      "territory": {
+        "community_id": "UA68040390000011141",
+        "unit_type": "administrative_center",
+        "okrug_id": null,
+        "okrug_name": null,
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів"
+      },
+      "addresses": [
+        {
+          "street": "вул. Київська",
+          "houses": [
+            "20/1"
+          ],
+          "houses_display": "20/1",
+          "address_status": "verified",
+          "raw_street": null,
+          "transformations": []
+        },
+        {
+          "street": "вул. Кожедуба",
+          "houses": [
+            "1",
+            "1/1",
+            "1А",
+            "2",
+            "3/1"
+          ],
+          "houses_display": "1, 1/1, 1А, 2, 3/1",
+          "address_status": "verified",
+          "raw_street": null,
+          "transformations": []
+        },
+        {
+          "street": "вул. Любомирська",
+          "houses": [
+            "1",
+            "2",
+            "2/1",
+            "3",
+            "3/2",
+            "3/4",
+            "4",
+            "4/1",
+            "5",
+            "5/1",
+            "5/2",
+            "6",
+            "7",
+            "8",
+            "8/1",
+            "9",
+            "10",
+            "10/1",
+            "11",
+            "12",
+            "14",
+            "16",
+            "18",
+            "20",
+            "24",
+            "24/1",
+            "24/2"
+          ],
+          "houses_display": "1, 2, 2/1, 3, 3/2, 3/4, 4, 4/1, 5, 5/1, 5/2, 6, 7, 8, 8/1, 9, 10, 10/1, 11, 12, 14, 16, 18, 20, 24, 24/1, 24/2",
+          "address_status": "verified",
+          "raw_street": null,
+          "transformations": []
+        },
+        {
+          "street": "вул. Старомлинська",
+          "houses": [
+            "38",
+            "38/1",
+            "38/3",
+            "40",
+            "42",
+            "44",
+            "44/1",
+            "46",
+            "48",
+            "48/1",
+            "50",
+            "52",
+            "54",
+            "56",
+            "56/1",
+            "57",
+            "58",
+            "59",
+            "60",
+            "61",
+            "62",
+            "62/1",
+            "64",
+            "65",
+            "66",
+            "66/1",
+            "67/1",
+            "68",
+            "68/1",
+            "69",
+            "70",
+            "71",
+            "71/1",
+            "73",
+            "73/1",
+            "75",
+            "79",
+            "81",
+            "83",
+            "85",
+            "87",
+            "87/1",
+            "89",
+            "89/1",
+            "101",
+            "105"
+          ],
+          "houses_display": "38, 38/1, 38/3, 40, 42, 44, 44/1, 46, 48, 48/1, 50, 52, 54, 56, 56/1, 57, 58, 59, 60, 61, 62, 62/1, 64, 65, 66, 66/1, 67/1, 68, 68/1, 69, 70, 71, 71/1, 73, 73/1, 75, 79, 81, 83, 85, 87, 87/1, 89, 89/1, 101, 105",
+          "address_status": "verified",
+          "raw_street": null,
+          "transformations": []
+        }
+      ],
+      "changes": [
+        {
+          "at": "2026-12-09T18:02:29+02:00",
+          "type": "added"
+        }
+      ],
+      "work_type_label": "Аварійні"
+    },
+    {
       "event_id": "em-UA68040390080057321-20261209T1317-30ee7f",
       "event_uid": "em-UA68040390080057321-20261209T1317-30ee7f",
       "previous_ids": [],
@@ -429,7 +575,7 @@
       "ends_at": "2026-12-09T18:17:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-09T13:32:26+02:00",
-      "last_seen_at": "2026-12-09T17:32:31+02:00",
+      "last_seen_at": "2026-12-09T18:02:29+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -823,7 +969,7 @@
       "ends_at": "2026-12-09T18:17:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-09T13:32:26+02:00",
-      "last_seen_at": "2026-12-09T17:32:31+02:00",
+      "last_seen_at": "2026-12-09T18:02:29+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -958,7 +1104,7 @@
       "ends_at": "2026-12-09T18:17:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-09T13:32:26+02:00",
-      "last_seen_at": "2026-12-09T17:32:31+02:00",
+      "last_seen_at": "2026-12-09T18:02:29+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -1107,7 +1253,7 @@
       "ends_at": "2026-12-09T18:17:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-09T13:32:26+02:00",
-      "last_seen_at": "2026-12-09T17:32:31+02:00",
+      "last_seen_at": "2026-12-09T18:02:29+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -1335,12 +1481,12 @@
       "event_uid": "em-UA68040390510029429-20261209T1528-bcda18",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "restored",
       "is_overdue": false,
       "created_at_source": "09.12.2026",
       "starts_at": "2026-12-09T15:28:00+02:00",
       "ends_at": "2026-12-09T21:28:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-09T18:02:29+02:00",
       "first_seen_at": "2026-12-09T15:32:26+02:00",
       "last_seen_at": "2026-12-09T17:32:31+02:00",
       "territory": {
@@ -1367,6 +1513,10 @@
         {
           "at": "2026-12-09T15:32:26+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-09T18:02:29+02:00",
+          "type": "restored"
         }
       ],
       "work_type_label": "Аварійні"
@@ -1383,7 +1533,7 @@
       "ends_at": "2026-12-09T18:17:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-09T13:32:26+02:00",
-      "last_seen_at": "2026-12-09T17:32:31+02:00",
+      "last_seen_at": "2026-12-09T18:02:29+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -1430,7 +1580,7 @@
       "ends_at": "2026-12-09T18:17:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-09T13:32:26+02:00",
-      "last_seen_at": "2026-12-09T17:32:31+02:00",
+      "last_seen_at": "2026-12-09T18:02:29+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -1660,7 +1810,7 @@
       "ends_at": "2026-12-09T18:17:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-09T13:32:26+02:00",
-      "last_seen_at": "2026-12-09T17:32:31+02:00",
+      "last_seen_at": "2026-12-09T18:02:29+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -1882,7 +2032,7 @@
       "ends_at": "2026-12-09T18:17:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-09T13:32:26+02:00",
-      "last_seen_at": "2026-12-09T17:32:31+02:00",
+      "last_seen_at": "2026-12-09T18:02:29+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -2063,7 +2213,7 @@
       "ends_at": "2026-12-09T18:17:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-09T13:32:26+02:00",
-      "last_seen_at": "2026-12-09T17:32:31+02:00",
+      "last_seen_at": "2026-12-09T18:02:29+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -2234,7 +2384,7 @@
       "ends_at": "2026-12-09T18:17:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-09T13:32:26+02:00",
-      "last_seen_at": "2026-12-09T17:32:31+02:00",
+      "last_seen_at": "2026-12-09T18:02:29+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -2329,7 +2479,7 @@
     }
   ],
   "summary": {
-    "total_events": 14,
+    "total_events": 15,
     "active_or_upcoming": 11,
     "affected_settlements": 12
   }
