@@ -451,3 +451,39 @@ def test_ensure_rollover_same_day_zero_write_without_weekly(tmp_path: Path) -> N
     assert rollover_status_path.read_bytes() == before_rollover_bytes
     assert stats_status_path.read_bytes() == before_stats_bytes
     assert tel_path.read_text(encoding="utf-8").splitlines() == before_tel_lines
+
+
+def test_run_daily_rollover_cli_quiet_noop_preserves_status(tmp_path: Path) -> None:
+    cfg_path = str(ROOT / "config.yaml")
+    data_str = str(tmp_path)
+
+    # Day 0 initialization + Day 1 real advance so archived/advanced are populated
+    assert (
+        run_daily_rollover.main(
+            ["--config", cfg_path, "--data-dir", data_str, "--date", "2026-12-08", "--quiet-noop"]
+        )
+        == 0
+    )
+    assert (
+        run_daily_rollover.main(
+            ["--config", cfg_path, "--data-dir", data_str, "--date", "2026-12-09", "--quiet-noop"]
+        )
+        == 0
+    )
+
+    rollover_status_path = tmp_path / "status" / "rollover.json"
+    initial_status = read_json(rollover_status_path)
+    assert initial_status is not None
+    assert initial_status["last_rollover_date"] == "2026-12-09"
+    assert len(initial_status["archived"]) > 0
+    assert len(initial_status["advanced"]) > 0
+    before_bytes = rollover_status_path.read_bytes()
+
+    # Repeat for the same Kyiv day with --quiet-noop -> byte-identical status file
+    assert (
+        run_daily_rollover.main(
+            ["--config", cfg_path, "--data-dir", data_str, "--date", "2026-12-09", "--quiet-noop"]
+        )
+        == 0
+    )
+    assert rollover_status_path.read_bytes() == before_bytes

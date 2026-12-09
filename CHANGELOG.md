@@ -2,6 +2,13 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Фікс дедуплікації та `--quiet-noop` у `daily-rollover` — 2026-12-09
+
+### Виправлено
+- **[`.github/workflows/daily-rollover.yml`](.github/workflows/daily-rollover.yml):** у кроці `id: dedup` прибрано 3600-секундне обмеження, залишивши перевірку тієї самої календарної доби `Europe/Kyiv` (`LAST_KYIV_DAY == NOW_KYIV_DAY`), щоб затримані на 7–9 годин резервні `schedule`-запуски не створювали ранковий дублікат коміту (як 08–09.12), і додано прапорець `--quiet-noop`.
+- **[`src/runners/run_daily_rollover.py`](src/runners/run_daily_rollover.py):** додано аргумент `--quiet-noop` (`write_noop_status=not args.quiet_noop`), щоб повторний виклик у ту саму добу без змін не перезаписував `data/status/rollover.json` і не обнуляв `archived`/`advanced`.
+- **Тести й документація:** додано unit-тест і workflow-перевірки в [`tests/unit/test_rollover.py`](tests/unit/test_rollover.py) та [`tests/unit/test_workflows.py`](tests/unit/test_workflows.py); оновлено [`docs/08-scheduling-and-operations.md`](docs/08-scheduling-and-operations.md).
+
 ## Специфікація статистики та синхронізація документації — 2026-12-07
 
 ### Додано

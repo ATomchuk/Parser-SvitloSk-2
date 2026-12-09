@@ -44,6 +44,11 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Optional target date YYYY-MM-DD (defaults to today in Europe/Kyiv).",
     )
+    parser.add_argument(
+        "--quiet-noop",
+        action="store_true",
+        help="Skip rewriting status/rollover.json when rollover already completed for target_date.",
+    )
     return parser
 
 
@@ -67,6 +72,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         clock=clock,
         target_date=target_date,
         operational_dir=args.operational_dir,
+        write_noop_status=not args.quiet_noop,
         run_id=os.environ.get("GITHUB_RUN_ID") or None,
         trigger=os.environ.get("GITHUB_EVENT_NAME") or None,
     )

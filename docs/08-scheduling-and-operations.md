@@ -1,6 +1,6 @@
 # 08. Розклади, операції та супровід
 
-> Актуально · Оновлено: 2026-12-07 · Джерело істини: цей документ для операцій
+> Актуально · Оновлено: 2026-12-09 · Джерело істини: цей документ для операцій
 
 ---
 
@@ -28,7 +28,7 @@
 | **Subqueues** | `subqueues-sync.yml` | `05:48`, `14:48` | XLSX → довідник; `exit`-контракт (§4.1) |
 | **Stats** | у складі `daily-rollover.yml` | `00:03` | Похідна аналітика ([docs/21](21-stats-specification.md)) з архівів, без нових HTTP |
 
-> **Дедуплікація резервного `schedule`:** усі 5 опитувальних workflow (`emergency`, `planned`, `gpv-today`, `gpv-tomorrow`, `subqueues-sync`) та `daily-rollover.yml` при запуску з тригером `schedule` перевіряють через GitHub Actions API останній успішний запуск і пропускають дублікат у межах cooldown-вікна (10 хв для `emergency`/`gpv-*`, 60 хв для `planned`/`subqueues-sync`, та `3600` с у межах тієї самої доби `Europe/Kyiv` для `daily-rollover.yml` — щоб уникати повторних запусків на кшталт `04:21`, але не пропустити `00:05` після `23:05` узимку). Резервні `cron` у `.github/workflows/*.yml` зсунуто відносно слотів `cron-job.org`.
+> **Дедуплікація резервного `schedule`:** усі 5 опитувальних workflow (`emergency`, `planned`, `gpv-today`, `gpv-tomorrow`, `subqueues-sync`) та `daily-rollover.yml` при запуску з тригером `schedule` перевіряють через GitHub Actions API останній успішний запуск: опитувальні пропускають дублікат у межах cooldown-вікна (10 хв для `emergency`/`gpv-*`, 60 хв для `planned`/`subqueues-sync`), а `daily-rollover.yml` пропускає будь-який повторний `schedule`-запуск у межах тієї самої календарної доби `Europe/Kyiv` (незалежно від затримки крону на 7–9 годин) і додатково запускається з `--quiet-noop`, щоб не перезаписувати `status/rollover.json` без змін. Резервні `cron` у `.github/workflows/*.yml` зсунуто відносно слотів `cron-job.org`.
 
 ---
 
