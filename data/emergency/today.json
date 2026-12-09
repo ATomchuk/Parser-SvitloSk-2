@@ -3,7 +3,7 @@
   "dataset": "emergency",
   "slice": "today",
   "date": "2026-12-09",
-  "generated_at": "2026-12-09T18:32:32+02:00",
+  "generated_at": "2026-12-09T19:02:28+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
   "status": "ok",
   "events": [
@@ -429,7 +429,7 @@
       "ends_at": "2026-12-09T21:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-09T18:02:29+02:00",
-      "last_seen_at": "2026-12-09T18:32:32+02:00",
+      "last_seen_at": "2026-12-09T19:02:28+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "administrative_center",
@@ -568,12 +568,12 @@
       "event_uid": "em-UA68040390080057321-20261209T1317-30ee7f",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "09.12.2026",
       "starts_at": "2026-12-09T13:17:00+02:00",
       "ends_at": "2026-12-09T18:17:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-09T19:02:28+02:00",
       "first_seen_at": "2026-12-09T13:32:26+02:00",
       "last_seen_at": "2026-12-09T18:32:32+02:00",
       "territory": {
@@ -953,6 +953,11 @@
           "type": "time_changed",
           "previous_ends_at": "2026-12-09T17:17:00+02:00",
           "new_ends_at": "2026-12-09T18:17:00+02:00"
+        },
+        {
+          "at": "2026-12-09T19:02:28+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Аварійні"
@@ -962,12 +967,12 @@
       "event_uid": "em-UA68040390340060015-20261209T1317-51b380",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "09.12.2026",
       "starts_at": "2026-12-09T13:17:00+02:00",
       "ends_at": "2026-12-09T18:17:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-09T19:02:28+02:00",
       "first_seen_at": "2026-12-09T13:32:26+02:00",
       "last_seen_at": "2026-12-09T18:32:32+02:00",
       "territory": {
@@ -1088,6 +1093,11 @@
           "type": "time_changed",
           "previous_ends_at": "2026-12-09T17:17:00+02:00",
           "new_ends_at": "2026-12-09T18:17:00+02:00"
+        },
+        {
+          "at": "2026-12-09T19:02:28+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Аварійні"
@@ -1097,12 +1107,12 @@
       "event_uid": "em-UA68040390410025607-20261209T1317-c3ce73",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "09.12.2026",
       "starts_at": "2026-12-09T13:17:00+02:00",
       "ends_at": "2026-12-09T18:17:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-09T19:02:28+02:00",
       "first_seen_at": "2026-12-09T13:32:26+02:00",
       "last_seen_at": "2026-12-09T18:32:32+02:00",
       "territory": {
@@ -1237,6 +1247,11 @@
           "type": "time_changed",
           "previous_ends_at": "2026-12-09T17:17:00+02:00",
           "new_ends_at": "2026-12-09T18:17:00+02:00"
+        },
+        {
+          "at": "2026-12-09T19:02:28+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Аварійні"
@@ -1246,12 +1261,12 @@
       "event_uid": "em-UA68040390570015583-20261209T1317-4a9dbf",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "09.12.2026",
       "starts_at": "2026-12-09T13:17:00+02:00",
       "ends_at": "2026-12-09T18:17:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-09T19:02:28+02:00",
       "first_seen_at": "2026-12-09T13:32:26+02:00",
       "last_seen_at": "2026-12-09T18:32:32+02:00",
       "territory": {
@@ -1427,6 +1442,11 @@
           "type": "time_changed",
           "previous_ends_at": "2026-12-09T17:17:00+02:00",
           "new_ends_at": "2026-12-09T18:17:00+02:00"
+        },
+        {
+          "at": "2026-12-09T19:02:28+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Аварійні"
@@ -1522,16 +1542,57 @@
       "work_type_label": "Аварійні"
     },
     {
-      "event_id": "em-UA68040390480061964-20261209T1317-90d5f7",
-      "event_uid": "em-UA68040390480061964-20261209T1317-90d5f7",
+      "event_id": "em-UA68040390510029429-20261209T1841-bcda18",
+      "event_uid": "em-UA68040390510029429-20261209T1841-bcda18",
       "previous_ids": [],
       "kind": "emergency",
       "state": "active",
       "is_overdue": false,
       "created_at_source": "09.12.2026",
+      "starts_at": "2026-12-09T18:41:00+02:00",
+      "ends_at": "2026-12-10T00:41:00+02:00",
+      "resolved_at": null,
+      "first_seen_at": "2026-12-09T19:02:28+02:00",
+      "last_seen_at": "2026-12-09T19:02:28+02:00",
+      "territory": {
+        "community_id": "UA68040390000011141",
+        "unit_type": "starostynskyi_okrug",
+        "okrug_id": "ohiivskyi",
+        "okrug_name": "Огіївський старостинський округ",
+        "settlement_id": "UA68040390510029429",
+        "settlement": "с. Писарівка"
+      },
+      "addresses": [
+        {
+          "street": "вул. Садова",
+          "houses": [
+            "1/1"
+          ],
+          "houses_display": "1/1",
+          "address_status": "verified",
+          "raw_street": null,
+          "transformations": []
+        }
+      ],
+      "changes": [
+        {
+          "at": "2026-12-09T19:02:28+02:00",
+          "type": "added"
+        }
+      ],
+      "work_type_label": "Аварійні"
+    },
+    {
+      "event_id": "em-UA68040390480061964-20261209T1317-90d5f7",
+      "event_uid": "em-UA68040390480061964-20261209T1317-90d5f7",
+      "previous_ids": [],
+      "kind": "emergency",
+      "state": "completed",
+      "is_overdue": false,
+      "created_at_source": "09.12.2026",
       "starts_at": "2026-12-09T13:17:00+02:00",
       "ends_at": "2026-12-09T18:17:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-09T19:02:28+02:00",
       "first_seen_at": "2026-12-09T13:32:26+02:00",
       "last_seen_at": "2026-12-09T18:32:32+02:00",
       "territory": {
@@ -1564,6 +1625,11 @@
           "type": "time_changed",
           "previous_ends_at": "2026-12-09T17:17:00+02:00",
           "new_ends_at": "2026-12-09T18:17:00+02:00"
+        },
+        {
+          "at": "2026-12-09T19:02:28+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Аварійні"
@@ -1573,12 +1639,12 @@
       "event_uid": "em-UA68040390190072798-20261209T1317-83f055",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "09.12.2026",
       "starts_at": "2026-12-09T13:17:00+02:00",
       "ends_at": "2026-12-09T18:17:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-09T19:02:28+02:00",
       "first_seen_at": "2026-12-09T13:32:26+02:00",
       "last_seen_at": "2026-12-09T18:32:32+02:00",
       "territory": {
@@ -1794,6 +1860,11 @@
           "type": "time_changed",
           "previous_ends_at": "2026-12-09T17:17:00+02:00",
           "new_ends_at": "2026-12-09T18:17:00+02:00"
+        },
+        {
+          "at": "2026-12-09T19:02:28+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Аварійні"
@@ -1803,12 +1874,12 @@
       "event_uid": "em-UA68040390230066077-20261209T1317-72454f",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "09.12.2026",
       "starts_at": "2026-12-09T13:17:00+02:00",
       "ends_at": "2026-12-09T18:17:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-09T19:02:28+02:00",
       "first_seen_at": "2026-12-09T13:32:26+02:00",
       "last_seen_at": "2026-12-09T18:32:32+02:00",
       "territory": {
@@ -2016,6 +2087,11 @@
           "type": "time_changed",
           "previous_ends_at": "2026-12-09T17:17:00+02:00",
           "new_ends_at": "2026-12-09T18:17:00+02:00"
+        },
+        {
+          "at": "2026-12-09T19:02:28+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Аварійні"
@@ -2025,12 +2101,12 @@
       "event_uid": "em-UA68040390560094489-20261209T1317-9c923a",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "09.12.2026",
       "starts_at": "2026-12-09T13:17:00+02:00",
       "ends_at": "2026-12-09T18:17:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-09T19:02:28+02:00",
       "first_seen_at": "2026-12-09T13:32:26+02:00",
       "last_seen_at": "2026-12-09T18:32:32+02:00",
       "territory": {
@@ -2197,6 +2273,11 @@
           "type": "time_changed",
           "previous_ends_at": "2026-12-09T17:17:00+02:00",
           "new_ends_at": "2026-12-09T18:17:00+02:00"
+        },
+        {
+          "at": "2026-12-09T19:02:28+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Аварійні"
@@ -2206,12 +2287,12 @@
       "event_uid": "em-UA68040390650033566-20261209T1317-56850f",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "09.12.2026",
       "starts_at": "2026-12-09T13:17:00+02:00",
       "ends_at": "2026-12-09T18:17:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-09T19:02:28+02:00",
       "first_seen_at": "2026-12-09T13:32:26+02:00",
       "last_seen_at": "2026-12-09T18:32:32+02:00",
       "territory": {
@@ -2368,6 +2449,11 @@
           "type": "time_changed",
           "previous_ends_at": "2026-12-09T17:17:00+02:00",
           "new_ends_at": "2026-12-09T18:17:00+02:00"
+        },
+        {
+          "at": "2026-12-09T19:02:28+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Аварійні"
@@ -2377,12 +2463,12 @@
       "event_uid": "em-UA68040390310046602-20261209T1317-1bb08d",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "09.12.2026",
       "starts_at": "2026-12-09T13:17:00+02:00",
       "ends_at": "2026-12-09T18:17:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-09T19:02:28+02:00",
       "first_seen_at": "2026-12-09T13:32:26+02:00",
       "last_seen_at": "2026-12-09T18:32:32+02:00",
       "territory": {
@@ -2473,14 +2559,19 @@
           "type": "time_changed",
           "previous_ends_at": "2026-12-09T17:17:00+02:00",
           "new_ends_at": "2026-12-09T18:17:00+02:00"
+        },
+        {
+          "at": "2026-12-09T19:02:28+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Аварійні"
     }
   ],
   "summary": {
-    "total_events": 15,
-    "active_or_upcoming": 11,
+    "total_events": 16,
+    "active_or_upcoming": 2,
     "affected_settlements": 12
   }
 }
