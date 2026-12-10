@@ -22,7 +22,7 @@ from src.core.http import (
 )
 from src.core.normalize import AddressNormalizer
 from src.core.panel import render_panel_html
-from src.core.status import update_contour_status
+from src.core.status import ContourName, update_contour_status
 from src.core.watchdog import (
     evaluate_all_contours,
     evaluate_contour_health,
@@ -310,7 +310,7 @@ def test_watchdog_maintenance_grace_aggregated_issue_and_recovery(tmp_path: Path
     start = datetime(2026, 12, 10, 9, 5, tzinfo=KYIV_TZ)
 
     # Seed healthy baseline for all contours.
-    for contour in (
+    all_contours: tuple[ContourName, ...] = (
         "rollover",
         "stats",
         "subqueues-sync",
@@ -318,10 +318,11 @@ def test_watchdog_maintenance_grace_aggregated_issue_and_recovery(tmp_path: Path
         "planned",
         "gpv-today",
         "gpv-tomorrow",
-    ):
+    )
+    for contour in all_contours:
         update_contour_status(
             tmp_path,
-            contour,  # type: ignore[arg-type]
+            contour,
             schema_version="1.0",
             status="ok",
             source_state="ok" if contour not in {"rollover", "stats"} else None,
@@ -330,10 +331,11 @@ def test_watchdog_maintenance_grace_aggregated_issue_and_recovery(tmp_path: Path
         )
 
     # Move gpv-today & emergency into maintenance at 09:05.
-    for contour in ("gpv-today", "emergency"):
+    maint_contours: tuple[ContourName, ...] = ("gpv-today", "emergency")
+    for contour in maint_contours:
         update_contour_status(
             tmp_path,
-            contour,  # type: ignore[arg-type]
+            contour,
             schema_version="1.0",
             status="degraded",
             source_state="maintenance",
@@ -372,10 +374,10 @@ def test_watchdog_maintenance_grace_aggregated_issue_and_recovery(tmp_path: Path
 
     # Recovery: contours return to ok -> aggregated Issue is automatically closed.
     t_ok = start + timedelta(minutes=150)
-    for contour in ("gpv-today", "emergency"):
+    for contour in maint_contours:
         update_contour_status(
             tmp_path,
-            contour,  # type: ignore[arg-type]
+            contour,
             schema_version="1.0",
             status="ok",
             source_state="ok",

@@ -426,9 +426,7 @@ def evaluate_contour_health(
             except ValueError:
                 since_dt = None
         elapsed_minutes = (
-            max(0, int((aware_now - since_dt).total_seconds() // 60))
-            if since_dt is not None
-            else 0
+            max(0, int((aware_now - since_dt).total_seconds() // 60)) if since_dt is not None else 0
         )
         details["maintenance_elapsed_minutes"] = elapsed_minutes
         threshold = config.watchdog.maintenance_alert_after_minutes
