@@ -1,16 +1,14 @@
 {
   "schema_version": "1.0",
   "contour": "emergency",
-  "status": "ok",
-  "last_checked_at": "2026-12-10T08:32:28+02:00",
+  "status": "degraded",
+  "last_checked_at": "2026-12-10T09:02:28+02:00",
   "last_success_at": "2026-12-10T08:32:28+02:00",
   "last_data_change_at": "2026-12-10T08:32:28+02:00",
-  "source_state": "ok",
-  "consecutive_failures": 0,
-  "last_error": null,
+  "source_state": "http_error",
+  "consecutive_failures": 1,
+  "last_error": "http_status_405",
   "details": {
-    "pages_fetched": 1,
-    "events_count": 5,
-    "unrecognized_count": 0
+    "pages_fetched": 1
   }
 }
