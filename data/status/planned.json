@@ -1,14 +1,16 @@
 {
   "schema_version": "1.0",
   "contour": "planned",
-  "status": "degraded",
-  "last_checked_at": "2026-12-10T10:26:23+02:00",
-  "last_success_at": "2026-12-10T06:20:43+02:00",
-  "last_data_change_at": "2026-12-10T06:20:43+02:00",
-  "source_state": "http_error",
-  "consecutive_failures": 1,
-  "last_error": "http_status_405",
+  "status": "ok",
+  "last_checked_at": "2026-12-10T11:20:42+02:00",
+  "last_success_at": "2026-12-10T11:20:42+02:00",
+  "last_data_change_at": "2026-12-10T11:20:42+02:00",
+  "source_state": "ok",
+  "consecutive_failures": 0,
+  "last_error": null,
   "details": {
-    "pages_fetched": 1
+    "pages_fetched": 1,
+    "events_count": 8,
+    "unrecognized_count": 0
   }
 }
