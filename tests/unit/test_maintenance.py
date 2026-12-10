@@ -416,3 +416,18 @@ def test_panel_renders_maintenance_banner_and_neutral_badge(tmp_path: Path) -> N
     assert "10 грудня з 09:00 до 11:00 технологічні роботи" in html
     assert "Техроботи джерела" in html
     assert "badge-maint" in html
+
+    # If a fresher HTTP contour (e.g. emergency at 11:32) is already OK, suppress stale banner.
+    update_contour_status(
+        tmp_path,
+        "emergency",
+        schema_version="1.0",
+        status="ok",
+        source_state="ok",
+        checked_at=datetime(2026, 12, 10, 11, 32, tzinfo=KYIV_TZ),
+    )
+    recovered_html = render_panel_html(
+        tmp_path,
+        generated_at=datetime(2026, 12, 10, 11, 35, tzinfo=KYIV_TZ),
+    )
+    assert '<aside class="banner-maint"' not in recovered_html

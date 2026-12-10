@@ -116,3 +116,9 @@ def test_subqueues_sync_workflow_contract() -> None:
     assert "set +e" in raw_text
     assert 'if [ "${RC}" = "0" ] || [ "${RC}" = "10" ] || [ "${RC}" = "11" ]; then' in raw_text
     assert "subqueues_rules" not in raw_text
+
+
+def test_gpv_tomorrow_schedule_skips_outside_evening_kyiv_window() -> None:
+    raw_text = (WORKFLOWS_DIR / "gpv-tomorrow.yml").read_text(encoding="utf-8")
+    assert 'KYIV_HOUR="$(TZ=Europe/Kyiv date +%H)"' in raw_text
+    assert 'if [ "$((10#${KYIV_HOUR}))" -lt 18 ]; then' in raw_text

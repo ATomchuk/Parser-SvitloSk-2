@@ -61,15 +61,43 @@ def _read_mapping(path: Path) -> Mapping[str, Any]:
     return raw if isinstance(raw, Mapping) else {}
 
 
+def _parse_iso_dt(value: Any) -> datetime | None:
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        return ensure_aware(datetime.fromisoformat(value))
+    except ValueError:
+        return None
+
+
 def _render_maintenance_banner(data_dir: Path) -> str:
+    statuses: dict[str, Mapping[str, Any]] = {
+        contour: _read_mapping(data_dir / "status" / f"{contour}.json")
+        for contour in _CONTOUR_ORDER
+    }
+
+    latest_http_ok_dt: datetime | None = None
+    for st in statuses.values():
+        if st.get("status") == "ok" and st.get("source_state") in {"ok", "empty"}:
+            ok_dt = _parse_iso_dt(st.get("last_success_at") or st.get("last_checked_at"))
+            if ok_dt is not None and (latest_http_ok_dt is None or ok_dt > latest_http_ok_dt):
+                latest_http_ok_dt = ok_dt
+
     affected: list[str] = []
     since_values: list[str] = []
     success_values: list[str] = []
     maint_message: str | None = None
 
     for contour in _CONTOUR_ORDER:
-        st = _read_mapping(data_dir / "status" / f"{contour}.json")
+        st = statuses[contour]
         if st.get("source_state") != "maintenance":
+            continue
+        checked_dt = _parse_iso_dt(st.get("last_checked_at"))
+        if (
+            latest_http_ok_dt is not None
+            and checked_dt is not None
+            and checked_dt < latest_http_ok_dt
+        ):
             continue
         affected.append(contour)
         last_ok = st.get("last_success_at")

@@ -15,6 +15,7 @@
 
 ### Виправлено
 - **[`src/core/gpv/engine.py`](src/core/gpv/engine.py) та [`src/core/status.py`](src/core/status.py):** збереження `prev_details` (`seen_news_urls`, `gpv_etag`, `target_date`, `revision`) при збоях ГПВ, трекінг `details.maintenance_since` та разовий діагностичний `.html.gz` знімок при першому переході у `maintenance` або `layout_changed`.
+- **[`.github/workflows/gpv-tomorrow.yml`](.github/workflows/gpv-tomorrow.yml) та [`src/core/panel.py`](src/core/panel.py):** у `gpv-tomorrow.yml` затримані резервні `schedule`-запуски поза вечірнім вікном (`18:00–23:59` Києва) пропускаються в кроці `dedup`; на панелі глобальний банер техробіт автоматично ховається, щойно свіжіший HTTP-контур підтвердив відновлення `hoe.com.ua` (`status == "ok"`).
 
 ## Фікс дедуплікації та `--quiet-noop` у `daily-rollover` — 2026-12-09
 
