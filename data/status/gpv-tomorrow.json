@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "contour": "gpv-tomorrow",
   "status": "attention",
-  "last_checked_at": "2026-12-10T23:01:06+02:00",
+  "last_checked_at": "2026-12-10T23:15:43+02:00",
   "last_success_at": "2026-12-10T15:28:41+02:00",
   "last_data_change_at": "2026-12-10T21:15:41+02:00",
   "source_state": "empty",
-  "consecutive_failures": 8,
+  "consecutive_failures": 9,
   "last_error": "Inverted interval 22:00-22:00 for 1.2",
   "details": {
     "target_date": "2026-12-11",
