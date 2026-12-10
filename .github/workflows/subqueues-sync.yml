@@ -134,7 +134,7 @@ jobs:
         run: |
           RC="${{ steps.sync.outputs.exit_code }}"
           echo "run_subqueues_sync exit_code=${RC}"
-          if [ "${RC}" = "0" ] || [ "${RC}" = "10" ]; then
+          if [ "${RC}" = "0" ] || [ "${RC}" = "10" ] || [ "${RC}" = "11" ]; then
             exit 0
           fi
           exit 1

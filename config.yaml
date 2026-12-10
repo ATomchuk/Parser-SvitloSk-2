@@ -84,6 +84,7 @@ subqueues:
     max_review_ratio: 0.05
 
 watchdog:
+  maintenance_alert_after_minutes: 120
   emergency:
     day_window: ["06:02", "23:02"]
     day_interval_minutes: 30

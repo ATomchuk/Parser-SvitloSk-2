@@ -36,6 +36,7 @@ class SubqueuesFetchResult:
     etag: str | None = None
     last_modified: str | None = None
     error: str | None = None
+    maintenance_message: str | None = None
 
 
 def encode_xlsx_url(url: str) -> str:
@@ -108,6 +109,7 @@ def fetch_subqueues_xlsx(
         return SubqueuesFetchResult(
             source_state=gpv_fetch.state,
             error=gpv_fetch.error or f"Failed to fetch GPV page ({gpv_fetch.state})",
+            maintenance_message=gpv_fetch.maintenance_message,
         )
 
     discovered = discover_xlsx_url(gpv_fetch.response.text, base_url=config.sources.base_url)
@@ -137,6 +139,7 @@ def fetch_subqueues_xlsx(
             filename=filename,
             reference_version=ref_version,
             error=file_fetch.error or f"Failed to fetch XLSX ({file_fetch.state})",
+            maintenance_message=file_fetch.maintenance_message,
         )
 
     resp = file_fetch.response

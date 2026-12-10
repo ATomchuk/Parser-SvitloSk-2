@@ -21,7 +21,12 @@ from src.core.html import (
     parse_html,
     select_elements,
 )
-from src.core.http import HttpClient, SourceState, classify_eventlist_html
+from src.core.http import (
+    HttpClient,
+    SourceState,
+    classify_eventlist_html,
+    extract_maintenance_message,
+)
 from src.core.identity import (
     ObservedEvent,
     _merge_address_lists,
@@ -72,6 +77,7 @@ class EventlistFetchOutcome:
     raw_pages: tuple[bytes, ...]
     error: str | None = None
     pages_fetched: int = 0
+    maintenance_message: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -266,23 +272,46 @@ def fetch_eventlist(
             },
         )
         if result.state != "ok" or result.response is None:
+            if (
+                result.state == "http_error"
+                and result.response is not None
+                and result.response.status_code == 405
+            ):
+                probe = client.get(config.sources.shutdown_page)
+                if probe.state == "maintenance":
+                    return EventlistFetchOutcome(
+                        state="maintenance",
+                        rows=(),
+                        raw_pages=(),
+                        error=probe.error,
+                        pages_fetched=page,
+                        maintenance_message=probe.maintenance_message,
+                    )
             return EventlistFetchOutcome(
                 state=result.state,
                 rows=(),
                 raw_pages=(),
                 error=result.error,
                 pages_fetched=page,
+                maintenance_message=result.maintenance_message,
             )
 
         html_text = result.response.text
         page_state = classify_eventlist_html(html_text, config.selectors.eventlist)
-        if page_state in {"layout_changed", "blocked", "http_error"}:
+        if page_state in {"layout_changed", "blocked", "http_error", "maintenance"}:
             return EventlistFetchOutcome(
                 state=page_state,
                 rows=(),
                 raw_pages=(),
-                error=f"Unexpected eventlist page state '{page_state}' on page {page}",
+                error=(
+                    "Remote source under maintenance"
+                    if page_state == "maintenance"
+                    else f"Unexpected eventlist page state '{page_state}' on page {page}"
+                ),
                 pages_fetched=page,
+                maintenance_message=(
+                    extract_maintenance_message(html_text) if page_state == "maintenance" else None
+                ),
             )
 
         raw_bytes = result.response.content or html_text.encode("utf-8")
@@ -456,10 +485,13 @@ def run_outages_contour(
         tz=tz,
     )
 
-    if outcome.state in {"blocked", "layout_changed", "http_error"}:
+    if outcome.state in {"blocked", "layout_changed", "http_error", "maintenance"}:
         status_level: StatusLevel = (
             "error" if outcome.state in {"blocked", "layout_changed"} else "degraded"
         )
+        err_details: dict[str, Any] = {"pages_fetched": outcome.pages_fetched}
+        if outcome.maintenance_message:
+            err_details["maintenance_message"] = outcome.maintenance_message
         update_contour_status(
             data_dir,
             kind,
@@ -469,7 +501,7 @@ def run_outages_contour(
             checked_at=now,
             data_changed=False,
             error=outcome.error,
-            details={"pages_fetched": outcome.pages_fetched},
+            details=err_details,
             record_telemetry=True,
             run_id=run_id,
             trigger=trigger,

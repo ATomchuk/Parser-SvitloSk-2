@@ -419,6 +419,26 @@ def run_gpv_contour(
     gpv_fetch = http_client.get(config.sources.gpv_page, headers=gpv_headers or None)
     if gpv_fetch.state != "ok" or gpv_fetch.response is None:
         status_level: StatusLevel = "error" if gpv_fetch.state == "blocked" else "degraded"
+        preserved_details: dict[str, Any] = {
+            k: v
+            for k, v in prev_details.items()
+            if k not in {"maintenance_since", "maintenance_message"}
+        }
+        if gpv_fetch.state == "maintenance" and gpv_fetch.maintenance_message:
+            preserved_details["maintenance_message"] = gpv_fetch.maintenance_message
+        raw_diag: list[str] = []
+        if (
+            save_raw
+            and gpv_fetch.state == "maintenance"
+            and raw_prev_ss != "maintenance"
+            and gpv_fetch.response is not None
+        ):
+            raw_dir = data_dir / "operational" / "raw" / today.isoformat()
+            stamp = now.strftime("%H%M%S")
+            diag_file = raw_dir / f"{contour}_{stamp}_maintenance.html.gz"
+            diag_bytes = gpv_fetch.response.content or gpv_fetch.response.text.encode("utf-8")
+            write_gzip_bytes(diag_file, diag_bytes)
+            raw_diag.append(diag_file.relative_to(data_dir).as_posix())
         update_contour_status(
             data_dir,
             contour,
@@ -428,6 +448,7 @@ def run_gpv_contour(
             checked_at=now,
             data_changed=False,
             error=gpv_fetch.error,
+            details=preserved_details or None,
             record_telemetry=True,
             run_id=run_id,
             trigger=trigger,
@@ -444,6 +465,7 @@ def run_gpv_contour(
             if isinstance(existing_slice, Mapping)
             else 0,
             data_changed=False,
+            raw_files=tuple(raw_diag),
             error=gpv_fetch.error,
         )
 
@@ -464,6 +486,19 @@ def run_gpv_contour(
 
         if not has_post:
             err_msg = f"Missing post container '{config.selectors.gpv.post_container}' on gpv_page"
+            preserved_layout_details: dict[str, Any] = {
+                k: v
+                for k, v in prev_details.items()
+                if k not in {"maintenance_since", "maintenance_message"}
+            }
+            raw_diag_layout: list[str] = []
+            if save_raw and raw_prev_ss != "layout_changed":
+                raw_dir = data_dir / "operational" / "raw" / today.isoformat()
+                stamp = now.strftime("%H%M%S")
+                diag_file = raw_dir / f"{contour}_{stamp}_layout_changed.html.gz"
+                diag_bytes = gpv_resp.content or gpv_html.encode("utf-8")
+                write_gzip_bytes(diag_file, diag_bytes)
+                raw_diag_layout.append(diag_file.relative_to(data_dir).as_posix())
             update_contour_status(
                 data_dir,
                 contour,
@@ -473,6 +508,7 @@ def run_gpv_contour(
                 checked_at=now,
                 data_changed=False,
                 error=err_msg,
+                details=preserved_layout_details or None,
                 record_telemetry=True,
                 run_id=run_id,
                 trigger=trigger,
@@ -489,6 +525,7 @@ def run_gpv_contour(
                 if isinstance(existing_slice, Mapping)
                 else 0,
                 data_changed=False,
+                raw_files=tuple(raw_diag_layout),
                 error=err_msg,
             )
         raw_captures.append(("gpv_page", gpv_resp.content or gpv_html.encode("utf-8")))

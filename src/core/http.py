@@ -14,9 +14,9 @@ import requests
 
 from src.core.clock import Clock, SystemClock
 from src.core.config import EventlistSelectorsConfig, HttpConfig
-from src.core.html import parse_html, select_elements
+from src.core.html import extract_clean_text_lines, parse_html, select_elements
 
-SourceState = Literal["ok", "empty", "blocked", "layout_changed", "http_error"]
+SourceState = Literal["ok", "empty", "blocked", "layout_changed", "http_error", "maintenance"]
 
 _RETRYABLE_STATUS_CODES = frozenset({429, 500, 502, 503, 504})
 
@@ -30,6 +30,33 @@ _BLOCK_BODY_MARKERS = (
     "verify you are human",
     "checking your browser before accessing",
     "підтвердьте, що ви не робот",
+)
+
+_MAINTENANCE_BODY_MARKERS = (
+    "технологічні роботи",
+    "технічні роботи",
+    "технічне обслуговування",
+    "регламентні роботи",
+    "профілактичні роботи",
+    "доступ до сервісів може бути тимчасово обмежений",
+    "сайт тимчасово недоступний",
+    "тимчасово не працює",
+    "оновлюємо інфраструктуру",
+    "зачекайте, будь ласка, до завершення робіт",
+    "under maintenance",
+    "scheduled maintenance",
+    "site maintenance",
+    "service temporarily unavailable",
+)
+
+_NORMAL_SITE_CONTENT_MARKERS = (
+    'class="post"',
+    "class='post'",
+    "table-shutdowns",
+    "events-wrapper",
+    "відключень не знайдено",
+    'class="item"',
+    "class='item'",
 )
 
 
@@ -57,6 +84,8 @@ class FetchResult:
     error: str | None = None
     attempts: int = 1
     blocked_reason: str | None = None
+    maintenance_reason: str | None = None
+    maintenance_message: str | None = None
 
 
 class HttpTransport(Protocol):
@@ -156,6 +185,52 @@ def detect_block_reason(
     return None
 
 
+def detect_maintenance_reason(
+    status_code: int,
+    text: str,
+    headers: Mapping[str, str],
+) -> str | None:
+    """Detect planned/technical maintenance stub pages without false positives on full pages."""
+    lowered = text.lower() if text else ""
+    has_normal_shell = any(marker in lowered for marker in _NORMAL_SITE_CONTENT_MARKERS)
+
+    matched_marker: str | None = None
+    for marker in _MAINTENANCE_BODY_MARKERS:
+        if marker in lowered:
+            matched_marker = marker
+            break
+
+    if status_code == 503:
+        if matched_marker is not None:
+            return f"maintenance_marker:{matched_marker}"
+        lower_headers = {k.lower(): v for k, v in headers.items()}
+        retry_after = parse_retry_after(lower_headers.get("retry-after"))
+        if retry_after is not None and retry_after >= 60.0 and not has_normal_shell:
+            return "http_503_retry_after"
+        return None
+
+    if 200 <= status_code < 300 and matched_marker is not None and not has_normal_shell:
+        return f"maintenance_marker:{matched_marker}"
+    return None
+
+
+def extract_maintenance_message(html_text: str, *, max_length: int = 240) -> str | None:
+    """Extract a concise human-readable text snippet from a maintenance HTML stub."""
+    if not html_text or not html_text.strip():
+        return None
+    try:
+        doc = parse_html(html_text)
+    except ValueError:
+        return None
+    lines = [line.strip() for line in extract_clean_text_lines(doc) if line.strip()]
+    if not lines:
+        return None
+    joined = " ".join(lines)
+    if len(joined) > max_length:
+        return joined[: max_length - 1].rstrip() + "…"
+    return joined
+
+
 class HttpClient:
     """Polite HTTP client implementing retries, backoff, Retry-After, and block detection."""
 
@@ -253,6 +328,21 @@ class HttpClient:
                     blocked_reason=block_reason,
                 )
 
+            maint_reason = detect_maintenance_reason(
+                response.status_code,
+                response.text,
+                response.headers,
+            )
+            if maint_reason is not None:
+                return FetchResult(
+                    state="maintenance",
+                    response=response,
+                    error=f"Remote source under maintenance ({maint_reason})",
+                    attempts=attempt + 1,
+                    maintenance_reason=maint_reason,
+                    maintenance_message=extract_maintenance_message(response.text),
+                )
+
             if 200 <= response.status_code < 300 or response.status_code == 304:
                 return FetchResult(
                     state="ok",
@@ -317,6 +407,8 @@ def classify_eventlist_html(html_text: str, selectors: EventlistSelectorsConfig)
     """
     if not html_text or not html_text.strip():
         return "layout_changed"
+    if detect_maintenance_reason(200, html_text, {}) is not None:
+        return "maintenance"
     if selectors.not_selected_marker in html_text:
         return "layout_changed"
     if selectors.no_events_marker in html_text:

@@ -1,6 +1,6 @@
 # 07. Контракти даних
 
-> Актуально · Оновлено: 2026-12-03 · Джерело істини: цей документ + `schemas/*.schema.json`
+> Актуально · Оновлено: 2026-12-10 · Джерело істини: цей документ + `schemas/*.schema.json`
 
 Власний формат даних `schema_version: "1.0"`. Без зворотної сумісності зі старим SvitloSk.
 
@@ -77,7 +77,7 @@ data/
 | `gpv.status` | `waiting · initial · updated · canceled · expired` |
 | `gpv.mode` | `base_schedule · delta_addition · intraday_override · text_command` |
 | `changes[].type` | `added · time_changed · addresses_changed · state_changed · restored · canceled · rescheduled` |
-| `source_state` | `ok · empty · blocked · layout_changed · http_error` |
+| `source_state` | `ok · empty · blocked · layout_changed · http_error · maintenance` |
 
 ---
 

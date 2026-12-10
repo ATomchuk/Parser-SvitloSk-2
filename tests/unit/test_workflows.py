@@ -114,5 +114,5 @@ def test_subqueues_sync_workflow_contract() -> None:
 
     raw_text = (WORKFLOWS_DIR / "subqueues-sync.yml").read_text(encoding="utf-8")
     assert "set +e" in raw_text
-    assert 'if [ "${RC}" = "0" ] || [ "${RC}" = "10" ]; then' in raw_text
+    assert 'if [ "${RC}" = "0" ] || [ "${RC}" = "10" ] || [ "${RC}" = "11" ]; then' in raw_text
     assert "subqueues_rules" not in raw_text

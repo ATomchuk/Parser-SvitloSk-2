@@ -364,8 +364,11 @@ def execute_subqueues_sync(
         error: str,
         *,
         xlsx_sha256: str | None = None,
+        maintenance_message: str | None = None,
     ) -> SubqueuesSyncOutcome:
-        status_level: StatusLevel = "degraded" if source_state == "http_error" else "error"
+        status_level: StatusLevel = (
+            "degraded" if source_state in {"http_error", "maintenance"} else "error"
+        )
         age = _compute_age_days(prev_ref, today)
         details: dict[str, Any] = {
             "reference_version": prev_ref,
@@ -379,6 +382,8 @@ def execute_subqueues_sync(
             "failed_guards": [],
             "guards_summary": {},
         }
+        if maintenance_message:
+            details["maintenance_message"] = maintenance_message
         _persist_status(
             data_dir,
             config=config,
@@ -393,7 +398,7 @@ def execute_subqueues_sync(
             trigger=trigger,
         )
         return SubqueuesSyncOutcome(
-            exit_code=1,
+            exit_code=11 if source_state == "maintenance" else 1,
             contour="subqueues-sync",
             status=status_level,
             source_state=source_state,
@@ -479,6 +484,7 @@ def execute_subqueues_sync(
             return _source_failure_outcome(
                 fetch_res.source_state,
                 fetch_res.error or f"Subqueues fetch failed ({fetch_res.source_state})",
+                maintenance_message=fetch_res.maintenance_message,
             )
         if fetch_res.not_modified:
             return _unchanged_outcome(

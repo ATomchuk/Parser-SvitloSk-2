@@ -2,6 +2,20 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Штатна обробка технічних робіт на `hoe.com.ua` (`source_state = "maintenance"`) — 2026-12-10
+
+### Додано
+- **Контракти та термінологія:** додано значення `maintenance` до `enum.source_state` у [`schemas/status.schema.json`](schemas/status.schema.json), [`terminology/terms.yaml`](terminology/terms.yaml), [`docs/07-data-contracts.md`](docs/07-data-contracts.md), [`docs/14-terminology.md`](docs/14-terminology.md) та runbook [`docs/08-scheduling-and-operations.md`](docs/08-scheduling-and-operations.md).
+- **Детектор техробіт у [`src/core/http.py`](src/core/http.py):** додано `detect_maintenance_reason()` (із захистом від хибних спрацювань на звичайних сторінках сайту та підтримкою формулювань «технологічні роботи» / «технічні роботи» / `503`) і `extract_maintenance_message()`; зупинка без зайвих ретраїв при виявленні заглушки.
+- **Підтвердження `POST 405`/`503` у [`src/core/eventlist.py`](src/core/eventlist.py):** при `HTTP 405`/`503` на `POST /shutdown/eventlist` виконується 1 легкий `GET` на `shutdown_page` для підтвердження `maintenance`.
+- **М'який код виходу `11` для `subqueues-sync`:** [`src/runners/run_subqueues_sync.py`](src/runners/run_subqueues_sync.py) та [`.github/workflows/subqueues-sync.yml`](.github/workflows/subqueues-sync.yml) фіксують `status="degraded"`, `source_state="maintenance"` без червоного падіння workflow.
+- **Watchdog без спаму ([`src/core/watchdog.py`](src/core/watchdog.py), [`config.yaml`](config.yaml)):** 2-годинний grace-період (`maintenance_alert_after_minutes: 120`) та єдиний агрегований Issue `[source] hoe.com.ua: технічні роботи` (мітка `source-maintenance`) із автозакриттям після відновлення.
+- **Панель моніторингу ([`src/core/panel.py`](src/core/panel.py)):** глобальний інформаційний банер про техроботи `hoe.com.ua` (із цитатою джерела й часом останньої успішної синхронізації) та нейтральний бейдж «Техроботи джерела».
+- **Тести:** додано наскрізний набір unit-тестів [`tests/unit/test_maintenance.py`](tests/unit/test_maintenance.py).
+
+### Виправлено
+- **[`src/core/gpv/engine.py`](src/core/gpv/engine.py) та [`src/core/status.py`](src/core/status.py):** збереження `prev_details` (`seen_news_urls`, `gpv_etag`, `target_date`, `revision`) при збоях ГПВ, трекінг `details.maintenance_since` та разовий діагностичний `.html.gz` знімок при першому переході у `maintenance` або `layout_changed`.
+
 ## Фікс дедуплікації та `--quiet-noop` у `daily-rollover` — 2026-12-09
 
 ### Виправлено

@@ -61,18 +61,76 @@ def _read_mapping(path: Path) -> Mapping[str, Any]:
     return raw if isinstance(raw, Mapping) else {}
 
 
+def _render_maintenance_banner(data_dir: Path) -> str:
+    affected: list[str] = []
+    since_values: list[str] = []
+    success_values: list[str] = []
+    maint_message: str | None = None
+
+    for contour in _CONTOUR_ORDER:
+        st = _read_mapping(data_dir / "status" / f"{contour}.json")
+        if st.get("source_state") != "maintenance":
+            continue
+        affected.append(contour)
+        last_ok = st.get("last_success_at")
+        if isinstance(last_ok, str) and last_ok:
+            success_values.append(last_ok)
+        details = st.get("details")
+        if isinstance(details, Mapping):
+            since = details.get("maintenance_since")
+            if isinstance(since, str) and since:
+                since_values.append(since)
+            msg = details.get("maintenance_message")
+            if maint_message is None and isinstance(msg, str) and msg:
+                maint_message = msg
+
+    if not affected:
+        return ""
+
+    affected_txt = ", ".join(f"<code>{_esc(c)}</code>" for c in affected)
+    since_txt = f" · Початок: <code>{_esc(min(since_values))}</code>" if since_values else ""
+    last_ok_txt = (
+        f" · Останнє успішне оновлення: <code>{_esc(max(success_values))}</code>"
+        if success_values
+        else ""
+    )
+    msg_html = (
+        f'<div class="banner-quote">Повідомлення джерела: «{_esc(maint_message)}»</div>'
+        if maint_message
+        else ""
+    )
+    return (
+        '<aside class="banner-maint" role="status">'
+        "<strong>Технічні роботи на сайті АТ «Хмельницькобленерго» (hoe.com.ua)</strong>"
+        "<p>Система Parser-SvitloSk 2 працює штатно — показано останні збережені актуальні дані. "
+        "Оновлення відновиться автоматично після завершення робіт.</p>"
+        f"{msg_html}"
+        f'<div class="meta">Зачеплені контури: {affected_txt}{since_txt}{last_ok_txt}</div>'
+        "</aside>"
+    )
+
+
 def _render_traffic_lights(data_dir: Path) -> str:
     cards: list[str] = []
     for contour in _CONTOUR_ORDER:
         st = _read_mapping(data_dir / "status" / f"{contour}.json")
         raw_status = str(st.get("status", "attention"))
-        label, badge_cls = _STATUS_LABELS.get(raw_status, (raw_status, "badge-warn"))
+        raw_src_state = st.get("source_state")
+        is_maint = raw_src_state == "maintenance"
+        if is_maint:
+            label, badge_cls = ("Техроботи джерела", "badge-maint")
+        else:
+            label, badge_cls = _STATUS_LABELS.get(raw_status, (raw_status, "badge-warn"))
         checked = _esc(st.get("last_checked_at") or "—")
         changed = _esc(st.get("last_data_change_at") or "—")
-        src_state = _esc(st.get("source_state") or "—")
+        src_state = _esc(raw_src_state or "—")
         failures = int(st.get("consecutive_failures") or 0)
-        err = st.get("last_error")
-        err_html = f'<div class="meta err">{_esc(err)}</div>' if err else ""
+        if is_maint:
+            last_ok = _esc(st.get("last_success_at") or "—")
+            err_html = f'<div class="meta">Останній успіх: <code>{last_ok}</code></div>'
+        else:
+            err = st.get("last_error")
+            err_html = f'<div class="meta err">{_esc(err)}</div>' if err else ""
         cards.append(
             '<article class="card">'
             f'<div class="card-head"><strong>{_esc(contour)}</strong>'
@@ -512,7 +570,9 @@ def render_panel_html(
     manifest_iso = _esc(manifest.get("generated_at") or gen_iso)
 
     sections = "\n".join(
-        [
+        part
+        for part in [
+            _render_maintenance_banner(data_dir),
             _render_traffic_lights(data_dir),
             _render_gpv_section(data_dir),
             _render_outages_section(data_dir),
@@ -521,6 +581,7 @@ def render_panel_html(
             _render_subqueues_section(data_dir, data_prefix=data_prefix),
             _render_changelog_and_links(data_dir, data_prefix=data_prefix),
         ]
+        if part
     )
 
     return f"""<!doctype html>
@@ -568,6 +629,16 @@ def render_panel_html(
     .badge-warn {{ background: var(--warn); }}
     .badge-attn {{ background: var(--attn); }}
     .badge-err {{ background: var(--err); }}
+    .badge-maint {{ background: #0284c7; }}
+    .banner-maint {{
+      margin: 16px 0 8px; padding: 14px 16px; border-radius: 8px;
+      background: #0c2d48; border: 1px solid #0284c7; color: #e0f2fe;
+    }}
+    .banner-maint p {{ margin: 6px 0; }}
+    .banner-quote {{
+      margin: 8px 0; padding: 8px 12px; border-left: 3px solid #38bdf8;
+      background: rgba(15, 23, 42, 0.45); font-size: 0.92em; color: #bae6fd;
+    }}
     .table-wrap {{ overflow-x: auto; }}
     table {{
       width: 100%; border-collapse: collapse; background: var(--card);

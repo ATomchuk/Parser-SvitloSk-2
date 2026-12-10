@@ -200,6 +200,7 @@ class WatchdogConfig:
     rollover: RolloverWatchdogConfig
     stats: StatsWatchdogConfig = field(default_factory=StatsWatchdogConfig)
     subqueues_sync: SubqueuesSyncWatchdogConfig = field(default_factory=SubqueuesSyncWatchdogConfig)
+    maintenance_alert_after_minutes: int = 120
 
 
 @dataclass(frozen=True, slots=True)
@@ -483,6 +484,9 @@ def load_config(path: Path) -> AppConfig:
             if "scheduled_runs" in wd_sq_raw
             else ("05:48", "14:48"),
             grace_minutes=_optional_int(wd_sq_raw, "grace_minutes", 60, minimum=0),
+        ),
+        maintenance_alert_after_minutes=_optional_int(
+            wd_raw, "maintenance_alert_after_minutes", 120, minimum=0
         ),
     )
 

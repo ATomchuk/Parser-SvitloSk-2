@@ -1,5 +1,5 @@
 schema_version: "1.0"
-updated_at: "2026-12-07"
+updated_at: "2026-12-10"
 
 # Канонічний реєстр термінології Parser-SvitloSk 2.
 # id — незмінний ASCII-ключ; uk/en — лише відображення.
@@ -595,6 +595,9 @@ terms:
       - value: http_error
         uk: помилка HTTP
         en: HTTP error
+      - value: maintenance
+        uk: технічні роботи
+        en: maintenance
     status: canonical
     since: "1.0"
 

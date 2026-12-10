@@ -1,6 +1,6 @@
 # 08. Розклади, операції та супровід
 
-> Актуально · Оновлено: 2026-12-09 · Джерело істини: цей документ для операцій
+> Актуально · Оновлено: 2026-12-10 · Джерело істини: цей документ для операцій
 
 ---
 
@@ -70,6 +70,7 @@ GitHub Actions вважає ненульовий код провалом кро�
 |---|---|---|
 | `0` | успішно, дані оновлено | commit + success |
 | `10` | без змін (той самий XLSX/правила) | commit лише `status/*` (за потреби) + **success** |
+| `11` | `maintenance` (технічні/технологічні роботи на `hoe.com.ua`) | commit `status/*` + **success** (без падіння workflow) |
 | `1` | помилка джерела / формату / мережі | commit `status/*` + failure (watchdog Issue) |
 | `2` | `guard_failed` / колізія / пошкоджений `state.json` | commit `status/*` + failure (Issue з підказкою `--accept-mass-change`) |
 
@@ -151,7 +152,7 @@ write rollover status (last_rollover_date = today)
 | `subqueues-sync` | `05:48`, `14:48` | `9 год` / `15 год` | `60 хв` |
 | `stats` | `00:03` (у складі rollover) | `24 год` | `2 год` |
 
-Свіжість контуру в `watchdog.yml` (`--check-actions-runs`) визначається як максимум між `status/<contour>.json → last_checked_at` і часом останнього успішного завершення відповідного workflow у GitHub Actions API (Варіант Б: no-op запуски не засмічують `data`, а Watchdog однаково бачить, що крон відпрацював); водночас усі помилки (`error`, `degraded`, `attention`, `stale_rollover`) оцінюються строго за `status/<contour>.json`. Дія: створити/оновити один GitHub Issue на контур (закривати при відновленні). Додатково: резервний GitHub `schedule` для самого watchdog та опційний dead-man's-switch (ping `healthchecks.io` після кожного успішного запуску).
+Свіжість контуру в `watchdog.yml` (`--check-actions-runs`) визначається як максимум між `status/<contour>.json → last_checked_at` і часом останнього успішного завершення відповідного workflow у GitHub Actions API (Варіант Б: no-op запуски не засмічують `data`, а Watchdog однаково бачить, що крон відпрацював); водночас усі помилки (`error`, `degraded`, `attention`, `stale_rollover`) оцінюються строго за `status/<contour>.json`. Дія: створити/оновити один GitHub Issue на контур (закривати при відновленні). Для стану `source_state == "maintenance"` (технічні/технологічні роботи на `hoe.com.ua`) діє окреме правило: короткі роботи тривалістю до `maintenance_alert_after_minutes` (за замовчуванням `120 хв`) не відкривають Issue; якщо роботи тривають довше — Watchdog створює **один** спільний інформаційний Issue `[source] hoe.com.ua: технічні роботи` (мітка `source-maintenance`) замість окремих Issue на кожен контур і автоматично закриває його після відновлення джерела. Додатково: резервний GitHub `schedule` для самого watchdog та опційний dead-man's-switch (ping `healthchecks.io` після кожного успішного запуску).
 
 ---
 
@@ -176,6 +177,7 @@ write rollover status (last_rollover_date = today)
 
 | Симптом | Дія |
 |---|---|
+| `status=degraded`, `maintenance` | Технічні/технологічні роботи на `hoe.com.ua`; вітрини даних збережено; очікувати завершення робіт (Watchdog відкриє спільний Issue лише якщо роботи тривають > 2 год) |
 | `status=error`, `http_error` | Перевірити доступність сайту; дані не втрачені; дочекатися наступного циклу |
 | `layout_changed` | Оновити селектори/патерни, додати фікстуру, перезапустити |
 | `blocked` (captcha/WAF) | Знизити частоту, перевірити UA, тимчасово зупинити крон, зафіксувати інцидент |

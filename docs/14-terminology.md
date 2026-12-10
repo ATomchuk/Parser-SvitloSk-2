@@ -1,6 +1,6 @@
 # 14. Термінологія та правила найменування
 
-> Актуально · Оновлено: 2026-12-07 · Джерело істини: `terminology/terms.yaml`
+> Актуально · Оновлено: 2026-12-10 · Джерело істини: `terminology/terms.yaml`
 
 Цей довідник **сформований** з машинного реєстру `terminology/terms.yaml`.
 Його генерує `tools/term_render.py`.
@@ -173,6 +173,7 @@
 | `blocked` | заблоковано | blocked |
 | `layout_changed` | змінено верстку | layout changed |
 | `http_error` | помилка HTTP | HTTP error |
+| `maintenance` | технічні роботи | maintenance |
 
 ### `enum.gpv.status` — стан ГПВ / GPV status
 

@@ -23,7 +23,7 @@ ALLOWED_CONTOURS: frozenset[str] = frozenset(
 )
 ALLOWED_STATUS_LEVELS: frozenset[str] = frozenset({"ok", "degraded", "attention", "error"})
 ALLOWED_SOURCE_STATES: frozenset[str | None] = frozenset(
-    {"ok", "empty", "blocked", "layout_changed", "http_error", None}
+    {"ok", "empty", "blocked", "layout_changed", "http_error", "maintenance", None}
 )
 
 
@@ -182,14 +182,30 @@ def update_contour_status(
         "last_error": last_error,
     }
 
+    resolved_details: dict[str, Any] | None = dict(details) if details is not None else None
+    if source_state == "maintenance":
+        prev_details_raw = prev_map.get("details")
+        prev_details_map = prev_details_raw if isinstance(prev_details_raw, Mapping) else {}
+        prev_since = prev_details_map.get("maintenance_since")
+        maint_since = (
+            prev_since
+            if prev_map.get("source_state") == "maintenance"
+            and isinstance(prev_since, str)
+            and prev_since
+            else checked_iso
+        )
+        if resolved_details is None:
+            resolved_details = {}
+        resolved_details.setdefault("maintenance_since", maint_since)
+
     if last_rollover_date is not None:
         payload["last_rollover_date"] = last_rollover_date.isoformat()
     if archived is not None:
         payload["archived"] = list(archived)
     if advanced is not None:
         payload["advanced"] = list(advanced)
-    if details is not None:
-        payload["details"] = dict(details)
+    if resolved_details is not None:
+        payload["details"] = resolved_details
 
     atomic_write_json(status_path, payload)
     if record_telemetry:
@@ -200,7 +216,7 @@ def update_contour_status(
             source_state=source_state,
             checked_at=checked_at,
             data_changed=data_changed,
-            details=details,
+            details=resolved_details,
             error=error,
             run_id=run_id,
             trigger=trigger,

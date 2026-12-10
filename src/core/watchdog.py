@@ -412,6 +412,37 @@ def evaluate_contour_health(
     if raw_source_state is not None:
         details.setdefault("source_state", str(raw_source_state))
 
+    if raw_source_state == "maintenance":
+        since_raw = details.get("maintenance_since")
+        since_dt: datetime | None = None
+        if isinstance(since_raw, str) and since_raw:
+            try:
+                since_dt = ensure_aware(datetime.fromisoformat(since_raw), tz)
+            except ValueError:
+                since_dt = None
+        if since_dt is None and last_checked_str:
+            try:
+                since_dt = ensure_aware(datetime.fromisoformat(last_checked_str), tz)
+            except ValueError:
+                since_dt = None
+        elapsed_minutes = (
+            max(0, int((aware_now - since_dt).total_seconds() // 60))
+            if since_dt is not None
+            else 0
+        )
+        details["maintenance_elapsed_minutes"] = elapsed_minutes
+        threshold = config.watchdog.maintenance_alert_after_minutes
+        return ContourHealthReport(
+            contour=contour,
+            healthy=elapsed_minutes < threshold,
+            severity="degraded",
+            reason=f"source_maintenance:{elapsed_minutes}m",
+            last_checked_at=last_checked_str,
+            expected_by=expected_by,
+            consecutive_failures=failures,
+            details=details,
+        )
+
     if raw_status == "error":
         if details.get("guard_failed") is True:
             raw_failed = details.get("failed_guards")
@@ -555,7 +586,10 @@ def render_watchdog_markdown(
         "|---|---|---|---|---|---|---:|",
     ]
     for r in reports:
-        state_icon = "OK" if r.healthy else "ALERT"
+        if r.details.get("source_state") == "maintenance":
+            state_icon = "MAINT" if r.healthy else "MAINT-LONG"
+        else:
+            state_icon = "OK" if r.healthy else "ALERT"
         lines.append(
             f"| `{r.contour}` | {state_icon} | `{r.severity}` | "
             f"`{r.reason or '-'}` | `{r.last_checked_at or '-'}` | "
@@ -617,25 +651,90 @@ def _issue_body(report: ContourHealthReport, checked_at: datetime) -> str:
     return "\n".join(lines)
 
 
+_SOURCE_MAINTENANCE_PREFIX = "[source] hoe.com.ua:"
+
+
+def _source_maintenance_title(reports: Sequence[ContourHealthReport]) -> str:
+    contours_txt = ", ".join(r.contour for r in reports)
+    return f"{_SOURCE_MAINTENANCE_PREFIX} технічні роботи ({contours_txt})"
+
+
+def _source_maintenance_body(
+    reports: Sequence[ContourHealthReport],
+    checked_at: datetime,
+) -> str:
+    since_candidates = [
+        str(r.details["maintenance_since"])
+        for r in reports
+        if isinstance(r.details.get("maintenance_since"), str) and r.details["maintenance_since"]
+    ]
+    earliest_since = min(since_candidates) if since_candidates else "-"
+    max_elapsed = max(
+        (int(r.details.get("maintenance_elapsed_minutes") or 0) for r in reports),
+        default=0,
+    )
+    maint_msg = next(
+        (
+            str(r.details["maintenance_message"])
+            for r in reports
+            if isinstance(r.details.get("maintenance_message"), str)
+            and r.details["maintenance_message"]
+        ),
+        None,
+    )
+    contours_txt = ", ".join(f"`{r.contour}`" for r in reports)
+    lines = [
+        f"Інформаційне сповіщення **Watchdog** станом на `{format_iso(checked_at)}`.",
+        "",
+        "На сайті першоджерела **АТ «Хмельницькобленерго» (`hoe.com.ua`)** "
+        "тривають технічні/технологічні роботи.",
+        "Система **Parser-SvitloSk 2** працює штатно: усі вітрини даних збережено без втрат, "
+        "оновлення відновиться автоматично після завершення робіт.",
+        "",
+        f"- **Зачеплені контури:** {contours_txt}",
+        f"- **Початок фіксації:** `{earliest_since}`",
+        f"- **Тривалість:** `{max_elapsed} хв`",
+    ]
+    if maint_msg:
+        lines.append(f"- **Повідомлення джерела:** {maint_msg}")
+    lines.extend(
+        [
+            "",
+            "Див. runbook: `docs/08-scheduling-and-operations.md` §9.",
+        ]
+    )
+    return "\n".join(lines)
+
+
 def sync_github_issues(
     reports: Sequence[ContourHealthReport],
     client: GitHubIssueClient,
     *,
     checked_at: datetime,
 ) -> list[IssueSyncAction]:
-    """Maintain at most 1 open watchdog Issue per contour and close on recovery."""
+    """Keep at most 1 open Issue per contour and 1 aggregated Issue for source maintenance."""
     open_issues = client.list_open_issues(label="watchdog")
     by_contour: dict[str, dict[str, Any]] = {}
+    source_maint_issue: dict[str, Any] | None = None
     for issue in open_issues:
         title = str(issue.get("title", ""))
+        if title.startswith(_SOURCE_MAINTENANCE_PREFIX) and source_maint_issue is None:
+            source_maint_issue = issue
+            continue
         for contour in WATCHDOG_CONTOURS:
             if title.startswith(f"[watchdog] {contour}:") and contour not in by_contour:
                 by_contour[contour] = issue
 
+    maint_any: list[ContourHealthReport] = [
+        r for r in reports if r.details.get("source_state") == "maintenance"
+    ]
+    maint_alert: list[ContourHealthReport] = [r for r in maint_any if not r.healthy]
+
     actions: list[IssueSyncAction] = []
     for report in reports:
         existing = by_contour.get(report.contour)
-        if not report.healthy:
+        is_maint = report.details.get("source_state") == "maintenance"
+        if not report.healthy and not is_maint:
             title = _issue_title(report)
             body = _issue_body(report, checked_at)
             if existing is None:
@@ -655,13 +754,18 @@ def sync_github_issues(
                 )
         elif existing is not None:
             num = int(existing["number"])
-            client.close_issue(
-                num,
-                comment=(
+            if is_maint:
+                comment = (
+                    f"Контур `{report.contour}` переведено в режим `maintenance` "
+                    f"(технічні роботи на `hoe.com.ua`) станом на `{format_iso(checked_at)}`. "
+                    "Вітрини даних збережено."
+                )
+            else:
+                comment = (
                     f"Контур `{report.contour}` відновився станом на `{format_iso(checked_at)}` "
                     f"(остання перевірка `{report.last_checked_at or '-'}`)."
-                ),
-            )
+                )
+            client.close_issue(num, comment=comment)
             actions.append(
                 IssueSyncAction(contour=report.contour, action="closed", issue_number=num)
             )
@@ -669,6 +773,39 @@ def sync_github_issues(
             actions.append(
                 IssueSyncAction(contour=report.contour, action="noop", issue_number=None)
             )
+
+    if maint_alert:
+        title = _source_maintenance_title(maint_any)
+        body = _source_maintenance_body(maint_any, checked_at)
+        if source_maint_issue is None:
+            num = client.create_issue(
+                title=title,
+                body=body,
+                labels=("watchdog", "source-maintenance"),
+            )
+            actions.append(
+                IssueSyncAction(contour="source-maintenance", action="opened", issue_number=num)
+            )
+        else:
+            num = int(source_maint_issue["number"])
+            client.update_issue(num, title=title, body=body)
+            actions.append(
+                IssueSyncAction(contour="source-maintenance", action="updated", issue_number=num)
+            )
+    elif source_maint_issue is not None and not maint_any:
+        num = int(source_maint_issue["number"])
+        client.close_issue(
+            num,
+            comment=(
+                "Технічні роботи на `hoe.com.ua` завершилися станом на "
+                f"`{format_iso(checked_at)}`. "
+                "Оновлення контурів відновлено у штатному режимі."
+            ),
+        )
+        actions.append(
+            IssueSyncAction(contour="source-maintenance", action="closed", issue_number=num)
+        )
+
     return actions
 
 

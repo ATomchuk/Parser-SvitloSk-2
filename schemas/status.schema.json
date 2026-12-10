@@ -22,7 +22,7 @@
     "last_checked_at": { "type": "string", "format": "date-time" },
     "last_success_at": { "type": ["string", "null"], "format": "date-time" },
     "last_data_change_at": { "type": ["string", "null"], "format": "date-time" },
-    "source_state": { "enum": ["ok", "empty", "blocked", "layout_changed", "http_error", null] },
+    "source_state": { "enum": ["ok", "empty", "blocked", "layout_changed", "http_error", "maintenance", null] },
     "consecutive_failures": { "type": "integer", "minimum": 0 },
     "last_error": { "type": ["string", "null"] },
     "last_rollover_date": { "type": ["string", "null"], "format": "date" },
