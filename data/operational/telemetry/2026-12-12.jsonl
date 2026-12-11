@@ -1,2 +1,3 @@
 {"at":"2026-12-12T00:03:27+02:00","contour":"stats","data_changed":true,"details":{"missing_raw":false,"stats_day":"2026-12-11","target_date":"2026-12-12"},"error":null,"run_id":"48885227945","source_state":null,"status":"ok","trigger":"workflow_dispatch"}
 {"at":"2026-12-12T00:03:27+02:00","contour":"rollover","data_changed":true,"details":{},"error":null,"run_id":"48885227945","source_state":null,"status":"ok","trigger":"workflow_dispatch"}
+{"at":"2026-12-12T01:02:25+02:00","contour":"emergency","data_changed":false,"details":{"events_count":0,"pages_fetched":1,"unrecognized_count":0},"error":null,"run_id":"48894355656","source_state":"empty","status":"ok","trigger":"workflow_dispatch"}
