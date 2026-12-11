@@ -3,7 +3,7 @@
   "dataset": "planned",
   "slice": "today",
   "date": "2026-12-11",
-  "generated_at": "2026-12-11T16:20:43+02:00",
+  "generated_at": "2026-12-11T21:20:44+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
   "status": "ok",
   "events": [
@@ -459,12 +459,12 @@
       "event_uid": "pl-UA68040390590038275-20261211T0900-797d04",
       "previous_ids": [],
       "kind": "planned",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "04.12.2026",
       "starts_at": "2026-12-11T09:00:00+02:00",
       "ends_at": "2026-12-11T17:00:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-11T21:20:44+02:00",
       "first_seen_at": "2026-12-10T11:20:42+02:00",
       "last_seen_at": "2026-12-11T16:20:43+02:00",
       "territory": {
@@ -496,6 +496,11 @@
           "at": "2026-12-11T11:20:47+02:00",
           "type": "state_changed",
           "note": "upcoming -> active"
+        },
+        {
+          "at": "2026-12-11T21:20:44+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Планові"
@@ -503,7 +508,7 @@
   ],
   "summary": {
     "total_events": 4,
-    "active_or_upcoming": 1,
+    "active_or_upcoming": 0,
     "affected_settlements": 3
   }
 }
