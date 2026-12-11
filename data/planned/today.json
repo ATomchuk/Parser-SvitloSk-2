@@ -3,7 +3,7 @@
   "dataset": "planned",
   "slice": "today",
   "date": "2026-12-11",
-  "generated_at": "2026-12-11T06:20:45+02:00",
+  "generated_at": "2026-12-11T11:20:47+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
   "status": "ok",
   "events": [
@@ -12,14 +12,14 @@
       "event_uid": "pl-UA68040390010084208-20261211T0900-4c1f00",
       "previous_ids": [],
       "kind": "planned",
-      "state": "upcoming",
+      "state": "active",
       "is_overdue": false,
       "created_at_source": "04.12.2026",
       "starts_at": "2026-12-11T09:00:00+02:00",
       "ends_at": "2026-12-11T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-10T11:20:42+02:00",
-      "last_seen_at": "2026-12-11T06:20:45+02:00",
+      "last_seen_at": "2026-12-11T11:20:47+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "administrative_center",
@@ -96,6 +96,11 @@
         {
           "at": "2026-12-10T11:20:42+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-11T11:20:47+02:00",
+          "type": "state_changed",
+          "note": "upcoming -> active"
         }
       ],
       "work_type_label": "Планові"
@@ -105,14 +110,14 @@
       "event_uid": "pl-UA68040390010084208-20261211T0925-cc4259",
       "previous_ids": [],
       "kind": "planned",
-      "state": "upcoming",
+      "state": "active",
       "is_overdue": false,
       "created_at_source": "03.12.2026",
       "starts_at": "2026-12-11T09:25:00+02:00",
       "ends_at": "2026-12-11T15:25:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-10T11:20:42+02:00",
-      "last_seen_at": "2026-12-11T06:20:45+02:00",
+      "last_seen_at": "2026-12-11T11:20:47+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "administrative_center",
@@ -230,6 +235,11 @@
         {
           "at": "2026-12-10T11:20:42+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-11T11:20:47+02:00",
+          "type": "state_changed",
+          "note": "upcoming -> active"
         }
       ],
       "work_type_label": "Планові"
@@ -239,14 +249,14 @@
       "event_uid": "pl-UA68040390540018842-20261211T0900-1d928d",
       "previous_ids": [],
       "kind": "planned",
-      "state": "upcoming",
+      "state": "active",
       "is_overdue": false,
       "created_at_source": "01.12.2026",
       "starts_at": "2026-12-11T09:00:00+02:00",
       "ends_at": "2026-12-11T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-10T11:20:42+02:00",
-      "last_seen_at": "2026-12-11T06:20:45+02:00",
+      "last_seen_at": "2026-12-11T11:20:47+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -420,6 +430,11 @@
         {
           "at": "2026-12-10T11:20:42+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-11T11:20:47+02:00",
+          "type": "state_changed",
+          "note": "upcoming -> active"
         }
       ],
       "work_type_label": "Планові"
@@ -429,14 +444,14 @@
       "event_uid": "pl-UA68040390590038275-20261211T0900-797d04",
       "previous_ids": [],
       "kind": "planned",
-      "state": "upcoming",
+      "state": "active",
       "is_overdue": false,
       "created_at_source": "04.12.2026",
       "starts_at": "2026-12-11T09:00:00+02:00",
       "ends_at": "2026-12-11T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-10T11:20:42+02:00",
-      "last_seen_at": "2026-12-11T06:20:45+02:00",
+      "last_seen_at": "2026-12-11T11:20:47+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -461,6 +476,11 @@
         {
           "at": "2026-12-10T11:20:42+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-11T11:20:47+02:00",
+          "type": "state_changed",
+          "note": "upcoming -> active"
         }
       ],
       "work_type_label": "Планові"
