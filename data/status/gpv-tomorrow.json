@@ -2,18 +2,16 @@
   "schema_version": "1.0",
   "contour": "gpv-tomorrow",
   "status": "ok",
-  "last_checked_at": "2026-12-11T21:46:20+02:00",
-  "last_success_at": "2026-12-11T21:46:20+02:00",
+  "last_checked_at": "2026-12-12T18:01:02+02:00",
+  "last_success_at": "2026-12-12T18:01:02+02:00",
   "last_data_change_at": "2026-12-11T21:46:20+02:00",
-  "source_state": "ok",
+  "source_state": "empty",
   "consecutive_failures": 0,
   "last_error": null,
   "details": {
-    "target_date": "2026-12-12",
-    "revision": 2,
-    "slice_status": "updated",
-    "seen_news_urls": [
-      "https://hoe.com.ua/post/prognoz-gpv-na-12-grudnja.html"
-    ]
+    "target_date": "2026-12-13",
+    "revision": 0,
+    "slice_status": "waiting",
+    "seen_news_urls": []
   }
 }
