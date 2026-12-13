@@ -1,16 +1,16 @@
 {
   "schema_version": "1.0",
   "community_id": "UA68040390000011141",
-  "date": "2026-12-12",
-  "generated_at": "2026-12-13T00:03:25+02:00",
-  "finalized_at": "2026-12-13T00:03:25+02:00",
+  "date": "2026-12-13",
+  "generated_at": "2026-12-14T00:03:23+02:00",
+  "finalized_at": "2026-12-14T00:03:23+02:00",
   "revision": 1,
   "status": "ok",
   "is_final": true,
   "emergency": {
     "data_available": true,
-    "coverage": "complete",
-    "observed_until_at": "2026-12-12T00:03:27+02:00",
+    "coverage": "partial",
+    "observed_until_at": "2026-12-13T00:03:25+02:00",
     "events_count": 0,
     "canceled_count": 0,
     "affected_settlements": 0,
@@ -28,14 +28,14 @@
     "active_window_hours": 0.0,
     "total_house_hours": 0,
     "affected_addresses_pct": 0.0,
-    "telemetry_issues_count": 0,
+    "telemetry_issues_count": 2,
     "by_settlement": [],
-    "summary_text": "Аварійні за 12.12.2026: відключень не зафіксовано."
+    "summary_text": "Аварійні за 13.12.2026: відключень не зафіксовано."
   },
   "planned": {
     "data_available": true,
     "coverage": "state_at_rollover",
-    "observed_until_at": "2026-12-12T00:03:27+02:00",
+    "observed_until_at": "2026-12-13T00:03:25+02:00",
     "events_count": 0,
     "canceled_count": 0,
     "affected_settlements": 0,
@@ -55,83 +55,83 @@
     "affected_addresses_pct": 0.0,
     "telemetry_issues_count": 0,
     "by_settlement": [],
-    "summary_text": "Планові за 12.12.2026 (зафіксовано до закриття доби): відключень не зафіксовано."
+    "summary_text": "Планові за 13.12.2026 (зафіксовано до закриття доби): відключень не зафіксовано."
   },
   "gpv": {
     "data_available": true,
-    "coverage": "complete",
+    "coverage": "partial",
     "canceled": false,
     "source_slice_status": "updated",
     "duration_semantics": "wall_clock_capsules_30m",
-    "revision": 4,
-    "avg_outage_hours": 11.8,
-    "min_outage_hours": 9.0,
-    "max_outage_hours": 15.0,
+    "revision": 6,
+    "avg_outage_hours": 13.0,
+    "min_outage_hours": 11.0,
+    "max_outage_hours": 16.0,
     "by_subqueue": {
       "1.1": {
-        "outage_hours": 15.0,
-        "light_hours": 9.0
+        "outage_hours": 13.0,
+        "light_hours": 11.0
       },
       "1.2": {
-        "outage_hours": 14.0,
-        "light_hours": 10.0
+        "outage_hours": 13.0,
+        "light_hours": 11.0
       },
       "2.1": {
         "outage_hours": 14.0,
         "light_hours": 10.0
       },
       "2.2": {
-        "outage_hours": 10.0,
-        "light_hours": 14.0
+        "outage_hours": 11.0,
+        "light_hours": 13.0
       },
       "3.1": {
-        "outage_hours": 11.0,
-        "light_hours": 13.0
-      },
-      "3.2": {
-        "outage_hours": 9.0,
-        "light_hours": 15.0
-      },
-      "4.1": {
-        "outage_hours": 10.0,
-        "light_hours": 14.0
-      },
-      "4.2": {
-        "outage_hours": 10.0,
-        "light_hours": 14.0
-      },
-      "5.1": {
-        "outage_hours": 11.0,
-        "light_hours": 13.0
-      },
-      "5.2": {
-        "outage_hours": 12.0,
-        "light_hours": 12.0
-      },
-      "6.1": {
-        "outage_hours": 12.0,
-        "light_hours": 12.0
-      },
-      "6.2": {
         "outage_hours": 14.0,
         "light_hours": 10.0
+      },
+      "3.2": {
+        "outage_hours": 11.5,
+        "light_hours": 12.5
+      },
+      "4.1": {
+        "outage_hours": 11.5,
+        "light_hours": 12.5
+      },
+      "4.2": {
+        "outage_hours": 11.0,
+        "light_hours": 13.0
+      },
+      "5.1": {
+        "outage_hours": 13.0,
+        "light_hours": 11.0
+      },
+      "5.2": {
+        "outage_hours": 14.0,
+        "light_hours": 10.0
+      },
+      "6.1": {
+        "outage_hours": 14.5,
+        "light_hours": 9.5
+      },
+      "6.2": {
+        "outage_hours": 16.0,
+        "light_hours": 8.0
       }
     },
     "affected_houses": 14654,
-    "total_house_hours": 174633.0,
-    "avg_hours_per_house": 11.9,
+    "total_house_hours": 194931.0,
+    "avg_hours_per_house": 13.3,
     "registry_reference_version": "2026-12-07",
-    "telemetry_issues_count": 0,
-    "summary_text": "ГПВ за 12.12.2026 (ред. №4): у середньому 11.8 капсуло-год без світла (від 9.0 до 15.0 по підчергах)."
+    "telemetry_issues_count": 2,
+    "summary_text": "ГПВ за 13.12.2026 (ред. №6): у середньому 13.0 капсуло-год без світла (від 11.0 до 16.0 по підчергах)."
   },
   "combined": {
     "data_available": true,
-    "coverage": "state_at_rollover",
+    "coverage": "partial",
     "total_registry_houses": 14654,
     "affected_houses": 14654,
     "affected_addresses_pct": 100.0,
-    "total_house_hours": 174633.0,
-    "avg_hours_per_house": 11.9,
+    "total_house_hours": 194931.0,
+    "avg_hours_per_house": 13.3,
     "overlap_house_hours": 0.0,
     "unmatched_event_houses": 0,
     "registry_reference_version": "2026-12-07",
@@ -142,8 +142,8 @@
         "total_houses": 6135,
         "affected_houses": 6135,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 68775.0,
-        "avg_hours_per_house": 11.2
+        "total_house_hours": 78081.0,
+        "avg_hours_per_house": 12.7
       },
       {
         "okruh_id": "pashkovetskyi",
@@ -151,8 +151,8 @@
         "total_houses": 847,
         "affected_houses": 847,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 9237.0,
-        "avg_hours_per_house": 10.9
+        "total_house_hours": 10889.5,
+        "avg_hours_per_house": 12.9
       },
       {
         "okruh_id": "samchykivskyi",
@@ -164,13 +164,13 @@
         "avg_hours_per_house": 14.0
       },
       {
-        "okruh_id": "hryhorivskyi",
-        "okruh_name": "Григорівський старостинський округ",
-        "total_houses": 511,
-        "affected_houses": 511,
+        "okruh_id": "velykocherniatynskyi",
+        "okruh_name": "Великочернятинський старостинський округ",
+        "total_houses": 569,
+        "affected_houses": 569,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 7625.0,
-        "avg_hours_per_house": 14.9
+        "total_house_hours": 7397.0,
+        "avg_hours_per_house": 13.0
       },
       {
         "okruh_id": "sakhnovetskyi",
@@ -178,26 +178,35 @@
         "total_houses": 498,
         "affected_houses": 498,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 6678.0,
-        "avg_hours_per_house": 13.4
+        "total_house_hours": 7042.0,
+        "avg_hours_per_house": 14.1
       },
       {
-        "okruh_id": "velykocherniatynskyi",
-        "okruh_name": "Великочернятинський старостинський округ",
-        "total_houses": 569,
-        "affected_houses": 569,
+        "okruh_id": "hryhorivskyi",
+        "okruh_name": "Григорівський старостинський округ",
+        "total_houses": 511,
+        "affected_houses": 511,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 6259.0,
-        "avg_hours_per_house": 11.0
+        "total_house_hours": 6643.0,
+        "avg_hours_per_house": 13.0
       },
       {
-        "okruh_id": "voronkovetskyi",
-        "okruh_name": "Воронковецький старостинський округ",
-        "total_houses": 393,
-        "affected_houses": 393,
+        "okruh_id": "penkivskyi",
+        "okruh_name": "Пеньківський старостинський округ",
+        "total_houses": 455,
+        "affected_houses": 455,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 5895.0,
-        "avg_hours_per_house": 15.0
+        "total_house_hours": 6370.0,
+        "avg_hours_per_house": 14.0
+      },
+      {
+        "okruh_id": "irshykivskyi",
+        "okruh_name": "Іршиківський старостинський округ",
+        "total_houses": 425,
+        "affected_houses": 425,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 6162.5,
+        "avg_hours_per_house": 14.5
       },
       {
         "okruh_id": "krasnosilskyi",
@@ -205,8 +214,8 @@
         "total_houses": 425,
         "affected_houses": 425,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 5723.0,
-        "avg_hours_per_house": 13.5
+        "total_house_hours": 5983.5,
+        "avg_hours_per_house": 14.1
       },
       {
         "okruh_id": "vesnianskyi",
@@ -227,22 +236,13 @@
         "avg_hours_per_house": 14.0
       },
       {
-        "okruh_id": "irshykivskyi",
-        "okruh_name": "Іршиківський старостинський округ",
-        "total_houses": 425,
-        "affected_houses": 425,
+        "okruh_id": "bereznenskyi",
+        "okruh_name": "Березненський старостинський округ",
+        "total_houses": 400,
+        "affected_houses": 400,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 5100.0,
-        "avg_hours_per_house": 12.0
-      },
-      {
-        "okruh_id": "penkivskyi",
-        "okruh_name": "Пеньківський старостинський округ",
-        "total_houses": 455,
-        "affected_houses": 455,
-        "affected_addresses_pct": 100.0,
-        "total_house_hours": 5005.0,
-        "avg_hours_per_house": 11.0
+        "total_house_hours": 5600.0,
+        "avg_hours_per_house": 14.0
       },
       {
         "okruh_id": "radkovetskyi",
@@ -250,17 +250,8 @@
         "total_houses": 376,
         "affected_houses": 376,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 4512.0,
-        "avg_hours_per_house": 12.0
-      },
-      {
-        "okruh_id": "bereznenskyi",
-        "okruh_name": "Березненський старостинський округ",
-        "total_houses": 400,
-        "affected_houses": 400,
-        "affected_addresses_pct": 100.0,
-        "total_house_hours": 4400.0,
-        "avg_hours_per_house": 11.0
+        "total_house_hours": 5452.0,
+        "avg_hours_per_house": 14.5
       },
       {
         "okruh_id": "hubchanskyi",
@@ -268,8 +259,17 @@
         "total_houses": 384,
         "affected_houses": 384,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 4224.0,
-        "avg_hours_per_house": 11.0
+        "total_house_hours": 5376.0,
+        "avg_hours_per_house": 14.0
+      },
+      {
+        "okruh_id": "voronkovetskyi",
+        "okruh_name": "Воронковецький старостинський округ",
+        "total_houses": 393,
+        "affected_houses": 393,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 5109.0,
+        "avg_hours_per_house": 13.0
       },
       {
         "okruh_id": "ohiivskyi",
@@ -277,8 +277,8 @@
         "total_houses": 333,
         "affected_houses": 333,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 4031.0,
-        "avg_hours_per_house": 12.1
+        "total_house_hours": 4841.0,
+        "avg_hours_per_house": 14.5
       },
       {
         "okruh_id": "velykomatsevytskyi",
@@ -286,8 +286,8 @@
         "total_houses": 285,
         "affected_houses": 285,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 3420.0,
-        "avg_hours_per_house": 12.0
+        "total_house_hours": 4132.5,
+        "avg_hours_per_house": 14.5
       },
       {
         "okruh_id": "stetskivskyi",
@@ -295,8 +295,8 @@
         "total_houses": 259,
         "affected_houses": 259,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 2884.0,
-        "avg_hours_per_house": 11.1
+        "total_house_hours": 3643.5,
+        "avg_hours_per_house": 14.1
       },
       {
         "okruh_id": "reshnivetskyi",
@@ -304,8 +304,8 @@
         "total_houses": 210,
         "affected_houses": 210,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 2695.0,
-        "avg_hours_per_house": 12.8
+        "total_house_hours": 3009.5,
+        "avg_hours_per_house": 14.3
       },
       {
         "okruh_id": "rosolivetskyi",
@@ -313,8 +313,8 @@
         "total_houses": 257,
         "affected_houses": 257,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 2579.0,
-        "avg_hours_per_house": 10.0
+        "total_house_hours": 2969.0,
+        "avg_hours_per_house": 11.6
       },
       {
         "okruh_id": "verborodynskyi",
@@ -331,8 +331,8 @@
         "total_houses": 157,
         "affected_houses": 157,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 1727.0,
-        "avg_hours_per_house": 11.0
+        "total_house_hours": 2052.0,
+        "avg_hours_per_house": 13.1
       },
       {
         "okruh_id": "kapustynskyi",
@@ -340,10 +340,10 @@
         "total_houses": 142,
         "affected_houses": 142,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 1562.0,
-        "avg_hours_per_house": 11.0
+        "total_house_hours": 1876.0,
+        "avg_hours_per_house": 13.2
       }
     ],
-    "summary_text": "Сукупно за 12.12.2026: 14 654 з 14 654 будинків (100.0%) зачеплено; 174633.0 будинко-год (перетин 0.0 будинко-год)."
+    "summary_text": "Сукупно за 13.12.2026: 14 654 з 14 654 будинків (100.0%) зачеплено; 194931.0 будинко-год (перетин 0.0 будинко-год)."
   }
 }
