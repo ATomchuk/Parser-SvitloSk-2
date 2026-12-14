@@ -431,3 +431,94 @@ def test_panel_renders_maintenance_banner_and_neutral_badge(tmp_path: Path) -> N
         generated_at=datetime(2026, 12, 10, 11, 35, tzinfo=KYIV_TZ),
     )
     assert '<aside class="banner-maint"' not in recovered_html
+
+
+def test_http_detects_png_image_maintenance_stub_and_skips_image_assets(tmp_path: Path) -> None:
+    png_bytes = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDRfake-maintenance-banner"
+    png_text = png_bytes.decode("latin1")
+    cfg = load_config(ROOT / "config.yaml")
+
+    assert (
+        detect_maintenance_reason(
+            200,
+            png_text,
+            {"content-type": "image/png"},
+            content=png_bytes,
+            url=cfg.sources.gpv_page,
+        )
+        == "maintenance_image_stub"
+    )
+    # Real image asset URLs must NOT be misclassified as maintenance stubs.
+    assert (
+        detect_maintenance_reason(
+            200,
+            png_text,
+            {"content-type": "image/png"},
+            content=png_bytes,
+            url="https://hoe.com.ua/assets/banner.png",
+        )
+        is None
+    )
+    assert extract_maintenance_message(png_text) is None
+
+    # End-to-end: GPV contour + Emergency (POST 405 -> GET PNG stub) classify as maintenance.
+    transport = _QueueTransport(
+        [
+            HttpResponse(
+                status_code=200,
+                text=png_text,
+                headers={"content-type": "image/png"},
+                url=cfg.sources.gpv_page,
+                content=png_bytes,
+            ),
+            HttpResponse(
+                status_code=405,
+                text="<html><head><title>405 Not Allowed</title></head></html>",
+                headers={},
+                url=cfg.sources.eventlist_endpoint,
+            ),
+            HttpResponse(
+                status_code=200,
+                text=png_text,
+                headers={"content-type": "image/png"},
+                url=cfg.sources.shutdown_page,
+                content=png_bytes,
+            ),
+        ]
+    )
+    client = HttpClient(_http_cfg(), transport=transport, sleep_fn=lambda _: None)
+    now = datetime(2026, 12, 13, 19, 35, tzinfo=KYIV_TZ)
+
+    gpv_res = run_gpv_contour(
+        tmp_path,
+        cfg,
+        slice_name="today",
+        http_client=client,
+        clock=FixedClock(now),
+    )
+    assert gpv_res.source_state == "maintenance"
+    gpv_st = json.loads((tmp_path / "status" / "gpv-today.json").read_text(encoding="utf-8"))
+    assert gpv_st["status"] == "degraded"
+    assert gpv_st["source_state"] == "maintenance"
+    assert "зображення-заглушка" in gpv_st["details"]["maintenance_message"]
+
+    community = CommunityIndex.from_file(ROOT / "data" / "reference" / "community-profile.json")
+    normalizer = AddressNormalizer.from_files(
+        community_index=community,
+        rules_path=ROOT / "data" / "reference" / "address-rules.json",
+        exclusions_path=ROOT / "data" / "reference" / "exclusions.json",
+    )
+    em_res = run_outages_contour(
+        tmp_path,
+        cfg,
+        kind="emergency",
+        community_index=community,
+        normalizer=normalizer,
+        http_client=client,
+        clock=FixedClock(now),
+    )
+    assert em_res.source_state == "maintenance"
+    em_st = json.loads((tmp_path / "status" / "emergency.json").read_text(encoding="utf-8"))
+    assert em_st["status"] == "degraded"
+    assert em_st["source_state"] == "maintenance"
+    assert "зображення-заглушка" in em_st["details"]["maintenance_message"]

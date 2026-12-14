@@ -1,6 +1,6 @@
 # 21. Специфікація модуля аналітики (`stats`)
 
-> Статус: **актуально** · Клас: **нормативний** · Оновлено: 2026-12-07 · Джерело істини: цей документ + [`schemas/stats-daily.schema.json`](../schemas/stats-daily.schema.json) + [`schemas/stats-weekly.schema.json`](../schemas/stats-weekly.schema.json) · Мова: uk
+> Статус: **актуально** · Клас: **нормативний** · Оновлено: 2026-12-14 · Джерело істини: цей документ + [`schemas/stats-daily.schema.json`](../schemas/stats-daily.schema.json) + [`schemas/stats-weekly.schema.json`](../schemas/stats-weekly.schema.json) · Мова: uk
 
 ---
 
@@ -128,7 +128,7 @@ $$\text{affected\_addresses\_pct} = \text{round}\!\left(\min\!\left(100.0,\; \fr
 
 Для кожної секції підраховується `telemetry_issues_count` за записами `operational/telemetry/YYYY-MM-DD.jsonl` відповідного контуру (`emergency`, `planned`, `gpv-today`/`gpv`):
 
-- Запис вважається збоєм, якщо `source_state` не входить у `{"ok", "empty", null}` (тобто `blocked`, `layout_changed`, `http_error`) **або** `status` входить у `{"degraded", "error"}`.
+- Запис вважається збоєм, якщо `source_state` не входить у `{"ok", "empty", null}` (тобто `blocked`, `layout_changed`, `http_error`, `maintenance`) **або** `status` входить у `{"degraded", "error"}`.
 - Нормальний стан `source_state: "empty"` (`status: "ok"`) означає, що сайт відповів коректно і подій не було — **збоєм не вважається**.
 - Якщо `telemetry_issues_count > 0`, то `coverage = "complete"` автоматично знижується до `"partial"` (стани `"state_at_rollover"`, `"partial"` і `"missing"` зберігаються).
 

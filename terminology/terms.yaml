@@ -1,5 +1,5 @@
 schema_version: "1.0"
-updated_at: "2026-12-10"
+updated_at: "2026-12-14"
 
 # Канонічний реєстр термінології Parser-SvitloSk 2.
 # id — незмінний ASCII-ключ; uk/en — лише відображення.
@@ -964,8 +964,8 @@ terms:
     kind: field
     uk: кількість збоїв телеметрії
     en: telemetry issues count
-    definition_uk: Кількість пропусків у телеметрії контуру із source_state у {blocked, layout_changed, http_error} або status у {degraded, error} (нормальний стан empty без подій не вважається збоєм).
-    definition_en: Number of runs in contour telemetry with source_state in {blocked, layout_changed, http_error} or status in {degraded, error} (healthy empty state without events is excluded).
+    definition_uk: Кількість пропусків у телеметрії контуру із source_state у {blocked, layout_changed, http_error, maintenance} або status у {degraded, error} (нормальний стан empty без подій не вважається збоєм).
+    definition_en: Number of runs in contour telemetry with source_state in {blocked, layout_changed, http_error, maintenance} or status in {degraded, error} (healthy empty state without events is excluded).
     code_refs: [src/core/analytics.py]
     status: canonical
     since: "1.0"

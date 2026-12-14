@@ -752,3 +752,32 @@ def test_wave2_subqueues_integration_gpv_combined_okruhy_and_coverage() -> None:
     assert weekly["gpv"]["total_house_hours"] == 9.0
     assert weekly["combined"]["total_house_hours"] == 14.0
     assert weekly["combined"]["unmatched_event_houses"] == 1
+
+
+def test_st3_maintenance_source_state_downgrades_coverage() -> None:
+    d_day = date(2026, 12, 13)
+    gpv_slice = {
+        "schema_version": "1.0",
+        "dataset": "gpv",
+        "slice": "today",
+        "date": d_day.isoformat(),
+        "generated_at": "2026-12-13T23:00:00+02:00",
+        "status": "updated",
+        "revision": 1,
+        "subqueues": {"1.1": {"grid_48": "0" * 10 + "1" * 38}},
+    }
+    daily = build_daily_stats(
+        d_day,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2026, 12, 14, 0, 3, tzinfo=KYIV_TZ),
+        emergency_slice=None,
+        planned_slice=None,
+        gpv_slice=gpv_slice,
+        telemetry_records=[
+            {"contour": "gpv-today", "source_state": "maintenance", "status": "ok"},
+            {"contour": "emergency", "source_state": "empty", "status": "ok"},
+        ],
+    )
+    _validate("stats-daily.schema.json", daily)
+    assert daily["gpv"]["telemetry_issues_count"] == 1
+    assert daily["gpv"]["coverage"] == "partial"

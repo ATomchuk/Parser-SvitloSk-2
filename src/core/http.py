@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 from typing import Any, Literal, Protocol
+from urllib.parse import urlsplit
 
 import requests
 
@@ -57,6 +58,12 @@ _NORMAL_SITE_CONTENT_MARKERS = (
     "відключень не знайдено",
     'class="item"',
     "class='item'",
+)
+
+_IMAGE_URL_EXTENSIONS = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".ico", ".bmp")
+_IMAGE_MAGIC_PREFIXES = (b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff", b"GIF87a", b"GIF89a")
+_IMAGE_MAINTENANCE_MESSAGE = (
+    "На сайті АТ «Хмельницькобленерго» тривають технічні роботи (зображення-заглушка)."
 )
 
 
@@ -185,12 +192,44 @@ def detect_block_reason(
     return None
 
 
+def _is_image_maintenance_stub(
+    status_code: int,
+    text: str,
+    headers: Mapping[str, str],
+    content: bytes,
+    url: str,
+) -> bool:
+    if not (200 <= status_code < 300):
+        return False
+    if url:
+        path = urlsplit(url).path.lower()
+        if path.endswith(_IMAGE_URL_EXTENSIONS):
+            return False
+    lower_headers = {k.lower(): v for k, v in headers.items()}
+    ct_raw = lower_headers.get("content-type", "")
+    ct_mime = ct_raw.split(";")[0].strip().lower()
+    if ct_mime.startswith("image/"):
+        return True
+    if content:
+        if content.startswith(_IMAGE_MAGIC_PREFIXES):
+            return True
+        if len(content) >= 12 and content[:4] == b"RIFF" and content[8:12] == b"WEBP":
+            return True
+    return bool(text and text.startswith("\x89PNG"))
+
+
 def detect_maintenance_reason(
     status_code: int,
     text: str,
     headers: Mapping[str, str],
+    *,
+    content: bytes = b"",
+    url: str = "",
 ) -> str | None:
     """Detect planned/technical maintenance stub pages without false positives on full pages."""
+    if _is_image_maintenance_stub(status_code, text, headers, content, url):
+        return "maintenance_image_stub"
+
     lowered = text.lower() if text else ""
     has_normal_shell = any(marker in lowered for marker in _NORMAL_SITE_CONTENT_MARKERS)
 
@@ -216,7 +255,9 @@ def detect_maintenance_reason(
 
 def extract_maintenance_message(html_text: str, *, max_length: int = 240) -> str | None:
     """Extract a concise human-readable text snippet from a maintenance HTML stub."""
-    if not html_text or not html_text.strip():
+    if not html_text or "\x00" in html_text or html_text.startswith("\x89PNG"):
+        return None
+    if not html_text.strip():
         return None
     try:
         doc = parse_html(html_text)
@@ -332,15 +373,22 @@ class HttpClient:
                 response.status_code,
                 response.text,
                 response.headers,
+                content=response.content,
+                url=response.url or url,
             )
             if maint_reason is not None:
+                maint_msg = (
+                    _IMAGE_MAINTENANCE_MESSAGE
+                    if maint_reason == "maintenance_image_stub"
+                    else extract_maintenance_message(response.text)
+                )
                 return FetchResult(
                     state="maintenance",
                     response=response,
                     error=f"Remote source under maintenance ({maint_reason})",
                     attempts=attempt + 1,
                     maintenance_reason=maint_reason,
-                    maintenance_message=extract_maintenance_message(response.text),
+                    maintenance_message=maint_msg,
                 )
 
             if 200 <= response.status_code < 300 or response.status_code == 304:

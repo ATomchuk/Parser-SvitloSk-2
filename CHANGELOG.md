@@ -2,6 +2,13 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Розпізнавання PNG-заглушок техробіт і синхронізація `ST-3` із `maintenance` — 2026-12-14
+
+### Виправлено
+- **[`src/core/http.py`](src/core/http.py):** додано детекцію бінарних зображень-заглушок (`Content-Type: image/*` або magic bytes PNG/JPEG/GIF/WEBP на не-медійних URL HTML-сторінок, як під час техробіт `hoe.com.ua` `13.12`) як `source_state = "maintenance"` (`maintenance_image_stub`) замість хибного `layout_changed`; у `extract_maintenance_message()` захищено парсер від бінарних рядків.
+- **[`terminology/terms.yaml`](terminology/terms.yaml), [`docs/14-terminology.md`](docs/14-terminology.md), [`docs/21-stats-specification.md`](docs/21-stats-specification.md):** додано `maintenance` до задокументованого переліку `source_state`, що враховується в `telemetry_issues_count` (`ST-3`).
+- **Тести:** додано тести PNG-заглушок техробіт у [`tests/unit/test_maintenance.py`](tests/unit/test_maintenance.py) і тест деградації `coverage` при `source_state = "maintenance"` у [`tests/unit/test_analytics.py`](tests/unit/test_analytics.py).
+
 ## Штатна обробка технічних робіт на `hoe.com.ua` (`source_state = "maintenance"`) — 2026-12-10
 
 ### Додано
