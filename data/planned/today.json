@@ -3,7 +3,7 @@
   "dataset": "planned",
   "slice": "today",
   "date": "2026-12-14",
-  "generated_at": "2026-12-14T11:20:44+02:00",
+  "generated_at": "2026-12-14T16:20:49+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
   "status": "ok",
   "events": [
@@ -12,12 +12,12 @@
       "event_uid": "pl-UA68040390010084208-20261214T0818-5a74c9",
       "previous_ids": [],
       "kind": "planned",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "09.12.2026",
       "starts_at": "2026-12-14T08:18:00+02:00",
       "ends_at": "2026-12-14T16:18:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-14T16:20:49+02:00",
       "first_seen_at": "2026-12-13T11:20:47+02:00",
       "last_seen_at": "2026-12-14T11:20:44+02:00",
       "territory": {
@@ -85,6 +85,11 @@
           "at": "2026-12-14T10:40:06+02:00",
           "type": "state_changed",
           "note": "upcoming -> active"
+        },
+        {
+          "at": "2026-12-14T16:20:49+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Планові"
@@ -94,12 +99,12 @@
       "event_uid": "pl-UA68040390010084208-20261214T1000-301ac8",
       "previous_ids": [],
       "kind": "planned",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "10.12.2026",
       "starts_at": "2026-12-14T10:00:00+02:00",
       "ends_at": "2026-12-14T17:00:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-14T16:20:49+02:00",
       "first_seen_at": "2026-12-13T11:20:47+02:00",
       "last_seen_at": "2026-12-14T11:20:44+02:00",
       "territory": {
@@ -275,6 +280,115 @@
           "at": "2026-12-14T10:40:06+02:00",
           "type": "state_changed",
           "note": "upcoming -> active"
+        },
+        {
+          "at": "2026-12-14T16:20:49+02:00",
+          "type": "state_changed",
+          "note": "completed"
+        }
+      ],
+      "work_type_label": "Планові"
+    },
+    {
+      "event_id": "pl-UA68040390010084208-20261214T1600-0d58b1",
+      "event_uid": "pl-UA68040390010084208-20261214T1600-0d58b1",
+      "previous_ids": [],
+      "kind": "planned",
+      "state": "active",
+      "is_overdue": false,
+      "created_at_source": "14.12.2026",
+      "starts_at": "2026-12-14T16:00:00+02:00",
+      "ends_at": "2026-12-14T17:00:00+02:00",
+      "resolved_at": null,
+      "first_seen_at": "2026-12-14T16:20:49+02:00",
+      "last_seen_at": "2026-12-14T16:20:49+02:00",
+      "territory": {
+        "community_id": "UA68040390000011141",
+        "unit_type": "administrative_center",
+        "okrug_id": null,
+        "okrug_name": null,
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів"
+      },
+      "addresses": [
+        {
+          "street": "вул. Грушевського",
+          "houses": [
+            "22",
+            "22/1",
+            "22/2",
+            "26",
+            "26/1",
+            "26/3",
+            "26/4",
+            "28",
+            "30",
+            "32",
+            "34",
+            "36",
+            "38"
+          ],
+          "houses_display": "22, 22/1, 22/2, 26, 26/1, 26/3, 26/4, 28, 30, 32, 34, 36, 38",
+          "address_status": "verified",
+          "raw_street": null,
+          "transformations": []
+        },
+        {
+          "street": "вул. Слободянська",
+          "houses": [
+            "1",
+            "1/2",
+            "1/3",
+            "1А",
+            "2",
+            "3/1",
+            "4",
+            "5",
+            "6/1",
+            "6/2",
+            "6/3",
+            "7",
+            "7/1",
+            "8",
+            "8/1",
+            "8/2",
+            "9",
+            "10",
+            "12",
+            "13"
+          ],
+          "houses_display": "1, 1/2, 1/3, 1А, 2, 3/1, 4, 5, 6/1, 6/2, 6/3, 7, 7/1, 8, 8/1, 8/2, 9, 10, 12, 13",
+          "address_status": "verified",
+          "raw_street": null,
+          "transformations": []
+        },
+        {
+          "street": "вул. Чорновола",
+          "houses": [
+            "2",
+            "2/1",
+            "4",
+            "6",
+            "6/1",
+            "8",
+            "8/1",
+            "10",
+            "10/1",
+            "10/2",
+            "11",
+            "12/1",
+            "12/3"
+          ],
+          "houses_display": "2, 2/1, 4, 6, 6/1, 8, 8/1, 10, 10/1, 10/2, 11, 12/1, 12/3",
+          "address_status": "verified",
+          "raw_street": null,
+          "transformations": []
+        }
+      ],
+      "changes": [
+        {
+          "at": "2026-12-14T16:20:49+02:00",
+          "type": "added"
         }
       ],
       "work_type_label": "Планові"
@@ -284,12 +398,12 @@
       "event_uid": "pl-UA68040390540018842-20261214T0900-53b444",
       "previous_ids": [],
       "kind": "planned",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "09.12.2026",
       "starts_at": "2026-12-14T09:00:00+02:00",
       "ends_at": "2026-12-14T17:00:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-14T16:20:49+02:00",
       "first_seen_at": "2026-12-13T11:20:47+02:00",
       "last_seen_at": "2026-12-14T11:20:44+02:00",
       "territory": {
@@ -324,6 +438,11 @@
           "at": "2026-12-14T10:40:06+02:00",
           "type": "state_changed",
           "note": "upcoming -> active"
+        },
+        {
+          "at": "2026-12-14T16:20:49+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Планові"
@@ -333,12 +452,12 @@
       "event_uid": "pl-UA68040390190072798-20261214T0900-185956",
       "previous_ids": [],
       "kind": "planned",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "01.12.2026",
       "starts_at": "2026-12-14T09:00:00+02:00",
       "ends_at": "2026-12-14T17:00:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-14T16:20:49+02:00",
       "first_seen_at": "2026-12-13T11:20:47+02:00",
       "last_seen_at": "2026-12-14T11:20:44+02:00",
       "territory": {
@@ -460,14 +579,19 @@
           "at": "2026-12-14T10:40:06+02:00",
           "type": "state_changed",
           "note": "upcoming -> active"
+        },
+        {
+          "at": "2026-12-14T16:20:49+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Планові"
     }
   ],
   "summary": {
-    "total_events": 4,
-    "active_or_upcoming": 4,
+    "total_events": 5,
+    "active_or_upcoming": 1,
     "affected_settlements": 3
   }
 }
