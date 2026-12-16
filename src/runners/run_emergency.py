@@ -47,6 +47,12 @@ def build_parser() -> argparse.ArgumentParser:
             "or state change."
         ),
     )
+    parser.add_argument(
+        "--heartbeat-minutes",
+        type=int,
+        default=None,
+        help="Force periodic status refresh after N minutes even when --quiet-noop is set.",
+    )
     return parser
 
 
@@ -60,6 +66,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         kind="emergency",
         save_raw=not args.no_save_raw,
         quiet_noop=args.quiet_noop,
+        heartbeat_minutes=args.heartbeat_minutes,
         run_id=os.environ.get("GITHUB_RUN_ID") or None,
         trigger=os.environ.get("GITHUB_EVENT_NAME") or None,
     )

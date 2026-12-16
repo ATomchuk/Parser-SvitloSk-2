@@ -359,3 +359,85 @@ def test_outages_quiet_noop_skips_raw_status_and_telemetry_on_unchanged_run(tmp_
     assert st_err is not None
     assert st_err["status"] == "degraded"
     assert len(tel_path.read_text(encoding="utf-8").splitlines()) == tel_lines_after_1 + 1
+
+
+def test_outages_quiet_noop_heartbeat_refreshes_status_after_interval(tmp_path: Path) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    idx, norm = _load_normalizer()
+    empty_html = "<div>Відключень не знайдено</div>"
+
+    t0 = datetime(2026, 12, 4, 10, 0, tzinfo=KYIV_TZ)
+    run_outages_contour(
+        tmp_path,
+        cfg,
+        kind="emergency",
+        community_index=idx,
+        normalizer=norm,
+        http_client=HttpClient(
+            cfg.http,
+            transport=ScriptedTransport(
+                [HttpResponse(200, empty_html, {}, cfg.sources.eventlist_endpoint)]
+            ),
+            clock=FixedClock(t0),
+            sleep_fn=lambda _: None,
+        ),
+        clock=FixedClock(t0),
+        save_raw=True,
+        quiet_noop=True,
+        heartbeat_minutes=120,
+    )
+    raw_dir = tmp_path / "operational" / "raw" / "2026-12-04"
+    assert len(list(raw_dir.glob("*.html.gz"))) == 1
+
+    # After 30 min (< 120 min), clean noop still skips status rewrite.
+    t1 = datetime(2026, 12, 4, 10, 30, tzinfo=KYIV_TZ)
+    run_outages_contour(
+        tmp_path,
+        cfg,
+        kind="emergency",
+        community_index=idx,
+        normalizer=norm,
+        http_client=HttpClient(
+            cfg.http,
+            transport=ScriptedTransport(
+                [HttpResponse(200, empty_html, {}, cfg.sources.eventlist_endpoint)]
+            ),
+            clock=FixedClock(t1),
+            sleep_fn=lambda _: None,
+        ),
+        clock=FixedClock(t1),
+        save_raw=True,
+        quiet_noop=True,
+        heartbeat_minutes=120,
+    )
+    st1 = read_json(tmp_path / "status" / "emergency.json")
+    assert st1 is not None
+    assert st1["last_checked_at"] == "2026-12-04T10:00:00+02:00"
+    assert len(list(raw_dir.glob("*.html.gz"))) == 1
+
+    # After 125 min (>= 120 min), heartbeat refreshes status without extra raw HTML.
+    t2 = datetime(2026, 12, 4, 12, 5, tzinfo=KYIV_TZ)
+    run_outages_contour(
+        tmp_path,
+        cfg,
+        kind="emergency",
+        community_index=idx,
+        normalizer=norm,
+        http_client=HttpClient(
+            cfg.http,
+            transport=ScriptedTransport(
+                [HttpResponse(200, empty_html, {}, cfg.sources.eventlist_endpoint)]
+            ),
+            clock=FixedClock(t2),
+            sleep_fn=lambda _: None,
+        ),
+        clock=FixedClock(t2),
+        save_raw=True,
+        quiet_noop=True,
+        heartbeat_minutes=120,
+    )
+    st2 = read_json(tmp_path / "status" / "emergency.json")
+    assert st2 is not None
+    assert st2["last_checked_at"] == "2026-12-04T12:05:00+02:00"
+    assert st2["last_success_at"] == "2026-12-04T12:05:00+02:00"
+    assert len(list(raw_dir.glob("*.html.gz"))) == 1

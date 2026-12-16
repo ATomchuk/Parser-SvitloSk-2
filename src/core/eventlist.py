@@ -464,6 +464,7 @@ def run_outages_contour(
     clock: Clock | None = None,
     save_raw: bool = True,
     quiet_noop: bool = False,
+    heartbeat_minutes: int | None = None,
     run_id: str | None = None,
     trigger: str | None = None,
 ) -> ContourRunResult:
@@ -621,6 +622,7 @@ def run_outages_contour(
         },
         record_telemetry=True,
         skip_write_if_unchanged=quiet_noop,
+        heartbeat_minutes=heartbeat_minutes,
         run_id=run_id,
         trigger=trigger,
     )
@@ -644,6 +646,7 @@ def execute_contour_from_paths(
     kind: Literal["emergency", "planned"],
     save_raw: bool = True,
     quiet_noop: bool = False,
+    heartbeat_minutes: int | None = None,
     run_id: str | None = None,
     trigger: str | None = None,
     http_client: HttpClient | None = None,
@@ -670,6 +673,7 @@ def execute_contour_from_paths(
         clock=active_clock,
         save_raw=save_raw,
         quiet_noop=quiet_noop,
+        heartbeat_minutes=heartbeat_minutes,
         run_id=run_id,
         trigger=trigger,
     )

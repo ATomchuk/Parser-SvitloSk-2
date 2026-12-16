@@ -68,6 +68,9 @@ def test_polling_workflows_have_quiet_noop_and_schedule_dedup() -> None:
         assert "id: dedup" in raw_text
         assert "steps.dedup.outputs.skip != 'true'" in raw_text
 
+    assert "--heartbeat-minutes" in (WORKFLOWS_DIR / "emergency.yml").read_text(encoding="utf-8")
+    assert "--heartbeat-minutes" in (WORKFLOWS_DIR / "planned.yml").read_text(encoding="utf-8")
+
     rollover_text = (WORKFLOWS_DIR / "daily-rollover.yml").read_text(encoding="utf-8")
     assert "id: dedup" in rollover_text
     assert "steps.dedup.outputs.skip != 'true'" in rollover_text

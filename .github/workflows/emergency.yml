@@ -74,7 +74,8 @@ jobs:
             --config config.yaml \
             --data-dir data_branch/data \
             --reference-dir data_branch/data/reference \
-            --quiet-noop | tee -a "tmp/runs/${RUN_DATE}.jsonl"
+            --quiet-noop \
+            --heartbeat-minutes 120 | tee -a "tmp/runs/${RUN_DATE}.jsonl"
 
       - name: Upload operational run log artifact
         if: always() && steps.dedup.outputs.skip != 'true'

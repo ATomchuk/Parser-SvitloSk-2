@@ -84,6 +84,7 @@ def _is_same_kyiv_day_clean_noop(
     checked_at: datetime,
     data_changed: bool,
     failures_int: int,
+    heartbeat_minutes: int | None = None,
 ) -> bool:
     if (
         data_changed
@@ -100,7 +101,14 @@ def _is_same_kyiv_day_clean_noop(
         prev_dt = ensure_aware(datetime.fromisoformat(prev_checked_raw))
     except ValueError:
         return False
-    return prev_dt.date() == ensure_aware(checked_at).date()
+    curr_dt = ensure_aware(checked_at)
+    if prev_dt.date() != curr_dt.date():
+        return False
+    if heartbeat_minutes is not None and heartbeat_minutes > 0:
+        elapsed_sec = (curr_dt - prev_dt).total_seconds()
+        if elapsed_sec >= heartbeat_minutes * 60:
+            return False
+    return True
 
 
 def update_contour_status(
@@ -119,6 +127,7 @@ def update_contour_status(
     details: Mapping[str, Any] | None = None,
     record_telemetry: bool = False,
     skip_write_if_unchanged: bool = False,
+    heartbeat_minutes: int | None = None,
     run_id: str | None = None,
     trigger: str | None = None,
 ) -> dict[str, Any]:
@@ -148,6 +157,7 @@ def update_contour_status(
             checked_at=checked_at,
             data_changed=data_changed,
             failures_int=failures_int,
+            heartbeat_minutes=heartbeat_minutes,
         )
     ):
         return dict(prev_map)
