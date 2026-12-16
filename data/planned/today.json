@@ -3,7 +3,7 @@
   "dataset": "planned",
   "slice": "today",
   "date": "2026-12-16",
-  "generated_at": "2026-12-16T16:20:45+02:00",
+  "generated_at": "2026-12-16T17:33:31+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
   "status": "ok",
   "events": [
@@ -12,12 +12,12 @@
       "event_uid": "pl-UA68040390010084208-20261216T1000-e8c9a1",
       "previous_ids": [],
       "kind": "planned",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "10.12.2026",
       "starts_at": "2026-12-16T10:00:00+02:00",
       "ends_at": "2026-12-16T17:00:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-16T17:33:31+02:00",
       "first_seen_at": "2026-12-15T11:27:51+02:00",
       "last_seen_at": "2026-12-16T16:20:45+02:00",
       "territory": {
@@ -136,6 +136,11 @@
         {
           "at": "2026-12-16T16:20:45+02:00",
           "type": "addresses_changed"
+        },
+        {
+          "at": "2026-12-16T17:33:31+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Планові"
@@ -145,12 +150,12 @@
       "event_uid": "pl-UA68040390150091945-20261216T0900-e39821",
       "previous_ids": [],
       "kind": "planned",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "01.12.2026",
       "starts_at": "2026-12-16T09:00:00+02:00",
       "ends_at": "2026-12-16T17:00:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-16T17:33:31+02:00",
       "first_seen_at": "2026-12-15T11:27:51+02:00",
       "last_seen_at": "2026-12-16T16:20:45+02:00",
       "territory": {
@@ -241,6 +246,11 @@
           "at": "2026-12-16T11:20:42+02:00",
           "type": "state_changed",
           "note": "upcoming -> active"
+        },
+        {
+          "at": "2026-12-16T17:33:31+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Планові"
@@ -248,7 +258,7 @@
   ],
   "summary": {
     "total_events": 2,
-    "active_or_upcoming": 2,
+    "active_or_upcoming": 0,
     "affected_settlements": 2
   }
 }
