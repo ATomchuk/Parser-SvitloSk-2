@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-16T14:35:38+02:00",
+  "generated_at": "2026-12-16T14:48:35+02:00",
   "datasets": {
     "emergency/today": {
       "path": "data/emergency/today.json",
@@ -77,24 +77,24 @@
     "subqueues/changes": {
       "path": "data/subqueues/changes.json",
       "schema_version": "1.0",
-      "sha256": "e26f42c33431e898e167d7bd0ac2cf3510f17464749a3a6d12b26dcbe75d1f23",
-      "generated_at": "2026-12-07T14:48:30+02:00",
+      "sha256": "1d29e7edeea36ddafcfd31feacc737cad1f4d3e72f0eee5cef82b7d5153c4211",
+      "generated_at": "2026-12-16T14:48:35+02:00",
       "date": null,
       "status": "ok"
     },
     "subqueues/registry": {
       "path": "data/subqueues/registry.json",
       "schema_version": "1.0",
-      "sha256": "7452e9d172875836ad25baeb6b353d4f710d5fe14e807cd7735f82a73c5aa717",
-      "generated_at": "2026-12-07T14:48:30+02:00",
+      "sha256": "3520e9856499cbef7465c3a1268f3ea905ac202a7a50fd8c18da62205ce1b18b",
+      "generated_at": "2026-12-16T14:48:35+02:00",
       "date": null,
       "status": "ok"
     },
     "subqueues/tree": {
       "path": "data/subqueues/tree.json",
       "schema_version": "1.0",
-      "sha256": "b4beaa66e044b7cf9c417748c96016f6e7e93571874bab14b90fd19caed905b7",
-      "generated_at": "2026-12-07T14:48:30+02:00",
+      "sha256": "c4a0160ddb9553244037799750cab7edeaf5a7408c2a222b460350f2ab259dc1",
+      "generated_at": "2026-12-16T14:48:35+02:00",
       "date": null,
       "status": "ok"
     }

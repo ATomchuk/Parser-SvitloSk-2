@@ -1,491 +1,30 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-07T14:48:30+02:00",
-  "reference_version": "2026-12-07",
+  "updated_at": "2026-12-16T14:48:35+02:00",
+  "reference_version": "2026-12-15",
   "counts": {
-    "total": 41,
+    "total": 11,
     "by_reason": {
-      "ambiguous_in_rem": 27,
       "ambiguous_range": 1,
       "complex_block": 1,
       "double_slash": 1,
       "hospital_territory_section": 1,
       "malformed_token": 3,
-      "missing_house_number": 3,
-      "new_street_in_xlsx": 1,
-      "unclassified_token": 3
+      "unclassified_token": 3,
+      "unnumbered_token": 1
     }
   },
   "items": [
     {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390210094737",
-      "settlement": "с. Дубина",
-      "raw_street": "вул.Високогірна",
-      "sample_houses": [
-        "1"
-      ],
-      "source_rows": [
-        1278
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Дубина): перевірити належність вулиці 'вул.Високогірна' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390210094737",
-      "settlement": "с. Дубина",
-      "raw_street": "вул.Лісова",
-      "sample_houses": [
-        "1"
-      ],
-      "source_rows": [
-        1280
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Дубина): перевірити належність вулиці 'вул.Лісова' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390250049887",
-      "settlement": "с. Залісся",
-      "raw_street": "вул.Вишнева",
-      "sample_houses": [
-        "1"
-      ],
-      "source_rows": [
-        2423
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Залісся): перевірити належність вулиці 'вул.Вишнева' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390250049887",
-      "settlement": "с. Залісся",
-      "raw_street": "вул.Гереги",
-      "sample_houses": [
-        "1"
-      ],
-      "source_rows": [
-        2424
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Залісся): перевірити належність вулиці 'вул.Гереги' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390250049887",
-      "settlement": "с. Залісся",
-      "raw_street": "вул.Грушевського",
-      "sample_houses": [
-        "1"
-      ],
-      "source_rows": [
-        2425
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Залісся): перевірити належність вулиці 'вул.Грушевського' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390250049887",
-      "settlement": "с. Залісся",
-      "raw_street": "вул.Залізнична",
-      "sample_houses": [
-        "2"
-      ],
-      "source_rows": [
-        2426
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Залісся): перевірити належність вулиці 'вул.Залізнична' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390250049887",
-      "settlement": "с. Залісся",
-      "raw_street": "вул.Молодіжна",
-      "sample_houses": [
-        "11"
-      ],
-      "source_rows": [
-        2427
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Залісся): перевірити належність вулиці 'вул.Молодіжна' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390250049887",
-      "settlement": "с. Залісся",
-      "raw_street": "вул.Небесної сотні",
-      "sample_houses": [
-        "1"
-      ],
-      "source_rows": [
-        2428
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Залісся): перевірити належність вулиці 'вул.Небесної сотні' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390250049887",
-      "settlement": "с. Залісся",
-      "raw_street": "вул.Орлика Пилипа",
-      "sample_houses": [
-        "10"
-      ],
-      "source_rows": [
-        2429
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Залісся): перевірити належність вулиці 'вул.Орлика Пилипа' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390250049887",
-      "settlement": "с. Залісся",
-      "raw_street": "вул.Перемоги",
-      "sample_houses": [
-        "11"
-      ],
-      "source_rows": [
-        2430
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Залісся): перевірити належність вулиці 'вул.Перемоги' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390250049887",
-      "settlement": "с. Залісся",
-      "raw_street": "вул.Подільська",
-      "sample_houses": [
-        "1"
-      ],
-      "source_rows": [
-        2432
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Залісся): перевірити належність вулиці 'вул.Подільська' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390250049887",
-      "settlement": "с. Залісся",
-      "raw_street": "вул.Приймакова",
-      "sample_houses": [
-        "13"
-      ],
-      "source_rows": [
-        2433
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Залісся): перевірити належність вулиці 'вул.Приймакова' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390250049887",
-      "settlement": "с. Залісся",
-      "raw_street": "вул.Підлісна",
-      "sample_houses": [
-        "1"
-      ],
-      "source_rows": [
-        2431
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Залісся): перевірити належність вулиці 'вул.Підлісна' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390250049887",
-      "settlement": "с. Залісся",
-      "raw_street": "вул.Романенка",
-      "sample_houses": [
-        "10"
-      ],
-      "source_rows": [
-        2434
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Залісся): перевірити належність вулиці 'вул.Романенка' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390250049887",
-      "settlement": "с. Залісся",
-      "raw_street": "вул.Стуса Василя",
-      "sample_houses": [
-        "1"
-      ],
-      "source_rows": [
-        2436
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Залісся): перевірити належність вулиці 'вул.Стуса Василя' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390250049887",
-      "settlement": "с. Залісся",
-      "raw_street": "вул.Січових стрільців",
-      "sample_houses": [
-        "1"
-      ],
-      "source_rows": [
-        2435
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Залісся): перевірити належність вулиці 'вул.Січових стрільців' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390250049887",
-      "settlement": "с. Залісся",
-      "raw_street": "вул.Українки Л.",
-      "sample_houses": [
-        "1"
-      ],
-      "source_rows": [
-        2437
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Залісся): перевірити належність вулиці 'вул.Українки Л.' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390250049887",
-      "settlement": "с. Залісся",
-      "raw_street": "вул.Франка Івана",
-      "sample_houses": [
-        "10"
-      ],
-      "source_rows": [
-        2438
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Залісся): перевірити належність вулиці 'вул.Франка Івана' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390250049887",
-      "settlement": "с. Залісся",
-      "raw_street": "вул.Центральна",
-      "sample_houses": [
-        "1"
-      ],
-      "source_rows": [
-        2439
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Залісся): перевірити належність вулиці 'вул.Центральна' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390250049887",
-      "settlement": "с. Залісся",
-      "raw_street": "вул.Шевченка",
-      "sample_houses": [
-        "1"
-      ],
-      "source_rows": [
-        2440
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Залісся): перевірити належність вулиці 'вул.Шевченка' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390510029429",
-      "settlement": "с. Писарівка",
-      "raw_street": "вул.Заставня",
-      "sample_houses": [
-        "1"
-      ],
-      "source_rows": [
-        2169
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Писарівка): перевірити належність вулиці 'вул.Заставня' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390510029429",
-      "settlement": "с. Писарівка",
-      "raw_street": "вул.Нова",
-      "sample_houses": [
-        "1"
-      ],
-      "source_rows": [
-        2170
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Писарівка): перевірити належність вулиці 'вул.Нова' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390510029429",
-      "settlement": "с. Писарівка",
-      "raw_street": "вул.Середня",
-      "sample_houses": [
-        "11"
-      ],
-      "source_rows": [
-        2172
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Писарівка): перевірити належність вулиці 'вул.Середня' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390510029429",
-      "settlement": "с. Писарівка",
-      "raw_street": "вул.Шкільна",
-      "sample_houses": [
-        "1"
-      ],
-      "source_rows": [
-        2174
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Писарівка): перевірити належність вулиці 'вул.Шкільна' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390580063555",
-      "settlement": "с. Решнівка",
-      "raw_street": "вул.Миру",
-      "sample_houses": [
-        "10"
-      ],
-      "source_rows": [
-        2840
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Решнівка): перевірити належність вулиці 'вул.Миру' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390580063555",
-      "settlement": "с. Решнівка",
-      "raw_street": "вул.Садова",
-      "sample_houses": [
-        "11"
-      ],
-      "source_rows": [
-        2841
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Решнівка): перевірити належність вулиці 'вул.Садова' до громади перед публікацією"
-      }
-    },
-    {
-      "reason": "ambiguous_in_rem",
-      "settlement_id": "UA68040390580063555",
-      "settlement": "с. Решнівка",
-      "raw_street": "вул.Шевченка",
-      "sample_houses": [
-        "1"
-      ],
-      "source_rows": [
-        2843
-      ],
-      "fix_template": {
-        "type": "profile_or_exclusion",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Село-тезка (с. Решнівка): перевірити належність вулиці 'вул.Шевченка' до громади перед публікацією"
-      }
-    },
-    {
       "reason": "ambiguous_range",
       "settlement_id": "UA68040390010084208",
       "settlement": "м. Старокостянтинів",
-      "raw_street": "вул.Грушевського",
+      "raw_street": "вул. Грушевського",
       "sample_houses": [
         "45-9"
       ],
       "source_rows": [
-        1953
+        1923
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
@@ -497,13 +36,13 @@
       "reason": "complex_block",
       "settlement_id": "UA68040390010084208",
       "settlement": "м. Старокостянтинів",
-      "raw_street": "вул.Ізяславська",
+      "raw_street": "вул. Ізяславська",
       "sample_houses": [
         "78-б4/бл7",
         "78-бл 4/б8"
       ],
       "source_rows": [
-        1958
+        1928
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
@@ -515,12 +54,12 @@
       "reason": "double_slash",
       "settlement_id": "UA68040390010084208",
       "settlement": "м. Старокостянтинів",
-      "raw_street": "вул.Миру",
+      "raw_street": "вул. Миру",
       "sample_houses": [
         "1/1/144"
       ],
       "source_rows": [
-        2666
+        2636
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
@@ -532,12 +71,12 @@
       "reason": "hospital_territory_section",
       "settlement_id": "UA68040390010084208",
       "settlement": "м. Старокостянтинів",
-      "raw_street": "вул.Захисників України",
+      "raw_street": "вул. Захисників України",
       "sample_houses": [
         "47 (1)"
       ],
       "source_rows": [
-        2203
+        2173
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
@@ -549,12 +88,12 @@
       "reason": "malformed_token",
       "settlement_id": "UA68040390040075077",
       "settlement": "с. Березне",
-      "raw_street": "вул.Партизанська",
+      "raw_street": "вул. Партизанська",
       "sample_houses": [
         "б"
       ],
       "source_rows": [
-        1209
+        1179
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
@@ -566,12 +105,12 @@
       "reason": "malformed_token",
       "settlement_id": "UA68040390490030928",
       "settlement": "с. Пеньки",
-      "raw_street": "вул.Польова",
+      "raw_street": "вул. Польова",
       "sample_houses": [
         "4-"
       ],
       "source_rows": [
-        1377
+        1347
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
@@ -583,12 +122,12 @@
       "reason": "malformed_token",
       "settlement_id": "UA68040390600099719",
       "settlement": "с. Самчики",
-      "raw_street": "вул.Остриківці",
+      "raw_street": "вул. Остриківці",
       "sample_houses": [
         "46-"
       ],
       "source_rows": [
-        932
+        907
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
@@ -597,85 +136,15 @@
       }
     },
     {
-      "reason": "missing_house_number",
-      "settlement_id": "UA68040390010084208",
-      "settlement": "м. Старокостянтинів",
-      "raw_street": "вул.Київська",
-      "sample_houses": [
-        "бл 1"
-      ],
-      "source_rows": [
-        3557
-      ],
-      "fix_template": {
-        "type": "house_rule_or_errata",
-        "target_file": "data/reference/subqueues_rules/house-rules.json",
-        "hint": "Перевірити токен будинку 'бл 1' на вул. Київська"
-      }
-    },
-    {
-      "reason": "missing_house_number",
-      "settlement_id": "UA68040390010084208",
-      "settlement": "м. Старокостянтинів",
-      "raw_street": "вул.Миру",
-      "sample_houses": [
-        "бл.14",
-        "б.4",
-        "бл.15"
-      ],
-      "source_rows": [
-        3562
-      ],
-      "fix_template": {
-        "type": "house_rule_or_errata",
-        "target_file": "data/reference/subqueues_rules/house-rules.json",
-        "hint": "Перевірити токен будинку 'бл.14' на вул. Миру"
-      }
-    },
-    {
-      "reason": "missing_house_number",
-      "settlement_id": "UA68040390010084208",
-      "settlement": "м. Старокостянтинів",
-      "raw_street": "вул.Острозького",
-      "sample_houses": [
-        "б.1"
-      ],
-      "source_rows": [
-        2215
-      ],
-      "fix_template": {
-        "type": "house_rule_or_errata",
-        "target_file": "data/reference/subqueues_rules/house-rules.json",
-        "hint": "Перевірити токен будинку 'б.1' на вул. Острозького"
-      }
-    },
-    {
-      "reason": "new_street_in_xlsx",
-      "settlement_id": "UA68040390010084208",
-      "settlement": "м. Старокостянтинів",
-      "raw_street": "пров.Польовий",
-      "sample_houses": [
-        "1"
-      ],
-      "source_rows": [
-        3604
-      ],
-      "fix_template": {
-        "type": "add_to_profile",
-        "target_file": "data/reference/community-profile.json",
-        "hint": "Додати нову вулицю 'пров. Польовий' до м. Старокостянтинів"
-      }
-    },
-    {
       "reason": "unclassified_token",
       "settlement_id": "UA68040390010084208",
       "settlement": "м. Старокостянтинів",
-      "raw_street": "вул.Героїв Крут",
+      "raw_street": "вул. Героїв Крут",
       "sample_houses": [
         "8 масив 8"
       ],
       "source_rows": [
-        2657
+        2627
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
@@ -687,13 +156,13 @@
       "reason": "unclassified_token",
       "settlement_id": "UA68040390010084208",
       "settlement": "м. Старокостянтинів",
-      "raw_street": "вул.Франка",
+      "raw_street": "вул. Франка",
       "sample_houses": [
         "41 п.3",
         "41 п.9"
       ],
       "source_rows": [
-        1169
+        1139
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
@@ -710,12 +179,29 @@
         "квад.7буд2"
       ],
       "source_rows": [
-        1931
+        1901
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
         "target_file": "data/reference/subqueues_rules/house-rules.json",
         "hint": "Перевірити токен будинку 'квад.7буд2' на урочище Новики"
+      }
+    },
+    {
+      "reason": "unnumbered_token",
+      "settlement_id": "UA68040390580063555",
+      "settlement": "с. Решнівка",
+      "raw_street": "вул. Садова",
+      "sample_houses": [
+        "1б/н"
+      ],
+      "source_rows": [
+        2841
+      ],
+      "fix_template": {
+        "type": "house_rule_or_errata",
+        "target_file": "data/reference/subqueues_rules/house-rules.json",
+        "hint": "Перевірити токен будинку '1б/н' на вул. Садова"
       }
     }
   ]
