@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-16",
   "community": {
     "community_id": "UA68040390000011141",
     "name": "Старокостянтинівська міська територіальна громада",
@@ -19,6 +19,19 @@
       "м. старокостянтинів"
     ],
     "streets": [
+      {
+        "type": "алея",
+        "name": "Хохтіф",
+        "full_name": "алея Хохтіф",
+        "verification": "spatial_verified",
+        "sources": [
+          "hoe_rem12"
+        ],
+        "raw_variants": [
+          "алея Хохтіф",
+          "вул. алея Хохтіф"
+        ]
+      },
       {
         "type": "вул.",
         "name": "1 Житомирська",
@@ -198,19 +211,6 @@
           "hoe_rem12"
         ],
         "raw_variants": []
-      },
-      {
-        "type": "алея",
-        "name": "Хохтіф",
-        "full_name": "алея Хохтіф",
-        "verification": "spatial_verified",
-        "sources": [
-          "hoe_rem12"
-        ],
-        "raw_variants": [
-          "алея Хохтіф",
-          "вул. алея Хохтіф"
-        ]
       },
       {
         "type": "вул.",
@@ -3247,6 +3247,28 @@
             },
             {
               "type": "вул.",
+              "name": "П'ятихатки",
+              "full_name": "вул. П'ятихатки",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Петра Смолічева",
+              "full_name": "вул. Петра Смолічева",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Пятихатки",
               "full_name": "вул. Пятихатки",
               "verification": "spatial_verified",
@@ -3262,6 +3284,17 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Шевченка",
+              "full_name": "вул. Шевченка",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -3401,6 +3434,17 @@
           "streets": [
             {
               "type": "вул.",
+              "name": "3-х братів Гринчуків",
+              "full_name": "вул. 3-х братів Гринчуків",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Болото",
               "full_name": "вул. Болото",
               "verification": "spatial_verified",
@@ -3431,6 +3475,17 @@
             },
             {
               "type": "вул.",
+              "name": "Дружби",
+              "full_name": "вул. Дружби",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Зарічна",
               "full_name": "вул. Зарічна",
               "verification": "spatial_verified",
@@ -3456,6 +3511,17 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Підлісна",
+              "full_name": "вул. Підлісна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -3546,6 +3612,17 @@
                 "hoe_rem12"
               ],
               "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Центральна",
+              "full_name": "вул. Центральна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
             }
           ]
         },
@@ -3568,6 +3645,28 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Квітнева",
+              "full_name": "вул. Квітнева",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Центральна",
+              "full_name": "вул. Центральна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             }
@@ -3625,6 +3724,17 @@
             },
             {
               "type": "вул.",
+              "name": "Миру",
+              "full_name": "вул. Миру",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Перемоги",
               "full_name": "вул. Перемоги",
               "verification": "spatial_verified",
@@ -3640,6 +3750,17 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Польова",
+              "full_name": "вул. Польова",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -3665,11 +3786,33 @@
             },
             {
               "type": "вул.",
+              "name": "Урожайна",
+              "full_name": "вул. Урожайна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Хмельницького",
               "full_name": "вул. Хмельницького",
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Центральна",
+              "full_name": "вул. Центральна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -3714,6 +3857,17 @@
                 "hoe_rem12"
               ],
               "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Центральна",
+              "full_name": "вул. Центральна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
             }
           ]
         },
@@ -3754,6 +3908,17 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Центральна",
+              "full_name": "вул. Центральна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -3870,6 +4035,17 @@
                 "hoe_rem12"
               ],
               "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Івана Франка",
+              "full_name": "вул. Івана Франка",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
             }
           ]
         }
@@ -3901,6 +4077,17 @@
             },
             {
               "type": "вул.",
+              "name": "Березівського",
+              "full_name": "вул. Березівського",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Ветеранів",
               "full_name": "вул. Ветеранів",
               "verification": "spatial_verified",
@@ -3916,6 +4103,17 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Зарічна",
+              "full_name": "вул. Зарічна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -3941,6 +4139,17 @@
             },
             {
               "type": "вул.",
+              "name": "Климбівка",
+              "full_name": "вул. Климбівка",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Козацька",
               "full_name": "вул. Козацька",
               "verification": "spatial_verified",
@@ -3961,6 +4170,17 @@
             },
             {
               "type": "вул.",
+              "name": "Культури",
+              "full_name": "вул. Культури",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Лісова",
               "full_name": "вул. Лісова",
               "verification": "spatial_verified",
@@ -3971,11 +4191,33 @@
             },
             {
               "type": "вул.",
+              "name": "Медова",
+              "full_name": "вул. Медова",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Мирна",
               "full_name": "вул. Мирна",
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Молодіжна",
+              "full_name": "вул. Молодіжна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -4016,6 +4258,28 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Приміська",
+              "full_name": "вул. Приміська",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Пятихатки",
+              "full_name": "вул. Пятихатки",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -4066,6 +4330,39 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Ярослави Стецько",
+              "full_name": "вул. Ярослави Стецько",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "пров.",
+              "name": "Глибокий",
+              "full_name": "пров. Глибокий",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "пров.",
+              "name": "Молодіжний",
+              "full_name": "пров. Молодіжний",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -4435,11 +4732,66 @@
           "streets": [
             {
               "type": "вул.",
+              "name": "2 Поперечна",
+              "full_name": "вул. 2 Поперечна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Березина",
+              "full_name": "вул. Березина",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Бутусова",
+              "full_name": "вул. Бутусова",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Волохинська",
+              "full_name": "вул. Волохинська",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Вільшана",
               "full_name": "вул. Вільшана",
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Діброва",
+              "full_name": "вул. Діброва",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -4545,11 +4897,77 @@
             },
             {
               "type": "вул.",
+              "name": "Примакова",
+              "full_name": "вул. Примакова",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Приміська",
+              "full_name": "вул. Приміська",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Річкова",
+              "full_name": "вул. Річкова",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Річна",
+              "full_name": "вул. Річна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Сільська",
+              "full_name": "вул. Сільська",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Торгівельна",
               "full_name": "вул. Торгівельна",
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Урожайна",
+              "full_name": "вул. Урожайна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -4590,6 +5008,17 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "пров.",
+              "name": "Миру",
+              "full_name": "пров. Миру",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             }
@@ -4977,11 +5406,44 @@
             },
             {
               "type": "вул.",
+              "name": "Колгоспна",
+              "full_name": "вул. Колгоспна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Миру",
+              "full_name": "вул. Миру",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Молодіжна",
               "full_name": "вул. Молодіжна",
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Польова",
+              "full_name": "вул. Польова",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -5259,6 +5721,17 @@
           "streets": [
             {
               "type": "вул.",
+              "name": "Зелена",
+              "full_name": "вул. Зелена",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Караїмівка",
               "full_name": "вул. Караїмівка",
               "verification": "spatial_verified",
@@ -5299,6 +5772,17 @@
             "с. ланок"
           ],
           "streets": [
+            {
+              "type": "вул.",
+              "name": "Весела",
+              "full_name": "вул. Весела",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
             {
               "type": "вул.",
               "name": "Дорожна",
@@ -5476,6 +5960,61 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Дружби",
+              "full_name": "вул. Дружби",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Залужна",
+              "full_name": "вул. Залужна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Зарічна",
+              "full_name": "вул. Зарічна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Польова",
+              "full_name": "вул. Польова",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Радісна",
+              "full_name": "вул. Радісна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -5664,6 +6203,17 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Приміська",
+              "full_name": "вул. Приміська",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -5927,6 +6477,17 @@
             },
             {
               "type": "вул.",
+              "name": "Нова",
+              "full_name": "вул. Нова",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Польова",
               "full_name": "вул. Польова",
               "verification": "spatial_verified",
@@ -5952,6 +6513,17 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Сірка",
+              "full_name": "вул. Сірка",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -6007,6 +6579,17 @@
             },
             {
               "type": "пров.",
+              "name": "Каретний",
+              "full_name": "пров. Каретний",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "пров.",
               "name": "Корольова",
               "full_name": "пров. Корольова",
               "verification": "spatial_verified",
@@ -6042,6 +6625,17 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "пров.",
+              "name": "Шевченка",
+              "full_name": "пров. Шевченка",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -6157,6 +6751,17 @@
           "streets": [
             {
               "type": "вул.",
+              "name": "Ерделі",
+              "full_name": "вул. Ерделі",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "зарічна",
               "full_name": "вул. зарічна",
               "verification": "spatial_verified",
@@ -6182,6 +6787,28 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Михайлова",
+              "full_name": "вул. Михайлова",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Центральна",
+              "full_name": "вул. Центральна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             }
@@ -6219,6 +6846,17 @@
             },
             {
               "type": "вул.",
+              "name": "Польова",
+              "full_name": "вул. Польова",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Пушкіна",
               "full_name": "вул. Пушкіна",
               "verification": "spatial_verified",
@@ -6251,6 +6889,17 @@
           "streets": [
             {
               "type": "вул.",
+              "name": "Зарічна",
+              "full_name": "вул. Зарічна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Корольова",
               "full_name": "вул. Корольова",
               "verification": "spatial_verified",
@@ -6266,6 +6915,28 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Садова",
+              "full_name": "вул. Садова",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Шкільна",
+              "full_name": "вул. Шкільна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             }
@@ -6653,6 +7324,17 @@
           "streets": [
             {
               "type": "вул.",
+              "name": "Водна",
+              "full_name": "вул. Водна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Дружби",
               "full_name": "вул. Дружби",
               "verification": "spatial_verified",
@@ -6738,6 +7420,17 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "пров.",
+              "name": "Вокзальний",
+              "full_name": "пров. Вокзальний",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -6939,6 +7632,17 @@
                 "hoe_rem12"
               ],
               "raw_variants": []
+            },
+            {
+              "type": "пров.",
+              "name": "Незалежності",
+              "full_name": "пров. Незалежності",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
             }
           ]
         },
@@ -7127,6 +7831,17 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Садова",
+              "full_name": "вул. Садова",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -7568,6 +8283,17 @@
             },
             {
               "type": "вул.",
+              "name": "Кам'янка",
+              "full_name": "вул. Кам'янка",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Кармелюка",
               "full_name": "вул. Кармелюка",
               "verification": "spatial_verified",
@@ -7583,6 +8309,17 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Коцюбинського",
+              "full_name": "вул. Коцюбинського",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -7613,6 +8350,17 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Островського",
+              "full_name": "вул. Островського",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -7653,6 +8401,17 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Світла",
+              "full_name": "вул. Світла",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -7718,11 +8477,33 @@
             },
             {
               "type": "пров.",
+              "name": "Миру",
+              "full_name": "пров. Миру",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "пров.",
               "name": "Польовий",
               "full_name": "пров. Польовий",
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "пров.",
+              "name": "Травневий",
+              "full_name": "пров. Травневий",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             }
@@ -7809,20 +8590,6 @@
               "raw_variants": []
             },
             {
-              "type": "урочище",
-              "name": "Новики",
-              "full_name": "урочище Новики",
-              "verification": "spatial_verified",
-              "sources": [
-                "hoe_rem12"
-              ],
-              "raw_variants": [
-                "урочище Новики, №1",
-                "урочищеНовики, №1",
-                "вул. урочище Новики, №1"
-              ]
-            },
-            {
               "type": "вул.",
               "name": "Центральна",
               "full_name": "вул. Центральна",
@@ -7851,6 +8618,20 @@
                 "hoe_rem12"
               ],
               "raw_variants": []
+            },
+            {
+              "type": "урочище",
+              "name": "Новики",
+              "full_name": "урочище Новики",
+              "verification": "spatial_verified",
+              "sources": [
+                "hoe_rem12"
+              ],
+              "raw_variants": [
+                "урочище Новики, №1",
+                "урочищеНовики, №1",
+                "вул. урочище Новики, №1"
+              ]
             }
           ]
         }
@@ -7872,11 +8653,55 @@
           "streets": [
             {
               "type": "вул.",
+              "name": "Берегова",
+              "full_name": "вул. Берегова",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Богдана Хмельницького",
+              "full_name": "вул. Богдана Хмельницького",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Лісова",
+              "full_name": "вул. Лісова",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Партизанська",
               "full_name": "вул. Партизанська",
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Центральна",
+              "full_name": "вул. Центральна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             }
@@ -7894,11 +8719,33 @@
           "streets": [
             {
               "type": "вул.",
+              "name": "Ерделі",
+              "full_name": "вул. Ерделі",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Польова",
               "full_name": "вул. Польова",
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Річкова",
+              "full_name": "вул. Річкова",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -7919,6 +8766,17 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "пров.",
+              "name": "Батюка",
+              "full_name": "пров. Батюка",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             }
@@ -7981,6 +8839,17 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Польова",
+              "full_name": "вул. Польова",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -8075,6 +8944,16 @@
                 "hoe_rem12"
               ],
               "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Центральна",
+              "full_name": "вул. Центральна",
+              "verification": "spatial_verified",
+              "sources": [
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
             }
           ]
         },
@@ -8095,6 +8974,17 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Партизанська",
+              "full_name": "вул. Партизанська",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -8280,6 +9170,17 @@
           "streets": [
             {
               "type": "вул.",
+              "name": "Жовтнева",
+              "full_name": "вул. Жовтнева",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Леніна",
               "full_name": "вул. Леніна",
               "verification": "spatial_verified",
@@ -8400,6 +9301,17 @@
             },
             {
               "type": "пров.",
+              "name": "Степовий",
+              "full_name": "пров. Степовий",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "пров.",
               "name": "Травневий",
               "full_name": "пров. Травневий",
               "verification": "spatial_verified",
@@ -8492,6 +9404,17 @@
             },
             {
               "type": "вул.",
+              "name": "Центральна",
+              "full_name": "вул. Центральна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Шемчука",
               "full_name": "вул. Шемчука",
               "verification": "spatial_verified",
@@ -8544,6 +9467,17 @@
           "streets": [
             {
               "type": "вул.",
+              "name": "1 Травня",
+              "full_name": "вул. 1 Травня",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Барвінкова",
               "full_name": "вул. Барвінкова",
               "verification": "spatial_verified",
@@ -8569,6 +9503,17 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Ленінська",
+              "full_name": "вул. Ленінська",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -8634,6 +9579,17 @@
             "с. хутори"
           ],
           "streets": [
+            {
+              "type": "вул.",
+              "name": "Гагаріна",
+              "full_name": "вул. Гагаріна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
             {
               "type": "вул.",
               "name": "Зарічна",
@@ -8764,6 +9720,60 @@
             },
             {
               "type": "вул.",
+              "name": "Миру",
+              "full_name": "вул. Миру",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Михайла Грушевського",
+              "full_name": "вул. Михайла Грушевського",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Никанора Фесуна",
+              "full_name": "вул. Никанора Фесуна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Новосілка",
+              "full_name": "вул. Новосілка",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Приміська",
+              "full_name": "вул. Приміська",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Підлісна",
               "full_name": "вул. Підлісна",
               "verification": "spatial_verified",
@@ -8779,6 +9789,16 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Садова",
+              "full_name": "вул. Садова",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta"
               ],
               "raw_variants": []
             },
@@ -8809,6 +9829,16 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Шевченка",
+              "full_name": "вул. Шевченка",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta"
               ],
               "raw_variants": []
             }
@@ -9060,6 +10090,39 @@
             },
             {
               "type": "вул.",
+              "name": "Сапуна 1",
+              "full_name": "вул. Сапуна 1",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Сапуна 2",
+              "full_name": "вул. Сапуна 2",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Сапуна 3",
+              "full_name": "вул. Сапуна 3",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Топольник",
               "full_name": "вул. Топольник",
               "verification": "spatial_verified",
@@ -9105,6 +10168,17 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "пров.",
+              "name": "Манькевича",
+              "full_name": "пров. Манькевича",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -9278,6 +10352,17 @@
             "с. киселі"
           ],
           "streets": [
+            {
+              "type": "вул.",
+              "name": "Дружби",
+              "full_name": "вул. Дружби",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
             {
               "type": "вул.",
               "name": "Жовтневої революції",
@@ -9494,6 +10579,17 @@
             },
             {
               "type": "вул.",
+              "name": "Приміська",
+              "full_name": "вул. Приміська",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Пришкільна",
               "full_name": "вул. Пришкільна",
               "verification": "spatial_verified",
@@ -9509,6 +10605,17 @@
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Річкова",
+              "full_name": "вул. Річкова",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -9622,6 +10729,27 @@
           "streets": [
             {
               "type": "вул.",
+              "name": "Високогірна",
+              "full_name": "вул. Високогірна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Кільцева",
+              "full_name": "вул. Кільцева",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Ланок",
               "full_name": "вул. Ланок",
               "verification": "spatial_verified",
@@ -9632,11 +10760,54 @@
             },
             {
               "type": "вул.",
+              "name": "Лісова",
+              "full_name": "вул. Лісова",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Миру",
+              "full_name": "вул. Миру",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Партизанська",
               "full_name": "вул. Партизанська",
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Підлісна",
+              "full_name": "вул. Підлісна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Центральна",
+              "full_name": "вул. Центральна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             }
@@ -9654,11 +10825,33 @@
           "streets": [
             {
               "type": "вул.",
+              "name": "Бабака",
+              "full_name": "вул. Бабака",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Бабака Петра",
               "full_name": "вул. Бабака Петра",
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Зарічна",
+              "full_name": "вул. Зарічна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -9684,11 +10877,33 @@
             },
             {
               "type": "вул.",
+              "name": "Партизанська",
+              "full_name": "вул. Партизанська",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Урожайна",
               "full_name": "вул. Урожайна",
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Центральна",
+              "full_name": "вул. Центральна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             }
@@ -9820,11 +11035,33 @@
             },
             {
               "type": "вул.",
+              "name": "Дружби",
+              "full_name": "вул. Дружби",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Кільцева",
               "full_name": "вул. Кільцева",
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Миру",
+              "full_name": "вул. Миру",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
@@ -9840,11 +11077,33 @@
             },
             {
               "type": "вул.",
+              "name": "Нова",
+              "full_name": "вул. Нова",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
               "name": "Садова",
               "full_name": "вул. Садова",
               "verification": "spatial_verified",
               "sources": [
                 "hoe_rem12"
+              ],
+              "raw_variants": []
+            },
+            {
+              "type": "вул.",
+              "name": "Урожайна",
+              "full_name": "вул. Урожайна",
+              "verification": "spatial_verified",
+              "sources": [
+                "kadastrovakarta",
+                "postcode_in_ua"
               ],
               "raw_variants": []
             },
