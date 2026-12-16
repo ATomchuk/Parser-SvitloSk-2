@@ -3,7 +3,7 @@
   "dataset": "emergency",
   "slice": "today",
   "date": "2026-12-16",
-  "generated_at": "2026-12-16T16:02:37+02:00",
+  "generated_at": "2026-12-16T16:32:33+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
   "status": "ok",
   "events": [
@@ -73,6 +73,48 @@
       "work_type_label": "Аварійні"
     },
     {
+      "event_id": "em-UA68040390010084208-20261216T1601-b7abd9",
+      "event_uid": "em-UA68040390010084208-20261216T1601-b7abd9",
+      "previous_ids": [],
+      "kind": "emergency",
+      "state": "active",
+      "is_overdue": false,
+      "created_at_source": "16.12.2026",
+      "starts_at": "2026-12-16T16:01:00+02:00",
+      "ends_at": "2026-12-16T22:01:00+02:00",
+      "resolved_at": null,
+      "first_seen_at": "2026-12-16T16:32:33+02:00",
+      "last_seen_at": "2026-12-16T16:32:33+02:00",
+      "territory": {
+        "community_id": "UA68040390000011141",
+        "unit_type": "administrative_center",
+        "okrug_id": null,
+        "okrug_name": null,
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів"
+      },
+      "addresses": [
+        {
+          "street": "вул. Франка",
+          "houses": [
+            "47/1",
+            "49"
+          ],
+          "houses_display": "47/1, 49",
+          "address_status": "verified",
+          "raw_street": null,
+          "transformations": []
+        }
+      ],
+      "changes": [
+        {
+          "at": "2026-12-16T16:32:33+02:00",
+          "type": "added"
+        }
+      ],
+      "work_type_label": "Аварійні"
+    },
+    {
       "event_id": "em-UA68040390570015583-20261216T1530-85c905",
       "event_uid": "em-UA68040390570015583-20261216T1530-85c905",
       "previous_ids": [],
@@ -84,7 +126,7 @@
       "ends_at": "2026-12-16T20:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-16T16:02:37+02:00",
-      "last_seen_at": "2026-12-16T16:02:37+02:00",
+      "last_seen_at": "2026-12-16T16:32:33+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -268,7 +310,7 @@
       "ends_at": "2026-12-17T08:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-16T16:02:37+02:00",
-      "last_seen_at": "2026-12-16T16:02:37+02:00",
+      "last_seen_at": "2026-12-16T16:32:33+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -501,7 +543,7 @@
       "ends_at": "2026-12-16T20:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-16T16:02:37+02:00",
-      "last_seen_at": "2026-12-16T16:02:37+02:00",
+      "last_seen_at": "2026-12-16T16:32:33+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -725,7 +767,7 @@
       "ends_at": "2026-12-16T20:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-16T16:02:37+02:00",
-      "last_seen_at": "2026-12-16T16:02:37+02:00",
+      "last_seen_at": "2026-12-16T16:32:33+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -941,7 +983,7 @@
       "ends_at": "2026-12-16T20:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-16T16:02:37+02:00",
-      "last_seen_at": "2026-12-16T16:02:37+02:00",
+      "last_seen_at": "2026-12-16T16:32:33+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -1116,7 +1158,7 @@
       "ends_at": "2026-12-16T20:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-16T16:02:37+02:00",
-      "last_seen_at": "2026-12-16T16:02:37+02:00",
+      "last_seen_at": "2026-12-16T16:32:33+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -1271,8 +1313,8 @@
     }
   ],
   "summary": {
-    "total_events": 7,
-    "active_or_upcoming": 6,
+    "total_events": 8,
+    "active_or_upcoming": 7,
     "affected_settlements": 7
   }
 }
