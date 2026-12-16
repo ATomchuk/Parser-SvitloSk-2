@@ -125,6 +125,10 @@ _HOUSE_FRAC_RE = re.compile(
     r"(?P<den>\d+)(?:[\s-]*(?P<dlet>[А-ЯІЇЄҐA-Zа-яіїєґa-z]))?$"
 )
 _HOUSE_SIMPLE_RE = re.compile(r"^(?P<num>\d+)(?:[\s/-]*(?P<let>[А-ЯІЇЄҐA-Zа-яіїєґa-z]))?$")
+_BARE_BLOCK_ONLY_RE = re.compile(
+    r"^(?:блок|бл\.?|б\.?)\s*\d+[А-ЯІЇЄҐа-яіїєґA-Za-z]?$",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -479,6 +483,31 @@ def classify_house_token(
     return HouseClassification(disposition="review", raw_house=cleaned, reason="unclassified_token")
 
 
+def _is_clean_base_house_token(token: str) -> bool:
+    return bool(_HOUSE_SIMPLE_RE.match(token) or _HOUSE_FRAC_RE.match(token))
+
+
+def split_house_tokens(raw_houses: str) -> list[str]:
+    """Split a comma/semicolon house list, merging orphaned 'house, block' pairs."""
+    if not raw_houses or not raw_houses.strip():
+        return []
+
+    result: list[str] = []
+    for chunk in re.split(r"[,;]+", raw_houses):
+        token = _clean_raw_token(chunk)
+        if not token:
+            continue
+        if (
+            result
+            and _BARE_BLOCK_ONLY_RE.match(token)
+            and _is_clean_base_house_token(result[-1])
+        ):
+            result[-1] = f"{result[-1]} {token}"
+        else:
+            result.append(token)
+    return result
+
+
 def normalize_houses(
     raw_houses: str,
     *,
@@ -499,10 +528,7 @@ def normalize_houses(
     normalized: list[str] = []
     has_ambiguous_range = False
 
-    for chunk in re.split(r"[,;]+", text):
-        token = re.sub(r"\s+", " ", chunk).strip()
-        if not token:
-            continue
+    for token in split_house_tokens(text):
         classified = classify_house_token(
             token,
             rules=rules,

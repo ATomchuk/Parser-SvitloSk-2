@@ -10,7 +10,7 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from src.core.community import CommunityIndex
-from src.core.houses import HouseRules, classify_house_token
+from src.core.houses import HouseRules, classify_house_token, normalize_houses, split_house_tokens
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 HOUSE_RULES_PATH = ROOT / "data" / "reference" / "subqueues_rules" / "house-rules.json"
@@ -232,3 +232,38 @@ def test_property_clean_classification_is_idempotent(num: int, let: str, suffix:
 def test_property_classifier_never_crashes(raw_text: str) -> None:
     res = classify_house_token(raw_text)
     assert res.disposition in ("clean", "excluded", "review")
+
+
+def test_split_house_tokens_merges_comma_separated_block_safely() -> None:
+    assert split_house_tokens("13,б.1") == ["13 б.1"]
+    cls_single = classify_house_token(split_house_tokens("13,б.1")[0], rules=_rules())
+    assert cls_single.disposition == "clean"
+    assert cls_single.kind == "block"
+    assert cls_single.house_key == "13 блок 1"
+    assert cls_single.base_house == "13"
+
+    assert split_house_tokens("13, б.1, 14") == ["13 б.1", "14"]
+    assert split_house_tokens("13/1, б.2") == ["13/1 б.2"]
+
+    # Orphan block at start or after non-base tokens must NOT be merged
+    assert split_house_tokens("бл 1, 2") == ["бл 1", "2"]
+    orphan = classify_house_token("бл 1", rules=_rules())
+    assert orphan.disposition == "review"
+    assert orphan.reason == "missing_house_number"
+
+    # Chained block tokens must NOT guess attachment to the first house
+    assert split_house_tokens("13 бл.1, б.2") == ["13 бл.1", "б.2"]
+    assert split_house_tokens("13, б.1, б.2") == ["13 б.1", "б.2"]
+    assert classify_house_token("б.2", rules=_rules()).reason == "missing_house_number"
+
+    # Range and pole must NOT absorb a following block token
+    assert split_house_tokens("45-9, б.1") == ["45-9", "б.1"]
+    assert split_house_tokens("оп.12, б.1") == ["оп.12", "б.1"]
+
+    # normalize_houses integrates split_house_tokens and is idempotent
+    items1, disp1, amb1 = normalize_houses("13, б.1, 14", rules=_rules())
+    assert items1 == ["13 блок 1", "14"]
+    assert disp1 == "13 блок 1, 14"
+    assert amb1 is False
+    items2, disp2, amb2 = normalize_houses(disp1, rules=_rules())
+    assert (items2, disp2, amb2) == (items1, disp1, amb1)

@@ -51,6 +51,7 @@
 | 19 | [19-core-docs-transformation.md](19-core-docs-transformation.md) | робочий | актуальний | План трансформації документації (W0–W5), двомовність |
 | 20 | [20-modernization-analysis-and-optimization.md](20-modernization-analysis-and-optimization.md) | робочий | актуальний (P0/P1 + Хвилі 1–2 виконано) | Аналіз модернізації (`subqueues` + `stats`), емпірика кронів, беклог оптимізації |
 | 21 | [21-stats-specification.md](21-stats-specification.md) | нормативний | актуальний | Специфікація модуля аналітики (`stats`: `ST-1`..`ST-13`) |
+| 22 | [22-subqueues-address-quality-and-street-verification.md](22-subqueues-address-quality-and-street-verification.md) | робочий | проєкт | Якість адрес довідника підчерг (`AQ-1`..`AQ-7`) і механізм звірки вулиць громади |
 | — | [`adr/0001-architecture-and-owner-decisions.md`](adr/0001-architecture-and-owner-decisions.md) | нормативний | актуальний | Консолідовані ADR-001…010 |
 | — | [`en/README.md`](en/README.md) | похідний | B1-пілот | Англомовний інформативний шар (`docs/en/00`, `docs/en/01`); uk — джерело |
 

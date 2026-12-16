@@ -528,7 +528,10 @@ def _render_subqueues_section(data_dir: Path, *, data_prefix: str) -> str:
         f'<span class="meta"><code>{ref_ver}</code> · вік: {age_txt}</span></div>'
         f'<div class="meta">Покриття: <b>{settlements}</b> н.п. · '
         f"Вулиць: <b>{streets}</b> · Адрес: <b>{addresses}</b></div>"
-        f'<div class="meta">Мультипідчергових: <b>{multi_sq}</b> · '
+        f'<div class="meta">'
+        '<span title="Будинки з живленням від 2+ ліній: світло відсутнє, '
+        'якщо знеструмлена хоча б одна з підчерг">'
+        f"Мультипідчергових: <b>{multi_sq}</b></span> · "
         f"Нових вулиць: <b>{new_streets}</b> · Відкладено (тезки): <b>{deferred}</b></div>"
         f'<div class="meta"><a href="{_esc(data_prefix)}/subqueues/tree.json">'
         "<code>subqueues/tree.json</code></a> · "

@@ -532,3 +532,38 @@ def test_prune_subqueues_history_pins_latest_and_keeps_min_two_archives(tmp_path
         p.name for p in (data_dir / "archive" / "subqueues").glob("*.json.gz")
     )
     assert remaining_archives == ["2026-10-10_22222222.json.gz", "2026-10-20_33333333.json.gz"]
+
+
+def test_engine_merges_comma_house_block_without_false_missing_house_review(
+    tmp_path: Path,
+) -> None:
+    data_dir = tmp_path / "data"
+    xlsx_path = tmp_path / "Черги_на_відключення_Старокостянтинівський_РЕМ_07122026.xlsx"
+    xlsx_path.write_bytes(
+        _make_community_xlsx(
+            extra_rows=[
+                ("м. Старокостянтинів", "вул. Острозького", "13,б.1, 14", "4.2. підчерга"),
+                ("с. Баглаї", "вул. Центральна", "бл 1, 2", "1.1. підчерга"),
+            ]
+        )
+    )
+
+    t1 = datetime(2026, 12, 16, 10, 0, tzinfo=KYIV_TZ)
+    res = execute_subqueues_sync(
+        CONFIG_PATH,
+        data_dir,
+        reference_dir=REF_DIR,
+        local_xlsx_path=xlsx_path,
+        clock=FixedClock(t1),
+    )
+    assert res.exit_code == 0
+
+    tree = json.loads((data_dir / "subqueues" / "tree.json").read_text(encoding="utf-8"))
+    ostroz_houses = tree["administrative_center"]["streets"]["вул. Острозького"]["houses"]
+    assert ostroz_houses == {"13 блок 1": ["4.2"], "14": ["4.2"]}
+
+    review = json.loads((data_dir / "status" / "subqueues-review.json").read_text(encoding="utf-8"))
+    missing_items = [it for it in review["items"] if it["reason"] == "missing_house_number"]
+    assert len(missing_items) == 1
+    assert missing_items[0]["settlement_id"] == BAHLAI_ID
+    assert missing_items[0]["sample_houses"] == ["бл 1"]

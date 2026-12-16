@@ -12,7 +12,7 @@ from typing import Any
 
 from src.core.clock import ensure_aware, format_iso
 from src.core.constants import SUBQUEUE_IDS
-from src.core.houses import HouseKind, classify_house_token, natural_sort_key
+from src.core.houses import HouseKind, classify_house_token, natural_sort_key, split_house_tokens
 from src.core.subqueues.overlay import SubqueuesOverlay
 from src.core.subqueues.serialize import (
     build_changes_payload,
@@ -376,7 +376,7 @@ def build_subqueues_sync(
         canonical_street = norm_addr.street
 
         if norm_addr.address_status == "unverified_street":
-            tokens_preview = [t.strip() for t in re.split(r"[,;]+", row.houses_raw) if t.strip()]
+            tokens_preview = split_house_tokens(row.houses_raw)
             if overlay.is_ambiguous_in_rem(target_sid):
                 ambiguous_deferred_seen.add((target_sid, row.street))
                 _add_review(
@@ -414,10 +414,7 @@ def build_subqueues_sync(
         if st_key not in street_matches:
             street_matches[st_key] = street_match
 
-        for chunk in re.split(r"[,;]+", row.houses_raw):
-            tok = chunk.strip()
-            if not tok:
-                continue
+        for tok in split_house_tokens(row.houses_raw):
             total_house_tokens_count += 1
             classified = classify_house_token(
                 tok,

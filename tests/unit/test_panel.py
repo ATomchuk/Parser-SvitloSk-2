@@ -167,6 +167,8 @@ def test_render_panel_html_and_build_pages_site_with_xss_escaping(tmp_path: Path
     assert "Довідник підчерг" in html_text
     assert "2026-11-23" in html_text
     assert "14512" in html_text
+    assert "Мультипідчергових: <b>97</b>" in html_text
+    assert "Будинки з живленням від 2+ ліній" in html_text
     assert "Стан ГПВ (12 × 48 капсул)" in html_text
     assert "<script>alert(1)</script>" not in html_text
     assert "<img src=x onerror=alert(1)>" not in html_text

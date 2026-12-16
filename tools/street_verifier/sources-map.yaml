@@ -1,0 +1,738 @@
+# Verified 67-settlement mapping for Starokostiantyniv UTC (tools/street_verifier)
+- settlement_id: UA68040390010084208
+  display_name: м. Старокостянтинів
+  okrug_id: null
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/cities/khmelnytska/khmelnytskyy/starokostyantynivska/starokostyantyniv
+      expected_katottg: UA68040390010084208
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kah
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390220087696
+  display_name: с. Ємці
+  okrug_id: baglaivskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/yemtsi
+      expected_katottg: UA68040390220087696
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kb2
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390030028388
+  display_name: с. Баглаї
+  okrug_id: baglaivskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/bahlayi
+      expected_katottg: UA68040390030028388
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kaj
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390240069418
+  display_name: с. Загірне
+  okrug_id: baglaivskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/zahirne
+      expected_katottg: UA68040390240069418
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kb4
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390360028046
+  display_name: с. Лажева
+  okrug_id: baglaivskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/lazheva
+      expected_katottg: UA68040390360028046
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbg
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390040075077
+  display_name: с. Березне
+  okrug_id: bereznenskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/berezne
+      expected_katottg: UA68040390040075077
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kak
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390500019596
+  display_name: с. Березівка
+  okrug_id: bereznenskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/berezivka
+      expected_katottg: UA68040390500019596
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbu
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390060084212
+  display_name: с. Бутівці
+  okrug_id: bereznenskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/butivtsi
+      expected_katottg: UA68040390060084212
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kam
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390090027981
+  display_name: с. Вербівочка
+  okrug_id: bereznenskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/verbivochka
+      expected_katottg: UA68040390090027981
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kap
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390380041157
+  display_name: с. Лисинці
+  okrug_id: bereznenskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/lysyntsi
+      expected_katottg: UA68040390380041157
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbi
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390430040223
+  display_name: с. Нападівка
+  okrug_id: bereznenskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/napadivka
+      expected_katottg: UA68040390430040223
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbn
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390520057066
+  display_name: с. Пихтії
+  okrug_id: bereznenskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/pykhtiyi
+      expected_katottg: UA68040390520057066
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbw
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390080057321
+  display_name: с. Великі Мацевичі
+  okrug_id: velykomatsevytskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/velyki-matsevychi
+      expected_katottg: UA68040390080057321
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kao
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390340060015
+  display_name: с. Круча
+  okrug_id: velykomatsevytskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/krucha
+      expected_katottg: UA68040390340060015
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbe
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390410025607
+  display_name: с. Малі Мацевичі
+  okrug_id: velykomatsevytskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/mali-matsevychi
+      expected_katottg: UA68040390410025607
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbl
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390570015583
+  display_name: с. Раштівка
+  okrug_id: velykomatsevytskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/rashtivka
+      expected_katottg: UA68040390570015583
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kc1
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390070077235
+  display_name: с. Великий Чернятин
+  okrug_id: velykocherniatynskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/velykyy-chernyatyn
+      expected_katottg: UA68040390070077235
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kan
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390390071245
+  display_name: с. Малий Чернятин
+  okrug_id: velykocherniatynskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/malyy-chernyatyn
+      expected_katottg: UA68040390390071245
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbj
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390460075932
+  display_name: с. Оріхівка
+  okrug_id: velykocherniatynskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/orikhivka
+      expected_katottg: UA68040390460075932
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbq
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390100055340
+  display_name: с. Вербородинці
+  okrug_id: verborodynskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/verborodyntsi
+      expected_katottg: UA68040390100055340
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kaq
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390140039734
+  display_name: с. Гнатки
+  okrug_id: verborodynskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/hnatky
+      expected_katottg: UA68040390140039734
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kau
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390110078230
+  display_name: с. Веснянка
+  okrug_id: vesnianskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/vesnyanka
+      expected_katottg: UA68040390110078230
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kar
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390290019433
+  display_name: с. Караїмівка
+  okrug_id: vesnianskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/karayimivka
+      expected_katottg: UA68040390290019433
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kb9
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390370046600
+  display_name: с. Ланок
+  okrug_id: vesnianskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/lanok
+      expected_katottg: UA68040390370046600
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbh
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390120024451
+  display_name: с. Волиця-Керекешина
+  okrug_id: volytse_kerekeshynskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/volytsya-kerekeshyna
+      expected_katottg: UA68040390120024451
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kas
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390660032910
+  display_name: с. Червона Семенівка
+  okrug_id: volytse_kerekeshynskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/chervona-semenivka
+      expected_katottg: UA68040390660032910
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kca
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390130030445
+  display_name: с. Воронківці
+  okrug_id: voronkovetskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/voronkivtsi
+      expected_katottg: UA68040390130030445
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kat
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390160065898
+  display_name: с. Григорівка
+  okrug_id: hryhorivskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/hryhorivka
+      expected_katottg: UA68040390160065898
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kaw
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390180015357
+  display_name: с. Губча
+  okrug_id: hubchanskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/hubcha
+      expected_katottg: UA68040390180015357
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kay
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390260024774
+  display_name: с. Зеленці
+  okrug_id: hubchanskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/zelentsi
+      expected_katottg: UA68040390260024774
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kb6
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390420060446
+  display_name: с. Мальки
+  okrug_id: hubchanskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/malky
+      expected_katottg: UA68040390420060446
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbm
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390470071335
+  display_name: с. Партинці
+  okrug_id: hubchanskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/partyntsi
+      expected_katottg: UA68040390470071335
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbr
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390270037207
+  display_name: с. Іршики
+  okrug_id: irshykivskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/irshyky
+      expected_katottg: UA68040390270037207
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kb7
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390400069739
+  display_name: с. Малишівка
+  okrug_id: irshykivskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/malyshivka
+      expected_katottg: UA68040390400069739
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbk
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390640019591
+  display_name: с. Хижники
+  okrug_id: irshykivskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/khyzhnyky
+      expected_katottg: UA68040390640019591
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kc8
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390670086041
+  display_name: с. Яремичі
+  okrug_id: irshykivskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/yaremychi
+      expected_katottg: UA68040390670086041
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kcb
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390280064590
+  display_name: с. Капустин
+  okrug_id: kapustynskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/kapustyn
+      expected_katottg: UA68040390280064590
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kb8
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390320027104
+  display_name: с. Красносілка
+  okrug_id: krasnosilskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/krasnosilka
+      expected_katottg: UA68040390320027104
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbc
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390440017228
+  display_name: с. Немирівка
+  okrug_id: krasnosilskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/nemyrivka
+      expected_katottg: UA68040390440017228
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbo
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390170061862
+  display_name: с. Громівка
+  okrug_id: ohiivskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/hromivka
+      expected_katottg: UA68040390170061862
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kax
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390450080708
+  display_name: с. Огіївці
+  okrug_id: ohiivskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/ohiyivtsi
+      expected_katottg: UA68040390450080708
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbp
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390510029429
+  display_name: с. Писарівка
+  okrug_id: ohiivskyi
+  ambiguous_in_rem: true
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/pysarivka
+      expected_katottg: UA68040390510029429
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbv
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390530012474
+  display_name: с. Половинники
+  okrug_id: ohiivskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/polovynnyky
+      expected_katottg: UA68040390530012474
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbx
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390150091945
+  display_name: с. Грибенинка
+  okrug_id: pashkovetskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/hrybenynka
+      expected_katottg: UA68040390150091945
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kav
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390480061964
+  display_name: с. Пашківці
+  okrug_id: pashkovetskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/pashkivtsi
+      expected_katottg: UA68040390480061964
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbs
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390540018842
+  display_name: с. Попівці
+  okrug_id: pashkovetskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/popivtsi
+      expected_katottg: UA68040390540018842
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kby
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390020018624
+  display_name: с. Андронівка
+  okrug_id: penkivskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/andronivka
+      expected_katottg: UA68040390020018624
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kai
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390050060240
+  display_name: с. Бовкуни
+  okrug_id: penkivskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/bovkuny
+      expected_katottg: UA68040390050060240
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kal
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390200058016
+  display_name: с. Драчі
+  okrug_id: penkivskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/drachi
+      expected_katottg: UA68040390200058016
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kb0
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390250049887
+  display_name: с. Залісся
+  okrug_id: penkivskyi
+  ambiguous_in_rem: true
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/zalissya
+      expected_katottg: UA68040390250049887
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kb5
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390330040669
+  display_name: с. Криниця
+  okrug_id: penkivskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/krynytsya
+      expected_katottg: UA68040390330040669
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbd
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390490030928
+  display_name: с. Пеньки
+  okrug_id: penkivskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/penky
+      expected_katottg: UA68040390490030928
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbt
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390190072798
+  display_name: с. Демківці
+  okrug_id: radkovetskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/demkivtsi
+      expected_katottg: UA68040390190072798
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kaz
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390230066077
+  display_name: с. Жабче
+  okrug_id: radkovetskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/zhabche
+      expected_katottg: UA68040390230066077
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kb3
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390560094489
+  display_name: с. Радківці
+  okrug_id: radkovetskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/radkivtsi
+      expected_katottg: UA68040390560094489
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kc0
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390650033566
+  display_name: с. Хутори
+  okrug_id: radkovetskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/khutory
+      expected_katottg: UA68040390650033566
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kc9
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390580063555
+  display_name: с. Решнівка
+  okrug_id: reshnivetskyi
+  ambiguous_in_rem: true
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/reshnivka
+      expected_katottg: UA68040390580063555
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kc2
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390590038275
+  display_name: с. Росолівці
+  okrug_id: rosolivetskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/rosolivtsi
+      expected_katottg: UA68040390590038275
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kc3
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390600099719
+  display_name: с. Самчики
+  okrug_id: samchykivskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/samchyky
+      expected_katottg: UA68040390600099719
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kc4
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390620067554
+  display_name: с. Степок
+  okrug_id: samchykivskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/stepok
+      expected_katottg: UA68040390620067554
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kc6
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390300062873
+  display_name: с. Киселі
+  okrug_id: sakhnovetskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/kyseli
+      expected_katottg: UA68040390300062873
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kba
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390610077858
+  display_name: с. Сахнівці
+  okrug_id: sakhnovetskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/sakhnivtsi
+      expected_katottg: UA68040390610077858
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kc5
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390210094737
+  display_name: с. Дубина
+  okrug_id: stetskivskyi
+  ambiguous_in_rem: true
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/dubyna
+      expected_katottg: UA68040390210094737
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kb1
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390310046602
+  display_name: с. Костянець
+  okrug_id: stetskivskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/kostyanets
+      expected_katottg: UA68040390310046602
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbb
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390350044106
+  display_name: с. Кучівка
+  okrug_id: stetskivskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/kuchivka
+      expected_katottg: UA68040390350044106
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbf
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390550010228
+  display_name: с. Прохорівка
+  okrug_id: stetskivskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/prokhorivka
+      expected_katottg: UA68040390550010228
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kbz
+      expected_region_hint: Старокостянтинівська ТГ
+- settlement_id: UA68040390630024202
+  display_name: с. Стецьки
+  okrug_id: stetskivskyi
+  ambiguous_in_rem: false
+  sources:
+    kadastrovakarta:
+      url: https://kadastrovakarta.com.ua/villages/khmelnytska/khmelnytskyy/starokostyantynivska/stetsky
+      expected_katottg: UA68040390630024202
+    postcode_in_ua:
+      url: https://postcode.in.ua/ua/codes/city/kc7
+      expected_region_hint: Старокостянтинівська ТГ

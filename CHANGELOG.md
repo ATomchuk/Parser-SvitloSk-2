@@ -2,6 +2,24 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Реалізація виправлень якості адрес (`AQ-1`, `AQ-3..5`, `AQ-7`) та офлайн-механізму звірки вулиць (`street-verify`) — 2026-12-16
+
+### Додано
+- **[`tools/street_verifier/`](tools/street_verifier/__main__.py):** реалізовано офлайн-інструмент звірки вулиць усіх 67 н.п. громади (`sources-map.yaml` із КАТОТТГ-якорями `67/67`, ввічливий кешований HTTP-клієнт `fetcher.py` з детектором WAF/CAPTCHA, `lxml.html`-адаптери `kadastrovakarta` та `postcode_in_ua` з підтримкою `windows-1251` і детектором `layout_changed`/`wrong_settlement_match`, `osm_local`, 3-рівневий `matcher.py` із голосуванням вердиктів і генерацією звітів `report.json`, `report.md`, `proposed-profile.patch.json`, `SOURCES_SNIPPET.md` у `tmp/street_verify/`).
+- **[`data/reference/community-profile.json`](data/reference/community-profile.json), [`data/reference/exclusions.json`](data/reference/exclusions.json), [`SOURCES.md`](SOURCES.md) (`AQ-2`):** застосовано повний патч за результатами звірки 67 н.п. — додано `109` вулиць, підтверджених обома джерелами (`kadastrovakarta` + `postcode_in_ua`), та `6` підтверджених вулиць сіл-тезок (`с. Дубина`: `вул. Високогірна`, `вул. Лісова`; `с. Решнівка`: `вул. Миру`, `вул. Садова`, `вул. Шевченка`; `с. Залісся`: `вул. Центральна`), а також `21` виключення для вулиць однойменних сіл інших громад (`с. Залісся`: 17, `с. Писарівка`: 4); `ambiguous_in_rem` у черзі рев'ю зменшено з `27` до `0`.
+- **Тести:** додано [`tests/unit/test_street_verifier.py`](tests/unit/test_street_verifier.py), а також тести для `split_house_tokens()`, мультипідчергового UI/API інспектора та tooltip панелі у [`tests/unit/test_houses.py`](tests/unit/test_houses.py), [`tests/unit/test_subqueues_engine.py`](tests/unit/test_subqueues_engine.py), [`tests/unit/test_panel.py`](tests/unit/test_panel.py), [`local-inspector/tests/test_sources_and_modern.py`](local-inspector/tests/test_sources_and_modern.py) і [`local-inspector/tests/test_app_and_export.py`](local-inspector/tests/test_app_and_export.py).
+
+### Виправлено та змінено
+- **[`data/reference/address-rules.json`](data/reference/address-rules.json) (`AQ-6`, `пров. Польовий`):** додано правило `sk-typo-polovyi-bare` (`пров. Польовий` → `пров. 1 Польовий`) та зафіксовано підтвердження відсутності окремого бульвару Острозького у примітках правил `sk-typo-bul-ostrozskoho` і `sk-typo-bul-space-ostrozskoho`.
+- **[`src/core/houses.py`](src/core/houses.py), [`src/core/subqueues/engine.py`](src/core/subqueues/engine.py) (`AQ-1`):** додано `split_house_tokens()` для безпечного склеювання розірваних комою пар «номер будинку, блок» (`13,б.1` → `13 блок 1`) без авто-прив'язки сирітських чи ланцюгових блоків.
+- **[`local-inspector/inspector/modern_views.py`](local-inspector/inspector/modern_views.py), [`local-inspector/inspector/app.py`](local-inspector/inspector/app.py), [`local-inspector/inspector/static/app.js`](local-inspector/inspector/static/app.js), [`local-inspector/inspector/static/styles.css`](local-inspector/inspector/static/styles.css), [`local-inspector/inspector/audit.py`](local-inspector/inspector/audit.py), [`src/core/panel.py`](src/core/panel.py) (`AQ-3`, `AQ-4`, `AQ-5`, `AQ-7`):** додано бейджі `⚡×N` з tooltip та фільтр «Лише мультипідчергові», візуальне групування результатів пошуку за н.п., розділення KPI-карток рев'ю та виключень із поясненням `registry.json`, а також відображення `age_days` і `last_checked_at` довідника в інспекторі.
+
+## Аудит якості адрес підчерг і проєкт звірки вулиць громади — 2026-12-16
+
+### Додано
+- **[`docs/22-subqueues-address-quality-and-street-verification.md`](docs/22-subqueues-address-quality-and-street-verification.md):** зафіксовано результати аудиту парсера `subqueues` (зріз 2026-12-07), пояснення мультипідчергових будинків та KPI інспектора, реєстр проблем і рішень `AQ-1`..`AQ-7` і проєкт офлайн-механізму звірки вулиць 67 н.п. громади (`street-verify`, етапи `E0`..`E6`).
+- **[`docs/README.md`](docs/README.md), [`AGENTS.md`](AGENTS.md):** додано посилання на новий робочий документ `docs/22`.
+
 ## Розпізнавання PNG-заглушок техробіт і синхронізація `ST-3` із `maintenance` — 2026-12-14
 
 ### Виправлено
