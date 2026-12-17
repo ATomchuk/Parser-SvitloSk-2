@@ -2,21 +2,21 @@
   "schema_version": "1.0",
   "contour": "gpv-today",
   "status": "ok",
-  "last_checked_at": "2026-12-17T14:25:38+02:00",
-  "last_success_at": "2026-12-17T14:25:38+02:00",
+  "last_checked_at": "2026-12-18T01:05:39+02:00",
+  "last_success_at": "2026-12-18T01:05:39+02:00",
   "last_data_change_at": "2026-12-17T14:25:38+02:00",
   "source_state": "ok",
   "consecutive_failures": 0,
   "last_error": null,
   "details": {
-    "target_date": "2026-12-17",
-    "revision": 7,
-    "slice_status": "updated",
+    "target_date": "2026-12-18",
+    "revision": 1,
+    "slice_status": "initial",
     "seen_news_urls": [
-      "https://hoe.com.ua/post/prognoz-gpv-na-17-grudnja.html"
+      "https://hoe.com.ua/post/prognoz-gpv-na-18-grudnja.html"
     ],
     "seen_news_titles": {
-      "https://hoe.com.ua/post/prognoz-gpv-na-17-grudnja.html": "Прогноз ГПВ на 17 грудня (ОНОВЛЕНО, 12:30)"
+      "https://hoe.com.ua/post/prognoz-gpv-na-18-grudnja.html": "Прогноз ГПВ на 18 грудня"
     }
   }
 }
