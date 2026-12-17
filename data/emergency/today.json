@@ -3,7 +3,7 @@
   "dataset": "emergency",
   "slice": "today",
   "date": "2026-12-17",
-  "generated_at": "2026-12-17T12:02:28+02:00",
+  "generated_at": "2026-12-17T12:32:27+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
   "status": "ok",
   "events": [
@@ -12,12 +12,12 @@
       "event_uid": "em-UA68040390220087696-20261217T1158-bb1cc7",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "restored",
       "is_overdue": false,
       "created_at_source": "17.12.2026",
       "starts_at": "2026-12-17T11:58:00+02:00",
       "ends_at": "2026-12-17T17:58:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-17T12:32:27+02:00",
       "first_seen_at": "2026-12-17T12:02:28+02:00",
       "last_seen_at": "2026-12-17T12:02:28+02:00",
       "territory": {
@@ -129,6 +129,10 @@
         {
           "at": "2026-12-17T12:02:28+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-17T12:32:27+02:00",
+          "type": "restored"
         }
       ],
       "work_type_label": "Аварійні"
@@ -138,12 +142,12 @@
       "event_uid": "em-UA68040390030028388-20261217T1158-74dca5",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "restored",
       "is_overdue": false,
       "created_at_source": "17.12.2026",
       "starts_at": "2026-12-17T11:58:00+02:00",
       "ends_at": "2026-12-17T17:58:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-17T12:32:27+02:00",
       "first_seen_at": "2026-12-17T12:02:28+02:00",
       "last_seen_at": "2026-12-17T12:02:28+02:00",
       "territory": {
@@ -367,6 +371,10 @@
         {
           "at": "2026-12-17T12:02:28+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-17T12:32:27+02:00",
+          "type": "restored"
         }
       ],
       "work_type_label": "Аварійні"
@@ -376,12 +384,12 @@
       "event_uid": "em-UA68040390360028046-20261217T1158-797af7",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "restored",
       "is_overdue": false,
       "created_at_source": "17.12.2026",
       "starts_at": "2026-12-17T11:58:00+02:00",
       "ends_at": "2026-12-17T17:58:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-17T12:32:27+02:00",
       "first_seen_at": "2026-12-17T12:02:28+02:00",
       "last_seen_at": "2026-12-17T12:02:28+02:00",
       "territory": {
@@ -620,6 +628,10 @@
         {
           "at": "2026-12-17T12:02:28+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-17T12:32:27+02:00",
+          "type": "restored"
         }
       ],
       "work_type_label": "Аварійні"
@@ -1887,7 +1899,7 @@
       "ends_at": "2026-12-17T17:30:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-17T12:02:28+02:00",
-      "last_seen_at": "2026-12-17T12:02:28+02:00",
+      "last_seen_at": "2026-12-17T12:32:27+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -2222,7 +2234,7 @@
   ],
   "summary": {
     "total_events": 10,
-    "active_or_upcoming": 4,
+    "active_or_upcoming": 1,
     "affected_settlements": 10
   }
 }
