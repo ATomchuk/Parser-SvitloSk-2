@@ -225,3 +225,79 @@ def test_hypothesis_delta_monotonic_and_intraday_cemented_past(
     )
     g_intra, _, _, _ = apply_block(base_grids, intra, slice_name="today")
     assert g_intra["1.1"][:cutoff_slot] == base_mask[:cutoff_slot]
+
+
+def test_full_12_subqueue_update_with_delta_header_is_intraday_override() -> None:
+    ref = date(2026, 12, 17)
+    lines = (
+        (GPV_FIXTURES / "full_update_with_delta_header_17dec.txt")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    block = parse_gpv_block(lines, reference_date=ref)
+    assert block.target_date == ref
+    assert block.mode == "intraday_override"
+    assert block.update_time == "12:30"
+    assert len(block.subqueues) == 12
+
+    # Apply over an earlier schedule where 1.1 had 01:00-05:00 (< 12:30) and 6.2 had 14:00-20:00
+    # (shortened to 14:00-19:00 in 12:30 override) -> cemented morning stays, shortened tail drops.
+    prior_grids = {sq: ALL_LIGHT_GRID_48 for sq in SUBQUEUE_IDS}
+    prior_grids["1.1"] = intervals_to_grid([("01:00", "05:00"), ("12:00", "17:00")])
+    prior_grids["6.2"] = intervals_to_grid([("06:00", "11:00"), ("14:00", "20:00")])
+
+    # Use a synthetic 12-subqueue block with 13:00-15:00 on 1.2 (shortened from 13:00-17:00).
+    shortened_lines = [
+        line.replace("11:00-17:00", "13:00-15:00") if line.startswith("Підчерга 1.2") else line
+        for line in lines
+    ]
+    prior_grids["1.2"] = intervals_to_grid([("03:00", "07:00"), ("13:00", "17:00")])
+    short_block = parse_gpv_block(shortened_lines, reference_date=ref)
+    assert short_block.mode == "intraday_override"
+
+    updated, _, notice, _ = apply_block(prior_grids, short_block, slice_name="today")
+    assert notice is None
+    # Before 12:30 (slot 25): cemented from prior_grids.
+    assert updated["1.1"][:25] == prior_grids["1.1"][:25]
+    assert updated["1.2"][:25] == prior_grids["1.2"][:25]
+    # 19:00-20:00 on 6.2 (slots 38..40) and 15:00-17:00 on 1.2 (slots 30..34) are removed.
+    assert updated["6.2"][38:40] == "11"
+    assert updated["1.2"][30:34] == "1111"
+
+    # Partial (< 12) subqueue list with "Додаткові години відсутності" remains delta_addition.
+    partial_delta = parse_gpv_block(
+        [
+            "Оновлено графік погодинних відключень (ГПВ) на 17.12.2026 р. (оновлено з 12:30).",
+            "Додаткові години відсутності електроенергії:",
+            "Підчерга 1.1 – 18:00-20:00.",
+        ],
+        reference_date=ref,
+    )
+    assert partial_delta.mode == "delta_addition"
+
+
+def test_parse_gpv_block_prefers_own_header_over_title_hint() -> None:
+    ref = date(2026, 12, 17)
+    title_hint = "Прогноз ГПВ на 17 грудня (ОНОВЛЕНО, 12:30)"
+    seg_0915 = [
+        "Оновлено графік погодинних відключень (ГПВ) на 17.12.2026 р. (оновлено з 09:15).",
+        "Додаткові години відсутності електроенергії:",
+        "Підчерга 1.1 – 12:00-17:00.",
+    ]
+    parsed_0915 = parse_gpv_block(seg_0915, reference_date=ref, title_hint=title_hint)
+    assert parsed_0915.update_time == "09:15"
+    assert parsed_0915.mode == "delta_addition"
+
+    base_seg = [
+        "17.12.2026 р. на Хмельниччині будуть застосовані графіки погодинних відключень (ГПВ).",
+        "Години відсутності електроенергії:",
+        "Підчерга 1.1 – 01:00-05:00.",
+    ]
+    parsed_base = parse_gpv_block(
+        base_seg,
+        reference_date=ref,
+        title_hint=title_hint,
+        allow_title_update_time=False,
+    )
+    assert parsed_base.update_time is None
+    assert parsed_base.mode == "base_schedule"

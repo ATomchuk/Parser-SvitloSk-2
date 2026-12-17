@@ -683,3 +683,233 @@ def test_gpv_ignores_stale_d_minus_2_archive_block_without_attention(tmp_path: P
     st = read_json(tmp_path / "status" / "gpv-today.json")
     assert st is not None
     assert st["status"] == "ok"
+
+
+def _build_12_subqueue_html(header: str, *, overrides: Mapping[str, str] | None = None) -> str:
+    defaults = {
+        "1.1": "01:00-05:00; 12:00-17:00; 21:00-24:00",
+        "1.2": "03:00-07:00; 11:00-16:00; 19:00-23:00",
+        "2.1": "00:00-01:00; 10:00-15:00; 18:00-22:00",
+        "2.2": "06:00-10:00; 14:00-18:00; 23:00-24:00",
+        "3.1": "08:00-13:00; 16:00-21:00",
+        "3.2": "08:00-11:00; 15:00-20:00",
+        "4.1": "11:00-14:00; 17:00-22:00",
+        "4.2": "07:00-12:00; 15:00-19:00",
+        "5.1": "00:00-03:00; 12:00-15:00; 18:00-22:00",
+        "5.2": "10:00-14:00; 17:00-22:00",
+        "6.1": "05:00-10:00; 13:00-17:00; 22:00-24:00",
+        "6.2": "06:00-11:00; 14:00-18:00; 22:00-24:00",
+    }
+    if overrides:
+        defaults.update(overrides)
+    lines = "<br/>".join(f"Підчерга {sq} – {defaults[sq]}." for sq in SUBQUEUE_IDS)
+    return f"{header}<p>{lines}</p>"
+
+
+def test_gpv_edited_news_same_url_rescues_broken_gpv_page(tmp_path: Path) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    news_url = "https://hoe.com.ua/post/prognoz-gpv-na-17-grudnja.html"
+    title_0915 = "Прогноз ГПВ на 17 грудня (ОНОВЛЕНО, 09:15)"
+    title_1230 = "Прогноз ГПВ на 17 грудня (ОНОВЛЕНО, 12:30)"
+
+    base_seg = _build_12_subqueue_html(
+        "<p>За розпорядженням НЕК «Укренерго» 17.12.2026 р. будуть застосовані ГПВ.</p>"
+        "<p>Години відсутності електроенергії:</p>"
+    )
+    seg_0915 = _build_12_subqueue_html(
+        "<p>За розпорядженням НЕК «Укренерго» оновлено графік погодинних відключень (ГПВ) "
+        "на 17.12.2026 р. (оновлено з 09:15).</p>"
+        "<p>Додаткові години відсутності електроенергії:&nbsp;</p>",
+        overrides={"6.1": "07:00-10:00; 13:00-17:00; 22:00-24:00"},
+    )
+    seg_1230 = _build_12_subqueue_html(
+        "<p>За розпорядженням НЕК «Укренерго» оновлено графік погодинних відключень (ГПВ) "
+        "на 17.12.2026 р. (оновлено з 12:30).</p>"
+        "<p>Додаткові години відсутності електроенергії:&nbsp;</p>",
+        overrides={
+            "1.2": "06:00-08:00; 11:00-17:00; 19:00-23:00",
+            "6.1": "07:00-10:00; 13:00-16:00; 22:00-24:00",
+        },
+    )
+    broken_1230_stub = (
+        "<p>За розпорядженням НЕК «Укренерго» оновлено графік погодинних відключень (ГПВ) "
+        "на 17.12.2026 р. (оновлено з 12:30).</p>"
+        "<p>Додаткові години відсутності електроенергії:&nbsp;</p>"
+        "<p>&nbsp;</p>"
+    )
+
+    gpv_html_r1 = f'<div class="post">{seg_0915}<hr/>{base_seg}</div>'
+    news_list_r1 = f"""
+    <article class="item">
+      <div class="heading"><a href="/post/prognoz-gpv-na-17-grudnja.html">{title_0915}</a></div>
+      <div class="item-footer">16 Гру 2026</div>
+    </article>
+    """
+    news_item_r1 = (
+        '<div class="page-top"><span class="data-item">16 Гру 2026</span></div>'
+        f'<div class="page-heading"><h1>{title_0915}</h1></div>'
+        f'<div class="post">{seg_0915}<hr/>{base_seg}</div>'
+    )
+
+    # Run 1 (09:20): base + 09:15 in both sources -> clean dedup (revision 2).
+    t1 = datetime(2026, 12, 17, 9, 20, tzinfo=KYIV_TZ)
+    tr1 = UrlRouterTransport(
+        {
+            cfg.sources.gpv_page: HttpResponse(
+                200, gpv_html_r1, {"etag": '"gpv-1"'}, cfg.sources.gpv_page
+            ),
+            cfg.sources.news_list: HttpResponse(
+                200, news_list_r1, {"etag": '"nl-1"'}, cfg.sources.news_list
+            ),
+            news_url: HttpResponse(200, news_item_r1, {}, news_url),
+        }
+    )
+    res1 = run_gpv_contour(
+        tmp_path,
+        cfg,
+        slice_name="today",
+        http_client=HttpClient(
+            cfg.http, transport=tr1, clock=FixedClock(t1), sleep_fn=lambda _: None
+        ),
+        clock=FixedClock(t1),
+        save_raw=False,
+        quiet_noop=True,
+    )
+    assert res1.revision == 2
+    assert res1.status == "updated"
+    assert res1.unparsed_notice is None
+    st1 = read_json(tmp_path / "status" / "gpv-today.json")
+    assert st1 is not None
+    assert st1["details"]["seen_news_urls"] == [news_url]
+    assert st1["details"]["seen_news_titles"] == {news_url: title_0915}
+
+    # Run 2 (12:35): gpv_page has broken empty 12:30 stub, while same news URL has full 12:30!
+    gpv_html_r2 = f'<div class="post">{broken_1230_stub}<hr/>{seg_0915}<hr/>{base_seg}</div>'
+    news_list_r2 = f"""
+    <article class="item">
+      <div class="heading"><a href="/post/prognoz-gpv-na-17-grudnja.html">{title_1230}</a></div>
+      <div class="item-footer">16 Гру 2026</div>
+    </article>
+    """
+    news_item_r2 = (
+        '<div class="page-top"><span class="data-item">16 Гру 2026</span></div>'
+        f'<div class="page-heading"><h1>{title_1230}</h1></div>'
+        f'<div class="post">{seg_1230}<hr/>{seg_0915}<hr/>{base_seg}</div>'
+    )
+    t2 = datetime(2026, 12, 17, 12, 35, tzinfo=KYIV_TZ)
+    tr2 = UrlRouterTransport(
+        {
+            cfg.sources.gpv_page: HttpResponse(
+                200, gpv_html_r2, {"etag": '"gpv-2"'}, cfg.sources.gpv_page
+            ),
+            cfg.sources.news_list: HttpResponse(
+                200, news_list_r2, {"etag": '"nl-2"'}, cfg.sources.news_list
+            ),
+            news_url: HttpResponse(200, news_item_r2, {}, news_url),
+        }
+    )
+    res2 = run_gpv_contour(
+        tmp_path,
+        cfg,
+        slice_name="today",
+        http_client=HttpClient(
+            cfg.http, transport=tr2, clock=FixedClock(t2), sleep_fn=lambda _: None
+        ),
+        clock=FixedClock(t2),
+        save_raw=True,
+        quiet_noop=True,
+    )
+    assert news_url in [u for u, _ in tr2.calls]
+    assert res2.data_changed is True
+    assert res2.revision == 3
+    assert res2.unparsed_notice is None
+
+    today_doc = read_json(tmp_path / "gpv" / "today.json")
+    assert today_doc is not None
+    _validate("gpv-slice.schema.json", today_doc)
+    # 1.2 keeps cemented morning 03:00-07:00 (< 12:30) and extends 11:00-16:00 -> 11:00-17:00.
+    assert today_doc["subqueues"]["1.2"]["intervals"] == [
+        {"from": "03:00", "to": "07:00"},
+        {"from": "11:00", "to": "17:00"},
+        {"from": "19:00", "to": "23:00"},
+    ]
+    # 6.1 keeps cemented 05:00-10:00 (pre-09:15) and shortens 13:00-17:00 -> 13:00-16:00.
+    assert today_doc["subqueues"]["6.1"]["intervals"] == [
+        {"from": "05:00", "to": "10:00"},
+        {"from": "13:00", "to": "16:00"},
+        {"from": "22:00", "to": "24:00"},
+    ]
+    st2 = read_json(tmp_path / "status" / "gpv-today.json")
+    assert st2 is not None
+    assert st2["status"] == "ok"
+    assert st2["details"]["seen_news_titles"] == {news_url: title_1230}
+
+    # Run 3 (13:05): gpv_page still broken with same etag + same 12:30 news -> quiet no-op.
+    t3 = datetime(2026, 12, 17, 13, 5, tzinfo=KYIV_TZ)
+    tr3 = UrlRouterTransport(
+        {
+            cfg.sources.gpv_page: HttpResponse(
+                200, gpv_html_r2, {"etag": '"gpv-2"'}, cfg.sources.gpv_page
+            ),
+            cfg.sources.news_list: HttpResponse(
+                200, news_list_r2, {"etag": '"nl-2"'}, cfg.sources.news_list
+            ),
+            news_url: HttpResponse(200, news_item_r2, {}, news_url),
+        }
+    )
+    res3 = run_gpv_contour(
+        tmp_path,
+        cfg,
+        slice_name="today",
+        http_client=HttpClient(
+            cfg.http, transport=tr3, clock=FixedClock(t3), sleep_fn=lambda _: None
+        ),
+        clock=FixedClock(t3),
+        save_raw=True,
+        quiet_noop=True,
+    )
+    assert res3.data_changed is False
+    assert res3.unparsed_notice is None
+    assert res3.raw_files == ()
+    st3 = read_json(tmp_path / "status" / "gpv-today.json")
+    assert st3 is not None
+    assert st3["last_checked_at"] == "2026-12-17T12:35:00+02:00"
+
+
+def test_gpv_unrescued_broken_block_still_raises_attention(tmp_path: Path) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    broken_gpv_html = """
+    <div class="post">
+      <p>Оновлено графік (ГПВ) на 17.12.2026 р. (оновлено з 12:30).</p>
+      <p>Додаткові години відсутності електроенергії:&nbsp;</p>
+      <p>&nbsp;</p>
+      <hr/>
+      <p>За розпорядженням НЕК «Укренерго» 17.12.2026 р. Години відсутності електроенергії:</p>
+      <p>Підчерга 1.1 – 12:00-17:00.</p>
+    </div>
+    """
+    t0 = datetime(2026, 12, 17, 12, 35, tzinfo=KYIV_TZ)
+    res = run_gpv_contour(
+        tmp_path,
+        cfg,
+        slice_name="today",
+        http_client=HttpClient(
+            cfg.http,
+            transport=UrlRouterTransport(
+                {
+                    cfg.sources.gpv_page: HttpResponse(
+                        200, broken_gpv_html, {}, cfg.sources.gpv_page
+                    ),
+                    cfg.sources.news_list: HttpResponse(404, "", {}, cfg.sources.news_list),
+                }
+            ),
+            clock=FixedClock(t0),
+            sleep_fn=lambda _: None,
+        ),
+        clock=FixedClock(t0),
+        save_raw=False,
+    )
+    assert res.unparsed_notice is not None
+    st = read_json(tmp_path / "status" / "gpv-today.json")
+    assert st is not None
+    assert st["status"] == "attention"

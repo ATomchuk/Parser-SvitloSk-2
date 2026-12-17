@@ -114,6 +114,26 @@ def _extract_existing_grids(existing_slice: Mapping[str, Any] | None) -> dict[st
     return grids
 
 
+def _gpv_html_has_unparsed(
+    gpv_html: str | None,
+    *,
+    target_date: date,
+    reference_date: date,
+    selectors: GpvSelectorsConfig,
+) -> bool:
+    """Return True if gpv_html contains any unparsed segment relevant to target_date."""
+    if not gpv_html:
+        return False
+    for seg_lines in extract_gpv_segments(gpv_html, selectors):
+        block = parse_gpv_block(seg_lines, reference_date=reference_date)
+        if block.mode is None and (
+            block.target_date == target_date
+            or (block.target_date is None and target_date == reference_date)
+        ):
+            return True
+    return False
+
+
 def collect_blocks_from_sources(
     gpv_html: str | None,
     news_pages: Sequence[tuple[str, date | None, str | None]],
@@ -125,7 +145,7 @@ def collect_blocks_from_sources(
 ) -> tuple[list[ParsedGpvBlock], list[str]]:
     """Collect chronological, hash-deduplicated GPV blocks matching target_date."""
     candidates: list[ParsedGpvBlock] = []
-    unparsed_notices: list[str] = []
+    raw_unparsed: list[tuple[date | None, str | None, str]] = []
     seen_hashes: set[str] = set()
 
     if gpv_html:
@@ -136,7 +156,13 @@ def collect_blocks_from_sources(
                 if block.target_date == target_date or (
                     block.target_date is None and target_date == reference_date
                 ):
-                    unparsed_notices.append(block.unparsed_reason or "Unparsed GPV block")
+                    raw_unparsed.append(
+                        (
+                            block.target_date,
+                            block.update_time,
+                            block.unparsed_reason or "Unparsed GPV block",
+                        )
+                    )
                 continue
             if block.target_date == target_date and block.block_hash not in seen_hashes:
                 seen_hashes.add(block.block_hash)
@@ -161,12 +187,14 @@ def collect_blocks_from_sources(
             body_lines = extract_news_post_lines(news_html, selectors)
             news_segments = [body_lines] if body_lines else []
 
+        allow_title_update_time = len(news_segments) == 1
         for seg_lines in reversed(news_segments):
             block = parse_gpv_block(
                 seg_lines,
                 reference_date=reference_date,
                 news_pub_date=eff_pub_date,
                 title_hint=eff_title,
+                allow_title_update_time=allow_title_update_time,
             )
             if block.mode is None:
                 hint_date = (
@@ -179,11 +207,28 @@ def collect_blocks_from_sources(
                     else None
                 )
                 if block.target_date == target_date or hint_date == target_date:
-                    unparsed_notices.append(block.unparsed_reason or "Unparsed news GPV block")
+                    raw_unparsed.append(
+                        (
+                            block.target_date or hint_date,
+                            block.update_time,
+                            block.unparsed_reason or "Unparsed news GPV block",
+                        )
+                    )
                 continue
             if block.target_date == target_date and block.block_hash not in seen_hashes:
                 seen_hashes.add(block.block_hash)
                 candidates.append(block)
+
+    valid_date_times: set[tuple[date, str]] = {
+        (b.target_date, b.update_time)
+        for b in candidates
+        if b.target_date is not None and b.update_time is not None
+    }
+    unparsed_notices = [
+        reason
+        for u_date, u_time, reason in raw_unparsed
+        if not (u_date is not None and u_time is not None and (u_date, u_time) in valid_date_times)
+    ]
 
     return candidates, unparsed_notices
 
@@ -389,6 +434,16 @@ def run_gpv_contour(
         if isinstance(raw_seen_urls, list)
         else set()
     )
+    raw_seen_titles = prev_details.get("seen_news_titles") if same_target_date else None
+    seen_news_titles: dict[str, str] = (
+        {
+            k: v
+            for k, v in raw_seen_titles.items()
+            if isinstance(k, str) and isinstance(v, str) and k and v
+        }
+        if isinstance(raw_seen_titles, Mapping)
+        else {}
+    )
     prev_gpv_etag = (
         prev_details.get("gpv_etag")
         if same_target_date and isinstance(prev_details.get("gpv_etag"), str)
@@ -530,15 +585,24 @@ def run_gpv_contour(
             )
         raw_captures.append(("gpv_page", gpv_resp.content or gpv_html.encode("utf-8")))
 
+    gpv_has_unparsed = _gpv_html_has_unparsed(
+        gpv_html,
+        target_date=target_date,
+        reference_date=today,
+        selectors=config.selectors.gpv,
+    )
+
     # Secondary radar: check company news feed for articles matching target_date.
     news_headers: dict[str, str] = {}
-    if prev_nl_etag:
-        news_headers["If-None-Match"] = prev_nl_etag
-    if prev_nl_lm:
-        news_headers["If-Modified-Since"] = prev_nl_lm
+    if not gpv_has_unparsed:
+        if prev_nl_etag:
+            news_headers["If-None-Match"] = prev_nl_etag
+        if prev_nl_lm:
+            news_headers["If-Modified-Since"] = prev_nl_lm
 
     news_pages: list[tuple[str, date | None, str | None]] = []
     newly_fetched_news_urls: set[str] = set()
+    fetched_news_titles: dict[str, str] = {}
     news_list_etag = prev_nl_etag
     news_list_last_modified = prev_nl_lm
 
@@ -569,9 +633,15 @@ def run_gpv_contour(
                 if bind_date(link.title, reference_date=today, news_pub_date=link.pub_date)
                 == target_date
             ]
-            # News list is newest-first; fetch up to 3 oldest-first, skipping already-seen URLs.
+            # News list is newest-first; fetch up to 3 oldest-first,
+            # re-fetching edited titles or when gpv_page has unparsed stubs.
             for idx, link in enumerate(reversed(matched_links[:3]), start=1):
-                if link.url in seen_news_urls:
+                should_fetch = (
+                    link.url not in seen_news_urls
+                    or seen_news_titles.get(link.url) != link.title
+                    or gpv_has_unparsed
+                )
+                if not should_fetch:
                     continue
                 http_client.polite_pause()
                 item_fetch = http_client.get(link.url)
@@ -584,6 +654,7 @@ def run_gpv_contour(
                     )
                     news_pages.append((item_fetch.response.text, link.pub_date, link.title))
                     newly_fetched_news_urls.add(link.url)
+                    fetched_news_titles[link.url] = link.title
 
     blocks, unparsed_notices = collect_blocks_from_sources(
         gpv_html,
@@ -665,12 +736,14 @@ def run_gpv_contour(
     else:
         out_source_state = "empty"
 
+    merged_seen_titles = dict(sorted({**seen_news_titles, **fetched_news_titles}.items()))
     out_status: StatusLevel = "attention" if final_notice else "ok"
     details_payload: dict[str, Any] = {
         "target_date": target_date.isoformat(),
         "revision": updated_slice["revision"],
         "slice_status": updated_slice["status"],
         "seen_news_urls": sorted(seen_news_urls | newly_fetched_news_urls),
+        "seen_news_titles": merged_seen_titles,
     }
     if gpv_etag:
         details_payload["gpv_etag"] = gpv_etag
@@ -684,6 +757,9 @@ def run_gpv_contour(
     etag_updated = (gpv_etag is not None and gpv_etag != prev_gpv_etag) or (
         news_list_etag is not None and news_list_etag != prev_nl_etag
     )
+    news_cache_changed = bool(newly_fetched_news_urls - seen_news_urls) or any(
+        seen_news_titles.get(u) != t for u, t in fetched_news_titles.items()
+    )
     update_contour_status(
         data_dir,
         contour,
@@ -695,7 +771,7 @@ def run_gpv_contour(
         error=final_notice,
         details=details_payload,
         record_telemetry=True,
-        skip_write_if_unchanged=quiet_noop and not newly_fetched_news_urls and not etag_updated,
+        skip_write_if_unchanged=quiet_noop and not news_cache_changed and not etag_updated,
         run_id=run_id,
         trigger=trigger,
     )

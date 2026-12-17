@@ -2,6 +2,13 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Стійкість подвійного радара ГПВ до редагованих новин і копіпаст-шаблонів — 2026-12-17
+
+### Виправлено
+- **[`src/core/gpv/engine.py`](src/core/gpv/engine.py):** додано відстеження `seen_news_titles` (`url → title`) у `details` статусу контуру та повторне завантаження щоденної новини за `target_date` при зміні її заголовка (обленерго оновлює ту саму URL протягом доби) або при виявленні `unparsed`-заглушки на `/page/pogodinni-vidkljuchennja` (із пригніченням `unparsed_notice` заглушки після успішного підхоплення валідного блока з новини за тими ж `(target_date, update_time)`). Ізольовано `title_hint` багатосегментних новин через `allow_title_update_time=(len(news_segments) == 1)`.
+- **[`src/core/gpv/grammar.py`](src/core/gpv/grammar.py):** у `parse_gpv_block()` надано пріоритет власному заголовку сегмента перед `title_hint` і усунено хибну класифікацію повного 12-підчергового оновлення зі штампом часу та скопійованою фразою «Додаткові години відсутності електроенергії» як `delta_addition` — тепер такі блоки обробляються як `intraday_override`.
+- **Фікстура, тести та документація:** додано реальний знімок [`tests/fixtures/gpv/full_update_with_delta_header_17dec.txt`](tests/fixtures/gpv/full_update_with_delta_header_17dec.txt), unit/integration-тести у [`tests/unit/test_gpv_grammar.py`](tests/unit/test_gpv_grammar.py) і [`tests/integration/test_gpv_pipeline.py`](tests/integration/test_gpv_pipeline.py), а також оновлено [`docs/05-gpv-specification.md`](docs/05-gpv-specification.md) і [`docs/08-scheduling-and-operations.md`](docs/08-scheduling-and-operations.md).
+
 ## Реалізація виправлень якості адрес (`AQ-1`, `AQ-3..5`, `AQ-7`) та офлайн-механізму звірки вулиць (`street-verify`) — 2026-12-16
 
 ### Додано

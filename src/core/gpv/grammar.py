@@ -334,6 +334,7 @@ def parse_gpv_block(
     reference_date: date,
     news_pub_date: date | None = None,
     title_hint: str | None = None,
+    allow_title_update_time: bool = True,
 ) -> ParsedGpvBlock:
     """Parse cleaned GPV text lines into a classified, structurally hashed block."""
     clean_lines = [line.strip() for line in lines if line and line.strip()]
@@ -383,12 +384,19 @@ def parse_gpv_block(
         if parsed_pairs:
             subqueues[sq_id] = tuple(parsed_pairs)
 
-    header_blob = header_search_text + "\n".join(header_lines if header_lines else clean_lines)
+    own_header_blob = "\n".join(header_lines if header_lines else clean_lines)
+    header_blob = header_search_text + own_header_blob
     target_date = bind_date(
-        header_blob,
+        own_header_blob,
         reference_date=reference_date,
         news_pub_date=news_pub_date,
     )
+    if target_date is None and header_search_text:
+        target_date = bind_date(
+            header_blob,
+            reference_date=reference_date,
+            news_pub_date=news_pub_date,
+        )
     if target_date is None:
         # Fallback: scan full block lines in case date appeared below subqueues.
         target_date = bind_date(
@@ -397,7 +405,9 @@ def parse_gpv_block(
             news_pub_date=news_pub_date,
         )
 
-    update_time = _extract_update_time(header_blob)
+    update_time = _extract_update_time(own_header_blob)
+    if update_time is None and title_hint and allow_title_update_time:
+        update_time = _extract_update_time(title_hint)
 
     if parse_errors:
         reason = "; ".join(parse_errors)
@@ -443,7 +453,8 @@ def parse_gpv_block(
     unparsed_reason: str | None = None
 
     if subqueues:
-        if _DELTA_HEADER_RE.search(header_blob):
+        is_full_schedule_override = len(subqueues) == len(SUBQUEUE_IDS) and update_time is not None
+        if _DELTA_HEADER_RE.search(own_header_blob) and not is_full_schedule_override:
             mode = "delta_addition"
         elif update_time is not None:
             mode = "intraday_override"
