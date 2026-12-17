@@ -3,13 +3,13 @@
   "dataset": "planned",
   "slice": "today",
   "date": "2026-12-17",
-  "generated_at": "2026-12-17T11:20:47+02:00",
+  "generated_at": "2026-12-17T13:07:56+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
   "status": "ok",
   "events": [
     {
-      "event_id": "pl-UA68040390010084208-20261217T1000-adb754",
-      "event_uid": "pl-UA68040390010084208-20261217T1000-adb754",
+      "event_id": "pl-UA68040390010084208-20261217T1000-731e66",
+      "event_uid": "pl-UA68040390010084208-20261217T1000-731e66",
       "previous_ids": [],
       "kind": "planned",
       "state": "active",
@@ -18,6 +18,130 @@
       "starts_at": "2026-12-17T10:00:00+02:00",
       "ends_at": "2026-12-17T17:00:00+02:00",
       "resolved_at": null,
+      "first_seen_at": "2026-12-17T13:07:56+02:00",
+      "last_seen_at": "2026-12-17T13:07:56+02:00",
+      "territory": {
+        "community_id": "UA68040390000011141",
+        "unit_type": "administrative_center",
+        "okrug_id": null,
+        "okrug_name": null,
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів"
+      },
+      "addresses": [
+        {
+          "street": "вул. Кондратюка",
+          "houses": [
+            "1",
+            "1/1",
+            "2",
+            "2/1",
+            "3",
+            "4",
+            "5/1",
+            "6",
+            "7/1",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "14/1",
+            "15",
+            "15/1",
+            "16",
+            "17",
+            "17/1",
+            "18",
+            "19",
+            "21",
+            "23",
+            "25",
+            "27/1",
+            "27/2"
+          ],
+          "houses_display": "1, 1/1, 2, 2/1, 3, 4, 5/1, 6, 7/1, 9, 10, 11, 12, 13, 14, 14/1, 15, 15/1, 16, 17, 17/1, 18, 19, 21, 23, 25, 27/1, 27/2",
+          "address_status": "verified",
+          "raw_street": null,
+          "transformations": []
+        },
+        {
+          "street": "вул. Партизанська",
+          "houses": [
+            "18",
+            "20",
+            "20/1",
+            "22",
+            "29/1",
+            "35",
+            "37",
+            "39",
+            "39/1",
+            "41"
+          ],
+          "houses_display": "18, 20, 20/1, 22, 29/1, 35, 37, 39, 39/1, 41",
+          "address_status": "verified",
+          "raw_street": null,
+          "transformations": []
+        },
+        {
+          "street": "вул. Шевченка",
+          "houses": [
+            "29",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "37",
+            "38",
+            "39",
+            "40",
+            "41",
+            "42/1",
+            "43",
+            "43/1",
+            "44А",
+            "44Б",
+            "45",
+            "46/1",
+            "47",
+            "47/1",
+            "48",
+            "48/2",
+            "49",
+            "50",
+            "51",
+            "53",
+            "53/1",
+            "55"
+          ],
+          "houses_display": "29, 31, 32, 33, 34, 35, 37, 38, 39, 40, 41, 42/1, 43, 43/1, 44А, 44Б, 45, 46/1, 47, 47/1, 48, 48/2, 49, 50, 51, 53, 53/1, 55",
+          "address_status": "verified",
+          "raw_street": null,
+          "transformations": []
+        }
+      ],
+      "changes": [
+        {
+          "at": "2026-12-17T13:07:56+02:00",
+          "type": "added"
+        }
+      ],
+      "work_type_label": "Планові"
+    },
+    {
+      "event_id": "pl-UA68040390010084208-20261217T1000-adb754",
+      "event_uid": "pl-UA68040390010084208-20261217T1000-adb754",
+      "previous_ids": [],
+      "kind": "planned",
+      "state": "completed",
+      "is_overdue": false,
+      "created_at_source": "10.12.2026",
+      "starts_at": "2026-12-17T10:00:00+02:00",
+      "ends_at": "2026-12-17T17:00:00+02:00",
+      "resolved_at": "2026-12-17T13:07:56+02:00",
       "first_seen_at": "2026-12-16T11:20:42+02:00",
       "last_seen_at": "2026-12-17T11:20:47+02:00",
       "territory": {
@@ -419,6 +543,11 @@
           "at": "2026-12-17T11:20:47+02:00",
           "type": "state_changed",
           "note": "upcoming -> active"
+        },
+        {
+          "at": "2026-12-17T13:07:56+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Планові"
@@ -435,7 +564,7 @@
       "ends_at": "2026-12-17T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-16T11:20:42+02:00",
-      "last_seen_at": "2026-12-17T11:20:47+02:00",
+      "last_seen_at": "2026-12-17T13:07:56+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -535,7 +664,7 @@
       "ends_at": "2026-12-17T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-16T16:20:45+02:00",
-      "last_seen_at": "2026-12-17T11:20:47+02:00",
+      "last_seen_at": "2026-12-17T13:07:56+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -635,7 +764,7 @@
       "ends_at": "2026-12-17T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-16T11:20:42+02:00",
-      "last_seen_at": "2026-12-17T11:20:47+02:00",
+      "last_seen_at": "2026-12-17T13:07:56+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -838,7 +967,7 @@
       "ends_at": "2026-12-17T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-16T11:20:42+02:00",
-      "last_seen_at": "2026-12-17T11:20:47+02:00",
+      "last_seen_at": "2026-12-17T13:07:56+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -1028,7 +1157,7 @@
       "ends_at": "2026-12-17T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-16T16:20:45+02:00",
-      "last_seen_at": "2026-12-17T11:20:47+02:00",
+      "last_seen_at": "2026-12-17T13:07:56+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -1218,7 +1347,7 @@
       "ends_at": "2026-12-17T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-16T11:20:42+02:00",
-      "last_seen_at": "2026-12-17T11:20:47+02:00",
+      "last_seen_at": "2026-12-17T13:07:56+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -1350,7 +1479,7 @@
       "ends_at": "2026-12-17T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-16T16:20:45+02:00",
-      "last_seen_at": "2026-12-17T11:20:47+02:00",
+      "last_seen_at": "2026-12-17T13:07:56+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -1482,7 +1611,7 @@
       "ends_at": "2026-12-17T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-16T11:20:42+02:00",
-      "last_seen_at": "2026-12-17T11:20:47+02:00",
+      "last_seen_at": "2026-12-17T13:07:56+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -1553,7 +1682,7 @@
     }
   ],
   "summary": {
-    "total_events": 9,
+    "total_events": 10,
     "active_or_upcoming": 9,
     "affected_settlements": 6
   }
