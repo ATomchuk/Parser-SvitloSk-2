@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-16T14:48:35+02:00",
-  "reference_version": "2026-12-15",
+  "updated_at": "2026-12-18T14:48:33+02:00",
+  "reference_version": "2026-12-18",
   "counts": {
     "total": 11,
     "by_reason": {
@@ -59,7 +59,7 @@
         "1/1/144"
       ],
       "source_rows": [
-        2636
+        2639
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
@@ -76,7 +76,7 @@
         "47 (1)"
       ],
       "source_rows": [
-        2173
+        2176
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
@@ -144,7 +144,7 @@
         "8 масив 8"
       ],
       "source_rows": [
-        2627
+        2630
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
@@ -196,7 +196,7 @@
         "1б/н"
       ],
       "source_rows": [
-        2841
+        2844
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
