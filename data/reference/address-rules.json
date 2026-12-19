@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-19",
   "rules": [
     {
       "id": "sk-rename-chapaieva",
@@ -121,6 +121,14 @@
       "from": "вул. Цвіточна",
       "to": "вул. Квіткова",
       "note": "Виправлення кальки/помилки в базі РЕМ"
+    },
+    {
+      "id": "popivtsi-urochyshche-novyky-space",
+      "settlement_id": "UA68040390540018842",
+      "type": "rename",
+      "from": "урочищеНовики, №1",
+      "to": "урочище Новики, №1",
+      "note": "Роз'єднання злиплої назви урочища у XLSX РЕМ"
     }
   ]
 }
