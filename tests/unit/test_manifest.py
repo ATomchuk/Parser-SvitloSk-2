@@ -110,6 +110,7 @@ def test_build_manifest_validates_against_schema() -> None:
         generated_at=datetime(2026, 11, 29, 12, 10, 0, tzinfo=KYIV_TZ),
     )
 
+    assert manifest["data_contract"] == {"major": 1, "minor": 0}
     assert list(manifest["datasets"].keys()) == [
         "emergency/today",
         "gpv/today",

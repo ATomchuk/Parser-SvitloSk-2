@@ -298,7 +298,7 @@ data/
 }
 ```
 
-> **Примітка щодо сумісного впровадження:** поле `data_contract` у `schemas/manifest.schema.json` додано як **опціональне** (ще не в `required`). `src/core/manifest.py` почне віддавати його лише після оновлення знімка схеми на боці `Publisher-SvitloSk-2`, оскільки схема має `additionalProperties: false`. `major` збільшується лише за несумісних змін, `minor` — за сумісних доповнень.
+> **Версіонування контракту:** `src/core/manifest.py` емітує `"data_contract": {"major": 1, "minor": 0}`. Поле у `schemas/manifest.schema.json` наразі опціональне (для зворотної сумісності під час синхронного переходу з `Publisher-SvitloSk-2`). `major` збільшується лише за несумісних змін, `minor` — за сумісних доповнень.
 
 ---
 

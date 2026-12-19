@@ -8,6 +8,9 @@ from collections.abc import Mapping
 from datetime import datetime
 from typing import Any
 
+DATA_CONTRACT_MAJOR = 1
+DATA_CONTRACT_MINOR = 0
+
 _STATUS_MAP: dict[str, str] = {
     "ok": "ok",
     "initial": "ok",
@@ -66,6 +69,10 @@ def build_manifest(
 
     return {
         "schema_version": "1.0",
+        "data_contract": {
+            "major": DATA_CONTRACT_MAJOR,
+            "minor": DATA_CONTRACT_MINOR,
+        },
         "generated_at": generated_at.isoformat(timespec="seconds"),
         "datasets": entries,
     }

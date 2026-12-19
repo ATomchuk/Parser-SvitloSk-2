@@ -7,6 +7,7 @@
 ### Додано
 - **[`schemas/manifest.schema.json`](schemas/manifest.schema.json), [`terminology/terms.yaml`](terminology/terms.yaml), [`docs/07-data-contracts.md`](docs/07-data-contracts.md), [`docs/14-terminology.md`](docs/14-terminology.md):** додано опціональний об'єкт `data_contract` (`{major: int>=1, minor: int>=0}`, `additionalProperties: false`) до схеми маніфесту (без додавання в `required` і без емісії в `src/core/manifest.py` до оновлення знімка схеми на боці `Publisher-SvitloSk-2`).
 - **[`tests/unit/test_contracts.py`](tests/unit/test_contracts.py), [`tests/unit/test_rollover.py`](tests/unit/test_rollover.py):** додано перевірку опціонального поля `data_contract` у `manifest.schema.json` та регресійний тест `test_overnight_event_preserved_across_two_days` (збереження повних `starts_at`/`ends_at` і незмінного `event_uid` для нічних подій `emergency`/`planned` у зрізах двох діб).
+- **[`src/core/manifest.py`](src/core/manifest.py), [`tests/unit/test_manifest.py`](tests/unit/test_manifest.py):** увімкнено емісію `"data_contract": {"major": 1, "minor": 0}` у `build_manifest()` після оновлення знімка схеми на боці `Publisher-SvitloSk-2`.
 
 ## Стійкість подвійного радара ГПВ до редагованих новин і копіпаст-шаблонів — 2026-12-17
 
