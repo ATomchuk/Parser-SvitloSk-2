@@ -4,7 +4,7 @@
     "major": 1,
     "minor": 0
   },
-  "generated_at": "2026-12-20T00:03:38+02:00",
+  "generated_at": "2026-12-20T00:24:15+02:00",
   "datasets": {
     "emergency/today": {
       "path": "data/emergency/today.json",
@@ -49,18 +49,18 @@
     "planned/tomorrow": {
       "path": "data/planned/tomorrow.json",
       "schema_version": "1.0",
-      "sha256": "598a81ee7e20cce2dc59001f5dc829b7d5ec4f8b2bfece9c6cb1b8830e1fe9cc",
-      "generated_at": "2026-12-20T00:03:38+02:00",
+      "sha256": "0ea4d172047081e7f8aa36a6fb8f7d9ac414c18a3741f6ce02d59a8963c4f284",
+      "generated_at": "2026-12-20T00:24:15+02:00",
       "date": "2026-12-21",
-      "status": "waiting"
+      "status": "ok"
     },
     "planned/upcoming": {
       "path": "data/planned/upcoming.json",
       "schema_version": "1.0",
-      "sha256": "e6c45f24601f3391f071273c27c9c46c1543c5e8f72edc61569c8a8ced40fc0b",
-      "generated_at": "2026-12-20T00:03:38+02:00",
+      "sha256": "bc49b85304717071f23067db537ce874fc4d1b213fa25b8263a2b467304a1dde",
+      "generated_at": "2026-12-20T00:24:15+02:00",
       "date": null,
-      "status": "waiting"
+      "status": "ok"
     },
     "stats/daily": {
       "path": "data/stats/daily.json",
