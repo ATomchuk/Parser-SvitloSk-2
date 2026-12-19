@@ -329,6 +329,15 @@ terms:
     status: canonical
     since: "1.0"
 
+  - id: field.data_contract
+    kind: field
+    uk: версія контракту даних
+    en: data contract version
+    definition_uk: Опціональний об'єкт {major, minor} у маніфесті для сумісного версіонування зі споживачами (наприклад, паблішером).
+    definition_en: Optional {major, minor} object in the manifest for compatible versioning with consumers (e.g., publisher).
+    status: canonical
+    since: "1.0"
+
   - id: field.event_id
     kind: field
     uk: канонічний ідентифікатор події

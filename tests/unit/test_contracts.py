@@ -150,3 +150,23 @@ def test_raw_fixtures_integrity() -> None:
         raw_bytes = payloads[0].read_bytes()
         assert len(raw_bytes) > 0
         assert hashlib.sha256(raw_bytes).hexdigest() == meta["sha256"]
+
+
+def test_manifest_schema_accepts_optional_data_contract() -> None:
+    schema = _load_json(ROOT / "schemas" / "manifest.schema.json")
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+
+    base = {
+        "schema_version": "1.0",
+        "generated_at": "2026-12-19T12:00:00+02:00",
+        "datasets": {},
+    }
+    validator.validate(base)
+    validator.validate({**base, "data_contract": {"major": 1, "minor": 0}})
+
+    assert not validator.is_valid({**base, "data_contract": {"major": "1", "minor": 0}})
+    assert not validator.is_valid({**base, "data_contract": {"major": 0, "minor": 0}})
+    assert not validator.is_valid({**base, "data_contract": {"major": 1, "minor": -1}})
+    assert not validator.is_valid(
+        {**base, "data_contract": {"major": 1, "minor": 0, "extra": True}}
+    )

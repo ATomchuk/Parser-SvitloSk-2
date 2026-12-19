@@ -280,6 +280,10 @@ data/
 ```json
 {
   "schema_version": "1.0",
+  "data_contract": {
+    "major": 1,
+    "minor": 0
+  },
   "generated_at": "2026-11-28T06:35:15+02:00",
   "datasets": {
     "emergency/today": {
@@ -293,6 +297,8 @@ data/
   }
 }
 ```
+
+> **Примітка щодо сумісного впровадження:** поле `data_contract` у `schemas/manifest.schema.json` додано як **опціональне** (ще не в `required`). `src/core/manifest.py` почне віддавати його лише після оновлення знімка схеми на боці `Publisher-SvitloSk-2`, оскільки схема має `additionalProperties: false`. `major` збільшується лише за несумісних змін, `minor` — за сумісних доповнень.
 
 ---
 

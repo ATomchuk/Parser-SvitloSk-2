@@ -487,3 +487,69 @@ def test_run_daily_rollover_cli_quiet_noop_preserves_status(tmp_path: Path) -> N
         == 0
     )
     assert rollover_status_path.read_bytes() == before_bytes
+
+
+def test_overnight_event_preserved_across_two_days(tmp_path: Path) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    day1 = date(2026, 12, 18)
+    day2 = date(2026, 12, 19)
+    t_day1 = datetime(2026, 12, 18, 22, 30, tzinfo=KYIV_TZ)
+    t_day2 = datetime(2026, 12, 19, 0, 3, tzinfo=KYIV_TZ)
+
+    # Seed day 1 slices with overnight events crossing midnight into day 2.
+    for dataset, kind in (("emergency", "emergency"), ("planned", "planned")):
+        slice_today = build_empty_address_slice(
+            dataset,
+            "today",
+            target_date=day1,
+            horizon=None,
+            generated_at=t_day1,
+            source_url="https://hoe.com.ua/shutdown/all",
+            schema_version="1.0",
+            status="ok",
+        )
+        event = _sample_event(
+            f"overnight-{dataset}",
+            kind,
+            "2026-12-18T22:00:00+02:00",
+            "2026-12-19T06:00:00+02:00",
+        )
+        slice_today["events"] = [event]
+        atomic_write_json(tmp_path / dataset / "today.json", slice_today)
+
+        slice_tomorrow = build_empty_address_slice(
+            dataset,
+            "tomorrow",
+            target_date=day2,
+            horizon=None,
+            generated_at=t_day1,
+            source_url="https://hoe.com.ua/shutdown/all",
+            schema_version="1.0",
+            status="ok" if dataset == "emergency" else "waiting",
+        )
+        atomic_write_json(tmp_path / dataset / "tomorrow.json", slice_tomorrow)
+
+    run_rollover(tmp_path, cfg, clock=FixedClock(t_day2))
+
+    manifest = read_json(tmp_path / "manifest.json")
+    assert manifest is not None
+    _validate("manifest.schema.json", manifest)
+
+    for dataset in ("emergency", "planned"):
+        archived_day1 = read_json(tmp_path / "archive" / dataset / f"{day1.isoformat()}.json")
+        current_day2 = read_json(tmp_path / dataset / "today.json")
+        assert archived_day1 is not None
+        assert current_day2 is not None
+        _validate("address-slice.schema.json", archived_day1)
+        _validate("address-slice.schema.json", current_day2)
+        assert current_day2["date"] == day2.isoformat()
+
+        ev_day1 = [e for e in archived_day1["events"] if e["event_id"] == f"overnight-{dataset}"]
+        ev_day2 = [e for e in current_day2["events"] if e["event_id"] == f"overnight-{dataset}"]
+        assert len(ev_day1) == 1
+        assert len(ev_day2) == 1
+        assert ev_day1[0]["event_uid"] == ev_day2[0]["event_uid"]
+        assert ev_day1[0]["starts_at"] == "2026-12-18T22:00:00+02:00"
+        assert ev_day2[0]["starts_at"] == "2026-12-18T22:00:00+02:00"
+        assert ev_day1[0]["ends_at"] == "2026-12-19T06:00:00+02:00"
+        assert ev_day2[0]["ends_at"] == "2026-12-19T06:00:00+02:00"
