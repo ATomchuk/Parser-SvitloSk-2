@@ -45,6 +45,96 @@
       "house_key": "31 (5)",
       "base_house": "31",
       "note": "Житлово-комерційна секція на вул. Ессенська, 31"
+    },
+    {
+      "settlement_id": "UA68040390010084208",
+      "canonical_street": "вул. Грушевського",
+      "token": "45-9",
+      "kind": "house_frac",
+      "house_key": "45/9",
+      "base_house": "45",
+      "note": "У XLSX РЕМ вказано 45-9 замість 45/9 (район 45/6, 45/7)"
+    },
+    {
+      "settlement_id": "UA68040390010084208",
+      "canonical_street": "вул. Ізяславська",
+      "token": "78-б4/бл7",
+      "kind": "block",
+      "house_key": "78 блок 4/7",
+      "base_house": "78",
+      "note": "Складений блок будинку 78; приведено до канонічного формату з повним словом 'блок'"
+    },
+    {
+      "settlement_id": "UA68040390010084208",
+      "canonical_street": "вул. Ізяславська",
+      "token": "78-бл 4/б8",
+      "kind": "block",
+      "house_key": "78 блок 4/8",
+      "base_house": "78",
+      "note": "Складений блок будинку 78; приведено до канонічного формату з повним словом 'блок'"
+    },
+    {
+      "settlement_id": "UA68040390010084208",
+      "canonical_street": "вул. Миру",
+      "token": "1/1/144",
+      "kind": "house_frac",
+      "house_key": "1/144",
+      "base_house": "1/144",
+      "note": "Зайвий префікс '1/' у XLSX РЕМ; нормалізація до 1/144"
+    },
+    {
+      "settlement_id": "UA68040390040075077",
+      "canonical_street": "вул. Партизанська",
+      "token": "б",
+      "kind": "house",
+      "house_key": "6",
+      "base_house": "6",
+      "note": "Кирилична 'б' замість пропущеного номера будинку 6 у с. Березне"
+    },
+    {
+      "settlement_id": "UA68040390490030928",
+      "canonical_street": "вул. Польова",
+      "token": "4-",
+      "kind": "house",
+      "house_key": "4",
+      "base_house": "4",
+      "note": "Зайвий кінцевий дефіс у номері будинку 4 у с. Пеньки"
+    },
+    {
+      "settlement_id": "UA68040390600099719",
+      "canonical_street": "вул. Остриківці",
+      "token": "46-",
+      "kind": "house",
+      "house_key": "46",
+      "base_house": "46",
+      "note": "Зайвий кінцевий дефіс у номері будинку 46 у с. Самчики"
+    },
+    {
+      "settlement_id": "UA68040390010084208",
+      "canonical_street": "вул. Героїв Крут",
+      "token": "8 масив 8",
+      "kind": "block",
+      "house_key": "8 масив 8",
+      "base_house": "8",
+      "note": "Окрема секція/ділянка комплексу будівель на вул. Героїв Крут, 8"
+    },
+    {
+      "settlement_id": "UA68040390540018842",
+      "canonical_street": "урочище Новики",
+      "token": "квад.7буд2",
+      "kind": "block",
+      "house_key": "квад. 7 буд. 2",
+      "base_house": "7",
+      "note": "Адреса в урочищі Новики біля с. Попівці (квадрат 7, буд. 2)"
+    },
+    {
+      "settlement_id": "UA68040390580063555",
+      "canonical_street": "вул. Садова",
+      "token": "1б/н",
+      "kind": "house",
+      "house_key": "1",
+      "base_house": "1",
+      "note": "Нормалізація першого будинку на вул. Садова у с. Решнівка (у списку відсутній окремий номер 1)"
     }
   ],
   "contextual_review_overrides": [
@@ -54,6 +144,20 @@
       "token": "47 (1)",
       "reason": "hospital_territory_section",
       "note": "Територія лікарні/ЦПМСД на вул. Захисників України, 47"
+    },
+    {
+      "settlement_id": "UA68040390010084208",
+      "canonical_street": "вул. Франка",
+      "token": "41 п.3",
+      "reason": "ambiguous_premises_or_entrance",
+      "note": "5-поверховий житловий будинок: значення 'п.' потребує уточнення (ймовірно приміщення, не під'їзд)"
+    },
+    {
+      "settlement_id": "UA68040390010084208",
+      "canonical_street": "вул. Франка",
+      "token": "41 п.9",
+      "reason": "ambiguous_premises_or_entrance",
+      "note": "5-поверховий житловий будинок: значення 'п.' потребує уточнення (ймовірно приміщення, не під'їзд)"
     }
   ],
   "non_residential_keywords": [
