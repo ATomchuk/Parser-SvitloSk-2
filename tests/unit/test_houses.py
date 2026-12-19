@@ -197,6 +197,16 @@ def test_contextual_house_rules_for_essenska_and_zahysnykiv() -> None:
     assert hospital.disposition == "review"
     assert hospital.reason == "hospital_territory_section"
 
+    for tok in ("41 п.3", "41 п.9"):
+        excl = classify_house_token(
+            tok,
+            rules=rules,
+            settlement_id=CITY_ID,
+            canonical_street="вул. Франка",
+        )
+        assert excl.disposition == "excluded"
+        assert excl.reason == "premises"
+
 
 def test_settlement_overlay_covers_67_settlements_and_4_homonyms() -> None:
     profile = CommunityIndex.from_file(PROFILE_PATH)

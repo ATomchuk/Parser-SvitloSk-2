@@ -154,6 +154,16 @@ class ReviewOverride:
 
 
 @dataclass(frozen=True, slots=True)
+class ExcludeOverride:
+    """Contextual rule excluding a token (e.g. '41 п.3') as non-residential with a reason."""
+
+    settlement_id: str | None
+    canonical_street: str | None
+    token: str
+    reason: str
+
+
+@dataclass(frozen=True, slots=True)
 class HouseRules:
     """Overlay configuration driving contextual house classification and exclusions."""
 
@@ -161,6 +171,9 @@ class HouseRules:
         default_factory=dict
     )
     review_overrides: dict[tuple[str | None, str | None, str], ReviewOverride] = field(
+        default_factory=dict
+    )
+    exclude_overrides: dict[tuple[str | None, str | None, str], ExcludeOverride] = field(
         default_factory=dict
     )
     non_residential_keywords: tuple[str, ...] = _DEFAULT_NON_RESIDENTIAL_KEYWORDS
@@ -210,11 +223,25 @@ class HouseRules:
             )
             review_map[(rev.settlement_id, rev.canonical_street, tok)] = rev
 
+        exclude_map: dict[tuple[str | None, str | None, str], ExcludeOverride] = {}
+        for item in data.get("contextual_exclude_overrides", []):
+            tok = _clean_raw_token(str(item["token"]))
+            excl = ExcludeOverride(
+                settlement_id=str(item["settlement_id"]) if item.get("settlement_id") else None,
+                canonical_street=(
+                    str(item["canonical_street"]) if item.get("canonical_street") else None
+                ),
+                token=tok,
+                reason=str(item["reason"]),
+            )
+            exclude_map[(excl.settlement_id, excl.canonical_street, tok)] = excl
+
         raw_keywords = data.get("non_residential_keywords", list(_DEFAULT_NON_RESIDENTIAL_KEYWORDS))
         keywords = tuple(str(k).strip().lower() for k in raw_keywords if str(k).strip())
         return cls(
             clean_overrides=clean_map,
             review_overrides=review_map,
+            exclude_overrides=exclude_map,
             non_residential_keywords=keywords,
         )
 
@@ -338,6 +365,16 @@ def classify_house_token(
             disposition="review",
             raw_house=cleaned,
             reason=review_hit.reason,
+        )
+
+    exclude_hit = _lookup_contextual(
+        active_rules.exclude_overrides, settlement_id, canonical_street, cleaned
+    )
+    if exclude_hit is not None:
+        return HouseClassification(
+            disposition="excluded",
+            raw_house=cleaned,
+            reason=exclude_hit.reason,
         )
 
     # 1. Excluded non-residential tokens
