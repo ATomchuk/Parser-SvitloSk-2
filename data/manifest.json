@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-19T06:21:00+02:00",
+  "generated_at": "2026-12-19T11:20:47+02:00",
   "datasets": {
     "emergency/today": {
       "path": "data/emergency/today.json",
@@ -37,8 +37,8 @@
     "planned/today": {
       "path": "data/planned/today.json",
       "schema_version": "1.0",
-      "sha256": "32129eae114f07b6748b2827ca6fd430a6d2ae1abff58adcb6fed04fb13307df",
-      "generated_at": "2026-12-19T06:21:00+02:00",
+      "sha256": "78d11ce9579c98ef16bc743914aeac73534c4a174a66f1ba617fd20f589684aa",
+      "generated_at": "2026-12-19T11:20:47+02:00",
       "date": "2026-12-19",
       "status": "ok"
     },
