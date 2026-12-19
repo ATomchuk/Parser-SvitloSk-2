@@ -1,72 +1,14 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-18T14:48:33+02:00",
+  "updated_at": "2026-12-19T19:21:34+02:00",
   "reference_version": "2026-12-18",
   "counts": {
-    "total": 11,
+    "total": 1,
     "by_reason": {
-      "ambiguous_range": 1,
-      "complex_block": 1,
-      "double_slash": 1,
-      "hospital_territory_section": 1,
-      "malformed_token": 3,
-      "unclassified_token": 3,
-      "unnumbered_token": 1
+      "hospital_territory_section": 1
     }
   },
   "items": [
-    {
-      "reason": "ambiguous_range",
-      "settlement_id": "UA68040390010084208",
-      "settlement": "м. Старокостянтинів",
-      "raw_street": "вул. Грушевського",
-      "sample_houses": [
-        "45-9"
-      ],
-      "source_rows": [
-        1923
-      ],
-      "fix_template": {
-        "type": "house_rule_or_errata",
-        "target_file": "data/reference/subqueues_rules/house-rules.json",
-        "hint": "Перевірити токен будинку '45-9' на вул. Грушевського"
-      }
-    },
-    {
-      "reason": "complex_block",
-      "settlement_id": "UA68040390010084208",
-      "settlement": "м. Старокостянтинів",
-      "raw_street": "вул. Ізяславська",
-      "sample_houses": [
-        "78-б4/бл7",
-        "78-бл 4/б8"
-      ],
-      "source_rows": [
-        1928
-      ],
-      "fix_template": {
-        "type": "house_rule_or_errata",
-        "target_file": "data/reference/subqueues_rules/house-rules.json",
-        "hint": "Перевірити токен будинку '78-б4/бл7' на вул. Ізяславська"
-      }
-    },
-    {
-      "reason": "double_slash",
-      "settlement_id": "UA68040390010084208",
-      "settlement": "м. Старокостянтинів",
-      "raw_street": "вул. Миру",
-      "sample_houses": [
-        "1/1/144"
-      ],
-      "source_rows": [
-        2639
-      ],
-      "fix_template": {
-        "type": "house_rule_or_errata",
-        "target_file": "data/reference/subqueues_rules/house-rules.json",
-        "hint": "Перевірити токен будинку '1/1/144' на вул. Миру"
-      }
-    },
     {
       "reason": "hospital_territory_section",
       "settlement_id": "UA68040390010084208",
@@ -82,126 +24,6 @@
         "type": "house_rule_or_errata",
         "target_file": "data/reference/subqueues_rules/house-rules.json",
         "hint": "Перевірити токен будинку '47 (1)' на вул. Захисників України"
-      }
-    },
-    {
-      "reason": "malformed_token",
-      "settlement_id": "UA68040390040075077",
-      "settlement": "с. Березне",
-      "raw_street": "вул. Партизанська",
-      "sample_houses": [
-        "б"
-      ],
-      "source_rows": [
-        1179
-      ],
-      "fix_template": {
-        "type": "house_rule_or_errata",
-        "target_file": "data/reference/subqueues_rules/house-rules.json",
-        "hint": "Перевірити токен будинку 'б' на вул. Партизанська"
-      }
-    },
-    {
-      "reason": "malformed_token",
-      "settlement_id": "UA68040390490030928",
-      "settlement": "с. Пеньки",
-      "raw_street": "вул. Польова",
-      "sample_houses": [
-        "4-"
-      ],
-      "source_rows": [
-        1347
-      ],
-      "fix_template": {
-        "type": "house_rule_or_errata",
-        "target_file": "data/reference/subqueues_rules/house-rules.json",
-        "hint": "Перевірити токен будинку '4-' на вул. Польова"
-      }
-    },
-    {
-      "reason": "malformed_token",
-      "settlement_id": "UA68040390600099719",
-      "settlement": "с. Самчики",
-      "raw_street": "вул. Остриківці",
-      "sample_houses": [
-        "46-"
-      ],
-      "source_rows": [
-        907
-      ],
-      "fix_template": {
-        "type": "house_rule_or_errata",
-        "target_file": "data/reference/subqueues_rules/house-rules.json",
-        "hint": "Перевірити токен будинку '46-' на вул. Остриківці"
-      }
-    },
-    {
-      "reason": "unclassified_token",
-      "settlement_id": "UA68040390010084208",
-      "settlement": "м. Старокостянтинів",
-      "raw_street": "вул. Героїв Крут",
-      "sample_houses": [
-        "8 масив 8"
-      ],
-      "source_rows": [
-        2630
-      ],
-      "fix_template": {
-        "type": "house_rule_or_errata",
-        "target_file": "data/reference/subqueues_rules/house-rules.json",
-        "hint": "Перевірити токен будинку '8 масив 8' на вул. Героїв Крут"
-      }
-    },
-    {
-      "reason": "unclassified_token",
-      "settlement_id": "UA68040390010084208",
-      "settlement": "м. Старокостянтинів",
-      "raw_street": "вул. Франка",
-      "sample_houses": [
-        "41 п.3",
-        "41 п.9"
-      ],
-      "source_rows": [
-        1139
-      ],
-      "fix_template": {
-        "type": "house_rule_or_errata",
-        "target_file": "data/reference/subqueues_rules/house-rules.json",
-        "hint": "Перевірити токен будинку '41 п.3' на вул. Франка"
-      }
-    },
-    {
-      "reason": "unclassified_token",
-      "settlement_id": "UA68040390540018842",
-      "settlement": "с. Попівці",
-      "raw_street": "урочищеНовики, №1",
-      "sample_houses": [
-        "квад.7буд2"
-      ],
-      "source_rows": [
-        1901
-      ],
-      "fix_template": {
-        "type": "house_rule_or_errata",
-        "target_file": "data/reference/subqueues_rules/house-rules.json",
-        "hint": "Перевірити токен будинку 'квад.7буд2' на урочище Новики"
-      }
-    },
-    {
-      "reason": "unnumbered_token",
-      "settlement_id": "UA68040390580063555",
-      "settlement": "с. Решнівка",
-      "raw_street": "вул. Садова",
-      "sample_houses": [
-        "1б/н"
-      ],
-      "source_rows": [
-        2844
-      ],
-      "fix_template": {
-        "type": "house_rule_or_errata",
-        "target_file": "data/reference/subqueues_rules/house-rules.json",
-        "hint": "Перевірити токен будинку '1б/н' на вул. Садова"
       }
     }
   ]

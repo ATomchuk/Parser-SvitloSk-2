@@ -4,14 +4,14 @@
   "community_id": "UA68040390000011141",
   "reference_version": "2026-12-18",
   "source_sha256": "f7a098873b9b5cb97d66c406eb4a82c1e8a5bc482cc104e947a7dbc20c9353fc",
-  "generated_at": "2026-12-18T14:48:33+02:00",
+  "generated_at": "2026-12-19T19:21:34+02:00",
   "source": {
     "url": "https://hoe.com.ua/Content/Uploads/GPV6/xls/%D0%A7%D0%B5%D1%80%D0%B3%D0%B8_%D0%BD%D0%B0_%D0%B2%D1%96%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%BD%D1%8F_%D0%A1%D1%82%D0%B0%D1%80%D0%BE%D0%BA%D0%BE%D1%81%D1%82%D1%8F%D0%BD%D1%82%D0%B8%D0%BD%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%A0%D0%95%D0%9C_18122026.xlsx",
     "filename": "Черги_на_відключення_Старокостянтинівський_РЕМ_18122026.xlsx",
     "reference_version": "2026-12-18"
   },
   "counts": {
-    "addresses": 14879,
+    "addresses": 14884,
     "multi_subqueue": 101
   },
   "items": [
@@ -5605,6 +5605,52 @@
       ]
     },
     {
+      "address_key": "UA68040390010084208|st-43c3d2ed|78 блок 4/7",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-43c3d2ed",
+      "id_derivation": {
+        "settlement_id": "UA68040390010084208",
+        "key_at_creation": "вул. Ізяславська"
+      },
+      "canonical_street": "вул. Ізяславська",
+      "aliases": [],
+      "street_match": "exact",
+      "house_key": "78 блок 4/7",
+      "raw_house": "78-б4/бл7",
+      "base_house": "78",
+      "kind": "block",
+      "subqueues": [
+        "4.1"
+      ],
+      "source_rows": [
+        1928
+      ]
+    },
+    {
+      "address_key": "UA68040390010084208|st-43c3d2ed|78 блок 4/8",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-43c3d2ed",
+      "id_derivation": {
+        "settlement_id": "UA68040390010084208",
+        "key_at_creation": "вул. Ізяславська"
+      },
+      "canonical_street": "вул. Ізяславська",
+      "aliases": [],
+      "street_match": "exact",
+      "house_key": "78 блок 4/8",
+      "raw_house": "78-бл 4/б8",
+      "base_house": "78",
+      "kind": "block",
+      "subqueues": [
+        "4.1"
+      ],
+      "source_rows": [
+        1928
+      ]
+    },
+    {
       "address_key": "UA68040390010084208|st-43c3d2ed|80",
       "settlement_id": "UA68040390010084208",
       "settlement": "м. Старокостянтинів",
@@ -6990,29 +7036,6 @@
       ],
       "source_rows": [
         3553
-      ]
-    },
-    {
-      "address_key": "UA68040390010084208|st-b1bb63ee|19/2",
-      "settlement_id": "UA68040390010084208",
-      "settlement": "м. Старокостянтинів",
-      "street_id": "st-b1bb63ee",
-      "id_derivation": {
-        "settlement_id": "UA68040390010084208",
-        "key_at_creation": "вул. Авіаторів"
-      },
-      "canonical_street": "вул. Авіаторів",
-      "aliases": [],
-      "street_match": "exact",
-      "house_key": "19/2",
-      "raw_house": "19/2",
-      "base_house": "19/2",
-      "kind": "house_frac",
-      "subqueues": [
-        "6.2"
-      ],
-      "source_rows": [
-        3549
       ]
     },
     {
@@ -22808,6 +22831,29 @@
       ]
     },
     {
+      "address_key": "UA68040390010084208|st-cbcb3915|8 масив 8",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-cbcb3915",
+      "id_derivation": {
+        "settlement_id": "UA68040390010084208",
+        "key_at_creation": "вул. Героїв Крут"
+      },
+      "canonical_street": "вул. Героїв Крут",
+      "aliases": [],
+      "street_match": "exact",
+      "house_key": "8 масив 8",
+      "raw_house": "8 масив 8",
+      "base_house": "8",
+      "kind": "block",
+      "subqueues": [
+        "5.1"
+      ],
+      "source_rows": [
+        2630
+      ]
+    },
+    {
       "address_key": "UA68040390010084208|st-cbcb3915|8/1",
       "settlement_id": "UA68040390010084208",
       "settlement": "м. Старокостянтинів",
@@ -27225,29 +27271,6 @@
       ]
     },
     {
-      "address_key": "UA68040390010084208|st-c5949a31|2/2",
-      "settlement_id": "UA68040390010084208",
-      "settlement": "м. Старокостянтинів",
-      "street_id": "st-c5949a31",
-      "id_derivation": {
-        "settlement_id": "UA68040390010084208",
-        "key_at_creation": "вул. Грушевського"
-      },
-      "canonical_street": "вул. Грушевського",
-      "aliases": [],
-      "street_match": "exact",
-      "house_key": "2/2",
-      "raw_house": "2/2",
-      "base_house": "2/2",
-      "kind": "house_frac",
-      "subqueues": [
-        "4.1"
-      ],
-      "source_rows": [
-        1923
-      ]
-    },
-    {
       "address_key": "UA68040390010084208|st-c5949a31|2/3",
       "settlement_id": "UA68040390010084208",
       "settlement": "м. Старокостянтинів",
@@ -29020,6 +29043,29 @@
       "house_key": "45/7",
       "raw_house": "45/7",
       "base_house": "45/7",
+      "kind": "house_frac",
+      "subqueues": [
+        "4.1"
+      ],
+      "source_rows": [
+        1923
+      ]
+    },
+    {
+      "address_key": "UA68040390010084208|st-c5949a31|45/9",
+      "settlement_id": "UA68040390010084208",
+      "settlement": "м. Старокостянтинів",
+      "street_id": "st-c5949a31",
+      "id_derivation": {
+        "settlement_id": "UA68040390010084208",
+        "key_at_creation": "вул. Грушевського"
+      },
+      "canonical_street": "вул. Грушевського",
+      "aliases": [],
+      "street_match": "exact",
+      "house_key": "45/9",
+      "raw_house": "45-9",
+      "base_house": "45",
       "kind": "house_frac",
       "subqueues": [
         "4.1"
@@ -124663,29 +124709,6 @@
       ]
     },
     {
-      "address_key": "UA68040390010084208|st-b34a9188|3/1",
-      "settlement_id": "UA68040390010084208",
-      "settlement": "м. Старокостянтинів",
-      "street_id": "st-b34a9188",
-      "id_derivation": {
-        "settlement_id": "UA68040390010084208",
-        "key_at_creation": "пров. Барки"
-      },
-      "canonical_street": "пров. Барки",
-      "aliases": [],
-      "street_match": "exact",
-      "house_key": "3/1",
-      "raw_house": "3/1",
-      "base_house": "3/1",
-      "kind": "house_frac",
-      "subqueues": [
-        "4.2"
-      ],
-      "source_rows": [
-        2206
-      ]
-    },
-    {
       "address_key": "UA68040390010084208|st-b34a9188|3А",
       "settlement_id": "UA68040390010084208",
       "settlement": "м. Старокостянтинів",
@@ -149160,6 +149183,29 @@
       ]
     },
     {
+      "address_key": "UA68040390040075077|st-e993c2e7|6",
+      "settlement_id": "UA68040390040075077",
+      "settlement": "с. Березне",
+      "street_id": "st-e993c2e7",
+      "id_derivation": {
+        "settlement_id": "UA68040390040075077",
+        "key_at_creation": "вул. Партизанська"
+      },
+      "canonical_street": "вул. Партизанська",
+      "aliases": [],
+      "street_match": "exact",
+      "house_key": "6",
+      "raw_house": "б",
+      "base_house": "6",
+      "kind": "house",
+      "subqueues": [
+        "3.1"
+      ],
+      "source_rows": [
+        1179
+      ]
+    },
+    {
       "address_key": "UA68040390040075077|st-e993c2e7|8",
       "settlement_id": "UA68040390040075077",
       "settlement": "с. Березне",
@@ -173146,29 +173192,6 @@
       ],
       "source_rows": [
         2337
-      ]
-    },
-    {
-      "address_key": "UA68040390120024451|st-93bf7812|33",
-      "settlement_id": "UA68040390120024451",
-      "settlement": "с. Волиця-Керекешина",
-      "street_id": "st-93bf7812",
-      "id_derivation": {
-        "settlement_id": "UA68040390120024451",
-        "key_at_creation": "вул. Долина"
-      },
-      "canonical_street": "вул. Долина",
-      "aliases": [],
-      "street_match": "exact",
-      "house_key": "33",
-      "raw_house": "33",
-      "base_house": "33",
-      "kind": "house",
-      "subqueues": [
-        "5.1"
-      ],
-      "source_rows": [
-        2334
       ]
     },
     {
@@ -281115,6 +281138,29 @@
       ]
     },
     {
+      "address_key": "UA68040390490030928|st-7f6269ec|4",
+      "settlement_id": "UA68040390490030928",
+      "settlement": "с. Пеньки",
+      "street_id": "st-7f6269ec",
+      "id_derivation": {
+        "settlement_id": "UA68040390490030928",
+        "key_at_creation": "вул. Польова"
+      },
+      "canonical_street": "вул. Польова",
+      "aliases": [],
+      "street_match": "exact",
+      "house_key": "4",
+      "raw_house": "4-",
+      "base_house": "4",
+      "kind": "house",
+      "subqueues": [
+        "3.1"
+      ],
+      "source_rows": [
+        1347
+      ]
+    },
+    {
       "address_key": "UA68040390490030928|st-7f6269ec|5",
       "settlement_id": "UA68040390490030928",
       "settlement": "с. Пеньки",
@@ -295217,6 +295263,29 @@
       ]
     },
     {
+      "address_key": "UA68040390540018842|st-6c898824|квад. 7 буд. 2",
+      "settlement_id": "UA68040390540018842",
+      "settlement": "с. Попівці",
+      "street_id": "st-6c898824",
+      "id_derivation": {
+        "settlement_id": "UA68040390540018842",
+        "key_at_creation": "урочище Новики"
+      },
+      "canonical_street": "урочище Новики",
+      "aliases": [],
+      "street_match": "exact",
+      "house_key": "квад. 7 буд. 2",
+      "raw_house": "квад.7буд2",
+      "base_house": "7",
+      "kind": "block",
+      "subqueues": [
+        "4.1"
+      ],
+      "source_rows": [
+        1901
+      ]
+    },
+    {
       "address_key": "UA68040390550010228|st-196a4843|1",
       "settlement_id": "UA68040390550010228",
       "settlement": "с. Прохорівка",
@@ -303103,6 +303172,29 @@
       ],
       "source_rows": [
         896
+      ]
+    },
+    {
+      "address_key": "UA68040390580063555|st-98ec83f0|1",
+      "settlement_id": "UA68040390580063555",
+      "settlement": "с. Решнівка",
+      "street_id": "st-98ec83f0",
+      "id_derivation": {
+        "settlement_id": "UA68040390580063555",
+        "key_at_creation": "вул. Садова"
+      },
+      "canonical_street": "вул. Садова",
+      "aliases": [],
+      "street_match": "exact",
+      "house_key": "1",
+      "raw_house": "1б/н",
+      "base_house": "1",
+      "kind": "house",
+      "subqueues": [
+        "5.2"
+      ],
+      "source_rows": [
+        2844
       ]
     },
     {
@@ -315824,6 +315916,29 @@
       "house_key": "45А",
       "raw_house": "45а",
       "base_house": "45А",
+      "kind": "house",
+      "subqueues": [
+        "2.1"
+      ],
+      "source_rows": [
+        907
+      ]
+    },
+    {
+      "address_key": "UA68040390600099719|st-83e8371f|46",
+      "settlement_id": "UA68040390600099719",
+      "settlement": "с. Самчики",
+      "street_id": "st-83e8371f",
+      "id_derivation": {
+        "settlement_id": "UA68040390600099719",
+        "key_at_creation": "вул. Остриківці"
+      },
+      "canonical_street": "вул. Остриківці",
+      "aliases": [],
+      "street_match": "exact",
+      "house_key": "46",
+      "raw_house": "46-",
+      "base_house": "46",
       "kind": "house",
       "subqueues": [
         "2.1"
