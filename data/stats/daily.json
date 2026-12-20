@@ -1,141 +1,69 @@
 {
   "schema_version": "1.0",
   "community_id": "UA68040390000011141",
-  "date": "2026-12-19",
-  "generated_at": "2026-12-20T00:03:38+02:00",
-  "finalized_at": "2026-12-20T00:03:38+02:00",
+  "date": "2026-12-20",
+  "generated_at": "2026-12-21T00:37:18+02:00",
+  "finalized_at": "2026-12-21T00:37:18+02:00",
   "revision": 1,
   "status": "ok",
   "is_final": true,
   "emergency": {
     "data_available": true,
     "coverage": "complete",
-    "observed_until_at": "2026-12-19T18:02:28+02:00",
-    "events_count": 5,
+    "observed_until_at": "2026-12-20T00:03:38+02:00",
+    "events_count": 0,
     "canceled_count": 0,
-    "affected_settlements": 4,
-    "unique_streets": 75,
-    "unique_houses": 1166,
-    "house_outage_occurrences": 1246,
+    "affected_settlements": 0,
+    "unique_streets": 0,
+    "unique_houses": 0,
+    "house_outage_occurrences": 0,
     "streets_without_house_numbers": 0,
     "has_open_ended_events": false,
     "open_ended_events_count": 0,
     "open_ended_unique_houses": 0,
     "estimated_open_ended_house_hours": 0,
-    "avg_hours_per_house": 3.7,
-    "max_hours": 5.5,
-    "max_hours_settlement": "с. Великий Чернятин",
-    "active_window_hours": 6.8,
-    "total_house_hours": 4329.2,
-    "affected_addresses_pct": 7.8,
+    "avg_hours_per_house": 0.0,
+    "max_hours": 0.0,
+    "max_hours_settlement": null,
+    "active_window_hours": 0.0,
+    "total_house_hours": 0,
+    "affected_addresses_pct": 0.0,
     "telemetry_issues_count": 0,
-    "by_settlement": [
-      {
-        "settlement_id": "UA68040390010084208",
-        "settlement": "м. Старокостянтинів",
-        "events_count": 2,
-        "unique_streets": 60,
-        "unique_houses": 934,
-        "avg_hours_per_house": 3.5,
-        "max_hours": 5.3,
-        "total_house_hours": 3236.8
-      },
-      {
-        "settlement_id": "UA68040390070077235",
-        "settlement": "с. Великий Чернятин",
-        "events_count": 1,
-        "unique_streets": 8,
-        "unique_houses": 146,
-        "avg_hours_per_house": 5.5,
-        "max_hours": 5.5,
-        "total_house_hours": 809.1
-      },
-      {
-        "settlement_id": "UA68040390480061964",
-        "settlement": "с. Пашківці",
-        "events_count": 1,
-        "unique_streets": 6,
-        "unique_houses": 84,
-        "avg_hours_per_house": 3.3,
-        "max_hours": 3.3,
-        "total_house_hours": 276.7
-      },
-      {
-        "settlement_id": "UA68040390540018842",
-        "settlement": "с. Попівці",
-        "events_count": 1,
-        "unique_streets": 1,
-        "unique_houses": 2,
-        "avg_hours_per_house": 3.3,
-        "max_hours": 3.3,
-        "total_house_hours": 6.6
-      }
-    ],
-    "summary_text": "Аварійні за 19.12.2026: 4 н.п., 75 вулиць, 1 166 будинків; підтверджено в середньому 3.7 год без світла."
+    "by_settlement": [],
+    "summary_text": "Аварійні за 20.12.2026: відключень не зафіксовано."
   },
   "planned": {
     "data_available": true,
     "coverage": "state_at_rollover",
-    "observed_until_at": "2026-12-19T16:20:49+02:00",
-    "events_count": 4,
+    "observed_until_at": "2026-12-20T00:03:38+02:00",
+    "events_count": 0,
     "canceled_count": 0,
-    "affected_settlements": 3,
-    "unique_streets": 76,
-    "unique_houses": 1656,
-    "house_outage_occurrences": 1657,
+    "affected_settlements": 0,
+    "unique_streets": 0,
+    "unique_houses": 0,
+    "house_outage_occurrences": 0,
     "streets_without_house_numbers": 0,
     "has_open_ended_events": false,
     "open_ended_events_count": 0,
     "open_ended_unique_houses": 0,
     "estimated_open_ended_house_hours": 0,
-    "avg_hours_per_house": 7.3,
-    "max_hours": 8.0,
-    "max_hours_settlement": "с. Пашківці",
-    "active_window_hours": 8.1,
-    "total_house_hours": 12151.9,
-    "affected_addresses_pct": 11.1,
+    "avg_hours_per_house": 0.0,
+    "max_hours": 0.0,
+    "max_hours_settlement": null,
+    "active_window_hours": 0.0,
+    "total_house_hours": 0,
+    "affected_addresses_pct": 0.0,
     "telemetry_issues_count": 0,
-    "by_settlement": [
-      {
-        "settlement_id": "UA68040390010084208",
-        "settlement": "м. Старокостянтинів",
-        "events_count": 2,
-        "unique_streets": 74,
-        "unique_houses": 1616,
-        "avg_hours_per_house": 7.3,
-        "max_hours": 7.4,
-        "total_house_hours": 11854.6
-      },
-      {
-        "settlement_id": "UA68040390480061964",
-        "settlement": "с. Пашківці",
-        "events_count": 1,
-        "unique_streets": 1,
-        "unique_houses": 36,
-        "avg_hours_per_house": 8.0,
-        "max_hours": 8.0,
-        "total_house_hours": 288.0
-      },
-      {
-        "settlement_id": "UA68040390540018842",
-        "settlement": "с. Попівці",
-        "events_count": 1,
-        "unique_streets": 1,
-        "unique_houses": 4,
-        "avg_hours_per_house": 2.3,
-        "max_hours": 2.3,
-        "total_house_hours": 9.4
-      }
-    ],
-    "summary_text": "Планові за 19.12.2026 (зафіксовано до закриття доби): 3 н.п., 76 вулиць, 1 656 будинків; підтверджено в середньому 7.3 год без світла."
+    "by_settlement": [],
+    "summary_text": "Планові за 20.12.2026 (зафіксовано до закриття доби): відключень не зафіксовано."
   },
   "gpv": {
     "data_available": true,
     "coverage": "complete",
     "canceled": false,
-    "source_slice_status": "updated",
+    "source_slice_status": "initial",
     "duration_semantics": "wall_clock_capsules_30m",
-    "revision": 2,
+    "revision": 1,
     "avg_outage_hours": 4.7,
     "min_outage_hours": 3.0,
     "max_outage_hours": 6.0,
@@ -194,7 +122,7 @@
     "avg_hours_per_house": 4.8,
     "registry_reference_version": "2026-12-18",
     "telemetry_issues_count": 0,
-    "summary_text": "ГПВ за 19.12.2026 (ред. №2): у середньому 4.7 капсуло-год без світла (від 3.0 до 6.0 по підчергах)."
+    "summary_text": "ГПВ за 20.12.2026 (ред. №1): у середньому 4.7 капсуло-год без світла (від 3.0 до 6.0 по підчергах)."
   },
   "combined": {
     "data_available": true,
@@ -202,10 +130,10 @@
     "total_registry_houses": 14884,
     "affected_houses": 14884,
     "affected_addresses_pct": 100.0,
-    "total_house_hours": 86672.8,
-    "avg_hours_per_house": 5.8,
-    "overlap_house_hours": 1822.8,
-    "unmatched_event_houses": 19,
+    "total_house_hours": 72106.0,
+    "avg_hours_per_house": 4.8,
+    "overlap_house_hours": 0.0,
+    "unmatched_event_houses": 0,
     "registry_reference_version": "2026-12-18",
     "by_okruh": [
       {
@@ -214,8 +142,8 @@
         "total_houses": 6277,
         "affected_houses": 6277,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 43703.3,
-        "avg_hours_per_house": 7.0
+        "total_house_hours": 30476.0,
+        "avg_hours_per_house": 4.9
       },
       {
         "okruh_id": "pashkovetskyi",
@@ -223,17 +151,8 @@
         "total_houses": 848,
         "affected_houses": 848,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 4706.7,
-        "avg_hours_per_house": 5.6
-      },
-      {
-        "okruh_id": "velykocherniatynskyi",
-        "okruh_name": "Великочернятинський старостинський округ",
-        "total_houses": 569,
-        "affected_houses": 569,
-        "affected_addresses_pct": 100.0,
-        "total_house_hours": 3654.1,
-        "avg_hours_per_house": 6.4
+        "total_house_hours": 4247.0,
+        "avg_hours_per_house": 5.0
       },
       {
         "okruh_id": "hryhorivskyi",
@@ -243,6 +162,15 @@
         "affected_addresses_pct": 100.0,
         "total_house_hours": 3062.0,
         "avg_hours_per_house": 6.0
+      },
+      {
+        "okruh_id": "velykocherniatynskyi",
+        "okruh_name": "Великочернятинський старостинський округ",
+        "total_houses": 569,
+        "affected_houses": 569,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 2845.0,
+        "avg_hours_per_house": 5.0
       },
       {
         "okruh_id": "voronkovetskyi",
@@ -416,6 +344,6 @@
         "avg_hours_per_house": 4.0
       }
     ],
-    "summary_text": "Сукупно за 19.12.2026: 14 884 з 14 884 будинків (100.0%) зачеплено; 86672.8 будинко-год (перетин 1822.8 будинко-год)."
+    "summary_text": "Сукупно за 20.12.2026: 14 884 з 14 884 будинків (100.0%) зачеплено; 72106.0 будинко-год (перетин 0.0 будинко-год)."
   }
 }
