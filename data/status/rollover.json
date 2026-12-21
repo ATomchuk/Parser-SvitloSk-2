@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "contour": "rollover",
   "status": "ok",
-  "last_checked_at": "2026-12-21T00:37:18+02:00",
-  "last_success_at": "2026-12-21T00:37:18+02:00",
-  "last_data_change_at": "2026-12-21T00:37:18+02:00",
+  "last_checked_at": "2026-12-22T00:03:30+02:00",
+  "last_success_at": "2026-12-22T00:03:30+02:00",
+  "last_data_change_at": "2026-12-22T00:03:30+02:00",
   "source_state": null,
   "consecutive_failures": 0,
   "last_error": null,
-  "last_rollover_date": "2026-12-21",
+  "last_rollover_date": "2026-12-22",
   "archived": [
-    "archive/emergency/2026-12-20.json",
-    "archive/planned/2026-12-20.json",
-    "archive/gpv/2026-12-20.json"
+    "archive/emergency/2026-12-21.json",
+    "archive/planned/2026-12-21.json",
+    "archive/gpv/2026-12-21.json"
   ],
   "advanced": [
     "emergency/today.json",

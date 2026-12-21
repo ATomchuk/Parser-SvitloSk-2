@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "community_id": "UA68040390000011141",
+  "iso_week": "2026-W49",
+  "period": {
+    "from": "2026-11-30",
+    "to": "2026-12-06",
+    "covered_days": 7,
+    "expected_days": 7,
+    "missing_days": []
+  },
+  "generated_at": "2026-12-22T00:03:30+02:00",
+  "finalized_at": "2026-12-22T00:03:30+02:00",
+  "status": "ok",
+  "telemetry_days": 7,
+  "telemetry_records": 957,
+  "triggers": {
+    "schedule": 6,
+    "workflow_dispatch": 34
+  },
+  "contours": [
+    {
+      "contour": "emergency",
+      "total_runs": 201,
+      "changed_runs": 42,
+      "error_runs": 0,
+      "attention_runs": 0,
+      "useful_pct": 20.9
+    },
+    {
+      "contour": "planned",
+      "total_runs": 30,
+      "changed_runs": 27,
+      "error_runs": 0,
+      "attention_runs": 0,
+      "useful_pct": 90.0
+    },
+    {
+      "contour": "gpv-today",
+      "total_runs": 170,
+      "changed_runs": 10,
+      "error_runs": 0,
+      "attention_runs": 7,
+      "useful_pct": 5.9
+    },
+    {
+      "contour": "gpv-tomorrow",
+      "total_runs": 114,
+      "changed_runs": 7,
+      "error_runs": 0,
+      "attention_runs": 0,
+      "useful_pct": 6.1
+    },
+    {
+      "contour": "rollover",
+      "total_runs": 220,
+      "changed_runs": 6,
+      "error_runs": 0,
+      "attention_runs": 0,
+      "useful_pct": 2.7
+    },
+    {
+      "contour": "stats",
+      "total_runs": 217,
+      "changed_runs": 4,
+      "error_runs": 0,
+      "attention_runs": 0,
+      "useful_pct": 1.8
+    },
+    {
+      "contour": "subqueues-sync",
+      "total_runs": 5,
+      "changed_runs": 2,
+      "error_runs": 0,
+      "attention_runs": 0,
+      "useful_pct": 40.0
+    }
+  ],
+  "collisions": [
+    {
+      "contour_a": "emergency",
+      "contour_b": "gpv-tomorrow",
+      "occurrences": 57,
+      "sample_hhmm": [
+        "20:30",
+        "21:01",
+        "21:30",
+        "22:01",
+        "22:30",
+        "23:01"
+      ]
+    },
+    {
+      "contour_a": "emergency",
+      "contour_b": "gpv-today",
+      "occurrences": 2,
+      "sample_hhmm": [
+        "23:58",
+        "06:05"
+      ]
+    },
+    {
+      "contour_a": "emergency",
+      "contour_b": "planned",
+      "occurrences": 1,
+      "sample_hhmm": [
+        "09:02"
+      ]
+    },
+    {
+      "contour_a": "gpv-today",
+      "contour_b": "planned",
+      "occurrences": 1,
+      "sample_hhmm": [
+        "09:03"
+      ]
+    },
+    {
+      "contour_a": "gpv-tomorrow",
+      "contour_b": "planned",
+      "occurrences": 1,
+      "sample_hhmm": [
+        "21:20"
+      ]
+    },
+    {
+      "contour_a": "gpv-tomorrow",
+      "contour_b": "subqueues-sync",
+      "occurrences": 1,
+      "sample_hhmm": [
+        "23:15"
+      ]
+    }
+  ],
+  "outages": [
+    {
+      "dataset": "emergency",
+      "events_analyzed": 103,
+      "events_with_lag": 103,
+      "median_lag_minutes": 11.4,
+      "max_lag_minutes": 35.4
+    },
+    {
+      "dataset": "planned",
+      "events_analyzed": 42,
+      "events_with_lag": 0,
+      "median_lag_minutes": null,
+      "max_lag_minutes": null
+    }
+  ],
+  "gpv": {
+    "days_analyzed": 7,
+    "revisions_analyzed": 17,
+    "earliest_tomorrow_hhmm": "20:30",
+    "median_tomorrow_hhmm": "21:08",
+    "latest_tomorrow_hhmm": "21:45"
+  },
+  "recommendations": [
+    "Telemetry covers only 7 day(s); collect at least 14 full days before tightening or trimming cron slots.",
+    "Cron overlap: 'emergency' and 'gpv-tomorrow' ran within 120s 57 time(s) (samples: 20:30, 21:01, 21:30, 22:01, 22:30, 23:01). Offset one contour by 2 minutes (e.g. :02/:32) to prevent Pages deploy cancellations.",
+    "Cron overlap: 'emergency' and 'gpv-today' ran within 120s 2 time(s) (samples: 23:58, 06:05). Offset one contour by 2 minutes (e.g. :02/:32) to prevent Pages deploy cancellations.",
+    "Cron overlap: 'emergency' and 'planned' ran within 120s 1 time(s) (samples: 09:02). Offset one contour by 2 minutes (e.g. :02/:32) to prevent Pages deploy cancellations.",
+    "Cron overlap: 'gpv-today' and 'planned' ran within 120s 1 time(s) (samples: 09:03). Offset one contour by 2 minutes (e.g. :02/:32) to prevent Pages deploy cancellations.",
+    "Cron overlap: 'gpv-tomorrow' and 'planned' ran within 120s 1 time(s) (samples: 21:20). Offset one contour by 2 minutes (e.g. :02/:32) to prevent Pages deploy cancellations.",
+    "Cron overlap: 'gpv-tomorrow' and 'subqueues-sync' ran within 120s 1 time(s) (samples: 23:15). Offset one contour by 2 minutes (e.g. :02/:32) to prevent Pages deploy cancellations.",
+    "Earliest next-day GPV forecast observed at 20:30 Kyiv (median 21:08)."
+  ],
+  "summary_text": "Операційний звіт за тиждень 30.11–06.12.2026: 957 запусків (7/7 діб), 63 колізій."
+}

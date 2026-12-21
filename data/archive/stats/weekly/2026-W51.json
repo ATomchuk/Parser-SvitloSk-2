@@ -10,8 +10,8 @@
     "missing_days": [],
     "recompute_frozen": false
   },
-  "generated_at": "2026-12-21T00:37:18+02:00",
-  "finalized_at": "2026-12-21T00:37:18+02:00",
+  "generated_at": "2026-12-22T00:03:30+02:00",
+  "finalized_at": "2026-12-22T00:03:30+02:00",
   "revision": 1,
   "status": "ok",
   "emergency": {
@@ -26,7 +26,7 @@
     "avg_hours_per_affected_house": 3.9,
     "open_ended_events_count": 0,
     "estimated_open_ended_house_hours": 0,
-    "affected_addresses_pct": 29.8,
+    "affected_addresses_pct": 29.4,
     "telemetry_issues_count": 0,
     "peak_day": {
       "date": "2026-12-16",
@@ -177,7 +177,7 @@
     "avg_hours_per_affected_house": 12.9,
     "open_ended_events_count": 0,
     "estimated_open_ended_house_hours": 0,
-    "affected_addresses_pct": 15.8,
+    "affected_addresses_pct": 15.6,
     "telemetry_issues_count": 0,
     "peak_day": {
       "date": "2026-12-19",
@@ -373,7 +373,7 @@
         "avg_outage_hours": 4.7
       }
     ],
-    "affected_houses_week": 14901,
+    "affected_houses_week": 14884,
     "total_house_hours": 752119.5,
     "avg_hours_per_affected_house": 50.5,
     "registry_reference_version": "2026-12-18",
@@ -384,7 +384,7 @@
     "data_available": true,
     "coverage": "state_at_rollover",
     "total_registry_houses": 14884,
-    "affected_houses_week": 14901,
+    "affected_houses_week": 14884,
     "affected_addresses_pct": 100.0,
     "total_house_hours": 782151.2,
     "avg_hours_per_affected_house": 52.5,
@@ -396,9 +396,9 @@
         "okruh_id": "city_center",
         "okruh_name": "м. Старокостянтинів",
         "total_houses": 6277,
-        "affected_houses": 6284,
+        "affected_houses": 6277,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 326824.0,
+        "total_house_hours": 326634.0,
         "avg_hours_per_house": 52.0
       },
       {
@@ -540,10 +540,10 @@
         "okruh_id": "velykomatsevytskyi",
         "okruh_name": "Великомацевицький старостинський округ",
         "total_houses": 276,
-        "affected_houses": 285,
+        "affected_houses": 276,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 17121.0,
-        "avg_hours_per_house": 60.1
+        "total_house_hours": 16732.0,
+        "avg_hours_per_house": 60.6
       },
       {
         "okruh_id": "stetskivskyi",
@@ -585,10 +585,10 @@
         "okruh_id": "volytse_kerekeshynskyi",
         "okruh_name": "Волице-Керекешинський старостинський округ",
         "total_houses": 156,
-        "affected_houses": 157,
+        "affected_houses": 156,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 7839.0,
-        "avg_hours_per_house": 49.9
+        "total_house_hours": 7811.0,
+        "avg_hours_per_house": 50.1
       },
       {
         "okruh_id": "kapustynskyi",
@@ -600,6 +600,138 @@
         "avg_hours_per_house": 50.2
       }
     ],
-    "summary_text": "Сукупно за тиждень 14–20.12.2026: 14 901 з 14 884 будинків (100.0%) зачеплено; 782151.2 будинко-год."
+    "unmatched_by_street": [
+      {
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів",
+        "street": "вул. Залужна",
+        "unmatched_houses_count": 9,
+        "sample_houses": [
+          "18",
+          "20",
+          "24",
+          "25",
+          "27",
+          "28",
+          "33",
+          "34",
+          "35"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів",
+        "street": "вул. Ізяславська",
+        "unmatched_houses_count": 3,
+        "sample_houses": [
+          "7/1",
+          "78-б4/бл7",
+          "78-бл 4/б8"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів",
+        "street": "вул. Садибна",
+        "unmatched_houses_count": 2,
+        "sample_houses": [
+          "91",
+          "93"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390320027104",
+        "settlement": "с. Красносілка",
+        "street": "вул. Молодіжна",
+        "unmatched_houses_count": 2,
+        "sample_houses": [
+          "14",
+          "14А"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390560094489",
+        "settlement": "с. Радківці",
+        "street": "вул. Барвінкова",
+        "unmatched_houses_count": 2,
+        "sample_houses": [
+          "18",
+          "18/1"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів",
+        "street": "вул. 1 Південна",
+        "unmatched_houses_count": 1,
+        "sample_houses": [
+          "12"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів",
+        "street": "вул. Героїв чорнобильців",
+        "unmatched_houses_count": 1,
+        "sample_houses": [
+          "8"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів",
+        "street": "вул. Грушевського",
+        "unmatched_houses_count": 1,
+        "sample_houses": [
+          "45-9"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів",
+        "street": "вул. Захисників України",
+        "unmatched_houses_count": 1,
+        "sample_houses": [
+          "47 (1)"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів",
+        "street": "вул. Острозького",
+        "unmatched_houses_count": 1,
+        "sample_houses": [
+          "б.1"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390320027104",
+        "settlement": "с. Красносілка",
+        "street": "вул. Зарічна",
+        "unmatched_houses_count": 1,
+        "sample_houses": [
+          "19"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390540018842",
+        "settlement": "с. Попівці",
+        "street": "урочище Новики",
+        "unmatched_houses_count": 1,
+        "sample_houses": [
+          "квад.7буд2"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390590038275",
+        "settlement": "с. Росолівці",
+        "street": "вул. Центральна",
+        "unmatched_houses_count": 1,
+        "sample_houses": [
+          "1"
+        ]
+      }
+    ],
+    "summary_text": "Сукупно за тиждень 14–20.12.2026: 14 884 з 14 884 будинків (100.0%) зачеплено; 782151.2 будинко-год."
   }
 }

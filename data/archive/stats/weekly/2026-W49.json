@@ -10,8 +10,8 @@
     "missing_days": [],
     "recompute_frozen": false
   },
-  "generated_at": "2026-12-08T00:03:24+02:00",
-  "finalized_at": "2026-12-08T00:03:24+02:00",
+  "generated_at": "2026-12-22T00:03:30+02:00",
+  "finalized_at": "2026-12-22T00:03:30+02:00",
   "revision": 1,
   "status": "ok",
   "emergency": {
@@ -26,7 +26,7 @@
     "avg_hours_per_affected_house": 1.4,
     "open_ended_events_count": 0,
     "estimated_open_ended_house_hours": 0,
-    "affected_addresses_pct": 83.3,
+    "affected_addresses_pct": 80.1,
     "telemetry_issues_count": 0,
     "peak_day": {
       "date": "2026-12-03",
@@ -177,7 +177,7 @@
     "avg_hours_per_affected_house": 7.2,
     "open_ended_events_count": 0,
     "estimated_open_ended_house_hours": 0,
-    "affected_addresses_pct": 15.7,
+    "affected_addresses_pct": 15.0,
     "telemetry_issues_count": 0,
     "peak_day": {
       "date": "2026-12-02",
@@ -605,6 +605,446 @@
         "affected_addresses_pct": 100.0,
         "total_house_hours": 6355.0,
         "avg_hours_per_house": 44.8
+      }
+    ],
+    "unmatched_by_street": [
+      {
+        "settlement_id": "UA68040390080057321",
+        "settlement": "с. Великі Мацевичі",
+        "street": "вул. Набережна",
+        "unmatched_houses_count": 34,
+        "sample_houses": [
+          "1",
+          "10",
+          "14",
+          "17",
+          "19",
+          "20",
+          "22",
+          "26",
+          "28",
+          "29"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів",
+        "street": "вул. Соборна",
+        "unmatched_houses_count": 25,
+        "sample_houses": [
+          "40",
+          "40/1",
+          "42",
+          "42/1",
+          "46",
+          "48",
+          "50",
+          "52",
+          "52/1",
+          "54"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів",
+        "street": "вул. Залужна",
+        "unmatched_houses_count": 24,
+        "sample_houses": [
+          "1/1",
+          "10",
+          "18",
+          "2/1",
+          "20",
+          "24",
+          "25",
+          "27",
+          "28",
+          "3"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів",
+        "street": "вул. Федорова",
+        "unmatched_houses_count": 20,
+        "sample_houses": [
+          "1/1",
+          "10",
+          "10/2",
+          "12",
+          "14",
+          "16",
+          "18",
+          "2",
+          "20",
+          "22"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390130030445",
+        "settlement": "с. Воронківці",
+        "street": "вул. Незалежності",
+        "unmatched_houses_count": 18,
+        "sample_houses": [
+          "14/1",
+          "16",
+          "18",
+          "22",
+          "26",
+          "28",
+          "30",
+          "32",
+          "36",
+          "38"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390080057321",
+        "settlement": "с. Великі Мацевичі",
+        "street": "вул. Центральна",
+        "unmatched_houses_count": 16,
+        "sample_houses": [
+          "11",
+          "13",
+          "14",
+          "16",
+          "17",
+          "19",
+          "27",
+          "28",
+          "29",
+          "3"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390640019591",
+        "settlement": "с. Хижники",
+        "street": "вул. Зарічна",
+        "unmatched_houses_count": 16,
+        "sample_houses": [
+          "1",
+          "10",
+          "14",
+          "15",
+          "17",
+          "18",
+          "19",
+          "20",
+          "24",
+          "26"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів",
+        "street": "вул. Рудяка",
+        "unmatched_houses_count": 15,
+        "sample_houses": [
+          "1/1",
+          "1/2",
+          "11",
+          "13",
+          "2",
+          "2/1",
+          "2/2",
+          "2/8",
+          "3",
+          "4/3"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390080057321",
+        "settlement": "с. Великі Мацевичі",
+        "street": "вул. Оболоня",
+        "unmatched_houses_count": 15,
+        "sample_houses": [
+          "1",
+          "10",
+          "11",
+          "15",
+          "15А",
+          "16",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів",
+        "street": "вул. Грушевського",
+        "unmatched_houses_count": 14,
+        "sample_houses": [
+          "10",
+          "13",
+          "15",
+          "15/1",
+          "15/2",
+          "2",
+          "3",
+          "3/5",
+          "6",
+          "7"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів",
+        "street": "вул. алея Хохтіф",
+        "unmatched_houses_count": 14,
+        "sample_houses": [
+          "1",
+          "14",
+          "14/1",
+          "16",
+          "18",
+          "20",
+          "34",
+          "36",
+          "36/5",
+          "40"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390390071245",
+        "settlement": "с. Малий Чернятин",
+        "street": "вул. Польова",
+        "unmatched_houses_count": 13,
+        "sample_houses": [
+          "1",
+          "11",
+          "14",
+          "16",
+          "17",
+          "18",
+          "19",
+          "2",
+          "5",
+          "6"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390400069739",
+        "settlement": "с. Малишівка",
+        "street": "вул. Центральна",
+        "unmatched_houses_count": 13,
+        "sample_houses": [
+          "10",
+          "11",
+          "12",
+          "15",
+          "19",
+          "21",
+          "23",
+          "24",
+          "4",
+          "5"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390340060015",
+        "settlement": "с. Круча",
+        "street": "вул. Садова",
+        "unmatched_houses_count": 12,
+        "sample_houses": [
+          "1",
+          "1/1",
+          "10",
+          "11",
+          "12",
+          "15",
+          "18",
+          "2",
+          "4",
+          "5"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390390071245",
+        "settlement": "с. Малий Чернятин",
+        "street": "вул. Річна",
+        "unmatched_houses_count": 12,
+        "sample_houses": [
+          "1",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "20",
+          "3",
+          "4",
+          "6"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів",
+        "street": "пров. Рибацький",
+        "unmatched_houses_count": 11,
+        "sample_houses": [
+          "1/1",
+          "1/2",
+          "2",
+          "24",
+          "3",
+          "4",
+          "4/1",
+          "5/1",
+          "6",
+          "7"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів",
+        "street": "пров. Трипільський",
+        "unmatched_houses_count": 11,
+        "sample_houses": [
+          "1",
+          "13",
+          "2",
+          "2/1",
+          "2/2",
+          "3",
+          "5",
+          "6",
+          "7",
+          "9"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390130030445",
+        "settlement": "с. Воронківці",
+        "street": "вул. Залізнична",
+        "unmatched_houses_count": 11,
+        "sample_houses": [
+          "10",
+          "12",
+          "14",
+          "16",
+          "18",
+          "2",
+          "20",
+          "22",
+          "4",
+          "6"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390400069739",
+        "settlement": "с. Малишівка",
+        "street": "вул. Польова",
+        "unmatched_houses_count": 10,
+        "sample_houses": [
+          "12",
+          "18",
+          "2",
+          "24",
+          "28",
+          "30",
+          "32",
+          "34",
+          "4",
+          "8"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів",
+        "street": "вул. Старицька",
+        "unmatched_houses_count": 9,
+        "sample_houses": [
+          "1",
+          "2",
+          "3",
+          "3/1",
+          "4",
+          "4/1",
+          "6",
+          "6/1",
+          "7"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390080057321",
+        "settlement": "с. Великі Мацевичі",
+        "street": "вул. Польова",
+        "unmatched_houses_count": 8,
+        "sample_houses": [
+          "1",
+          "11",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "9"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390080057321",
+        "settlement": "с. Великі Мацевичі",
+        "street": "вул. Шкільна",
+        "unmatched_houses_count": 8,
+        "sample_houses": [
+          "13",
+          "17",
+          "19",
+          "20",
+          "21",
+          "24",
+          "25",
+          "26"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390080057321",
+        "settlement": "с. Великі Мацевичі",
+        "street": "вул. Яблунева",
+        "unmatched_houses_count": 8,
+        "sample_houses": [
+          "1",
+          "11",
+          "2",
+          "3",
+          "5",
+          "6",
+          "7",
+          "9"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390390071245",
+        "settlement": "с. Малий Чернятин",
+        "street": "вул. Сковороди",
+        "unmatched_houses_count": 8,
+        "sample_houses": [
+          "34",
+          "36",
+          "38",
+          "40",
+          "44",
+          "46",
+          "48",
+          "50"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390080057321",
+        "settlement": "с. Великі Мацевичі",
+        "street": "вул. Затишна",
+        "unmatched_houses_count": 7,
+        "sample_houses": [
+          "2",
+          "3/1",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
       }
     ],
     "summary_text": "Сукупно за тиждень 30.11–06.12.2026: 14 654 з 14 654 будинків (100.0%) зачеплено; 734986.4 будинко-год."
