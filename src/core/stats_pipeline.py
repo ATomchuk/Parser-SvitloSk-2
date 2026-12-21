@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -15,15 +16,64 @@ from src.core.analytics import (
     build_daily_stats,
     build_subqueues_registry_index,
     build_weekly_stats,
+    weekly_registry_dropped_keys,
 )
 from src.core.community import CommunityIndex
 from src.core.config import AppConfig
 from src.core.ops_analytics import build_ops_weekly_stats
+from src.core.stats_guard import validate_daily_stats, validate_weekly_stats
 from src.core.status import StatusLevel, update_contour_status
 from src.core.storage import read_gzip_json, read_json, write_json_if_changed
 
 _ISO_DATE_STEM_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})$")
 _SUBQUEUES_ARCHIVE_PREFIX_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})(?:_|$)")
+_RAW_DATASETS: tuple[str, ...] = ("emergency", "planned", "gpv")
+
+
+@dataclass(slots=True)
+class _StatsRunReport:
+    """Collects validation gate failures, warnings, and anomalies during a stats sync run."""
+
+    gate_violations: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+    retroactive_days: set[date] = field(default_factory=set)
+    corrupt_days: set[date] = field(default_factory=set)
+    dropped_registry_keys: int = 0
+
+
+class _RunCache:
+    """Per-run memoization of raw daily archives and operational telemetry."""
+
+    def __init__(self, data_dir: Path) -> None:
+        self._data_dir = data_dir
+        self._raw: dict[date, tuple[dict[str, Mapping[str, Any] | None], set[str]]] = {}
+        self._telemetry: dict[date, list[Mapping[str, Any]] | None] = {}
+
+    def raw(self, day: date) -> tuple[dict[str, Mapping[str, Any] | None], set[str]]:
+        if day not in self._raw:
+            day_iso = day.isoformat()
+            payloads: dict[str, Mapping[str, Any] | None] = {}
+            corrupt: set[str] = set()
+            for ds in _RAW_DATASETS:
+                path = self._data_dir / "archive" / ds / f"{day_iso}.json"
+                payload, is_corrupt = _read_archive_safe(path)
+                payloads[ds] = payload
+                if is_corrupt:
+                    corrupt.add(ds)
+            self._raw[day] = (payloads, corrupt)
+        return self._raw[day]
+
+    def telemetry(self, day: date) -> list[Mapping[str, Any]] | None:
+        if day not in self._telemetry:
+            self._telemetry[day] = load_day_telemetry(self._data_dir, day)
+        return self._telemetry[day]
+
+
+def _is_registry_retroactive(
+    snapshots: Sequence[tuple[date, Path]],
+    target_date: date,
+) -> bool:
+    return bool(snapshots) and all(snap_date > target_date for snap_date, _ in snapshots)
 
 
 def _parse_iso_date_stem(stem: str) -> date | None:
@@ -206,33 +256,40 @@ def finalize_daily_stats(
     settlement_to_okruh: Mapping[str, tuple[str, str]] | None = None,
     registry_cache: dict[Path, SubqueuesRegistryIndex | None] | None = None,
     snapshots: Sequence[tuple[date, Path]] | None = None,
+    run_cache: _RunCache | None = None,
+    report: _StatsRunReport | None = None,
 ) -> tuple[bool, bool, bool]:
     """Compute and persist daily stats from raw D-1 archives without altering raw slices."""
     day_iso = day.isoformat()
-    em_path = data_dir / "archive" / "emergency" / f"{day_iso}.json"
-    pl_path = data_dir / "archive" / "planned" / f"{day_iso}.json"
-    gpv_path = data_dir / "archive" / "gpv" / f"{day_iso}.json"
-
-    em_payload, em_corrupt = _read_archive_safe(em_path)
-    pl_payload, pl_corrupt = _read_archive_safe(pl_path)
-    gpv_payload, gpv_corrupt = _read_archive_safe(gpv_path)
-    if em_corrupt or pl_corrupt or gpv_corrupt:
+    io_cache = run_cache if run_cache is not None else _RunCache(data_dir)
+    payloads, corrupt_ds = io_cache.raw(day)
+    if corrupt_ds:
+        if report is not None:
+            report.corrupt_days.add(day)
         return False, False, True
 
-    missing_raw = any(not p.is_file() for p in (em_path, pl_path, gpv_path))
+    em_payload = payloads["emergency"]
+    pl_payload = payloads["planned"]
+    gpv_payload = payloads["gpv"]
+    missing_raw = any(payloads[ds] is None for ds in _RAW_DATASETS)
+
     okruh_map = (
         settlement_to_okruh
         if settlement_to_okruh is not None
         else load_settlement_to_okruh(data_dir)
     )
+    snap_list = snapshots if snapshots is not None else _list_subqueues_snapshots(data_dir)
+    if report is not None and _is_registry_retroactive(snap_list, day):
+        report.retroactive_days.add(day)
+
     registry_index = load_subqueues_registry_for_day(
         data_dir,
         day,
         settlement_to_okruh=okruh_map,
         cache=registry_cache,
-        snapshots=snapshots,
+        snapshots=snap_list,
     )
-    telemetry_records = load_day_telemetry(data_dir, day)
+    telemetry_records = io_cache.telemetry(day)
 
     stats_payload = build_daily_stats(
         day,
@@ -248,6 +305,12 @@ def finalize_daily_stats(
         registry_index=registry_index,
         telemetry_records=telemetry_records,
     )
+    violations = validate_daily_stats(stats_payload)
+    if violations:
+        if report is not None:
+            report.gate_violations.extend(f"{day_iso}: {v}" for v in violations)
+        return False, missing_raw, False
+
     ignore = frozenset({"generated_at", "finalized_at"})
     arch_changed = write_json_if_changed(
         data_dir / "archive" / "stats" / f"{day_iso}.json",
@@ -277,6 +340,8 @@ def finalize_weekly_stats(
     settlement_to_okruh: Mapping[str, tuple[str, str]] | None = None,
     registry_cache: dict[Path, SubqueuesRegistryIndex | None] | None = None,
     snapshots: Sequence[tuple[date, Path]] | None = None,
+    run_cache: _RunCache | None = None,
+    report: _StatsRunReport | None = None,
 ) -> tuple[bool, bool]:
     """Compute and persist ISO-week stats from raw archives, respecting frozen weeks."""
     monday = date.fromisocalendar(iso_year, iso_week, 1)
@@ -306,31 +371,28 @@ def finalize_weekly_stats(
     )
     snap_list = snapshots if snapshots is not None else _list_subqueues_snapshots(data_dir)
     cache = registry_cache if registry_cache is not None else {}
+    io_cache = run_cache if run_cache is not None else _RunCache(data_dir)
 
     raw_archives: dict[date, dict[str, Mapping[str, Any] | None]] = {}
     daily_registries: dict[date, SubqueuesRegistryIndex] = {}
     telemetry_by_date: dict[date, list[Mapping[str, Any]]] = {}
+    week_has_corrupt = False
 
     for offset in range(7):
         day = monday + timedelta(days=offset)
-        day_iso = day.isoformat()
-        em_payload, em_corrupt = _read_archive_safe(
-            data_dir / "archive" / "emergency" / f"{day_iso}.json"
-        )
-        pl_payload, pl_corrupt = _read_archive_safe(
-            data_dir / "archive" / "planned" / f"{day_iso}.json"
-        )
-        gpv_payload, gpv_corrupt = _read_archive_safe(
-            data_dir / "archive" / "gpv" / f"{day_iso}.json"
-        )
-        if em_corrupt or pl_corrupt or gpv_corrupt:
-            return False, True
-        if em_payload is not None or pl_payload is not None or gpv_payload is not None:
+        payloads, corrupt_ds = io_cache.raw(day)
+        if corrupt_ds:
+            week_has_corrupt = True
+            if report is not None:
+                report.corrupt_days.add(day)
+        if any(payloads[ds] is not None for ds in _RAW_DATASETS):
             raw_archives[day] = {
-                "emergency": em_payload,
-                "planned": pl_payload,
-                "gpv": gpv_payload,
+                "emergency": payloads["emergency"],
+                "planned": payloads["planned"],
+                "gpv": payloads["gpv"],
             }
+        if report is not None and _is_registry_retroactive(snap_list, day):
+            report.retroactive_days.add(day)
         reg = load_subqueues_registry_for_day(
             data_dir,
             day,
@@ -340,9 +402,12 @@ def finalize_weekly_stats(
         )
         if reg is not None:
             daily_registries[day] = reg
-        day_tel = load_day_telemetry(data_dir, day)
+        day_tel = io_cache.telemetry(day)
         if day_tel is not None:
             telemetry_by_date[day] = day_tel
+
+    if week_has_corrupt and archive_path.is_file():
+        return False, True
 
     weekly_payload = build_weekly_stats(
         iso_year,
@@ -357,11 +422,20 @@ def finalize_weekly_stats(
         daily_registries=daily_registries or None,
         telemetry_by_date=telemetry_by_date or None,
     )
+    violations = validate_weekly_stats(weekly_payload)
+    if violations:
+        if report is not None:
+            report.gate_violations.extend(f"{week_id}: {v}" for v in violations)
+        return False, week_has_corrupt
+
+    if write_showcase_weekly and report is not None and daily_registries:
+        report.dropped_registry_keys = weekly_registry_dropped_keys(daily_registries)
+
     arch_changed = write_json_if_changed(archive_path, weekly_payload, ignore_keys=ignore)
     showcase_changed = False
     if write_showcase_weekly:
         showcase_changed = write_json_if_changed(showcase_path, weekly_payload, ignore_keys=ignore)
-    return arch_changed or showcase_changed, False
+    return arch_changed or showcase_changed, week_has_corrupt
 
 
 def finalize_ops_weekly_stats(
@@ -373,6 +447,8 @@ def finalize_ops_weekly_stats(
     now: datetime,
     tz: ZoneInfo,
     write_showcase_ops: bool,
+    run_cache: _RunCache | None = None,
+    report: _StatsRunReport | None = None,
 ) -> bool:
     """Compute and persist weekly operational analytics (ST-11) without new HTTP."""
     monday = date.fromisocalendar(iso_year, iso_week, 1)
@@ -380,31 +456,23 @@ def finalize_ops_weekly_stats(
     archive_path = data_dir / "archive" / "stats" / "ops" / f"{week_id}.json"
     showcase_path = data_dir / "stats" / "ops-weekly.json"
     ignore = frozenset({"generated_at", "finalized_at"})
+    io_cache = run_cache if run_cache is not None else _RunCache(data_dir)
 
     telemetry_by_date: dict[date, list[Mapping[str, Any]]] = {}
     daily_raw_archives: dict[date, dict[str, Mapping[str, Any] | None]] = {}
     for offset in range(7):
         day = monday + timedelta(days=offset)
-        day_iso = day.isoformat()
-        day_tel = load_day_telemetry(data_dir, day)
+        day_tel = io_cache.telemetry(day)
         if day_tel is not None:
             telemetry_by_date[day] = day_tel
-        em_payload, em_corrupt = _read_archive_safe(
-            data_dir / "archive" / "emergency" / f"{day_iso}.json"
-        )
-        pl_payload, pl_corrupt = _read_archive_safe(
-            data_dir / "archive" / "planned" / f"{day_iso}.json"
-        )
-        gpv_payload, gpv_corrupt = _read_archive_safe(
-            data_dir / "archive" / "gpv" / f"{day_iso}.json"
-        )
-        if not (em_corrupt or pl_corrupt or gpv_corrupt) and (
-            em_payload is not None or pl_payload is not None or gpv_payload is not None
-        ):
+        payloads, corrupt_ds = io_cache.raw(day)
+        if corrupt_ds and report is not None:
+            report.corrupt_days.add(day)
+        if not corrupt_ds and any(payloads[ds] is not None for ds in _RAW_DATASETS):
             daily_raw_archives[day] = {
-                "emergency": em_payload,
-                "planned": pl_payload,
-                "gpv": gpv_payload,
+                "emergency": payloads["emergency"],
+                "planned": payloads["planned"],
+                "gpv": payloads["gpv"],
             }
 
     ops_payload = build_ops_weekly_stats(
@@ -492,6 +560,12 @@ def _sync_stats_for_date(
     okruh_map = load_settlement_to_okruh(data_dir)
     snapshots = _list_subqueues_snapshots(data_dir)
     registry_cache: dict[Path, SubqueuesRegistryIndex | None] = {}
+    run_cache = _RunCache(data_dir)
+    report = _StatsRunReport()
+    if not okruh_map and snapshots:
+        report.warnings.append(
+            "community-profile.json unavailable: by_okruh falls back to settlements"
+        )
 
     any_changed = False
     any_corrupt = False
@@ -509,6 +583,8 @@ def _sync_stats_for_date(
             settlement_to_okruh=okruh_map,
             registry_cache=registry_cache,
             snapshots=snapshots,
+            run_cache=run_cache,
+            report=report,
         )
         any_changed = any_changed or changed
         any_corrupt = any_corrupt or corrupt
@@ -535,6 +611,8 @@ def _sync_stats_for_date(
             settlement_to_okruh=okruh_map,
             registry_cache=registry_cache,
             snapshots=snapshots,
+            run_cache=run_cache,
+            report=report,
         )
         any_changed = any_changed or w_changed
         any_corrupt = any_corrupt or w_corrupt
@@ -546,17 +624,29 @@ def _sync_stats_for_date(
             now=now,
             tz=tz,
             write_showcase_ops=(week_offset == 0),
+            run_cache=run_cache,
+            report=report,
         )
         any_changed = any_changed or ops_changed
 
     stats_status: StatusLevel = "ok"
     stats_error: str | None = None
-    if any_corrupt:
+    if report.gate_violations:
+        stats_status = "error"
+        extra = len(report.gate_violations) - 1
+        stats_error = f"Stats validation gate failed: {report.gate_violations[0]}" + (
+            f" (+{extra} more)" if extra > 0 else ""
+        )
+    elif any_corrupt:
         stats_status = "error"
         stats_error = "Corrupt raw archive encountered during stats finalization"
-    elif prev_missing_raw:
+    elif prev_missing_raw or report.warnings:
         stats_status = "attention"
-        stats_error = f"Missing raw archive for {prev_day.isoformat()}"
+        parts: list[str] = []
+        if prev_missing_raw:
+            parts.append(f"Missing raw archive for {prev_day.isoformat()}")
+        parts.extend(report.warnings)
+        stats_error = "; ".join(parts)
 
     update_contour_status(
         data_dir,
@@ -571,6 +661,13 @@ def _sync_stats_for_date(
             "target_date": effective_date.isoformat(),
             "stats_day": prev_day.isoformat(),
             "missing_raw": prev_missing_raw,
+            "gate_violations": report.gate_violations[:10],
+            "warnings": report.warnings,
+            "registry_retroactive_days": sorted(d.isoformat() for d in report.retroactive_days)[
+                :31
+            ],
+            "corrupt_days": sorted(d.isoformat() for d in report.corrupt_days)[:31],
+            "weekly_registry_dropped_keys": report.dropped_registry_keys,
         },
         record_telemetry=True,
         run_id=run_id,

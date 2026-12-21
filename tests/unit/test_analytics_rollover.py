@@ -492,3 +492,150 @@ def test_wave2_historical_subqueues_snapshot_selection_and_telemetry(tmp_path: P
     assert daily["combined"]["total_registry_houses"] == 2
     assert daily["emergency"]["coverage"] == "partial"
     assert daily["emergency"]["telemetry_issues_count"] == 1
+
+
+def test_stats_gate_blocks_write_and_marks_error(tmp_path: Path, monkeypatch: Any) -> None:
+    from src.core import stats_pipeline
+
+    cfg = load_config(ROOT / "config.yaml")
+    ref_dir = tmp_path / "reference"
+    ref_dir.mkdir(parents=True, exist_ok=True)
+    (ref_dir / "community-profile.json").write_text(
+        (ROOT / "data" / "reference" / "community-profile.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    d_day = date(2026, 12, 19)
+    _seed_raw_day(
+        tmp_path,
+        d_day,
+        em_events=[_sample_event("g1", "emergency", d_day, "08:00", "10:00", ["1"])],
+    )
+    monkeypatch.setattr(
+        stats_pipeline,
+        "validate_daily_stats",
+        lambda _payload: ["combined: affected_houses 3 > total_registry_houses 2"],
+    )
+    now = datetime(2026, 12, 20, 0, 3, tzinfo=KYIV_TZ)
+    changed = stats_pipeline._sync_stats_for_date(
+        tmp_path,
+        date(2026, 12, 20),
+        config=cfg,
+        now=now,
+        tz=KYIV_TZ,
+        finalized_days=[d_day],
+    )
+    assert changed is False
+    assert not (tmp_path / "archive" / "stats" / f"{d_day.isoformat()}.json").exists()
+    assert not (tmp_path / "stats" / "daily.json").exists()
+    st = read_json(tmp_path / "status" / "stats.json")
+    assert st is not None
+    assert st["status"] == "error"
+    assert "Stats validation gate failed" in st["last_error"]
+    assert st["details"]["gate_violations"] == [
+        f"{d_day.isoformat()}: combined: affected_houses 3 > total_registry_houses 2"
+    ]
+
+
+def test_corrupt_day_in_weekly_builds_partial_when_new_and_preserves_when_existing(
+    tmp_path: Path,
+) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    d_mon = date(2026, 12, 14)
+    d_tue = date(2026, 12, 15)
+    _seed_raw_day(
+        tmp_path,
+        d_mon,
+        em_events=[_sample_event("w1", "emergency", d_mon, "08:00", "10:00", ["1"])],
+    )
+    em_tue = tmp_path / "archive" / "emergency" / f"{d_tue.isoformat()}.json"
+    em_tue.parent.mkdir(parents=True, exist_ok=True)
+    em_tue.write_text("{bad json", encoding="utf-8")
+    now = datetime(2026, 12, 21, 0, 3, tzinfo=KYIV_TZ)
+    changed, corrupt = finalize_weekly_stats(
+        tmp_path,
+        2026,
+        51,
+        config=cfg,
+        now=now,
+        tz=KYIV_TZ,
+        write_showcase_weekly=False,
+        reference_date=date(2026, 12, 21),
+    )
+    assert changed is True and corrupt is True
+    week_path = tmp_path / "archive" / "stats" / "weekly" / "2026-W51.json"
+    weekly = read_json(week_path)
+    assert weekly is not None
+    assert d_tue.isoformat() in weekly["period"]["missing_days"]
+    assert weekly["emergency"]["coverage"] == "partial"
+
+    # Second run with existing weekly archive must NOT overwrite it.
+    before_bytes = week_path.read_bytes()
+    changed2, corrupt2 = finalize_weekly_stats(
+        tmp_path,
+        2026,
+        51,
+        config=cfg,
+        now=now,
+        tz=KYIV_TZ,
+        write_showcase_weekly=False,
+        reference_date=date(2026, 12, 21),
+    )
+    assert changed2 is False and corrupt2 is True
+    assert week_path.read_bytes() == before_bytes
+
+
+def test_missing_community_profile_sets_attention_and_run_cache_reads_once(
+    tmp_path: Path, monkeypatch: Any
+) -> None:
+    from src.core import stats_pipeline
+
+    cfg = load_config(ROOT / "config.yaml")
+    d_day = date(2026, 12, 19)
+    _seed_raw_day(
+        tmp_path,
+        d_day,
+        em_events=[_sample_event("c1", "emergency", d_day, "08:00", "10:00", ["1"])],
+    )
+    atomic_write_json(
+        tmp_path / "subqueues" / "registry.json",
+        {
+            "schema_version": "1.0",
+            "reference_version": "2026-12-18",
+            "items": [
+                {
+                    "address_key": "UA68040390010084208|острозького|1",
+                    "settlement_id": "UA68040390010084208",
+                    "settlement": "м. Старокостянтинів",
+                    "canonical_street": "Острозького",
+                    "aliases": [],
+                    "house_key": "1",
+                    "subqueues": ["1.1"],
+                }
+            ],
+        },
+    )
+    orig_read = stats_pipeline._read_archive_safe
+    read_calls: list[Path] = []
+
+    def _counting_read(path: Path) -> tuple[Any, bool]:
+        read_calls.append(path)
+        return orig_read(path)
+
+    monkeypatch.setattr(stats_pipeline, "_read_archive_safe", _counting_read)
+
+    now = datetime(2026, 12, 20, 0, 3, tzinfo=KYIV_TZ)
+    stats_pipeline._sync_stats_for_date(
+        tmp_path,
+        date(2026, 12, 20),
+        config=cfg,
+        now=now,
+        tz=KYIV_TZ,
+        finalized_days=[d_day],
+    )
+    # Each (day, dataset) path must be read at most once per _sync_stats_for_date.
+    assert len(read_calls) == len(set(read_calls))
+
+    st = read_json(tmp_path / "status" / "stats.json")
+    assert st is not None
+    assert st["status"] == "attention"
+    assert any("community-profile.json" in w for w in st["details"]["warnings"])

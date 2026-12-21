@@ -76,6 +76,25 @@ class _DayGpvFacts:
     max_outage_hours: float | None
     by_subqueue: dict[str, dict[str, float]] | None
     subqueue_grids: dict[str, str] | None = None
+    missing_subqueues: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class _WeeklyRegistryView:
+    """Maps per-day registry keys onto the week's reference (latest) registry."""
+
+    reference: SubqueuesRegistryIndex
+    day_registries: dict[date, SubqueuesRegistryIndex]
+    day_key_maps: dict[date, dict[HouseKey, HouseKey | None]]
+    dropped_keys_count: int = 0
+
+    def to_reference(self, day: date, canon_key: HouseKey) -> HouseKey | None:
+        key_map = self.day_key_maps.get(day)
+        if not key_map:
+            return canon_key if canon_key in self.reference.house_subqueues else None
+        if canon_key in key_map:
+            return key_map[canon_key]
+        return canon_key if canon_key in self.reference.house_subqueues else None
 
 
 @dataclass(frozen=True, slots=True)
@@ -206,10 +225,75 @@ def _apply_telemetry_coverage(coverage: str, issues: int | None) -> Any:
     return coverage
 
 
+def _map_registry_keys(
+    src: SubqueuesRegistryIndex,
+    ref: SubqueuesRegistryIndex,
+) -> dict[HouseKey, HouseKey | None]:
+    """Map canonical keys of src onto canonical keys of ref via direct key or aliases."""
+    if src is ref:
+        return {}
+    aliases_by_canon: dict[HouseKey, list[HouseKey]] = defaultdict(list)
+    for lookup_key, canon_key in src.lookup_to_canonical.items():
+        if lookup_key != canon_key:
+            aliases_by_canon[canon_key].append(lookup_key)
+
+    mapping: dict[HouseKey, HouseKey | None] = {}
+    for canon_key in src.house_subqueues:
+        target = ref.lookup_to_canonical.get(canon_key)
+        if target is None:
+            for alias_key in aliases_by_canon.get(canon_key, ()):
+                candidate = ref.lookup_to_canonical.get(alias_key)
+                if candidate is not None:
+                    target = candidate
+                    break
+        mapping[canon_key] = target
+    return mapping
+
+
+def _build_weekly_registry_view(
+    week_days: Sequence[date],
+    resolved_registries: Mapping[date, SubqueuesRegistryIndex],
+    reference: SubqueuesRegistryIndex,
+) -> _WeeklyRegistryView:
+    key_map_cache: dict[int, dict[HouseKey, HouseKey | None]] = {}
+    day_key_maps: dict[date, dict[HouseKey, HouseKey | None]] = {}
+    dropped_src_keys: set[HouseKey] = set()
+    for day in week_days:
+        reg = resolved_registries.get(day)
+        if reg is None:
+            continue
+        reg_id = id(reg)
+        if reg_id not in key_map_cache:
+            mapped = _map_registry_keys(reg, reference)
+            key_map_cache[reg_id] = mapped
+            for src_key, target_key in mapped.items():
+                if target_key is None:
+                    dropped_src_keys.add(src_key)
+        day_key_maps[day] = key_map_cache[reg_id]
+    return _WeeklyRegistryView(
+        reference=reference,
+        day_registries=dict(resolved_registries),
+        day_key_maps=day_key_maps,
+        dropped_keys_count=len(dropped_src_keys),
+    )
+
+
+def weekly_registry_dropped_keys(
+    daily_registries: Mapping[date, SubqueuesRegistryIndex] | None,
+) -> int:
+    """Count distinct historical canonical keys absent from the latest weekly registry."""
+    if not daily_registries:
+        return 0
+    sorted_days = sorted(daily_registries)
+    reference = daily_registries[sorted_days[-1]]
+    view = _build_weekly_registry_view(sorted_days, daily_registries, reference)
+    return view.dropped_keys_count
+
+
 def _calc_affected_pct(affected: int, total: int) -> float | None:
     if total <= 0:
         return None
-    return round(min(100.0, (affected / total) * 100.0), 1)
+    return round((affected / total) * 100.0, 1)
 
 
 def _grid_to_intervals(
@@ -639,11 +723,16 @@ def _format_daily_address_section(
     has_open = facts.open_ended_events_count > 0
     scope_note = " (зафіксовано до закриття доби)" if dataset == "planned" else ""
     effective_coverage = _apply_telemetry_coverage(facts.coverage, telemetry_issues_count)
-    pct = (
-        _calc_affected_pct(unique_houses, registry_index.total_houses)
-        if registry_index is not None
-        else None
-    )
+    pct: float | None = None
+    if registry_index is not None:
+        matched_keys: set[HouseKey] = set()
+        for raw_key in facts.closed_house_intervals:
+            if raw_key in facts.excluded_house_keys:
+                continue
+            canon = registry_index.lookup_to_canonical.get(raw_key)
+            if canon is not None:
+                matched_keys.add(canon)
+        pct = _calc_affected_pct(len(matched_keys), registry_index.total_houses)
 
     if facts.events_count == 0:
         summary = f"{label} за {day_str}{scope_note}: відключень не зафіксовано."
@@ -733,19 +822,27 @@ def _collect_day_gpv_facts(
 
     by_subqueue: dict[str, dict[str, float]] = {}
     subqueue_grids: dict[str, str] = {}
+    missing_subqueues: list[str] = []
     outage_values: list[float] = []
     for sq in SUBQUEUE_IDS:
         sq_entry = subqueues_map.get(sq)
         grid = ALL_LIGHT_GRID_48
+        has_valid_grid = False
         if isinstance(sq_entry, Mapping):
             candidate = sq_entry.get("grid_48")
             if isinstance(candidate, str) and len(candidate) == 48:
                 grid = candidate
+                has_valid_grid = True
+        if not has_valid_grid:
+            missing_subqueues.append(sq)
         subqueue_grids[sq] = grid
         outage_h = round(grid.count("0") * 0.5, 1)
         light_h = round(24.0 - outage_h, 1)
         by_subqueue[sq] = {"outage_hours": outage_h, "light_hours": light_h}
         outage_values.append(outage_h)
+
+    if not canceled and missing_subqueues:
+        coverage = "partial"
 
     avg_h = round(sum(outage_values) / len(outage_values), 1)
     min_h = round(min(outage_values), 1)
@@ -763,6 +860,7 @@ def _collect_day_gpv_facts(
         max_outage_hours=max_h,
         by_subqueue=by_subqueue,
         subqueue_grids=subqueue_grids,
+        missing_subqueues=tuple(missing_subqueues),
     )
 
 
@@ -790,7 +888,7 @@ def _format_daily_gpv_section(
                 total_raw += cnt * hours
         affected_houses = affected
         total_house_hours = round(total_raw, 1)
-        avg_hours_per_house = round(min(24.0, total_raw / affected), 1) if affected > 0 else 0.0
+        avg_hours_per_house = round(total_raw / affected, 1) if affected > 0 else 0.0
 
     if not facts.data_available:
         summary = f"ГПВ за {day_str}: графік за добу відсутній або не застосовувався."
@@ -805,6 +903,8 @@ def _format_daily_gpv_section(
             f"у середньому {facts.avg_outage_hours:.1f} капсуло-год без світла "
             f"(від {facts.min_outage_hours:.1f} до {facts.max_outage_hours:.1f} по підчергах)."
         )
+        if facts.missing_subqueues:
+            summary += f" (немає графіка для підчерг: {', '.join(facts.missing_subqueues)})"
 
     return {
         "data_available": facts.data_available,
@@ -870,11 +970,9 @@ def _collect_day_combined_contributions(
         assert gpv_facts.subqueue_grids is not None
         for sq_tuple in registry_index.tuple_counts:
             combined_grid = _combine_subqueue_grids(sq_tuple, gpv_facts.subqueue_grids)
-            h = combined_grid.count("0") * 0.5
-            tuple_hours[sq_tuple] = h
-            tuple_intervals[sq_tuple] = (
-                _grid_to_intervals(combined_grid, target_date, tz) if h > 0 else []
-            )
+            ivs = _grid_to_intervals(combined_grid, target_date, tz) if "0" in combined_grid else []
+            tuple_intervals[sq_tuple] = ivs
+            tuple_hours[sq_tuple] = _intervals_hours(ivs)
 
     matched_house_hours: dict[HouseKey, float] = {}
     event_keys = set(em_matched) | set(pl_matched)
@@ -925,16 +1023,10 @@ def _format_okruh_rows(
     registry_index: SubqueuesRegistryIndex,
     okruh_affected: Mapping[str, int],
     okruh_hours: Mapping[str, float],
-    *,
-    okruh_totals_override: Mapping[str, int] | None = None,
 ) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for okruh_id, okruh_name in registry_index.okruh_names.items():
-        total_h = (
-            okruh_totals_override.get(okruh_id, 0)
-            if okruh_totals_override is not None
-            else registry_index.okruh_total_houses.get(okruh_id, 0)
-        )
+        total_h = registry_index.okruh_total_houses.get(okruh_id, 0)
         affected_h = okruh_affected.get(okruh_id, 0)
         hours_raw = okruh_hours.get(okruh_id, 0.0)
         rows.append(
@@ -1036,9 +1128,7 @@ def _build_daily_combined_section(
 
     affected_count = len(matched_hours)
     pct = _calc_affected_pct(affected_count, registry_index.total_houses)
-    avg_hours = (
-        round(min(24.0, matched_only_sum / affected_count), 1) if affected_count > 0 else 0.0
-    )
+    avg_hours = round(matched_only_sum / affected_count, 1) if affected_count > 0 else 0.0
     overlap_hours = round(max(0.0, individual_sum_raw - total_hours_raw), 1)
 
     covs = (em_section["coverage"], pl_section["coverage"], gpv_section["coverage"])
@@ -1162,7 +1252,7 @@ def _build_weekly_address_section(
     dataset: Literal["emergency", "planned"],
     start_day: date,
     end_day: date,
-    registry_index: SubqueuesRegistryIndex | None = None,
+    view: _WeeklyRegistryView | None = None,
     telemetry_issues_count: int | None = None,
 ) -> dict[str, Any]:
     label = "Аварійні" if dataset == "emergency" else "Планові"
@@ -1233,11 +1323,23 @@ def _build_weekly_address_section(
 
     unique_houses_week = len(unique_houses_set)
     avg_per_house = total_hours_raw / unique_houses_week if unique_houses_week > 0 else 0.0
-    pct = (
-        _calc_affected_pct(unique_houses_week, registry_index.total_houses)
-        if registry_index is not None
-        else None
-    )
+    pct: float | None = None
+    if view is not None:
+        matched_houses_set: set[HouseKey] = set()
+        for f in available_days:
+            day_reg = view.day_registries.get(f.target_date)
+            if day_reg is None:
+                continue
+            for raw_key in f.closed_house_intervals:
+                if raw_key in f.excluded_house_keys:
+                    continue
+                canon = day_reg.lookup_to_canonical.get(raw_key)
+                if canon is None:
+                    continue
+                ref_key = view.to_reference(f.target_date, canon)
+                if ref_key is not None:
+                    matched_houses_set.add(ref_key)
+        pct = _calc_affected_pct(len(matched_houses_set), view.reference.total_houses)
 
     days_list: list[dict[str, Any]] = []
     peak_day: dict[str, Any] | None = None
@@ -1325,6 +1427,7 @@ def _build_weekly_gpv_section(
     *,
     start_day: date,
     end_day: date,
+    view: _WeeklyRegistryView | None = None,
     day_registries: Mapping[date, SubqueuesRegistryIndex] | None = None,
     fallback_registry: SubqueuesRegistryIndex | None = None,
     telemetry_issues_count: int | None = None,
@@ -1341,8 +1444,10 @@ def _build_weekly_gpv_section(
         for f in day_facts
     ]
 
-    latest_registry: SubqueuesRegistryIndex | None = fallback_registry
-    if day_registries:
+    latest_registry: SubqueuesRegistryIndex | None = (
+        view.reference if view is not None else fallback_registry
+    )
+    if view is None and day_registries:
         for f in reversed(day_facts):
             if f.target_date in day_registries:
                 latest_registry = day_registries[f.target_date]
@@ -1389,14 +1494,19 @@ def _build_weekly_gpv_section(
     total_house_hours: float | None = None
     avg_hours_per_affected: float | None = None
 
-    has_any_registry = latest_registry is not None or bool(day_registries)
+    has_any_registry = view is not None or latest_registry is not None or bool(day_registries)
     if has_any_registry:
         affected_set: set[HouseKey] = set()
         gpv_total_raw = 0.0
+        kept_hours_raw = 0.0
         for f in available_days:
             if f.subqueue_grids is None:
                 continue
-            day_reg = (day_registries or {}).get(f.target_date) or fallback_registry
+            day_reg = (
+                view.day_registries.get(f.target_date)
+                if view is not None
+                else (day_registries or {}).get(f.target_date) or fallback_registry
+            )
             if day_reg is None:
                 continue
             tuple_hours = {
@@ -1406,12 +1516,19 @@ def _build_weekly_gpv_section(
             for canon_key, sq_tuple in day_reg.house_subqueues.items():
                 h = tuple_hours.get(sq_tuple, 0.0)
                 if h > 0:
-                    affected_set.add(canon_key)
                     gpv_total_raw += h
+                    if view is not None:
+                        ref_key = view.to_reference(f.target_date, canon_key)
+                        if ref_key is not None:
+                            affected_set.add(ref_key)
+                            kept_hours_raw += h
+                    else:
+                        affected_set.add(canon_key)
+                        kept_hours_raw += h
         affected_houses_week = len(affected_set)
         total_house_hours = round(gpv_total_raw, 1)
         avg_hours_per_affected = (
-            round(gpv_total_raw / affected_houses_week, 1) if affected_houses_week > 0 else 0.0
+            round(kept_hours_raw / affected_houses_week, 1) if affected_houses_week > 0 else 0.0
         )
 
     summary = (
@@ -1443,13 +1560,13 @@ def _build_weekly_combined_section(
     em_days: Sequence[_DayAddressFacts],
     pl_days: Sequence[_DayAddressFacts],
     gpv_days: Sequence[_DayGpvFacts],
-    day_registries: Mapping[date, SubqueuesRegistryIndex],
-    latest_registry: SubqueuesRegistryIndex,
+    view: _WeeklyRegistryView,
     em_section: Mapping[str, Any],
     pl_section: Mapping[str, Any],
     gpv_section: Mapping[str, Any],
     tz: ZoneInfo,
 ) -> dict[str, Any]:
+    reference = view.reference
     period_str = _format_period_uk(start_day, end_day)
     any_data = any(
         em.data_available or pl.data_available or gpv.data_available
@@ -1459,14 +1576,14 @@ def _build_weekly_combined_section(
         return {
             "data_available": False,
             "coverage": "missing",
-            "total_registry_houses": latest_registry.total_houses,
+            "total_registry_houses": reference.total_houses,
             "affected_houses_week": None,
             "affected_addresses_pct": None,
             "total_house_hours": None,
             "avg_hours_per_affected_house": None,
             "overlap_house_hours": None,
             "unmatched_event_houses": None,
-            "registry_reference_version": latest_registry.reference_version,
+            "registry_reference_version": reference.reference_version,
             "by_okruh": [],
             "unmatched_by_street": [],
             "summary_text": f"Сукупно за тиждень {period_str}: дані за тиждень відсутні.",
@@ -1476,8 +1593,6 @@ def _build_weekly_combined_section(
     unmatched_affected_set: set[HouseKey] = set()
     okruh_affected_sets: dict[str, set[HouseKey]] = defaultdict(set)
     okruh_hours: dict[str, float] = defaultdict(float)
-    weekly_registry_houses: set[HouseKey] = set()
-    weekly_okruh_houses: dict[str, set[HouseKey]] = defaultdict(set)
     week_settlement_names: dict[str, str] = {}
     week_street_names: dict[tuple[str, str], str] = {}
     matched_hours_sum = 0.0
@@ -1486,11 +1601,7 @@ def _build_weekly_combined_section(
 
     for em_f, pl_f, gpv_f in zip(em_days, pl_days, gpv_days, strict=True):
         day = em_f.target_date
-        day_reg = day_registries.get(day, latest_registry)
-        for reg_key, reg_okruh in day_reg.house_okruh.items():
-            weekly_registry_houses.add(reg_key)
-            mapped_okruh = latest_registry.house_okruh.get(reg_key) or reg_okruh
-            weekly_okruh_houses[mapped_okruh].add(reg_key)
+        day_reg = view.day_registries.get(day, reference)
         week_settlement_names.update(pl_f.affected_settlements)
         week_settlement_names.update(em_f.affected_settlements)
         week_street_names.update(pl_f.street_display_names)
@@ -1513,15 +1624,18 @@ def _build_weekly_combined_section(
         individual_sum_raw += day_indiv_h
         unmatched_affected_set.update(day_unmatched_keys)
         for canon_key, h in day_matched.items():
+            ref_key = view.to_reference(day, canon_key)
+            if ref_key is None:
+                continue
             matched_hours_sum += h
-            matched_affected_set.add(canon_key)
-            okruh_id = latest_registry.house_okruh.get(canon_key) or day_reg.house_okruh[canon_key]
-            okruh_affected_sets[okruh_id].add(canon_key)
+            matched_affected_set.add(ref_key)
+            okruh_id = reference.house_okruh[ref_key]
+            okruh_affected_sets[okruh_id].add(ref_key)
             okruh_hours[okruh_id] += h
 
-    total_registry_union = len(weekly_registry_houses) or latest_registry.total_houses
+    total_registry_ref = reference.total_houses
     affected_week = len(matched_affected_set)
-    pct = _calc_affected_pct(affected_week, total_registry_union)
+    pct = _calc_affected_pct(affected_week, total_registry_ref)
     avg_affected = round(matched_hours_sum / affected_week, 1) if affected_week > 0 else 0.0
     overlap_hours = round(max(0.0, individual_sum_raw - total_hours_raw), 1)
 
@@ -1534,34 +1648,28 @@ def _build_weekly_combined_section(
         combined_coverage = "complete"
 
     okruh_affected_counts = {k: len(v) for k, v in okruh_affected_sets.items()}
-    okruh_total_counts = {k: len(v) for k, v in weekly_okruh_houses.items()}
     unmatched_by_street = _format_unmatched_by_street(
         unmatched_affected_set, week_settlement_names, week_street_names
     )
     pct_str = f"{pct:.1f}%" if pct is not None else "—"
     summary = (
         f"Сукупно за тиждень {period_str}: {_format_int(affected_week)} з "
-        f"{_format_int(total_registry_union)} будинків ({pct_str}) зачеплено; "
+        f"{_format_int(total_registry_ref)} будинків ({pct_str}) зачеплено; "
         f"{round(total_hours_raw, 1):.1f} будинко-год."
     )
 
     return {
         "data_available": True,
         "coverage": combined_coverage,
-        "total_registry_houses": total_registry_union,
+        "total_registry_houses": total_registry_ref,
         "affected_houses_week": affected_week,
         "affected_addresses_pct": pct,
         "total_house_hours": round(total_hours_raw, 1),
         "avg_hours_per_affected_house": avg_affected,
         "overlap_house_hours": overlap_hours,
         "unmatched_event_houses": len(unmatched_affected_set),
-        "registry_reference_version": latest_registry.reference_version,
-        "by_okruh": _format_okruh_rows(
-            latest_registry,
-            okruh_affected_counts,
-            okruh_hours,
-            okruh_totals_override=okruh_total_counts,
-        ),
+        "registry_reference_version": reference.reference_version,
+        "by_okruh": _format_okruh_rows(reference, okruh_affected_counts, okruh_hours),
         "unmatched_by_street": unmatched_by_street,
         "summary_text": summary,
     }
@@ -1649,13 +1757,19 @@ def build_weekly_stats(
         week_days, telemetry_by_date, contours=frozenset({"gpv-today", "gpv"})
     )
 
+    weekly_view: _WeeklyRegistryView | None = (
+        _build_weekly_registry_view(week_days, resolved_registries, latest_registry)
+        if latest_registry is not None
+        else None
+    )
+
     covered_days = 7 - len(missing_days)
     em_section = _build_weekly_address_section(
         em_days,
         dataset="emergency",
         start_day=monday,
         end_day=sunday,
-        registry_index=latest_registry,
+        view=weekly_view,
         telemetry_issues_count=em_issues,
     )
     pl_section = _build_weekly_address_section(
@@ -1663,13 +1777,14 @@ def build_weekly_stats(
         dataset="planned",
         start_day=monday,
         end_day=sunday,
-        registry_index=latest_registry,
+        view=weekly_view,
         telemetry_issues_count=pl_issues,
     )
     gpv_section = _build_weekly_gpv_section(
         gpv_days,
         start_day=monday,
         end_day=sunday,
+        view=weekly_view,
         day_registries=resolved_registries,
         fallback_registry=latest_registry,
         telemetry_issues_count=gpv_issues,
@@ -1695,15 +1810,14 @@ def build_weekly_stats(
         "planned": pl_section,
         "gpv": gpv_section,
     }
-    if latest_registry is not None:
+    if weekly_view is not None:
         payload["combined"] = _build_weekly_combined_section(
             start_day=monday,
             end_day=sunday,
             em_days=em_days,
             pl_days=pl_days,
             gpv_days=gpv_days,
-            day_registries=resolved_registries,
-            latest_registry=latest_registry,
+            view=weekly_view,
             em_section=em_section,
             pl_section=pl_section,
             gpv_section=gpv_section,

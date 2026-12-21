@@ -97,8 +97,9 @@ $$\text{Union}_D(h) = \text{merge\_intervals}\big(\text{GPV}_D(h) \cup \text{Eme
   $$\text{overlap} = \max\Big(0,\; \Sigma_{\text{окремих}} (\text{GPV} + \text{Emergency} + \text{Planned}) - \text{Union}\Big)$$
   Показує, скільки будинко-годин було б пораховано двічі при простому додаванні секцій `emergency + planned + gpv`.
 - **Зіставлені vs незіставлені будинки:**
-  - `affected_houses` / `affected_houses_week` у `combined` рахує **лише зіставлені з реєстром будинки**, завдяки чому частка громади гарантовано перебуває в межах `0..100 %`.
+  - `affected_houses` / `affected_houses_week` у `combined` рахує **лише зіставлені з реєстром будинки** (для тижня — приведені до **останньої (еталонної) версії реєстру тижня** через прямий ключ і `aliases`), завдяки чому кожен будинок рахується один раз і `affected <= total_registry_houses` виконується за побудовою. Ключі зі старіших версій реєстру, яких немає в еталонній версії, відкидаються з лічильників будинків/округів, але їхні години залишаються у `total_house_hours`.
   - Реальні житлові будинки з `emergency`/`planned`, яких немає в реєстрі `subqueues` і які не мають `disposition == "excluded"`, виносяться в `unmatched_event_houses`, а їхні об'єднані інтервали (`Emergency ∪ Planned`) додаються до сумарного `total_house_hours` та `overlap_house_hours`.
+- **DST-узгодженість у `combined`:** для всіх будинків (як із перетином подій, так і лише під ГПВ) у `combined` використовуються фактичні години в `Europe/Kyiv` (`_intervals_hours`), тоді як окремі секції `gpv` зберігають півгодинну капсульну семантику (`wall_clock_capsules_30m`).
 
 ### 6.2. Розріз за старостинськими округами (`ST-7`, `by_okruh`)
 
@@ -107,9 +108,25 @@ $$\text{Union}_D(h) = \text{merge\_intervals}\big(\text{GPV}_D(h) \cup \text{Eme
 
 ### 6.3. Частка зачеплених адрес (`ST-8`)
 
-Для `emergency`, `planned`, `combined` і кожного округу в `by_okruh` обчислюється:
+Для `emergency`, `planned`, `combined` і кожного округу в `by_okruh` обчислюється без тихого обрізання `min(100.0, ...)`:
 
-$$\text{affected\_addresses\_pct} = \text{round}\!\left(\min\!\left(100.0,\; \frac{\text{affected}}{\text{total\_registry\_houses}} \cdot 100\right), 1\right)$$
+$$\text{affected\_addresses\_pct} = \text{round}\!\left(\frac{\text{affected\_matched}}{\text{total\_registry\_houses}} \cdot 100,\; 1\right)$$
+
+- Чисельником для `emergency` та `planned` є кількість унікальних **зіставлених із реєстром** будинків (без незіставлених адрес і технічних виключень `disposition == "excluded"`; для тижня — приведених до еталонної версії реєстру). Поля `unique_houses` / `unique_houses_week` зберігають повну кількість спостережених токенів без зміни схеми.
+- Знаменником для доби є активна версія реєстру доби, а для тижня — остання (еталонна) версія реєстру тижня.
+
+### 6.4. Валідаційний гейт ([`src/core/stats_guard.py`](../src/core/stats_guard.py))
+
+Перед записом `daily.json` і `weekly.json` (а також їхніх архівних копій) виконується чиста логічна перевірка інваріантів (без runtime-залежності від `jsonschema`):
+
+- усі значення `affected_addresses_pct` (`emergency`, `planned`, `combined`, `by_okruh[]`) перебувають у `[0, 100]`;
+- `combined.affected_houses` / `affected_houses_week <= combined.total_registry_houses`;
+- для кожного округу `affected_houses <= total_houses`, `Σ total_houses == combined.total_registry_houses`, `Σ affected_houses == combined.affected_*`;
+- `gpv.affected_houses` / `affected_houses_week <= combined.total_registry_houses` (коли секція `combined` присутня);
+- середні/максимальні години не перевищують DST-меж (`25.0` год/добу, `175.0` год/тиждень);
+- лічильники будинків і `total_house_hours` невід'ємні.
+
+У разі порушення хоча б одного інваріанта файл **не записується** (попередня валідна вітрина лишається недоторканною), а `data/status/stats.json` переводиться у `status: "error"` із переліком порушень у `details.gate_violations`. Тихе обрізання `min(100.0, ...)` та `min(24.0, ...)` прибрано.
 
 ---
 
@@ -121,7 +138,7 @@ $$\text{affected\_addresses\_pct} = \text{round}\!\left(\min\!\left(100.0,\; \fr
 - Значення `enum.coverage`:
   - `complete` — повні архівні дані за період без збоїв телеметрії;
   - `state_at_rollover` — типова полнота для `planned` (знімок вітрини на момент закриття доби `00:03`, адже планові події не мають архіву кожної інтраденної зміни);
-  - `partial` — дані неповні (ГПВ `canceled`, неповний тиждень `< 7` діб, або зафіксовані збої телеметрії);
+  - `partial` — дані неповні (ГПВ `canceled`, відсутній `grid_48` для частини підчерг у ГПВ, неповний тиждень `< 7` діб, або зафіксовані збої телеметрії);
   - `missing` — сирі архіви за добу/тиждень відсутні.
 
 ### 7.2. Вплив телеметрії (`ST-3`)
@@ -134,7 +151,7 @@ $$\text{affected\_addresses\_pct} = \text{round}\!\left(\min\!\left(100.0,\; \fr
 
 ### 7.3. Статуси, retention і заморозка тижнів
 
-- **`data/status/stats.json`:** `ok` (усе обчислено без пропусків), `attention` (відсутній один із сирих архівів за `D-1`, валідний JSON не затирається), `error` (пошкоджений JSON сирого архіву; попередня вітрина зберігається недоторканною).
+- **`data/status/stats.json`:** `ok` (усе обчислено без пропусків і попереджень), `attention` (відсутній сирий архів за `D-1` або `community-profile.json` недоступний за наявного реєстру `subqueues` — `by_okruh` відкочується до н.п.), `error` (збій валідаційного гейту або пошкоджений JSON сирого архіву; попередня валідна вітрина зберігається недоторканною). Якщо архів тижня ще не існує, а одна доба тижня пошкоджена, тиждень формується з позначкою неповних даних (`missing_days` / `partial`), але статус лишається `error` із `details.corrupt_days`. У `details` також фіксуються `gate_violations`, `warnings`, `registry_retroactive_days` і `weekly_registry_dropped_keys`.
 - **Retention ([`config.yaml`](../config.yaml)):** добові архіви `archive/stats/` зберігаються **30 днів**, тижневі `archive/stats/weekly/` — **12 тижнів**.
 - **Заморозка тижнів:** тижні, чий понеділок старіший за `reference_date − archive_days` (30 дн.) і які вже мають `period.recompute_frozen = true`, повторно не перераховуються після вилучення сирих добових архівів.
 - **Тижневі перерахунки:** при кожній ротації перераховуються останні `weekly_recompute_weeks` завершені тижні (за замовчуванням `2`), вітрина `data/stats/weekly.json` містить останній завершений ISO-тиждень (`Пн–Нд`).
@@ -144,8 +161,8 @@ $$\text{affected\_addresses\_pct} = \text{round}\!\left(\min\!\left(100.0,\; \fr
 ## 8. Архітектура коду, схеми та розвиток
 
 - **Схеми контрактів:** [`schemas/stats-daily.schema.json`](../schemas/stats-daily.schema.json), [`schemas/stats-weekly.schema.json`](../schemas/stats-weekly.schema.json), [`schemas/stats-ops-weekly.schema.json`](../schemas/stats-ops-weekly.schema.json), приклади `#6–#8` у [`docs/07-data-contracts.md`](07-data-contracts.md), терміни у [`terminology/terms.yaml`](../terminology/terms.yaml) і [`docs/14-terminology.md`](14-terminology.md).
-- **Модулі Python:** [`src/core/analytics.py`](../src/core/analytics.py) (чисте ядро відключень), [`src/core/ops_analytics.py`](../src/core/ops_analytics.py) (чисте ядро операційної аналітики кронів — `ST-11`), [`src/core/stats_pipeline.py`](../src/core/stats_pipeline.py) (I/O-пайплайн), [`src/core/rollover.py`](../src/core/rollover.py) (виклик `_sync_stats_for_date` і retention).
+- **Модулі Python:** [`src/core/analytics.py`](../src/core/analytics.py) (чисте ядро відключень), [`src/core/stats_guard.py`](../src/core/stats_guard.py) (чистий валідаційний гейт інваріантів), [`src/core/ops_analytics.py`](../src/core/ops_analytics.py) (чисте ядро операційної аналітики кронів — `ST-11`), [`src/core/stats_pipeline.py`](../src/core/stats_pipeline.py) (I/O-пайплайн із per-run кешуванням архівів і телеметрії), [`src/core/rollover.py`](../src/core/rollover.py) (виклик `_sync_stats_for_date` і retention).
 - **Реалізовано в Хвилі 3 (`2026-12-21`):**
   - **`ST-9` (`combined.unmatched_by_street`):** групування незіставлених житлових адрес подій (крім `excluded`) за `(settlement_id, street)` із лімітом `25` вулиць і до `10` прикладів будинків.
-  - **Узгодженість тижневого `by_okruh` при зміні реєстру посеред тижня:** знаменники `total_registry_houses` і `by_okruh[].total_houses` у `weekly.json` обчислюються як об'єднання (`union`) адрес усіх активних версій реєстру тижня, що гарантує `0 <= affected_houses <= total_houses`.
+  - **Узгодженість тижневого `by_okruh`, `gpv` і `combined` при зміні реєстру посеред тижня (оновлено `2026-12-21`):** замість `union` адрес усіх версій тижня всі історичні ключі приводяться до **останньої (еталонної) версії реєстру тижня** через прямі ключі та `aliases`; це усуває подвійний підрахунок при перейменуваннях і гарантує `0 <= affected_houses <= total_houses`.
   - **`ST-11` (`data/stats/ops-weekly.json`, `archive/stats/ops/YYYY-WNN.json`):** автоматичне щотижневе зведення ефективності кронів, колізій, лагів виявлення аварій і часу появи ГПВ на основі чистого [`src/core/ops_analytics.py`](../src/core/ops_analytics.py).

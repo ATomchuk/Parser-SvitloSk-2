@@ -962,8 +962,8 @@ terms:
     kind: field
     uk: частка зачеплених адрес, %
     en: affected addresses percentage
-    definition_uk: Відсоток унікальних будинків у зрізі аналітики відносно загальної кількості будинків у довіднику підчерг (0..100).
-    definition_en: Percentage of unique houses affected in the analytics slice relative to total registry houses (0..100).
+    definition_uk: Відсоток унікальних будинків, зіставлених із довідником підчерг (останньою версією для тижня; без незіставлених і виключених адрес), відносно загальної кількості будинків у цьому довіднику (0..100).
+    definition_en: Percentage of unique houses matched to the subqueue registry (latest version for weekly stats; excluding unmatched and excluded addresses) relative to total houses in that registry (0..100).
     code_refs: [src/core/analytics.py]
     status: canonical
     since: "1.0"

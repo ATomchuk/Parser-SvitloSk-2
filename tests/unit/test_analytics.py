@@ -18,6 +18,7 @@ from src.core.analytics import (
 )
 from src.core.clock import KYIV_TZ
 from src.core.constants import ALL_LIGHT_GRID_48, SUBQUEUE_IDS
+from src.core.stats_guard import validate_daily_stats, validate_weekly_stats
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 COMMUNITY_ID = "UA68040390000011141"
@@ -642,6 +643,7 @@ def test_wave2_subqueues_integration_gpv_combined_okruhy_and_coverage() -> None:
         "status": "updated",
         "revision": 2,
         "subqueues": {
+            **{sq: {"grid_48": ALL_LIGHT_GRID_48} for sq in SUBQUEUE_IDS},
             "1.1": {"grid_48": _grid(range(16, 20))},  # 08:00-10:00 (2h)
             "1.2": {"grid_48": _grid(range(18, 22))},  # 09:00-11:00 (2h); multi-sq house 2 -> 3h
             "2.1": {"grid_48": _grid(range(24, 28))},  # 12:00-14:00 (2h)
@@ -719,8 +721,8 @@ def test_wave2_subqueues_integration_gpv_combined_okruhy_and_coverage() -> None:
     assert daily["gpv"]["coverage"] == "complete"
     assert daily["gpv"]["telemetry_issues_count"] == 0
 
-    # ST-8: affected_addresses_pct
-    assert daily["emergency"]["affected_addresses_pct"] == 75.0
+    # ST-8: affected_addresses_pct (matched registry houses only; excludes unmatched & premises)
+    assert daily["emergency"]["affected_addresses_pct"] == 25.0
     assert daily["planned"]["affected_addresses_pct"] == 25.0
 
     # ST-5: GPV house-hours (house1=2h, house2=3h, house3=2h, house4=2h -> 9.0h)
@@ -820,7 +822,7 @@ def test_weekly_combined_midweek_registry_change_keeps_affected_le_total() -> No
         },
         settlement_to_okruh=okruh_map,
     )
-    # Mid-week registry drops house 2 and adds house 3 (union = {1, 2, 3} -> 3 houses)
+    # Mid-week registry drops house 2 and adds house 3 -> reference v2 has {1, 3} (2 houses)
     reg_v2 = build_subqueues_registry_index(
         {
             "reference_version": "2026-12-18",
@@ -874,9 +876,284 @@ def test_weekly_combined_midweek_registry_change_keeps_affected_le_total() -> No
         daily_registries={d_mon: reg_v1, d_fri: reg_v2},
     )
     _validate("stats-weekly.schema.json", weekly)
+    assert validate_weekly_stats(weekly) == []
     comb = weekly["combined"]
-    assert comb["total_registry_houses"] == 3
-    assert comb["affected_houses_week"] == 3
+    assert comb["total_registry_houses"] == 2
+    assert comb["affected_houses_week"] == 2
+    assert comb["affected_addresses_pct"] == 100.0
     city_row = comb["by_okruh"][0]
     assert city_row["affected_houses"] <= city_row["total_houses"]
-    assert city_row["total_houses"] == 3
+    assert city_row["total_houses"] == 2
+    assert city_row["affected_houses"] == 2
+    # House 2's Monday hours still count in total_house_hours (3 houses * 2h = 6.0 + 2 * 2h = 4.0)
+    assert comb["total_house_hours"] == 8.0
+
+
+def test_weekly_registry_rename_via_alias_no_double_count() -> None:
+    d_mon = date(2026, 12, 14)
+    d_fri = date(2026, 12, 18)
+    okruh_map = {"UA_CITY": ("city_center", "м. Старокостянтинів")}
+    reg_v1 = build_subqueues_registry_index(
+        {
+            "reference_version": "2026-12-14",
+            "items": [
+                {
+                    "settlement_id": "UA_CITY",
+                    "settlement": "м. Старокостянтинів",
+                    "canonical_street": "Миру",
+                    "aliases": [],
+                    "house_key": "1",
+                    "subqueues": ["1.1"],
+                },
+            ],
+        },
+        settlement_to_okruh=okruh_map,
+    )
+    reg_v2 = build_subqueues_registry_index(
+        {
+            "reference_version": "2026-12-18",
+            "items": [
+                {
+                    "settlement_id": "UA_CITY",
+                    "settlement": "м. Старокостянтинів",
+                    "canonical_street": "Мирна",
+                    "aliases": ["Миру"],
+                    "house_key": "1",
+                    "subqueues": ["1.1"],
+                },
+            ],
+        },
+        settlement_to_okruh=okruh_map,
+    )
+    assert reg_v1 is not None and reg_v2 is not None
+    gpv_grid = "0" * 4 + "1" * 44
+    gpv_mon = {
+        "schema_version": "1.0",
+        "dataset": "gpv",
+        "slice": "today",
+        "date": d_mon.isoformat(),
+        "generated_at": "2026-12-14T23:00:00+02:00",
+        "status": "updated",
+        "revision": 1,
+        "subqueues": {"1.1": {"grid_48": gpv_grid}},
+    }
+    gpv_fri = {
+        **gpv_mon,
+        "date": d_fri.isoformat(),
+        "generated_at": "2026-12-18T23:00:00+02:00",
+    }
+    weekly = build_weekly_stats(
+        2026,
+        51,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2026, 12, 21, 0, 3, tzinfo=KYIV_TZ),
+        daily_raw_archives={
+            d_mon: {"emergency": None, "planned": None, "gpv": gpv_mon},
+            d_fri: {"emergency": None, "planned": None, "gpv": gpv_fri},
+        },
+        daily_registries={d_mon: reg_v1, d_fri: reg_v2},
+    )
+    _validate("stats-weekly.schema.json", weekly)
+    assert validate_weekly_stats(weekly) == []
+    assert weekly["gpv"]["affected_houses_week"] == 1
+    assert weekly["combined"]["total_registry_houses"] == 1
+    assert weekly["combined"]["affected_houses_week"] == 1
+    assert weekly["combined"]["affected_addresses_pct"] == 100.0
+
+
+def test_weekly_address_pct_uses_reference_and_excludes_unmatched() -> None:
+    d_mon = date(2026, 12, 14)
+    d_fri = date(2026, 12, 18)
+    okruh_map = {"UA_CITY": ("city_center", "м. Старокостянтинів")}
+    reg_v1 = build_subqueues_registry_index(
+        {
+            "reference_version": "2026-12-14",
+            "items": [
+                {
+                    "settlement_id": "UA_CITY",
+                    "settlement": "м. Старокостянтинів",
+                    "canonical_street": "Миру",
+                    "aliases": [],
+                    "house_key": "1",
+                    "subqueues": ["1.1"],
+                },
+                {
+                    "settlement_id": "UA_CITY",
+                    "settlement": "м. Старокостянтинів",
+                    "canonical_street": "Стара",
+                    "aliases": [],
+                    "house_key": "2",
+                    "subqueues": ["1.1"],
+                },
+            ],
+        },
+        settlement_to_okruh=okruh_map,
+    )
+    reg_v2 = build_subqueues_registry_index(
+        {
+            "reference_version": "2026-12-18",
+            "items": [
+                {
+                    "settlement_id": "UA_CITY",
+                    "settlement": "м. Старокостянтинів",
+                    "canonical_street": "Миру",
+                    "aliases": [],
+                    "house_key": "1",
+                    "subqueues": ["1.1"],
+                },
+            ],
+        },
+        settlement_to_okruh=okruh_map,
+    )
+    assert reg_v1 is not None and reg_v2 is not None
+    em_mon = _addr_slice(
+        "emergency",
+        d_mon,
+        [
+            _addr_event(
+                "em-1",
+                settlement_id="UA_CITY",
+                street="Миру",
+                starts_at="2026-12-14T08:00:00+02:00",
+                ends_at="2026-12-14T10:00:00+02:00",
+                resolved_at="2026-12-14T10:00:00+02:00",
+                last_seen_at="2026-12-14T10:00:00+02:00",
+                houses=["1", "гараж 5"],
+            ),
+            _addr_event(
+                "em-2",
+                settlement_id="UA_CITY",
+                street="Стара",
+                starts_at="2026-12-14T08:00:00+02:00",
+                ends_at="2026-12-14T10:00:00+02:00",
+                resolved_at="2026-12-14T10:00:00+02:00",
+                last_seen_at="2026-12-14T10:00:00+02:00",
+                houses=["2"],
+            ),
+            _addr_event(
+                "em-3",
+                settlement_id="UA_CITY",
+                street="Лісова",
+                starts_at="2026-12-14T08:00:00+02:00",
+                ends_at="2026-12-14T10:00:00+02:00",
+                resolved_at="2026-12-14T10:00:00+02:00",
+                last_seen_at="2026-12-14T10:00:00+02:00",
+                houses=["99"],
+            ),
+        ],
+    )
+    weekly = build_weekly_stats(
+        2026,
+        51,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2026, 12, 21, 0, 3, tzinfo=KYIV_TZ),
+        daily_raw_archives={
+            d_mon: {"emergency": em_mon, "planned": None, "gpv": None},
+            d_fri: {"emergency": None, "planned": None, "gpv": None},
+        },
+        daily_registries={d_mon: reg_v1, d_fri: reg_v2},
+    )
+    _validate("stats-weekly.schema.json", weekly)
+    assert validate_weekly_stats(weekly) == []
+    # Raw unique_houses_week keeps all observed tokens; pct uses matched reference house only (1/1)
+    assert weekly["emergency"]["affected_addresses_pct"] == 100.0
+
+
+def test_gpv_missing_subqueue_marks_partial() -> None:
+    d_day = date(2026, 12, 15)
+    subqueues = {sq: {"grid_48": ALL_LIGHT_GRID_48} for sq in SUBQUEUE_IDS if sq != "3.1"}
+    subqueues["3.2"] = {"grid_48": "bad"}
+    gpv_slice = {
+        "schema_version": "1.0",
+        "dataset": "gpv",
+        "slice": "today",
+        "date": d_day.isoformat(),
+        "generated_at": "2026-12-15T23:00:00+02:00",
+        "status": "updated",
+        "revision": 1,
+        "subqueues": subqueues,
+    }
+    daily = build_daily_stats(
+        d_day,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2026, 12, 16, 0, 3, tzinfo=KYIV_TZ),
+        emergency_slice=None,
+        planned_slice=None,
+        gpv_slice=gpv_slice,
+    )
+    _validate("stats-daily.schema.json", daily)
+    assert validate_daily_stats(daily) == []
+    assert daily["gpv"]["coverage"] == "partial"
+    assert "3.1" in daily["gpv"]["summary_text"]
+    assert "3.2" in daily["gpv"]["summary_text"]
+
+
+def test_combined_dst_spring_forward_consistent_hours() -> None:
+    # 2027-03-28 is Europe/Kyiv spring-forward (23 real hours).
+    d_dst = date(2027, 3, 28)
+    okruh_map = {"UA_CITY": ("city_center", "м. Старокостянтинів")}
+    reg = build_subqueues_registry_index(
+        {
+            "reference_version": "2027-03-01",
+            "items": [
+                {
+                    "settlement_id": "UA_CITY",
+                    "settlement": "м. Старокостянтинів",
+                    "canonical_street": "Миру",
+                    "aliases": [],
+                    "house_key": "1",
+                    "subqueues": ["1.1"],
+                },
+                {
+                    "settlement_id": "UA_CITY",
+                    "settlement": "м. Старокостянтинів",
+                    "canonical_street": "Миру",
+                    "aliases": [],
+                    "house_key": "2",
+                    "subqueues": ["1.1"],
+                },
+            ],
+        },
+        settlement_to_okruh=okruh_map,
+    )
+    assert reg is not None
+    gpv_slice = {
+        "schema_version": "1.0",
+        "dataset": "gpv",
+        "slice": "today",
+        "date": d_dst.isoformat(),
+        "generated_at": "2027-03-28T23:00:00+03:00",
+        "status": "updated",
+        "revision": 1,
+        "subqueues": {"1.1": {"grid_48": "0" * 48}},
+    }
+    em_slice = _addr_slice(
+        "emergency",
+        d_dst,
+        [
+            _addr_event(
+                "em-dst",
+                settlement_id="UA_CITY",
+                street="Миру",
+                starts_at="2027-03-28T00:00:00+02:00",
+                ends_at="2027-03-28T06:00:00+03:00",
+                resolved_at="2027-03-28T06:00:00+03:00",
+                last_seen_at="2027-03-28T06:00:00+03:00",
+                houses=["1"],
+            ),
+        ],
+    )
+    daily = build_daily_stats(
+        d_dst,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2027, 3, 29, 0, 3, tzinfo=KYIV_TZ),
+        emergency_slice=em_slice,
+        planned_slice=None,
+        gpv_slice=gpv_slice,
+        registry_index=reg,
+    )
+    _validate("stats-daily.schema.json", daily)
+    assert validate_daily_stats(daily) == []
+    # Both houses get 23 real hours (not 23 for event+GPV and 24 for GPV-only).
+    assert daily["combined"]["total_house_hours"] == 46.0
+    assert daily["combined"]["avg_hours_per_house"] == 23.0

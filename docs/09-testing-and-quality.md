@@ -96,7 +96,7 @@ tests/
 7. Відсікання чужих громад — 100% на фікстурах.
 8. `subqueues`: `SUBQUEUE_IDS == enum.subqueue_id`; повторний XLSX → `exit 10`, 0 змін вітрин.
 9. `changes.json`: зникнення 1 прогін → запис живий (`miss_count=1`); 2 прогони → `removed`.
-10. `stats`: `grid_48`-капсули ↔ години; `completed` обмежено `min(resolved_at, ends_at)` (`ST-1`); `ends_at: null` не завищує точні години; `combined.total_house_hours <= Σ(gpv + emergency + planned)`; `affected_addresses_pct` у `[0, 100]`; DST 23/25 год.
+10. `stats`: `grid_48`-капсули ↔ години; `completed` обмежено `min(resolved_at, ends_at)` (`ST-1`); `ends_at: null` не завищує точні години; `combined.total_house_hours <= Σ(gpv + emergency + planned)`; `affected_addresses_pct` у `[0, 100]` (лише зіставлені з реєстром будинки, без `min(100.0)`); зведення тижня до еталонної версії реєстру через `aliases` без подвійного підрахунку; відсутня підчерга ГПВ → `partial`; валідаційний гейт (`src/core/stats_guard.py`) блокує запис при порушенні інваріантів; DST 23/25 год.
 11. `workflows`: усі опитувальні workflow і `daily-rollover.yml` мають `id: dedup` для `schedule`.
 
 ---

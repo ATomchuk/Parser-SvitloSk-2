@@ -2,6 +2,22 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Аудит модуля статистики: еталонний реєстр тижня, валідаційний гейт і тихі збої — 2026-12-21
+
+### Виправлено
+- **Усунення подвійного підрахунку в тижневій статистиці ([`src/core/analytics.py`](src/core/analytics.py)):** замість правила `union` із Хвилі 3 усі адреси тижня (у `combined`, `gpv` та відсотках `emergency`/`planned`) приводяться до **останньої (еталонної) версії реєстру тижня** через прямі ключі та `aliases`. Ключі, відсутні в еталонній версії, відкидаються з лічильників будинків/округів, але їхні години лишаються у `total_house_hours`.
+- **Чисельник `affected_addresses_pct` у `emergency`/`planned` ([`src/core/analytics.py`](src/core/analytics.py)):** рахується лише за унікальними зіставленими з реєстром будинками (без незіставлених адрес і технічних виключень `disposition == "excluded"`).
+- **Зняття маскувального обрізання ([`src/core/analytics.py`](src/core/analytics.py)):** прибрано `min(100.0, ...)` у `_calc_affected_pct()` і `min(24.0, ...)` у добових середніх годинах, щоб помилки не ховалися за штучним `100.0%` чи `24.0` год.
+- **DST-узгодженість у `combined` ([`src/core/analytics.py`](src/core/analytics.py)):** у дні переходу літній/зимовий час будинки лише під ГПВ у `combined` рахуються через реальні інтервальні години (`_intervals_hours`), як і будинки з перетином подій.
+
+### Додано
+- **Валідаційний гейт перед записом ([`src/core/stats_guard.py`](src/core/stats_guard.py), [`src/core/stats_pipeline.py`](src/core/stats_pipeline.py)):** чиста перевірка інваріантів (`affected <= total` для громади й кожного округу, суми `by_okruh`, `pct` у `[0, 100]`, `gpv.affected <= combined.total_registry_houses`, межі годин `25`/`175`, невід'ємність лічильників і годин). При порушенні зріз не записується, а `status/stats.json` отримує `status: "error"` із `details.gate_violations`.
+- **Діагностика тихих збоїв ([`src/core/analytics.py`](src/core/analytics.py), [`src/core/stats_pipeline.py`](src/core/stats_pipeline.py)):** відсутня або некоректна сітка підчерги ГПВ знижує `gpv.coverage` до `"partial"` із приміткою в `summary_text`; відсутність `community-profile.json` за наявного реєстру підчерг дає `status: "attention"`; ретроактивний вибір реєстру, пошкоджені доби тижня й кількість відкинутих історичних ключів фіксуються в `details`.
+
+### Змінено
+- **Пошкоджена доба в новому тижні й кеш прогону ([`src/core/stats_pipeline.py`](src/core/stats_pipeline.py)):** додано per-run кеш `_RunCache` (архіви й телеметрія кожної доби читаються один раз за `_sync_stats_for_date`); якщо тижневий архів іще не існує, пошкоджена доба не блокує побудову часткового тижня (`missing_days` / `partial`, але `status: "error"`).
+- **Документація та тести:** оновлено [`docs/21-stats-specification.md`](docs/21-stats-specification.md), [`docs/09-testing-and-quality.md`](docs/09-testing-and-quality.md), [`terminology/terms.yaml`](terminology/terms.yaml), [`docs/14-terminology.md`](docs/14-terminology.md); додано [`tests/unit/test_stats_guard.py`](tests/unit/test_stats_guard.py) і нові кейси в `test_analytics.py` та `test_analytics_rollover.py`.
+
 ## Хвиля 3 (Блоки 3А + 3Б): `ops-weekly.json` (`ST-11`), `unmatched_by_street` (`ST-9`), розведення `gpv-tomorrow` і мінімізація Pages (`P1-9`) — 2026-12-21
 
 ### Додано
