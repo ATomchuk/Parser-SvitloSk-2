@@ -1,6 +1,6 @@
 # 21. Специфікація модуля аналітики (`stats`)
 
-> Статус: **актуально** · Клас: **нормативний** · Оновлено: 2026-12-14 · Джерело істини: цей документ + [`schemas/stats-daily.schema.json`](../schemas/stats-daily.schema.json) + [`schemas/stats-weekly.schema.json`](../schemas/stats-weekly.schema.json) · Мова: uk
+> Статус: **актуально** · Клас: **нормативний** · Оновлено: 2026-12-21 · Джерело істини: цей документ + [`schemas/stats-daily.schema.json`](../schemas/stats-daily.schema.json) + [`schemas/stats-weekly.schema.json`](../schemas/stats-weekly.schema.json) + [`schemas/stats-ops-weekly.schema.json`](../schemas/stats-ops-weekly.schema.json) · Мова: uk
 
 ---
 
@@ -143,6 +143,9 @@ $$\text{affected\_addresses\_pct} = \text{round}\!\left(\min\!\left(100.0,\; \fr
 
 ## 8. Архітектура коду, схеми та розвиток
 
-- **Схеми контрактів:** [`schemas/stats-daily.schema.json`](../schemas/stats-daily.schema.json), [`schemas/stats-weekly.schema.json`](../schemas/stats-weekly.schema.json), приклади `#6–#7` у [`docs/07-data-contracts.md`](07-data-contracts.md), терміни у [`terminology/terms.yaml`](../terminology/terms.yaml) і [`docs/14-terminology.md`](14-terminology.md).
-- **Модулі Python:** [`src/core/analytics.py`](../src/core/analytics.py) (чисте ядро), [`src/core/stats_pipeline.py`](../src/core/stats_pipeline.py) (I/O-пайплайн), [`src/core/rollover.py`](../src/core/rollover.py) (виклик `_sync_stats_for_date` і зворотна сумісність експортів).
-- **Плановий розвиток (Хвиля 3 у [`docs/20`](20-modernization-analysis-and-optimization.md)):** `ST-9` (крос-чек незіставлених адрес із `subqueues` у `status/unrecognized-addresses.json`) та `ST-11` (автоматизована операційна тижнева статистика `ops-weekly.json` на базі [`tools/schedule_advisor.py`](../tools/schedule_advisor.py)).
+- **Схеми контрактів:** [`schemas/stats-daily.schema.json`](../schemas/stats-daily.schema.json), [`schemas/stats-weekly.schema.json`](../schemas/stats-weekly.schema.json), [`schemas/stats-ops-weekly.schema.json`](../schemas/stats-ops-weekly.schema.json), приклади `#6–#8` у [`docs/07-data-contracts.md`](07-data-contracts.md), терміни у [`terminology/terms.yaml`](../terminology/terms.yaml) і [`docs/14-terminology.md`](14-terminology.md).
+- **Модулі Python:** [`src/core/analytics.py`](../src/core/analytics.py) (чисте ядро відключень), [`src/core/ops_analytics.py`](../src/core/ops_analytics.py) (чисте ядро операційної аналітики кронів — `ST-11`), [`src/core/stats_pipeline.py`](../src/core/stats_pipeline.py) (I/O-пайплайн), [`src/core/rollover.py`](../src/core/rollover.py) (виклик `_sync_stats_for_date` і retention).
+- **Реалізовано в Хвилі 3 (`2026-12-21`):**
+  - **`ST-9` (`combined.unmatched_by_street`):** групування незіставлених житлових адрес подій (крім `excluded`) за `(settlement_id, street)` із лімітом `25` вулиць і до `10` прикладів будинків.
+  - **Узгодженість тижневого `by_okruh` при зміні реєстру посеред тижня:** знаменники `total_registry_houses` і `by_okruh[].total_houses` у `weekly.json` обчислюються як об'єднання (`union`) адрес усіх активних версій реєстру тижня, що гарантує `0 <= affected_houses <= total_houses`.
+  - **`ST-11` (`data/stats/ops-weekly.json`, `archive/stats/ops/YYYY-WNN.json`):** автоматичне щотижневе зведення ефективності кронів, колізій, лагів виявлення аварій і часу появи ГПВ на основі чистого [`src/core/ops_analytics.py`](../src/core/ops_analytics.py).

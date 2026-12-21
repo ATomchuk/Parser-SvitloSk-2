@@ -13,9 +13,7 @@ from tools.street_verifier.models import SettlementSourceConfig, SourceTarget
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_PROFILE_PATH = ROOT / "data" / "reference" / "community-profile.json"
-DEFAULT_OVERLAY_PATH = (
-    ROOT / "data" / "reference" / "subqueues_rules" / "settlement-overlay.json"
-)
+DEFAULT_OVERLAY_PATH = ROOT / "data" / "reference" / "subqueues_rules" / "settlement-overlay.json"
 DEFAULT_MAP_PATH = Path(__file__).resolve().parent / "sources-map.yaml"
 
 # KMU Resolution No. 55 (2010-01-27) transliteration table for Ukrainian -> Latin slugs
@@ -105,9 +103,7 @@ def _parse_source_target(raw: Any) -> SourceTarget | None:
         return None
     return SourceTarget(
         url=str(raw["url"]),
-        expected_katottg=(
-            str(raw["expected_katottg"]) if raw.get("expected_katottg") else None
-        ),
+        expected_katottg=(str(raw["expected_katottg"]) if raw.get("expected_katottg") else None),
         expected_index=str(raw["expected_index"]) if raw.get("expected_index") else None,
         expected_region_hint=(
             str(raw["expected_region_hint"]) if raw.get("expected_region_hint") else None

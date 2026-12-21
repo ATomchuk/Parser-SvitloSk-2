@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 from src.core.clock import SystemClock, ensure_aware, format_iso
 from src.core.config import load_config
 from src.core.constants import ALL_LIGHT_GRID_48, SUBQUEUE_IDS
+from src.core.manifest import canonical_json_bytes
 from src.core.storage import atomic_write_bytes, read_json
 
 _CONTOUR_ORDER: tuple[str, ...] = (
@@ -452,12 +453,26 @@ def _render_changelog_and_links(data_dir: Path, *, data_prefix: str) -> str:
 def _render_stats_section(data_dir: Path, *, data_prefix: str) -> str:
     daily = _read_mapping(data_dir / "stats" / "daily.json")
     weekly = _read_mapping(data_dir / "stats" / "weekly.json")
+    ops_weekly = _read_mapping(data_dir / "stats" / "ops-weekly.json")
 
     def _section_summary(payload: Mapping[str, Any], key: str) -> str:
         sec = payload.get(key)
         if isinstance(sec, Mapping) and isinstance(sec.get("summary_text"), str):
             return _esc(sec["summary_text"])
         return "—"
+
+    def _unmatched_note(payload: Mapping[str, Any]) -> str:
+        comb = payload.get("combined")
+        if not isinstance(comb, Mapping):
+            return ""
+        unm_list = comb.get("unmatched_by_street")
+        unm_count = comb.get("unmatched_event_houses")
+        if isinstance(unm_list, list) and unm_list:
+            return (
+                f'<div class="meta"><b>Незіставлено (<code>ST-9</code>):</b> '
+                f"{_esc(unm_count or 0)} буд. у {_esc(len(unm_list))} вул.</div>"
+            )
+        return ""
 
     d_date = _esc(daily.get("date") or "очікування")
     d_status = _esc(daily.get("status") or "—")
@@ -468,6 +483,7 @@ def _render_stats_section(data_dir: Path, *, data_prefix: str) -> str:
         f'<div class="meta"><b>Аварійні:</b> {_section_summary(daily, "emergency")}</div>'
         f'<div class="meta"><b>Планові:</b> {_section_summary(daily, "planned")}</div>'
         f'<div class="meta"><b>ГПВ:</b> {_section_summary(daily, "gpv")}</div>'
+        f"{_unmatched_note(daily)}"
         f'<div class="meta"><a href="{_esc(data_prefix)}/stats/daily.json">'
         "<code>stats/daily.json</code></a></div>"
         "</article>"
@@ -479,6 +495,14 @@ def _render_stats_section(data_dir: Path, *, data_prefix: str) -> str:
     w_from = _esc(period.get("from") or "—")
     w_to = _esc(period.get("to") or "—")
     w_cov = _esc(period.get("covered_days") if period.get("covered_days") is not None else 0)
+    ops_line = ""
+    if ops_weekly:
+        ops_sum = _esc(ops_weekly.get("summary_text") or "—")
+        ops_line = (
+            f'<div class="meta"><b>Операції (<code>ST-11</code>):</b> {ops_sum} · '
+            f'<a href="{_esc(data_prefix)}/stats/ops-weekly.json">'
+            "<code>stats/ops-weekly.json</code></a></div>"
+        )
     w_card = (
         '<article class="card">'
         '<div class="card-head"><strong>Тижнева статистика (Пн–Нд)</strong>'
@@ -486,6 +510,8 @@ def _render_stats_section(data_dir: Path, *, data_prefix: str) -> str:
         f'<div class="meta"><b>Аварійні:</b> {_section_summary(weekly, "emergency")}</div>'
         f'<div class="meta"><b>Планові:</b> {_section_summary(weekly, "planned")}</div>'
         f'<div class="meta"><b>ГПВ:</b> {_section_summary(weekly, "gpv")}</div>'
+        f"{_unmatched_note(weekly)}"
+        f"{ops_line}"
         f'<div class="meta"><a href="{_esc(data_prefix)}/stats/weekly.json">'
         "<code>stats/weekly.json</code></a></div>"
         "</article>"
@@ -746,6 +772,14 @@ def build_pages_site(
         if src_path.is_dir():
             ignore = shutil.ignore_patterns("state.json") if subdir == "subqueues" else None
             shutil.copytree(src_path, site_data / subdir, dirs_exist_ok=True, ignore=ignore)
+            if subdir == "subqueues":
+                # P1-9: minify large subqueues showcase files in the Pages artifact.
+                for large_name in ("registry.json", "tree.json"):
+                    target_file = site_data / "subqueues" / large_name
+                    if target_file.is_file():
+                        parsed = read_json(target_file)
+                        if parsed is not None:
+                            atomic_write_bytes(target_file, canonical_json_bytes(parsed))
 
     return output_dir / "status" / "index.html"
 

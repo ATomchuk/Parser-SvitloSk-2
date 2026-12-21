@@ -303,3 +303,60 @@ def test_schedule_advisor_fixes_a1_a2_a3_a4_a6(tmp_path: Path) -> None:
     md = schedule_advisor.render_schedule_markdown(report)
     assert "| `gpv-today` | 5 | 0 | 0.0% | 1 | 0 |" in md
     assert "Triggers:" in md
+
+
+def test_build_ops_weekly_stats_schema_valid(tmp_path: Path) -> None:
+    from datetime import date, datetime
+
+    from jsonschema import Draft202012Validator, FormatChecker
+
+    from src.core.clock import KYIV_TZ
+    from src.core.config import load_config
+    from src.core.ops_analytics import build_ops_weekly_stats
+    from src.core.stats_pipeline import finalize_ops_weekly_stats
+
+    root = Path(__file__).resolve().parent.parent.parent
+    schema = json.loads((root / "schemas" / "stats-ops-weekly.schema.json").read_text("utf-8"))
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+
+    d1 = date(2026, 12, 14)
+    tel_dir = tmp_path / "operational" / "telemetry"
+    tel_dir.mkdir(parents=True, exist_ok=True)
+    rec = {
+        "at": "2026-12-14T19:38:10+02:00",
+        "contour": "gpv-tomorrow",
+        "status": "degraded",
+        "source_state": "maintenance",
+        "data_changed": False,
+        "trigger": "workflow_dispatch",
+        "run_id": "999",
+    }
+    (tel_dir / "2026-12-14.jsonl").write_text(json.dumps(rec) + "\n", encoding="utf-8")
+
+    payload = build_ops_weekly_stats(
+        2026,
+        51,
+        community_id="UA68040390000011141",
+        generated_at=datetime(2026, 12, 21, 0, 3, tzinfo=KYIV_TZ),
+        telemetry_by_date={d1: [rec]},
+        daily_raw_archives={},
+    )
+    validator.validate(payload)
+    assert payload["status"] == "ok"
+    assert payload["telemetry_days"] == 1
+    assert payload["contours"][0]["error_runs"] == 1  # maintenance counts as error_runs
+
+    cfg = load_config(root / "config.yaml")
+    changed = finalize_ops_weekly_stats(
+        tmp_path,
+        2026,
+        51,
+        config=cfg,
+        now=datetime(2026, 12, 21, 0, 3, tzinfo=KYIV_TZ),
+        tz=KYIV_TZ,
+        write_showcase_ops=True,
+    )
+    assert changed is True
+    saved = json.loads((tmp_path / "stats" / "ops-weekly.json").read_text(encoding="utf-8"))
+    validator.validate(saved)
+    assert (tmp_path / "archive" / "stats" / "ops" / "2026-W51.json").is_file()

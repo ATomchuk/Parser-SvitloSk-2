@@ -24,6 +24,7 @@ SHOWCASE_DATASETS: tuple[tuple[str, str, tuple[str, str]], ...] = (
     ("gpv/tomorrow", "gpv", ("gpv", "tomorrow.json")),
     ("stats/daily", "stats", ("stats", "daily.json")),
     ("stats/weekly", "stats", ("stats", "weekly.json")),
+    ("stats/ops-weekly", "stats", ("stats", "ops-weekly.json")),
     ("subqueues/tree", "subqueues", ("subqueues", "tree.json")),
     ("subqueues/registry", "subqueues", ("subqueues", "registry.json")),
     ("subqueues/changes", "subqueues", ("subqueues", "changes.json")),

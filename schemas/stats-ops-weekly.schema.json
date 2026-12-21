@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://parser-svitlosk2.local/schemas/stats-ops-weekly.schema.json",
+  "title": "Weekly operational cron & source timing analytics",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "community_id",
+    "iso_week",
+    "period",
+    "generated_at",
+    "finalized_at",
+    "status",
+    "telemetry_days",
+    "telemetry_records",
+    "triggers",
+    "contours",
+    "collisions",
+    "outages",
+    "gpv",
+    "recommendations",
+    "summary_text"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "community_id": { "type": "string", "minLength": 1 },
+    "iso_week": {
+      "anyOf": [
+        { "type": "string", "pattern": "^\\d{4}-W(0[1-9]|[1-4][0-9]|5[0-3])$" },
+        { "type": "null" }
+      ]
+    },
+    "period": { "$ref": "#/$defs/period" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "finalized_at": { "type": ["string", "null"], "format": "date-time" },
+    "status": { "enum": ["ok", "waiting", "stale", "canceled", "error"] },
+    "telemetry_days": { "type": "integer", "minimum": 0, "maximum": 7 },
+    "telemetry_records": { "type": "integer", "minimum": 0 },
+    "triggers": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "contours": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/contourOps" }
+    },
+    "collisions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/collisionOps" }
+    },
+    "outages": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/outageOps" }
+    },
+    "gpv": { "$ref": "#/$defs/gpvOps" },
+    "recommendations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "summary_text": { "type": "string", "minLength": 1 }
+  },
+  "$defs": {
+    "period": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "covered_days", "expected_days", "missing_days"],
+      "properties": {
+        "from": { "type": ["string", "null"], "format": "date" },
+        "to": { "type": ["string", "null"], "format": "date" },
+        "covered_days": { "type": "integer", "minimum": 0, "maximum": 7 },
+        "expected_days": { "const": 7 },
+        "missing_days": {
+          "type": "array",
+          "items": { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "contourOps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contour",
+        "total_runs",
+        "changed_runs",
+        "error_runs",
+        "attention_runs",
+        "useful_pct"
+      ],
+      "properties": {
+        "contour": { "type": "string", "minLength": 1 },
+        "total_runs": { "type": "integer", "minimum": 0 },
+        "changed_runs": { "type": "integer", "minimum": 0 },
+        "error_runs": { "type": "integer", "minimum": 0 },
+        "attention_runs": { "type": "integer", "minimum": 0 },
+        "useful_pct": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "collisionOps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contour_a", "contour_b", "occurrences", "sample_hhmm"],
+      "properties": {
+        "contour_a": { "type": "string", "minLength": 1 },
+        "contour_b": { "type": "string", "minLength": 1 },
+        "occurrences": { "type": "integer", "minimum": 0 },
+        "sample_hhmm": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "outageOps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset",
+        "events_analyzed",
+        "events_with_lag",
+        "median_lag_minutes",
+        "max_lag_minutes"
+      ],
+      "properties": {
+        "dataset": { "enum": ["emergency", "planned"] },
+        "events_analyzed": { "type": "integer", "minimum": 0 },
+        "events_with_lag": { "type": "integer", "minimum": 0 },
+        "median_lag_minutes": { "type": ["number", "null"], "minimum": 0 },
+        "max_lag_minutes": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "gpvOps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "days_analyzed",
+        "revisions_analyzed",
+        "earliest_tomorrow_hhmm",
+        "median_tomorrow_hhmm",
+        "latest_tomorrow_hhmm"
+      ],
+      "properties": {
+        "days_analyzed": { "type": "integer", "minimum": 0 },
+        "revisions_analyzed": { "type": "integer", "minimum": 0 },
+        "earliest_tomorrow_hhmm": { "type": ["string", "null"] },
+        "median_tomorrow_hhmm": { "type": ["string", "null"] },
+        "latest_tomorrow_hhmm": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

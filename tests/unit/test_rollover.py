@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from hypothesis import given, settings
 from hypothesis import strategies as st
@@ -497,7 +497,11 @@ def test_overnight_event_preserved_across_two_days(tmp_path: Path) -> None:
     t_day2 = datetime(2026, 12, 19, 0, 3, tzinfo=KYIV_TZ)
 
     # Seed day 1 slices with overnight events crossing midnight into day 2.
-    for dataset, kind in (("emergency", "emergency"), ("planned", "planned")):
+    datasets: tuple[tuple[Literal["emergency", "planned"], str], ...] = (
+        ("emergency", "emergency"),
+        ("planned", "planned"),
+    )
+    for dataset, kind in datasets:
         slice_today = build_empty_address_slice(
             dataset,
             "today",

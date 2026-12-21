@@ -76,6 +76,7 @@ def main() -> int:
         "unrecognized-addresses.schema.json",
         "stats-daily.schema.json",
         "stats-weekly.schema.json",
+        "stats-ops-weekly.schema.json",
         "subqueue-tree.schema.json",
         "subqueue-registry.schema.json",
         "subqueue-changes.schema.json",

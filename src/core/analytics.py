@@ -58,6 +58,7 @@ class _DayAddressFacts:
     max_hours_settlement: str | None
     active_window_hours: float | None
     excluded_house_keys: set[HouseKey] = field(default_factory=set)
+    street_display_names: dict[tuple[str, str], str] = field(default_factory=dict)
 
 
 @dataclass(frozen=True, slots=True)
@@ -399,6 +400,7 @@ def _collect_day_address_facts(
     closed_house_intervals: dict[HouseKey, list[tuple[datetime, datetime]]] = defaultdict(list)
     open_ended_house_intervals: dict[HouseKey, list[tuple[datetime, datetime]]] = defaultdict(list)
     excluded_house_keys: set[HouseKey] = set()
+    street_display_names: dict[tuple[str, str], str] = {}
     all_closed_event_intervals: list[tuple[datetime, datetime]] = []
     settlement_events: dict[str, int] = defaultdict(int)
     settlement_streets: dict[str, set[str]] = defaultdict(set)
@@ -480,6 +482,7 @@ def _collect_day_address_facts(
             if not street_key:
                 continue
             unique_streets.add((sid, street_key))
+            street_display_names.setdefault((sid, street_key), street_name)
             if sid:
                 settlement_streets[sid].add(street_key)
 
@@ -591,6 +594,7 @@ def _collect_day_address_facts(
         max_hours_settlement=max_hours_settlement,
         active_window_hours=round(active_window, 1),
         excluded_house_keys=excluded_house_keys,
+        street_display_names=street_display_names,
     )
 
 
@@ -921,10 +925,16 @@ def _format_okruh_rows(
     registry_index: SubqueuesRegistryIndex,
     okruh_affected: Mapping[str, int],
     okruh_hours: Mapping[str, float],
+    *,
+    okruh_totals_override: Mapping[str, int] | None = None,
 ) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for okruh_id, okruh_name in registry_index.okruh_names.items():
-        total_h = registry_index.okruh_total_houses.get(okruh_id, 0)
+        total_h = (
+            okruh_totals_override.get(okruh_id, 0)
+            if okruh_totals_override is not None
+            else registry_index.okruh_total_houses.get(okruh_id, 0)
+        )
         affected_h = okruh_affected.get(okruh_id, 0)
         hours_raw = okruh_hours.get(okruh_id, 0.0)
         rows.append(
@@ -940,6 +950,33 @@ def _format_okruh_rows(
         )
     rows.sort(key=lambda row: (-row["total_house_hours"], -row["affected_houses"], row["okruh_id"]))
     return rows
+
+
+def _format_unmatched_by_street(
+    unmatched_keys: set[HouseKey],
+    settlement_names: Mapping[str, str],
+    street_names: Mapping[tuple[str, str], str],
+    *,
+    limit: int = 25,
+) -> list[dict[str, Any]]:
+    grouped: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for sid, street_key, house_key in unmatched_keys:
+        grouped[(sid, street_key)].add(house_key)
+    rows: list[dict[str, Any]] = []
+    for (sid, street_key), houses in grouped.items():
+        sname = settlement_names.get(sid, sid or "Невідомий н.п.")
+        st_name = street_names.get((sid, street_key), street_key)
+        rows.append(
+            {
+                "settlement_id": sid or "unknown",
+                "settlement": sname,
+                "street": st_name,
+                "unmatched_houses_count": len(houses),
+                "sample_houses": sorted(houses)[:10],
+            }
+        )
+    rows.sort(key=lambda row: (-row["unmatched_houses_count"], row["settlement_id"], row["street"]))
+    return rows[:limit]
 
 
 def _build_daily_combined_section(
@@ -969,6 +1006,7 @@ def _build_daily_combined_section(
             "unmatched_event_houses": None,
             "registry_reference_version": registry_index.reference_version,
             "by_okruh": [],
+            "unmatched_by_street": [],
             "summary_text": f"Сукупно за {day_str}: дані за добу відсутні.",
         }
 
@@ -1019,6 +1057,12 @@ def _build_daily_combined_section(
         f"(перетин {overlap_hours:.1f} будинко-год)."
     )
 
+    day_settlement_names = {**pl_facts.affected_settlements, **em_facts.affected_settlements}
+    day_street_names = {**pl_facts.street_display_names, **em_facts.street_display_names}
+    unmatched_by_street = _format_unmatched_by_street(
+        unmatched_affected, day_settlement_names, day_street_names
+    )
+
     return {
         "data_available": True,
         "coverage": combined_coverage,
@@ -1031,6 +1075,7 @@ def _build_daily_combined_section(
         "unmatched_event_houses": len(unmatched_affected),
         "registry_reference_version": registry_index.reference_version,
         "by_okruh": _format_okruh_rows(registry_index, okruh_affected, okruh_hours),
+        "unmatched_by_street": unmatched_by_street,
         "summary_text": summary,
     }
 
@@ -1423,6 +1468,7 @@ def _build_weekly_combined_section(
             "unmatched_event_houses": None,
             "registry_reference_version": latest_registry.reference_version,
             "by_okruh": [],
+            "unmatched_by_street": [],
             "summary_text": f"Сукупно за тиждень {period_str}: дані за тиждень відсутні.",
         }
 
@@ -1430,6 +1476,10 @@ def _build_weekly_combined_section(
     unmatched_affected_set: set[HouseKey] = set()
     okruh_affected_sets: dict[str, set[HouseKey]] = defaultdict(set)
     okruh_hours: dict[str, float] = defaultdict(float)
+    weekly_registry_houses: set[HouseKey] = set()
+    weekly_okruh_houses: dict[str, set[HouseKey]] = defaultdict(set)
+    week_settlement_names: dict[str, str] = {}
+    week_street_names: dict[tuple[str, str], str] = {}
     matched_hours_sum = 0.0
     total_hours_raw = 0.0
     individual_sum_raw = 0.0
@@ -1437,6 +1487,14 @@ def _build_weekly_combined_section(
     for em_f, pl_f, gpv_f in zip(em_days, pl_days, gpv_days, strict=True):
         day = em_f.target_date
         day_reg = day_registries.get(day, latest_registry)
+        for reg_key, reg_okruh in day_reg.house_okruh.items():
+            weekly_registry_houses.add(reg_key)
+            mapped_okruh = latest_registry.house_okruh.get(reg_key) or reg_okruh
+            weekly_okruh_houses[mapped_okruh].add(reg_key)
+        week_settlement_names.update(pl_f.affected_settlements)
+        week_settlement_names.update(em_f.affected_settlements)
+        week_street_names.update(pl_f.street_display_names)
+        week_street_names.update(em_f.street_display_names)
         (
             day_matched,
             _day_unmatched_h,
@@ -1461,8 +1519,9 @@ def _build_weekly_combined_section(
             okruh_affected_sets[okruh_id].add(canon_key)
             okruh_hours[okruh_id] += h
 
+    total_registry_union = len(weekly_registry_houses) or latest_registry.total_houses
     affected_week = len(matched_affected_set)
-    pct = _calc_affected_pct(affected_week, latest_registry.total_houses)
+    pct = _calc_affected_pct(affected_week, total_registry_union)
     avg_affected = round(matched_hours_sum / affected_week, 1) if affected_week > 0 else 0.0
     overlap_hours = round(max(0.0, individual_sum_raw - total_hours_raw), 1)
 
@@ -1475,17 +1534,21 @@ def _build_weekly_combined_section(
         combined_coverage = "complete"
 
     okruh_affected_counts = {k: len(v) for k, v in okruh_affected_sets.items()}
+    okruh_total_counts = {k: len(v) for k, v in weekly_okruh_houses.items()}
+    unmatched_by_street = _format_unmatched_by_street(
+        unmatched_affected_set, week_settlement_names, week_street_names
+    )
     pct_str = f"{pct:.1f}%" if pct is not None else "—"
     summary = (
         f"Сукупно за тиждень {period_str}: {_format_int(affected_week)} з "
-        f"{_format_int(latest_registry.total_houses)} будинків ({pct_str}) зачеплено; "
+        f"{_format_int(total_registry_union)} будинків ({pct_str}) зачеплено; "
         f"{round(total_hours_raw, 1):.1f} будинко-год."
     )
 
     return {
         "data_available": True,
         "coverage": combined_coverage,
-        "total_registry_houses": latest_registry.total_houses,
+        "total_registry_houses": total_registry_union,
         "affected_houses_week": affected_week,
         "affected_addresses_pct": pct,
         "total_house_hours": round(total_hours_raw, 1),
@@ -1493,7 +1556,13 @@ def _build_weekly_combined_section(
         "overlap_house_hours": overlap_hours,
         "unmatched_event_houses": len(unmatched_affected_set),
         "registry_reference_version": latest_registry.reference_version,
-        "by_okruh": _format_okruh_rows(latest_registry, okruh_affected_counts, okruh_hours),
+        "by_okruh": _format_okruh_rows(
+            latest_registry,
+            okruh_affected_counts,
+            okruh_hours,
+            okruh_totals_override=okruh_total_counts,
+        ),
+        "unmatched_by_street": unmatched_by_street,
         "summary_text": summary,
     }
 

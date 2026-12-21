@@ -63,9 +63,7 @@ def parse_postcode_in_ua_html(
     page_head_text = " ".join(
         [
             " ".join(el.text_content().split())
-            for el in doc.xpath(
-                "//h1|//h2|//div[contains(@class,'bread')]|//p[position()<=3]"
-            )
+            for el in doc.xpath("//h1|//h2|//div[contains(@class,'bread')]|//p[position()<=3]")
         ]
     )
 

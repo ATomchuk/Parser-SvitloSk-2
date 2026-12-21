@@ -733,6 +733,15 @@ def test_wave2_subqueues_integration_gpv_combined_okruhy_and_coverage() -> None:
     assert comb["affected_houses"] == 4
     assert comb["affected_addresses_pct"] == 100.0
     assert comb["unmatched_event_houses"] == 1  # house 99 only; гараж 5 is excluded
+    assert comb["unmatched_by_street"] == [
+        {
+            "settlement_id": "UA_VILLAGE",
+            "settlement": "с. Верхняки",
+            "street": "Лісова",
+            "unmatched_houses_count": 1,
+            "sample_houses": ["99"],
+        }
+    ]
     assert comb["total_house_hours"] == 14.0  # 4h + 3h + 3h + 2h + 2h(unmatched)
     assert comb["overlap_house_hours"] == 2.0  # 1h on house 1 + 1h on house 3
     by_okruh = {row["okruh_id"]: row for row in comb["by_okruh"]}
@@ -781,3 +790,93 @@ def test_st3_maintenance_source_state_downgrades_coverage() -> None:
     _validate("stats-daily.schema.json", daily)
     assert daily["gpv"]["telemetry_issues_count"] == 1
     assert daily["gpv"]["coverage"] == "partial"
+
+
+def test_weekly_combined_midweek_registry_change_keeps_affected_le_total() -> None:
+    d_mon = date(2026, 12, 14)
+    d_fri = date(2026, 12, 18)
+    okruh_map = {"UA_CITY": ("city_center", "м. Старокостянтинів")}
+    reg_v1 = build_subqueues_registry_index(
+        {
+            "reference_version": "2026-12-14",
+            "items": [
+                {
+                    "settlement_id": "UA_CITY",
+                    "settlement": "м. Старокостянтинів",
+                    "canonical_street": "Миру",
+                    "aliases": [],
+                    "house_key": "1",
+                    "subqueues": ["1.1"],
+                },
+                {
+                    "settlement_id": "UA_CITY",
+                    "settlement": "м. Старокостянтинів",
+                    "canonical_street": "Миру",
+                    "aliases": [],
+                    "house_key": "2",
+                    "subqueues": ["1.1"],
+                },
+            ],
+        },
+        settlement_to_okruh=okruh_map,
+    )
+    # Mid-week registry drops house 2 and adds house 3 (union = {1, 2, 3} -> 3 houses)
+    reg_v2 = build_subqueues_registry_index(
+        {
+            "reference_version": "2026-12-18",
+            "items": [
+                {
+                    "settlement_id": "UA_CITY",
+                    "settlement": "м. Старокостянтинів",
+                    "canonical_street": "Миру",
+                    "aliases": [],
+                    "house_key": "1",
+                    "subqueues": ["1.1"],
+                },
+                {
+                    "settlement_id": "UA_CITY",
+                    "settlement": "м. Старокостянтинів",
+                    "canonical_street": "Миру",
+                    "aliases": [],
+                    "house_key": "3",
+                    "subqueues": ["1.1"],
+                },
+            ],
+        },
+        settlement_to_okruh=okruh_map,
+    )
+    assert reg_v1 is not None and reg_v2 is not None
+    gpv_grid = "0" * 4 + "1" * 44
+    gpv_mon = {
+        "schema_version": "1.0",
+        "dataset": "gpv",
+        "slice": "today",
+        "date": d_mon.isoformat(),
+        "generated_at": "2026-12-14T23:00:00+02:00",
+        "status": "updated",
+        "revision": 1,
+        "subqueues": {"1.1": {"grid_48": gpv_grid}},
+    }
+    gpv_fri = {
+        **gpv_mon,
+        "date": d_fri.isoformat(),
+        "generated_at": "2026-12-18T23:00:00+02:00",
+    }
+    weekly = build_weekly_stats(
+        2026,
+        51,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2026, 12, 21, 0, 3, tzinfo=KYIV_TZ),
+        daily_raw_archives={
+            d_mon: {"emergency": None, "planned": None, "gpv": gpv_mon},
+            d_fri: {"emergency": None, "planned": None, "gpv": gpv_fri},
+        },
+        daily_registries={d_mon: reg_v1, d_fri: reg_v2},
+    )
+    _validate("stats-weekly.schema.json", weekly)
+    comb = weekly["combined"]
+    assert comb["total_registry_houses"] == 3
+    assert comb["affected_houses_week"] == 3
+    city_row = comb["by_okruh"][0]
+    assert city_row["affected_houses"] <= city_row["total_houses"]
+    assert city_row["total_houses"] == 3

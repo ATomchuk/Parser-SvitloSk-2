@@ -99,9 +99,9 @@ watchdog:
     interval_minutes: 30
     grace_minutes: 20
   gpv-tomorrow:
-    early_window: ["18:00", "19:30"]
+    early_window: ["19:38", "19:38"]
     early_interval_minutes: 30
-    late_window: ["20:00", "23:45"]
+    late_window: ["20:08", "23:38"]
     late_interval_minutes: 15
     grace_minutes: 20
   rollover:

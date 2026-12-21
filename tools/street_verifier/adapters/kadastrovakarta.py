@@ -90,9 +90,7 @@ def parse_kadastrovakarta_html(
             state="wrong_settlement_match",
             detected_katottg=detected_katottg,
             postal_indexes=tuple(postal_indexes),
-            detail=(
-                f"Expected KATOTTG {target.expected_katottg}, got {detected_katottg}"
-            ),
+            detail=(f"Expected KATOTTG {target.expected_katottg}, got {detected_katottg}"),
         )
 
     records: list[ExternalStreetRecord] = []

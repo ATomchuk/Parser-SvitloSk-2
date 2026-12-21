@@ -195,9 +195,7 @@ def _detect_renamed_candidates(
     xlsx_streets: Mapping[str, XlsxStreetInfo],
 ) -> list[StreetVerdict]:
     """Link profile_only streets to unconfirmed xlsx_only streets with overlapping houses."""
-    profile_only_idx = [
-        i for i, v in enumerate(verdicts) if v.verdict == "profile_only"
-    ]
+    profile_only_idx = [i for i, v in enumerate(verdicts) if v.verdict == "profile_only"]
     xlsx_candidates = [
         v
         for v in verdicts
@@ -276,9 +274,7 @@ def evaluate_settlement(
         if kadastrovakarta_res and kadastrovakarta_res.state == "ok"
         else ()
     )
-    p_records = (
-        postcode_res.records if postcode_res and postcode_res.state == "ok" else ()
-    )
+    p_records = postcode_res.records if postcode_res and postcode_res.state == "ok" else ()
 
     profile_canonicals: dict[str, str] = {}
     for st in settlement.streets:

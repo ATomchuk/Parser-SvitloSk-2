@@ -273,6 +273,15 @@ def prune_retention(
                     if week_monday < weekly_cutoff:
                         item.unlink()
                         pruned.append(item.relative_to(data_dir).as_posix())
+        ops_dir = data_dir / "archive" / "stats" / "ops"
+        if ops_dir.is_dir():
+            for item in sorted(ops_dir.glob("*.json")):
+                parsed_week = _parse_iso_week_stem(item.stem)
+                if parsed_week is not None:
+                    week_monday = date.fromisocalendar(parsed_week[0], parsed_week[1], 1)
+                    if week_monday < weekly_cutoff:
+                        item.unlink()
+                        pruned.append(item.relative_to(data_dir).as_posix())
 
     op_cutoff = target_date - timedelta(days=operational_days)
     for bucket in ("raw", "revisions"):

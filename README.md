@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/ATomchuk/Parser-SvitloSk-2/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ATomchuk/Parser-SvitloSk-2/actions/workflows/ci.yml)
 
-> Стан: production (7 контурів + `subqueues` + `stats`, P0/P1 та Хвилі 1–2) · Оновлено: 2026-12-07 · Python 3.12 · GitHub Actions · GitHub Pages · Беклог: [`docs/20`](docs/20-modernization-analysis-and-optimization.md)
+> Стан: production (7 контурів + `subqueues` + `stats`, P0/P1 та Хвилі 1–3) · Оновлено: 2026-12-21 · Python 3.12 · GitHub Actions · GitHub Pages · Беклог: [`docs/20`](docs/20-modernization-analysis-and-optimization.md)
 
 Незалежний відкритий комплекс із **трьох мережевих парсерів**, ізольованого довідника адрес і похідної аналітики, що перетворює офіційні публікації
 АТ «Хмельницькобленерго» на чисті, структуровані JSON-дані про електропостачання у
@@ -32,7 +32,7 @@
 1. **Emergency** — `06:02–23:02` кожні 30 хв + нічні перевірки (`01:02`, `04:02`).
 2. **Planned** — 4 рази на добу (`06:20`, `11:20`, `16:20`, `21:20`; повний конвеєр `upcoming → tomorrow → today`).
 3. **ГПВ — Сьогодні** — `01:05`, `06:05`, далі о `:05`/`:35` до `22:35`.
-4. **ГПВ — Завтра** — `18:00–19:30` кожні 30 хв; далі `20:00–23:45` кожні 15 хв.
+4. **ГПВ — Завтра** — `19:38`, далі `20:08–23:38` кожні 15 хв (зсув `:08/:23/:38/:53` без колізій).
 5. **`subqueues-sync`** — `05:48` / `14:48`, довідник адрес із XLSX.
 6. **`stats`** — у складі `run_daily_rollover` о `00:03`.
 

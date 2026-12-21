@@ -2,6 +2,18 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Хвиля 3 (Блоки 3А + 3Б): `ops-weekly.json` (`ST-11`), `unmatched_by_street` (`ST-9`), розведення `gpv-tomorrow` і мінімізація Pages (`P1-9`) — 2026-12-21
+
+### Додано
+- **Операційна аналітика кронів (`ST-11`):** створено схему [`schemas/stats-ops-weekly.schema.json`](schemas/stats-ops-weekly.schema.json), чисте ядро [`src/core/ops_analytics.py`](src/core/ops_analytics.py) (із включенням `maintenance` у `_ERROR_SOURCE_STATES`) та `finalize_ops_weekly_stats()` у [`src/core/stats_pipeline.py`](src/core/stats_pipeline.py); додано `stats/ops-weekly` у [`src/core/storage.py`](src/core/storage.py), retention `archive/stats/ops/` у [`src/core/rollover.py`](src/core/rollover.py) і картку в [`src/core/panel.py`](src/core/panel.py). [`tools/schedule_advisor.py`](tools/schedule_advisor.py) переведено на тонку CLI-обгортку над `src/core/ops_analytics.py`.
+- **Незіставлені адреси за вулицями (`ST-9`):** адитивно розширено [`schemas/stats-daily.schema.json`](schemas/stats-daily.schema.json) і [`schemas/stats-weekly.schema.json`](schemas/stats-weekly.schema.json) полем `combined.unmatched_by_street` (топ-25 вулиць, до 10 прикладів будинків).
+- **Синхронізація контрактів:** оновлено [`terminology/terms.yaml`](terminology/terms.yaml), [`docs/14-terminology.md`](docs/14-terminology.md), [`docs/07-data-contracts.md`](docs/07-data-contracts.md), [`schemas/README.md`](schemas/README.md), [`tools/validate_schemas.py`](tools/validate_schemas.py) та [`tests/unit/test_contracts.py`](tests/unit/test_contracts.py).
+
+### Змінено
+- **Узгодженість тижневого `by_okruh` ([`src/core/analytics.py`](src/core/analytics.py)):** при зміні реєстру `subqueues` посеред тижня знаменники `total_registry_houses` і `by_okruh[].total_houses` обчислюються як `union` усіх активних версій реєстру тижня (`0 <= affected_houses <= total_houses`).
+- **Мінімізація Pages-артефакту (`P1-9`, [`src/core/panel.py`](src/core/panel.py)):** `subqueues/registry.json` та `tree.json` у `_site/data/subqueues/` записуються в компактному JSON (`canonical_json_bytes`).
+- **Тюнінг розкладу `gpv-tomorrow` ([`config.yaml`](config.yaml), [`.github/workflows/gpv-tomorrow.yml`](.github/workflows/gpv-tomorrow.yml), [`docs/08-scheduling-and-operations.md`](docs/08-scheduling-and-operations.md), [`README.md`](README.md)):** зміщено слоти на `19:38` і `20:08–23:38` кожні 15 хв (`:08/:23/:38/:53`, резервний `cron` `:13/:28/:43/:58`, guard `-lt 19`), щоб усунути 11 колізій із `emergency` (`:02/:32`) та порожню годину `18:xx`.
+
 ## Підготовка сумісного версіонування `data_contract` для паблішера та тест нічних подій — 2026-12-19
 
 ### Додано

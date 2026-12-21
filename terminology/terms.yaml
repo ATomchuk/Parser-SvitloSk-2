@@ -1,5 +1,5 @@
 schema_version: "1.0"
-updated_at: "2026-12-14"
+updated_at: "2026-12-21"
 
 # Канонічний реєстр термінології Parser-SvitloSk 2.
 # id — незмінний ASCII-ключ; uk/en — лише відображення.
@@ -1170,6 +1170,30 @@ terms:
     status: canonical
     since: "1.0"
     notes: Схеми stats-daily.schema.json та stats-weekly.schema.json.
+
+  - id: dataset.stats_ops
+    kind: dataset
+    uk: операційна аналітика контурів
+    en: operational contour analytics
+    definition_uk: Щотижневе зведення ефективності кронів, колізій, лагів виявлення аварій та часу появи ГПВ.
+    definition_en: Weekly summary of cron yield, overlaps, outage detection lag, and GPV arrival timing.
+    code_refs: [src/core/ops_analytics.py, src/core/stats_pipeline.py]
+    data_paths: [data/stats/ops-weekly.json, data/archive/stats/ops/]
+    data_branch: true
+    status: canonical
+    since: "1.0"
+    notes: Схема stats-ops-weekly.schema.json (ST-11).
+
+  - id: field.unmatched_by_street
+    kind: field
+    uk: незіставлені будинки за вулицями
+    en: unmatched houses by street
+    definition_uk: Групування житлових адрес із подій (крім excluded), яких немає в довіднику підчерг, за населеним пунктом і вулицею.
+    definition_en: Residential event addresses (excluding non-residential tokens) absent from the subqueue directory, grouped by settlement and street.
+    code_refs: [src/core/analytics.py]
+    status: canonical
+    since: "1.0"
+    notes: Додано в хвилі 3 (ST-9) у секції combined.
 
   - id: process.subqueues_sync
     kind: process

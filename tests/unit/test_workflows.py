@@ -122,6 +122,13 @@ def test_subqueues_sync_workflow_contract() -> None:
 
 
 def test_gpv_tomorrow_schedule_skips_outside_evening_kyiv_window() -> None:
+    wf = _load_wf("gpv-tomorrow.yml")
+    triggers = wf.get(True) or wf.get("on")
+    assert isinstance(triggers, dict)
+    assert [entry["cron"] for entry in triggers["schedule"]] == [
+        "43 17 * * *",
+        "13,28,43,58 18-21 * * *",
+    ]
     raw_text = (WORKFLOWS_DIR / "gpv-tomorrow.yml").read_text(encoding="utf-8")
     assert 'KYIV_HOUR="$(TZ=Europe/Kyiv date +%H)"' in raw_text
-    assert 'if [ "$((10#${KYIV_HOUR}))" -lt 18 ]; then' in raw_text
+    assert 'if [ "$((10#${KYIV_HOUR}))" -lt 19 ]; then' in raw_text

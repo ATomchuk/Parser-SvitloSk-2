@@ -18,6 +18,7 @@ from src.core.analytics import (
 )
 from src.core.community import CommunityIndex
 from src.core.config import AppConfig
+from src.core.ops_analytics import build_ops_weekly_stats
 from src.core.status import StatusLevel, update_contour_status
 from src.core.storage import read_gzip_json, read_json, write_json_if_changed
 
@@ -363,6 +364,67 @@ def finalize_weekly_stats(
     return arch_changed or showcase_changed, False
 
 
+def finalize_ops_weekly_stats(
+    data_dir: Path,
+    iso_year: int,
+    iso_week: int,
+    *,
+    config: AppConfig,
+    now: datetime,
+    tz: ZoneInfo,
+    write_showcase_ops: bool,
+) -> bool:
+    """Compute and persist weekly operational analytics (ST-11) without new HTTP."""
+    monday = date.fromisocalendar(iso_year, iso_week, 1)
+    week_id = f"{iso_year:04d}-W{iso_week:02d}"
+    archive_path = data_dir / "archive" / "stats" / "ops" / f"{week_id}.json"
+    showcase_path = data_dir / "stats" / "ops-weekly.json"
+    ignore = frozenset({"generated_at", "finalized_at"})
+
+    telemetry_by_date: dict[date, list[Mapping[str, Any]]] = {}
+    daily_raw_archives: dict[date, dict[str, Mapping[str, Any] | None]] = {}
+    for offset in range(7):
+        day = monday + timedelta(days=offset)
+        day_iso = day.isoformat()
+        day_tel = load_day_telemetry(data_dir, day)
+        if day_tel is not None:
+            telemetry_by_date[day] = day_tel
+        em_payload, em_corrupt = _read_archive_safe(
+            data_dir / "archive" / "emergency" / f"{day_iso}.json"
+        )
+        pl_payload, pl_corrupt = _read_archive_safe(
+            data_dir / "archive" / "planned" / f"{day_iso}.json"
+        )
+        gpv_payload, gpv_corrupt = _read_archive_safe(
+            data_dir / "archive" / "gpv" / f"{day_iso}.json"
+        )
+        if not (em_corrupt or pl_corrupt or gpv_corrupt) and (
+            em_payload is not None or pl_payload is not None or gpv_payload is not None
+        ):
+            daily_raw_archives[day] = {
+                "emergency": em_payload,
+                "planned": pl_payload,
+                "gpv": gpv_payload,
+            }
+
+    ops_payload = build_ops_weekly_stats(
+        iso_year,
+        iso_week,
+        community_id=config.community.community_id,
+        generated_at=now,
+        telemetry_by_date=telemetry_by_date,
+        daily_raw_archives=daily_raw_archives,
+        tz=tz,
+        schema_version=config.project.schema_version,
+        finalized_at=now,
+    )
+    arch_changed = write_json_if_changed(archive_path, ops_payload, ignore_keys=ignore)
+    showcase_changed = False
+    if write_showcase_ops:
+        showcase_changed = write_json_if_changed(showcase_path, ops_payload, ignore_keys=ignore)
+    return arch_changed or showcase_changed
+
+
 def _stats_ready(data_dir: Path, effective_date: date, config: AppConfig) -> bool:
     if not (data_dir / "status" / "stats.json").is_file():
         return False
@@ -476,6 +538,16 @@ def _sync_stats_for_date(
         )
         any_changed = any_changed or w_changed
         any_corrupt = any_corrupt or w_corrupt
+        ops_changed = finalize_ops_weekly_stats(
+            data_dir,
+            iso.year,
+            iso.week,
+            config=config,
+            now=now,
+            tz=tz,
+            write_showcase_ops=(week_offset == 0),
+        )
+        any_changed = any_changed or ops_changed
 
     stats_status: StatusLevel = "ok"
     stats_error: str | None = None

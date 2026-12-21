@@ -534,11 +534,7 @@ def split_house_tokens(raw_houses: str) -> list[str]:
         token = _clean_raw_token(chunk)
         if not token:
             continue
-        if (
-            result
-            and _BARE_BLOCK_ONLY_RE.match(token)
-            and _is_clean_base_house_token(result[-1])
-        ):
+        if result and _BARE_BLOCK_ONLY_RE.match(token) and _is_clean_base_house_token(result[-1]):
             result[-1] = f"{result[-1]} {token}"
         else:
             result.append(token)

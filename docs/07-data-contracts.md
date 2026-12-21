@@ -443,6 +443,7 @@ data/
         "avg_hours_per_house": 7.83
       }
     ],
+    "unmatched_by_street": [],
     "summary_text": "Сукупно за 01.12.2026: 14 654 з 14 654 будинків (100.0%) зачеплено; 115 200.5 будинко-год (у т.ч. перетин 3 905.7 будинко-год)."
   }
 }
@@ -555,8 +556,66 @@ data/
         "avg_hours_per_house": 51.34
       }
     ],
+    "unmatched_by_street": [],
     "summary_text": "Сукупно за тиждень 30.11–06.12.2026: 14 654 з 14 654 будинків (100.0%) зачеплено; 755 120.5 будинко-год."
   }
+}
+```
+
+### 9.1.1. Операційна аналітика кронів (`stats/ops-weekly.json`)
+
+Схема: [`schemas/stats-ops-weekly.schema.json`](../schemas/stats-ops-weekly.schema.json).
+
+```json
+{
+  "schema_version": "1.0",
+  "community_id": "UA68040390000011141",
+  "iso_week": "2026-W51",
+  "period": {
+    "from": "2026-12-14",
+    "to": "2026-12-20",
+    "covered_days": 7,
+    "expected_days": 7,
+    "missing_days": []
+  },
+  "generated_at": "2026-12-21T00:03:20+02:00",
+  "finalized_at": "2026-12-21T00:03:20+02:00",
+  "status": "ok",
+  "telemetry_days": 7,
+  "telemetry_records": 211,
+  "triggers": {
+    "schedule": 18,
+    "workflow_dispatch": 193
+  },
+  "contours": [
+    {
+      "contour": "emergency",
+      "total_runs": 92,
+      "changed_runs": 54,
+      "error_runs": 0,
+      "attention_runs": 0,
+      "useful_pct": 58.7
+    }
+  ],
+  "collisions": [],
+  "outages": [
+    {
+      "dataset": "emergency",
+      "events_analyzed": 35,
+      "events_with_lag": 35,
+      "median_lag_minutes": 16.4,
+      "max_lag_minutes": 180.0
+    }
+  ],
+  "gpv": {
+    "days_analyzed": 7,
+    "revisions_analyzed": 21,
+    "earliest_tomorrow_hhmm": "20:01",
+    "median_tomorrow_hhmm": "21:30",
+    "latest_tomorrow_hhmm": "23:30"
+  },
+  "recommendations": [],
+  "summary_text": "Операційний звіт за тиждень 14–20.12.2026: 211 запусків (7/7 діб), 0 колізій."
 }
 ```
 

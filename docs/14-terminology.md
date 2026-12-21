@@ -1,6 +1,6 @@
 # 14. Термінологія та правила найменування
 
-> Актуально · Оновлено: 2026-12-14 · Джерело істини: `terminology/terms.yaml`
+> Актуально · Оновлено: 2026-12-21 · Джерело істини: `terminology/terms.yaml`
 
 Цей довідник **сформований** з машинного реєстру `terminology/terms.yaml`.
 Його генерує `tools/term_render.py`.
@@ -115,6 +115,7 @@
 | `field.combined_outage_stats` | сукупна статистика відключень | combined outage statistics | Секція combined у stats/daily.json та stats/weekly.json, що об'єднує інтервали ГПВ, аварійних і планових відключень без подвійного підрахунку. |
 | `field.by_okruh` | розбивка по старостинських округах | breakdown by starosta okruhs | Масив метрик у секції combined по старостинських округах громади та окремо для м. Старокостянтинів. |
 | `field.registry_reference_version` | версія довідника в аналітиці | analytics registry reference version | Дата версії довідника підчерг (YYYY-MM-DD), застосованої при розрахунку добової або тижневої аналітики. |
+| `field.unmatched_by_street` | незіставлені будинки за вулицями | unmatched houses by street | Групування житлових адрес із подій (крім excluded), яких немає в довіднику підчерг, за населеним пунктом і вулицею. |
 
 ### 4.1. Застарілі позначення
 
@@ -302,6 +303,7 @@
 | `dataset.archive` | архів | archive | data/archive/ |
 | `dataset.subqueues` | довідник підчерг | subqueue directory | data/subqueues/, data/status/subqueues-sync.json, data/status/subqueues-review.json, data/status/subqueues-excluded.json |
 | `dataset.stats` | аналітика відключень | outage analytics | data/stats/, data/archive/stats/ |
+| `dataset.stats_ops` | операційна аналітика контурів | operational contour analytics | data/stats/ops-weekly.json, data/archive/stats/ops/ |
 
 ---
 

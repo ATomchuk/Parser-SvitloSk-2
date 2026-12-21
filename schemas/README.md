@@ -12,6 +12,7 @@
 | [`manifest.schema.json`](manifest.schema.json) | Маніфест наборів із хешами | `data/manifest.json` |
 | [`stats-daily.schema.json`](stats-daily.schema.json) | Добова аналітика відключень і ГПВ | `data/stats/daily.json`, `data/archive/stats/YYYY-MM-DD.json` |
 | [`stats-weekly.schema.json`](stats-weekly.schema.json) | Тижнева аналітика відключень і ГПВ | `data/stats/weekly.json`, `data/archive/stats/weekly/YYYY-Www.json` |
+| [`stats-ops-weekly.schema.json`](stats-ops-weekly.schema.json) | Щотижнева операційна аналітика кронів і джерел | `data/stats/ops-weekly.json`, `data/archive/stats/ops/YYYY-Www.json` |
 | [`subqueue-tree.schema.json`](subqueue-tree.schema.json) | Ієрархічна вітрина «адреса → підчерга» | `data/subqueues/tree.json` |
 | [`subqueue-registry.schema.json`](subqueue-registry.schema.json) | Канонічний плоский реєстр адрес і підчерг | `data/subqueues/registry.json` |
 | [`subqueue-changes.schema.json`](subqueue-changes.schema.json) | Журнал змін підчерг і адрес | `data/subqueues/changes.json` |
@@ -28,7 +29,7 @@
 uv run python tools/validate_schemas.py
 ```
 
-Скрипт перевіряє всі 16 активних схем Draft 2020-12, `terminology/terms.yaml`, приклади в [`docs/07`](../docs/07-data-contracts.md) та [`docs/03`](../docs/03-community-profile.md), `config.yaml` і довідники `data/reference/*.json`.
+Скрипт перевіряє всі 17 активних схем Draft 2020-12, `terminology/terms.yaml`, приклади в [`docs/07`](../docs/07-data-contracts.md) та [`docs/03`](../docs/03-community-profile.md), `config.yaml` і довідники `data/reference/*.json`.
 
 ## Правила зміни
 

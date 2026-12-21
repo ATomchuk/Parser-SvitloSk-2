@@ -284,7 +284,33 @@
           "type": "array",
           "items": { "$ref": "#/$defs/okruhStats" }
         },
+        "unmatched_by_street": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/unmatchedStreetEntry" }
+        },
         "summary_text": { "type": "string", "minLength": 1 }
+      }
+    },
+    "unmatchedStreetEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "settlement_id",
+        "settlement",
+        "street",
+        "unmatched_houses_count",
+        "sample_houses"
+      ],
+      "properties": {
+        "settlement_id": { "type": "string", "minLength": 1 },
+        "settlement": { "type": "string", "minLength": 1 },
+        "street": { "type": "string", "minLength": 1 },
+        "unmatched_houses_count": { "type": "integer", "minimum": 1 },
+        "sample_houses": {
+          "type": "array",
+          "maxItems": 10,
+          "items": { "type": "string", "minLength": 1 }
+        }
       }
     }
   }

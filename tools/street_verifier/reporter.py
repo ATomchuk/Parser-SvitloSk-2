@@ -69,10 +69,7 @@ def build_report_payload(
             if v.ambiguous_in_rem and v.in_xlsx and not v.in_profile:
                 ambiguous_items.append(_verdict_to_dict(v))
             elif (
-                (not v.ambiguous_in_rem)
-                and v.in_xlsx
-                and not v.in_profile
-                and not v.in_exclusions
+                (not v.ambiguous_in_rem) and v.in_xlsx and not v.in_profile and not v.in_exclusions
             ):
                 new_in_xlsx_items.append(_verdict_to_dict(v))
 
@@ -128,9 +125,7 @@ def build_proposed_patch(reports: list[SettlementReport]) -> dict[str, Any]:
                             "raw_variants": [],
                         },
                         "evidence_urls": {
-                            ev.source: ev.url
-                            for ev in v.evidences
-                            if ev.matched and ev.url
+                            ev.source: ev.url for ev in v.evidences if ev.matched and ev.url
                         },
                     }
                 )
@@ -145,9 +140,7 @@ def build_proposed_patch(reports: list[SettlementReport]) -> dict[str, Any]:
                         "xlsx_rows": list(v.xlsx_rows),
                         "xlsx_sample_houses": list(v.xlsx_sample_houses),
                         "evidence_urls": {
-                            ev.source: ev.url
-                            for ev in v.evidences
-                            if ev.matched and ev.url
+                            ev.source: ev.url for ev in v.evidences if ev.matched and ev.url
                         },
                     }
                 )

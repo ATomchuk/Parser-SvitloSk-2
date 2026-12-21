@@ -187,6 +187,11 @@ def test_render_panel_html_and_build_pages_site_with_xss_escaping(tmp_path: Path
     assert (site_dir / "data" / "stats" / "weekly.json").is_file()
     assert (site_dir / "data" / "subqueues" / "tree.json").is_file()
     assert (site_dir / "data" / "subqueues" / "registry.json").is_file()
+    src_reg_bytes = (data_dir / "subqueues" / "registry.json").read_bytes()
+    site_reg_bytes = (site_dir / "data" / "subqueues" / "registry.json").read_bytes()
+    assert b"\n" not in site_reg_bytes
+    assert len(site_reg_bytes) <= len(src_reg_bytes)
+    assert json.loads(site_reg_bytes.decode("utf-8")) == json.loads(src_reg_bytes.decode("utf-8"))
     assert (site_dir / "data" / "subqueues" / "changes.json").is_file()
     assert not (site_dir / "data" / "subqueues" / "state.json").exists()
     assert not (site_dir / "data" / "operational").exists()
