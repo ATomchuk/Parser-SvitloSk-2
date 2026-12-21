@@ -2,17 +2,21 @@
   "schema_version": "1.0",
   "contour": "gpv-tomorrow",
   "status": "ok",
-  "last_checked_at": "2026-12-21T19:38:31+02:00",
-  "last_success_at": "2026-12-21T19:38:31+02:00",
-  "last_data_change_at": "2026-12-20T20:15:49+02:00",
-  "source_state": "empty",
+  "last_checked_at": "2026-12-21T22:08:32+02:00",
+  "last_success_at": "2026-12-21T22:08:32+02:00",
+  "last_data_change_at": "2026-12-21T22:08:32+02:00",
+  "source_state": "ok",
   "consecutive_failures": 0,
   "last_error": null,
   "details": {
     "target_date": "2026-12-22",
-    "revision": 0,
-    "slice_status": "waiting",
-    "seen_news_urls": [],
-    "seen_news_titles": {}
+    "revision": 1,
+    "slice_status": "initial",
+    "seen_news_urls": [
+      "https://hoe.com.ua/post/prognoz-gpv-na-22-grudnja.html"
+    ],
+    "seen_news_titles": {
+      "https://hoe.com.ua/post/prognoz-gpv-na-22-grudnja.html": "Прогноз ГПВ на 22 грудня"
+    }
   }
 }
