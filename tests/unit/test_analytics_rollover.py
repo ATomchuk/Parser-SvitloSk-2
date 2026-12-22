@@ -706,7 +706,9 @@ def test_monthly_rollover_freeze_ready_manifest_and_retention(tmp_path: Path) ->
     assert monthly_payload is not None
     _validate("stats-monthly.schema.json", monthly_payload)
     assert monthly_payload["month"] == "2026-12"
-    assert monthly_payload["period"]["recompute_frozen"] is True
+    # Partial month (Dec 1 + catch-up Dec 15..31 = 18/31) within 35d window must NOT be frozen yet
+    assert monthly_payload["period"]["covered_days"] == 18
+    assert monthly_payload["period"]["recompute_frozen"] is False
     assert _stats_ready(tmp_path, date(2027, 1, 1), cfg) is True
 
     # Manifest must contain stats/monthly, stats/monthly/2026-12, and weekly archives,
@@ -722,13 +724,54 @@ def test_monthly_rollover_freeze_ready_manifest_and_retention(tmp_path: Path) ->
     assert "stats/monthly/2025-09" not in manifest["datasets"]
     assert any(k.startswith("stats/weekly/2026-W") for k in manifest["datasets"])
 
+    # Adding a missing Dec 2026 day triggers recompute of the unfrozen partial month.
+    _seed_raw_day(
+        tmp_path,
+        date(2026, 12, 3),
+        em_events=[_sample_event("m3", "emergency", date(2026, 12, 3), "08:00", "09:00", ["1"])],
+    )
+    assert _stats_ready(tmp_path, date(2027, 1, 2), cfg) is False
+    run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2027, 1, 2, 0, 3, tzinfo=KYIV_TZ)))
+    rebuilt = read_json(monthly_arch_path)
+    assert rebuilt is not None
+    assert rebuilt["period"]["covered_days"] == 19
+    assert rebuilt["period"]["recompute_frozen"] is False
+
+    # Past 35-day retention cutoff (2027-01-10: 2026-12-01 < 2026-12-06), archive freezes.
+    # Also verify subqueues snapshots (baseline <= Dec 1 + Dec 10) are protected while unfrozen.
+    from src.core.rollover import prune_subqueues_history
+
+    sq_arch = tmp_path / "archive" / "subqueues"
+    sq_arch.mkdir(parents=True, exist_ok=True)
+    for name in (
+        "2026-11-20_aaaa1111.json.gz",
+        "2026-12-05_bbbb2222.json.gz",
+        "2026-12-20_cccc3333.json.gz",
+        "2027-01-05_dddd4444.json.gz",
+    ):
+        (sq_arch / name).write_bytes(b"gz")
+    _, pruned_sq_before = prune_subqueues_history(
+        tmp_path,
+        date(2027, 1, 10),
+        archive_days=35,
+        now=datetime(2027, 1, 10, 0, 3, tzinfo=KYIV_TZ),
+        protect_unfrozen_prev_month=True,
+    )
+    assert "archive/subqueues/2026-11-20_aaaa1111.json.gz" not in pruned_sq_before
+    assert "archive/subqueues/2026-12-05_bbbb2222.json.gz" not in pruned_sq_before
+
+    run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2027, 1, 10, 0, 3, tzinfo=KYIV_TZ)))
+    frozen = read_json(monthly_arch_path)
+    assert frozen is not None and frozen["period"]["recompute_frozen"] is True
+    assert not (sq_arch / "2026-11-20_aaaa1111.json.gz").exists()
+
     # Frozen monthly archive must NOT be overwritten even if raw archives disappear.
     before_bytes = monthly_arch_path.read_bytes()
-    dec1_path.unlink()
-    run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2027, 1, 2, 0, 3, tzinfo=KYIV_TZ)))
+    dec1_path.unlink(missing_ok=True)
+    run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2027, 1, 11, 0, 3, tzinfo=KYIV_TZ)))
     assert monthly_arch_path.read_bytes() == before_bytes
 
     # Manual refresh after removing an archive removes it from manifest.
     (m_dir / "2025-11.json").unlink()
-    refreshed = refresh_manifest(tmp_path, datetime(2027, 1, 2, 0, 5, tzinfo=KYIV_TZ))
+    refreshed = refresh_manifest(tmp_path, datetime(2027, 1, 11, 0, 5, tzinfo=KYIV_TZ))
     assert "stats/monthly/2025-11" not in refreshed["datasets"]

@@ -12,6 +12,15 @@
 
 ### Змінено
 - **Retention із запасом на 31-денний місяць ([`config.yaml`](config.yaml), [`src/core/config.py`](src/core/config.py), [`src/core/rollover.py`](src/core/rollover.py)):** `archive_days`, `stats_days` і `subqueues_archive_days` збільшено з `30` до `35` діб; додано `stats_monthly_months: 14` (`_parse_iso_month_stem` у `prune_retention`) та захист сирих архівів і телеметрії попереднього календарного місяця до запису `archive/stats/monthly/YYYY-MM.json`.
+- **Покриття `gpv.coverage` у `weekly` та `monthly` ([`src/core/analytics.py`](src/core/analytics.py)):** `_build_period_gpv_section()` перевіряє `f.coverage == "complete"` для кожної доби, тому день із відсутньою підчергою ГПВ переводить і тижневе, і місячне `gpv.coverage` (та `combined.coverage`) у `"partial"`.
+
+### Виправлено (за результатами рев'ю `4c84f41` — 2026-12-22)
+- **Частковий місяць більше не заморожується завчасно ([`src/core/stats_pipeline.py`](src/core/stats_pipeline.py)):** `finalize_monthly_stats()` ставить `recompute_frozen: true` лише коли місяць повний (`covered_days == expected_days` без пошкоджених діб) або початок місяця вже старший за `archive_days` (`35` дн.); `_stats_ready()` виявляє появу нових діб у незамороженому місяці й запускає перезбирання.
+- **Канонізація `unique_houses_week` / `unique_houses_month` (Варіант А, [`src/core/analytics.py`](src/core/analytics.py)):** `_build_period_address_section()` канонізує зіставлені з реєстром адреси через еталонний реєстр періоду (`aliases`) для `unique_houses_*`, `avg_hours_per_affected_house` і `top_settlements[]`, зберігаючи `unmatched`-адреси поза реєстром.
+- **Чесний `weeks[].coverage` у `monthly` ([`src/core/analytics.py`](src/core/analytics.py)):** фрагмент отримує `coverage: "complete"` лише коли в кожній добі наявні всі три контури (`emergency` і `gpv` у стані `complete`, `planned` доступний і не `partial`) без збоїв телеметрії.
+- **Стійкість до битого UTF-8 ([`src/core/storage.py`](src/core/storage.py), [`src/core/stats_pipeline.py`](src/core/stats_pipeline.py)):** `_scan_stats_archives()`, `_read_archive_safe()` і `load_day_telemetry()` перехоплюють `UnicodeError` разом із `OSError` та `json.JSONDecodeError`.
+- **Захист історичних знімків `subqueues` ([`src/core/rollover.py`](src/core/rollover.py)):** `prune_retention()` і `prune_subqueues_history()` захищають сирі архіви, телеметрію та знімки підчерг попереднього місяця (разом із базовим знімком `<= 1-го числа`), поки `archive/stats/monthly/YYYY-MM.json` не заморожено (`_is_monthly_archive_frozen`).
+- **Приклад маніфесту ([`docs/07-data-contracts.md`](docs/07-data-contracts.md)):** синхронізовано `data_contract.minor` із `0` на `1`.
 
 ## Аудит модуля статистики: еталонний реєстр тижня, валідаційний гейт і тихі збої — 2026-12-21
 

@@ -136,7 +136,7 @@ def _scan_stats_archives(
             continue
         try:
             payload = read_json(item)
-        except (OSError, json.JSONDecodeError):
+        except (OSError, UnicodeError, json.JSONDecodeError):
             continue
         if isinstance(payload, Mapping) and "generated_at" in payload and "status" in payload:
             rel_path = f"data/{'/'.join(rel_dir)}/{item.name}"

@@ -21,6 +21,9 @@ from src.core.stats_pipeline import (
     _available_raw_archive_dates as _available_raw_archive_dates,
 )
 from src.core.stats_pipeline import (
+    _is_monthly_archive_frozen as _is_monthly_archive_frozen,
+)
+from src.core.stats_pipeline import (
     _last_completed_iso_week as _last_completed_iso_week,
 )
 from src.core.stats_pipeline import (
@@ -252,16 +255,10 @@ def prune_retention(
     pruned: list[str] = []
     archive_cutoff = target_date - timedelta(days=archive_days)
     prev_end = target_date.replace(day=1) - timedelta(days=1)
-    prev_month_archive = (
-        data_dir
-        / "archive"
-        / "stats"
-        / "monthly"
-        / f"{prev_end.year:04d}-{prev_end.month:02d}.json"
-    )
     protect_prev_month_ym: tuple[int, int] | None = (
         (prev_end.year, prev_end.month)
-        if stats_monthly_months is not None and not prev_month_archive.is_file()
+        if stats_monthly_months is not None
+        and not _is_monthly_archive_frozen(data_dir, prev_end.year, prev_end.month)
         else None
     )
     for dataset in daily_archive_datasets:
@@ -388,6 +385,7 @@ def prune_subqueues_history(
     changes_window_days: int = 30,
     archive_days: int = 30,
     now: datetime,
+    protect_unfrozen_prev_month: bool = False,
 ) -> tuple[bool, list[str]]:
     """Prune stale changes.json entries (keeping pinned latest batch) and old subqueue archives."""
     changes_changed = False
@@ -444,8 +442,26 @@ def prune_subqueues_history(
                 candidates.append((parsed_date, arch_file.name, arch_file))
         candidates.sort(key=lambda row: (row[0], row[1]), reverse=True)
         archive_cutoff = target_date - timedelta(days=archive_days)
+        prev_start: date | None = None
+        prev_end: date | None = None
+        baseline_date: date | None = None
+        if protect_unfrozen_prev_month:
+            pe = target_date.replace(day=1) - timedelta(days=1)
+            if not _is_monthly_archive_frozen(data_dir, pe.year, pe.month):
+                prev_end = pe
+                prev_start = date(pe.year, pe.month, 1)
+                baseline_date = max((d for d, _, _ in candidates if d <= prev_start), default=None)
         for idx, (file_date, _name, path) in enumerate(candidates):
             if idx < 2:
+                continue
+            if (
+                prev_start is not None
+                and prev_end is not None
+                and (
+                    prev_start <= file_date <= prev_end
+                    or (baseline_date is not None and file_date == baseline_date)
+                )
+            ):
                 continue
             if file_date < archive_cutoff:
                 path.unlink()
@@ -1023,6 +1039,7 @@ def run_rollover(
         changes_window_days=config.retention.subqueues_changes_days,
         archive_days=config.retention.subqueues_archive_days,
         now=now,
+        protect_unfrozen_prev_month=True,
     )
     pruned_paths.extend(subq_pruned)
     refresh_manifest(data_dir, now)

@@ -108,11 +108,21 @@ def _read_archive_safe(path: Path) -> tuple[Mapping[str, Any] | None, bool]:
         return None, False
     try:
         loaded = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, UnicodeError, json.JSONDecodeError):
         return None, True
     if not isinstance(loaded, Mapping):
         return None, True
     return loaded, False
+
+
+def _is_monthly_archive_frozen(data_dir: Path, year: int, month: int) -> bool:
+    """Return True only when the monthly archive exists and has period.recompute_frozen=True."""
+    archive_path = data_dir / "archive" / "stats" / "monthly" / f"{year:04d}-{month:02d}.json"
+    payload, corrupt = _read_archive_safe(archive_path)
+    if corrupt or payload is None:
+        return False
+    period = payload.get("period")
+    return isinstance(period, Mapping) and period.get("recompute_frozen") is True
 
 
 def _available_raw_archive_dates(data_dir: Path) -> set[date]:
@@ -241,7 +251,7 @@ def load_day_telemetry(data_dir: Path, target_date: date) -> list[Mapping[str, A
     records: list[Mapping[str, Any]] = []
     try:
         lines = telemetry_path.read_text(encoding="utf-8").splitlines()
-    except OSError:
+    except (OSError, UnicodeError):
         return None
     for line in lines:
         stripped = line.strip()
@@ -513,27 +523,28 @@ def finalize_monthly_stats(
     now: datetime,
     tz: ZoneInfo,
     write_showcase_monthly: bool,
+    reference_date: date | None = None,
     settlement_to_okruh: Mapping[str, tuple[str, str]] | None = None,
     registry_cache: dict[Path, SubqueuesRegistryIndex | None] | None = None,
     snapshots: Sequence[tuple[date, Path]] | None = None,
     run_cache: _RunCache | None = None,
     report: _StatsRunReport | None = None,
 ) -> tuple[bool, bool]:
-    """Compute and persist calendar-month stats from raw archives, freezing once built."""
+    """Compute and persist calendar-month stats; freeze only when complete or past retention."""
     month_id = f"{year:04d}-{month:02d}"
     archive_path = data_dir / "archive" / "stats" / "monthly" / f"{month_id}.json"
     showcase_path = data_dir / "stats" / "monthly.json"
     ignore = frozenset({"generated_at", "finalized_at"})
 
     if archive_path.is_file():
-        existing = read_json(archive_path)
-        if isinstance(existing, Mapping):
+        existing, existing_corrupt = _read_archive_safe(archive_path)
+        if not existing_corrupt and isinstance(existing, Mapping):
             period = existing.get("period")
             if isinstance(period, Mapping) and period.get("recompute_frozen") is True:
                 showcase_changed = False
                 if write_showcase_monthly:
-                    current_show = read_json(showcase_path)
-                    if not (
+                    current_show, show_corrupt = _read_archive_safe(showcase_path)
+                    if show_corrupt or not (
                         isinstance(current_show, Mapping) and current_show.get("month") == month_id
                     ):
                         showcase_changed = write_json_if_changed(
@@ -590,6 +601,12 @@ def finalize_monthly_stats(
     if month_has_corrupt and archive_path.is_file():
         return False, True
 
+    ref_date = reference_date if reference_date is not None else now.astimezone(tz).date()
+    freeze_cutoff = ref_date - timedelta(days=config.retention.archive_days)
+    is_complete_month = (len(raw_archives) == days_in_month) and not month_has_corrupt
+    is_past_retention = date(year, month, 1) < freeze_cutoff
+    should_freeze = is_complete_month or is_past_retention
+
     monthly_payload = build_monthly_stats(
         year,
         month,
@@ -598,7 +615,7 @@ def finalize_monthly_stats(
         daily_raw_archives=raw_archives,
         tz=tz,
         schema_version=config.project.schema_version,
-        recompute_frozen=True,
+        recompute_frozen=should_freeze,
         finalized_at=now,
         daily_registries=daily_registries or None,
         telemetry_by_date=telemetry_by_date or None,
@@ -656,15 +673,28 @@ def _stats_ready(data_dir: Path, effective_date: date, config: AppConfig) -> boo
     my, mm = _last_completed_calendar_month(effective_date)
     days_in_month = calendar.monthrange(my, mm)[1]
     month_dates = {date(my, mm, d) for d in range(1, days_in_month + 1)}
-    if raw_dates & month_dates:
+    raw_in_month = raw_dates & month_dates
+    if raw_in_month:
         month_id = f"{my:04d}-{mm:02d}"
-        if not (data_dir / "archive" / "stats" / "monthly" / f"{month_id}.json").is_file():
+        month_archive_path = data_dir / "archive" / "stats" / "monthly" / f"{month_id}.json"
+        if not month_archive_path.is_file():
             return False
-        monthly_showcase = read_json(data_dir / "stats" / "monthly.json")
-        if not (
+        monthly_showcase, show_corrupt = _read_archive_safe(data_dir / "stats" / "monthly.json")
+        if show_corrupt or not (
             isinstance(monthly_showcase, Mapping) and monthly_showcase.get("month") == month_id
         ):
             return False
+        existing_month, month_corrupt = _read_archive_safe(month_archive_path)
+        if month_corrupt or existing_month is None:
+            return False
+        existing_period = existing_month.get("period")
+        if not isinstance(existing_period, Mapping):
+            return False
+        if existing_period.get("recompute_frozen") is not True:
+            if len(raw_in_month) != existing_period.get("covered_days"):
+                return False
+            if date(my, mm, 1) < effective_date - timedelta(days=config.retention.archive_days):
+                return False
 
     return True
 
@@ -777,6 +807,7 @@ def _sync_stats_for_date(
             now=now,
             tz=tz,
             write_showcase_monthly=True,
+            reference_date=effective_date,
             settlement_to_okruh=okruh_map,
             registry_cache=registry_cache,
             snapshots=snapshots,

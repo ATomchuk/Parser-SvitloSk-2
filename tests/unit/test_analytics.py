@@ -1223,8 +1223,8 @@ def test_monthly_stats_lengths_fragments_empty_and_dst() -> None:
     for d_num in range(1, calendar.monthrange(2027, 3)[1] + 1):
         d_cur = date(2027, 3, d_num)
         raw_mar[d_cur] = {
-            "emergency": None,
-            "planned": None,
+            "emergency": _addr_slice("emergency", d_cur, []),
+            "planned": _addr_slice("planned", d_cur, []),
             "gpv": {
                 "schema_version": "1.0",
                 "dataset": "gpv",
@@ -1325,7 +1325,17 @@ def test_monthly_stats_partial_and_alias_dedup() -> None:
                 resolved_at="2026-12-15T12:00:00+02:00",
                 last_seen_at="2026-12-15T12:00:00+02:00",
                 houses=["1"],
-            )
+            ),
+            _addr_event(
+                "m-unmatched",
+                settlement_id="UA_CITY",
+                street="Нова",
+                starts_at="2026-12-15T08:00:00+02:00",
+                ends_at="2026-12-15T10:00:00+02:00",
+                resolved_at="2026-12-15T10:00:00+02:00",
+                last_seen_at="2026-12-15T10:00:00+02:00",
+                houses=["77"],
+            ),
         ],
     )
     monthly = build_monthly_stats(
@@ -1346,9 +1356,158 @@ def test_monthly_stats_partial_and_alias_dedup() -> None:
     assert monthly["combined"]["total_registry_houses"] == 1
     assert monthly["combined"]["affected_houses_month"] == 1
     assert monthly["combined"]["affected_addresses_pct"] == 100.0
-    assert monthly["combined"]["total_house_hours"] == 6.0
+    assert monthly["combined"]["total_house_hours"] == 8.0
     assert monthly["combined"]["avg_hours_per_affected_house"] == 6.0
     assert monthly["combined"]["avg_daily_hours_per_affected_house"] == 3.0
+    # Option A: Миру 1 + Мирна 1 deduplicated to 1; unmatched Нова 77 preserved -> 2 total
+    assert monthly["emergency"]["unique_houses_month"] == 2
+    assert monthly["emergency"]["avg_hours_per_affected_house"] == 4.0
+    assert monthly["emergency"]["top_settlements"][0]["unique_houses_month"] == 2
     assert monthly["emergency"]["affected_addresses_pct"] == 100.0
     assert monthly["weeks"][0]["coverage"] == "partial"
     assert monthly["weeks"][1]["coverage"] == "missing"
+
+
+def test_monthly_weeks_fragment_coverage_partial_when_planned_missing() -> None:
+    raw: dict[date, dict[str, Any]] = {}
+    for d_num in range(1, 7):
+        d_cur = date(2026, 12, d_num)
+        raw[d_cur] = {
+            "emergency": _addr_slice("emergency", d_cur, []),
+            "planned": None,
+            "gpv": {
+                "schema_version": "1.0",
+                "dataset": "gpv",
+                "slice": "today",
+                "date": d_cur.isoformat(),
+                "generated_at": f"{d_cur.isoformat()}T23:00:00+02:00",
+                "status": "updated",
+                "revision": 1,
+                "subqueues": {sq: {"grid_48": ALL_LIGHT_GRID_48} for sq in SUBQUEUE_IDS},
+            },
+        }
+    monthly = build_monthly_stats(
+        2026,
+        12,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2027, 1, 1, 0, 3, tzinfo=KYIV_TZ),
+        daily_raw_archives=raw,
+    )
+    _validate("stats-monthly.schema.json", monthly)
+    assert validate_monthly_stats(monthly) == []
+    assert monthly["weeks"][0]["covered_days"] == 6
+    assert monthly["weeks"][0]["expected_days"] == 6
+    assert monthly["weeks"][0]["coverage"] == "partial"
+
+
+def test_weekly_address_alias_dedup_and_gpv_missing_subqueue_partial() -> None:
+    d_mon = date(2026, 12, 14)
+    d_fri = date(2026, 12, 18)
+    okruh_map = {"UA_CITY": ("city_center", "м. Старокостянтинів")}
+    reg_v1 = build_subqueues_registry_index(
+        {
+            "reference_version": "2026-12-14",
+            "items": [
+                {
+                    "settlement_id": "UA_CITY",
+                    "settlement": "м. Старокостянтинів",
+                    "canonical_street": "Миру",
+                    "aliases": [],
+                    "house_key": "1",
+                    "subqueues": ["1.1"],
+                },
+            ],
+        },
+        settlement_to_okruh=okruh_map,
+    )
+    reg_v2 = build_subqueues_registry_index(
+        {
+            "reference_version": "2026-12-18",
+            "items": [
+                {
+                    "settlement_id": "UA_CITY",
+                    "settlement": "м. Старокостянтинів",
+                    "canonical_street": "Мирна",
+                    "aliases": ["Миру"],
+                    "house_key": "1",
+                    "subqueues": ["1.1"],
+                },
+            ],
+        },
+        settlement_to_okruh=okruh_map,
+    )
+    assert reg_v1 is not None and reg_v2 is not None
+    em_mon = _addr_slice(
+        "emergency",
+        d_mon,
+        [
+            _addr_event(
+                "w-1",
+                settlement_id="UA_CITY",
+                street="Миру",
+                starts_at="2026-12-14T08:00:00+02:00",
+                ends_at="2026-12-14T10:00:00+02:00",
+                resolved_at="2026-12-14T10:00:00+02:00",
+                last_seen_at="2026-12-14T10:00:00+02:00",
+                houses=["1"],
+            )
+        ],
+    )
+    em_fri = _addr_slice(
+        "emergency",
+        d_fri,
+        [
+            _addr_event(
+                "w-2",
+                settlement_id="UA_CITY",
+                street="Мирна",
+                starts_at="2026-12-18T08:00:00+02:00",
+                ends_at="2026-12-18T12:00:00+02:00",
+                resolved_at="2026-12-18T12:00:00+02:00",
+                last_seen_at="2026-12-18T12:00:00+02:00",
+                houses=["1"],
+            )
+        ],
+    )
+    from datetime import timedelta
+
+    raw_week: dict[date, dict[str, Any]] = {}
+    for offset in range(7):
+        d_cur = d_mon + timedelta(days=offset)
+        subqs = {sq: {"grid_48": ALL_LIGHT_GRID_48} for sq in SUBQUEUE_IDS}
+        if d_cur == d_fri:
+            subqs.pop("6.2")
+        raw_week[d_cur] = {
+            "emergency": em_mon if d_cur == d_mon else (em_fri if d_cur == d_fri else None),
+            "planned": None,
+            "gpv": {
+                "schema_version": "1.0",
+                "dataset": "gpv",
+                "slice": "today",
+                "date": d_cur.isoformat(),
+                "generated_at": f"{d_cur.isoformat()}T23:00:00+02:00",
+                "status": "updated",
+                "revision": 1,
+                "subqueues": subqs,
+            },
+        }
+    weekly = build_weekly_stats(
+        2026,
+        51,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2026, 12, 21, 0, 3, tzinfo=KYIV_TZ),
+        daily_raw_archives=raw_week,
+        daily_registries={
+            d_mon + timedelta(days=i): (reg_v1 if i < 4 else reg_v2) for i in range(7)
+        },
+    )
+    _validate("stats-weekly.schema.json", weekly)
+    assert validate_weekly_stats(weekly) == []
+    # Alias rename deduplicated in weekly emergency section too
+    assert weekly["emergency"]["unique_houses_week"] == 1
+    assert weekly["emergency"]["avg_hours_per_affected_house"] == 6.0
+    assert weekly["emergency"]["top_settlements"][0]["unique_houses_week"] == 1
+    assert weekly["emergency"]["affected_addresses_pct"] == 100.0
+    # Missing subqueue 6.2 on Friday degrades weekly gpv & combined coverage to partial
+    assert weekly["gpv"]["coverage"] == "partial"
+    assert weekly["combined"]["coverage"] == "partial"

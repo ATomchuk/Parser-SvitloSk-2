@@ -282,7 +282,7 @@ data/
   "schema_version": "1.0",
   "data_contract": {
     "major": 1,
-    "minor": 0
+    "minor": 1
   },
   "generated_at": "2026-11-28T06:35:15+02:00",
   "datasets": {

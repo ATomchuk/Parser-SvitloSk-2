@@ -1311,41 +1311,50 @@ def _build_period_address_section(
     occurrences = sum(f.house_outage_occurrences for f in available_days)
     total_hours_raw = sum(f.total_house_hours_raw for f in available_days)
 
+    def _canonicalize_key(day: date, raw_key: HouseKey) -> tuple[HouseKey, bool]:
+        if view is None:
+            return raw_key, False
+        day_reg = view.day_registries.get(day)
+        if day_reg is None:
+            return raw_key, False
+        canon = day_reg.lookup_to_canonical.get(raw_key)
+        if canon is None:
+            return raw_key, False
+        ref_key = view.to_reference(day, canon)
+        if ref_key is not None:
+            return ref_key, True
+        return canon, False
+
     unique_houses_set: set[HouseKey] = set()
+    matched_houses_set: set[HouseKey] = set()
     settlement_names: dict[str, str] = {}
     settlement_events: dict[str, int] = defaultdict(int)
     settlement_houses: dict[str, set[tuple[str, str]]] = defaultdict(set)
     settlement_hours: dict[str, float] = defaultdict(float)
 
     for f in available_days:
-        unique_houses_set.update(f.closed_house_intervals.keys())
+        for raw_key in f.closed_house_intervals:
+            canon_key, is_matched = _canonicalize_key(f.target_date, raw_key)
+            unique_houses_set.add(canon_key)
+            if is_matched and raw_key not in f.excluded_house_keys:
+                matched_houses_set.add(canon_key)
         settlement_names.update(f.affected_settlements)
         for row in f.by_settlement:
             sid = str(row["settlement_id"])
             settlement_events[sid] += int(row["events_count"])
         for sid, hmap in f.settlement_house_intervals.items():
-            settlement_houses[sid].update(hmap.keys())
-            settlement_hours[sid] += sum(_intervals_hours(ivs) for ivs in hmap.values())
+            for (street_key, house_key), ivs in hmap.items():
+                canon_key, _ = _canonicalize_key(f.target_date, (sid, street_key, house_key))
+                settlement_houses[sid].add((canon_key[1], canon_key[2]))
+                settlement_hours[sid] += _intervals_hours(ivs)
 
     unique_houses_period = len(unique_houses_set)
     avg_per_house = total_hours_raw / unique_houses_period if unique_houses_period > 0 else 0.0
-    pct: float | None = None
-    if view is not None:
-        matched_houses_set: set[HouseKey] = set()
-        for f in available_days:
-            day_reg = view.day_registries.get(f.target_date)
-            if day_reg is None:
-                continue
-            for raw_key in f.closed_house_intervals:
-                if raw_key in f.excluded_house_keys:
-                    continue
-                canon = day_reg.lookup_to_canonical.get(raw_key)
-                if canon is None:
-                    continue
-                ref_key = view.to_reference(f.target_date, canon)
-                if ref_key is not None:
-                    matched_houses_set.add(ref_key)
-        pct = _calc_affected_pct(len(matched_houses_set), view.reference.total_houses)
+    pct: float | None = (
+        _calc_affected_pct(len(matched_houses_set), view.reference.total_houses)
+        if view is not None
+        else None
+    )
 
     days_list: list[dict[str, Any]] = []
     peak_day: dict[str, Any] | None = None
@@ -1903,6 +1912,8 @@ def build_monthly_stats(
     em_days: list[_DayAddressFacts] = []
     pl_days: list[_DayAddressFacts] = []
     gpv_days: list[_DayGpvFacts] = []
+    em_by_day: dict[date, _DayAddressFacts] = {}
+    pl_by_day: dict[date, _DayAddressFacts] = {}
     gpv_by_day: dict[date, _DayGpvFacts] = {}
     missing_days: list[str] = []
     missing_days_set: set[date] = set()
@@ -1920,6 +1931,8 @@ def build_monthly_stats(
         em_days.append(em_fact)
         pl_days.append(pl_fact)
         gpv_days.append(gpv_fact)
+        em_by_day[day] = em_fact
+        pl_by_day[day] = pl_fact
         gpv_by_day[day] = gpv_fact
 
         if not (em_fact.data_available or pl_fact.data_available or gpv_fact.data_available):
@@ -2020,11 +2033,20 @@ def build_monthly_stats(
         frag_tel_issues = _sum_weekly_telemetry_issues(
             frag_days, telemetry_by_date, contours=all_contours
         )
+        all_contours_complete = all(
+            em_by_day[d].data_available
+            and em_by_day[d].coverage == "complete"
+            and pl_by_day[d].data_available
+            and pl_by_day[d].coverage != "partial"
+            and gpv_by_day[d].data_available
+            and gpv_by_day[d].coverage == "complete"
+            for d in frag_days
+        )
         if frag_covered == 0:
             frag_cov: Literal["complete", "partial", "missing"] = "missing"
         elif (
             frag_covered < frag_expected
-            or any(g.coverage == "partial" for g in frag_gpv)
+            or not all_contours_complete
             or (frag_tel_issues is not None and frag_tel_issues > 0)
         ):
             frag_cov = "partial"
