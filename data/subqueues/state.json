@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-19T19:21:34+02:00",
-  "last_xlsx_sha256": "f7a098873b9b5cb97d66c406eb4a82c1e8a5bc482cc104e947a7dbc20c9353fc",
-  "last_reference_version": "2026-12-18",
-  "etag": "\"553dabe4e58edd1:0\"",
-  "last_modified": "Fri, 18 Dec 2026 11:49:52 GMT",
+  "updated_at": "2026-12-22T14:48:33+02:00",
+  "last_xlsx_sha256": "2d82501d2d417cbf715e0191afcffea2ceaa0c5968e9ff35f1d7ea8ef0cf796d",
+  "last_reference_version": "2026-12-22",
+  "etag": "\"7997f8781092dd1:0\"",
+  "last_modified": "Tue, 22 Dec 2026 12:32:13 GMT",
   "rules_sha256": "57b4324809aebc59c5cf06b7f1f23f52b6a8c0e9a7c14fa826b2a9470de20fe5",
   "street_registry": {
     "st-004bfaff": {
@@ -1826,6 +1826,13 @@
       "current_key": "вул. Матейка",
       "aliases": [],
       "created_at": "2026-12-03T14:08:53+02:00"
+    },
+    "st-5a63c54f": {
+      "settlement_id": "UA68040390440017228",
+      "key_at_creation": "пров. Садовий",
+      "current_key": "пров. Садовий",
+      "aliases": [],
+      "created_at": "2026-12-22T14:48:33+02:00"
     },
     "st-5ad3fce2": {
       "settlement_id": "UA68040390120024451",
@@ -4971,6 +4978,31 @@
       "created_at": "2026-12-03T14:08:53+02:00"
     }
   },
-  "missing_houses": {},
+  "missing_houses": {
+    "UA68040390010084208|st-80c18e0a|14": {
+      "miss_count": 1,
+      "first_missing_at": "2026-12-22T14:48:33+02:00",
+      "last_payload": {
+        "house_key": "14",
+        "raw_house": "14",
+        "kind": "house",
+        "subqueues": [
+          "3.2"
+        ]
+      }
+    },
+    "UA68040390440017228|st-3076dc33|1": {
+      "miss_count": 1,
+      "first_missing_at": "2026-12-22T14:48:33+02:00",
+      "last_payload": {
+        "house_key": "1",
+        "raw_house": "1",
+        "kind": "house",
+        "subqueues": [
+          "6.1"
+        ]
+      }
+    }
+  },
   "renamed_streets": []
 }

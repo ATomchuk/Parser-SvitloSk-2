@@ -2,16 +2,16 @@
   "schema_version": "1.0",
   "status": "ok",
   "community_id": "UA68040390000011141",
-  "generated_at": "2026-12-19T19:21:34+02:00",
-  "latest_reference_version": "2026-12-18",
+  "generated_at": "2026-12-22T14:48:33+02:00",
+  "latest_reference_version": "2026-12-22",
   "retention_policy": {
     "window_days": 30,
     "pinned_latest_batch_if_stale": true
   },
   "summary": {
-    "total_events": 665,
-    "subqueue_changed": 255,
-    "added": 391,
+    "total_events": 882,
+    "subqueue_changed": 469,
+    "added": 394,
     "removed": 19,
     "street_renamed": 0,
     "mass_changes": []
@@ -11171,6 +11171,3906 @@
       "street_id": "st-83e8371f",
       "street": "вул. Остриківці",
       "house": "46",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "2.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st248cdea1-1",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-248cdea1",
+      "street": "вул. Антонівка",
+      "house": "1",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st248cdea1-10",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-248cdea1",
+      "street": "вул. Антонівка",
+      "house": "10",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st248cdea1-11",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-248cdea1",
+      "street": "вул. Антонівка",
+      "house": "11",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st248cdea1-12",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-248cdea1",
+      "street": "вул. Антонівка",
+      "house": "12",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st248cdea1-13",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-248cdea1",
+      "street": "вул. Антонівка",
+      "house": "13",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st248cdea1-14",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-248cdea1",
+      "street": "вул. Антонівка",
+      "house": "14",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st248cdea1-2",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-248cdea1",
+      "street": "вул. Антонівка",
+      "house": "2",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st248cdea1-7",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-248cdea1",
+      "street": "вул. Антонівка",
+      "house": "7",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-std0382139-1",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-d0382139",
+      "street": "вул. Заруддя",
+      "house": "1",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-std0382139-16",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-d0382139",
+      "street": "вул. Заруддя",
+      "house": "16",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-std0382139-17",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-d0382139",
+      "street": "вул. Заруддя",
+      "house": "17",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-std0382139-2",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-d0382139",
+      "street": "вул. Заруддя",
+      "house": "2",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-std0382139-21",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-d0382139",
+      "street": "вул. Заруддя",
+      "house": "21",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-std0382139-27",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-d0382139",
+      "street": "вул. Заруддя",
+      "house": "27",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-std0382139-3",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-d0382139",
+      "street": "вул. Заруддя",
+      "house": "3",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-std0382139-4",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-d0382139",
+      "street": "вул. Заруддя",
+      "house": "4",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-std0382139-4-1",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-d0382139",
+      "street": "вул. Заруддя",
+      "house": "4/1",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-std0382139-5",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-d0382139",
+      "street": "вул. Заруддя",
+      "house": "5",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-std0382139-7",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-d0382139",
+      "street": "вул. Заруддя",
+      "house": "7",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-std0382139-8",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-d0382139",
+      "street": "вул. Заруддя",
+      "house": "8",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-std0382139-9",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-d0382139",
+      "street": "вул. Заруддя",
+      "house": "9",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-sta4b5cda6-1",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-a4b5cda6",
+      "street": "вул. Заставна",
+      "house": "1",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-sta4b5cda6-10",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-a4b5cda6",
+      "street": "вул. Заставна",
+      "house": "10",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-sta4b5cda6-11",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-a4b5cda6",
+      "street": "вул. Заставна",
+      "house": "11",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-sta4b5cda6-13",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-a4b5cda6",
+      "street": "вул. Заставна",
+      "house": "13",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-sta4b5cda6-15",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-a4b5cda6",
+      "street": "вул. Заставна",
+      "house": "15",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-sta4b5cda6-18",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-a4b5cda6",
+      "street": "вул. Заставна",
+      "house": "18",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-sta4b5cda6-2",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-a4b5cda6",
+      "street": "вул. Заставна",
+      "house": "2",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-sta4b5cda6-21",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-a4b5cda6",
+      "street": "вул. Заставна",
+      "house": "21",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-sta4b5cda6-25",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-a4b5cda6",
+      "street": "вул. Заставна",
+      "house": "25",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-sta4b5cda6-3",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-a4b5cda6",
+      "street": "вул. Заставна",
+      "house": "3",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-sta4b5cda6-8",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-a4b5cda6",
+      "street": "вул. Заставна",
+      "house": "8",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-sta4b5cda6-9",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-a4b5cda6",
+      "street": "вул. Заставна",
+      "house": "9",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stba7bb5fa-1",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-ba7bb5fa",
+      "street": "вул. Молодіжна",
+      "house": "1",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stba7bb5fa-12",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-ba7bb5fa",
+      "street": "вул. Молодіжна",
+      "house": "12",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stba7bb5fa-13",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-ba7bb5fa",
+      "street": "вул. Молодіжна",
+      "house": "13",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stba7bb5fa-14",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-ba7bb5fa",
+      "street": "вул. Молодіжна",
+      "house": "14",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stba7bb5fa-17",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-ba7bb5fa",
+      "street": "вул. Молодіжна",
+      "house": "17",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stba7bb5fa-17-1",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-ba7bb5fa",
+      "street": "вул. Молодіжна",
+      "house": "17/1",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stba7bb5fa-2",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-ba7bb5fa",
+      "street": "вул. Молодіжна",
+      "house": "2",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stba7bb5fa-3",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-ba7bb5fa",
+      "street": "вул. Молодіжна",
+      "house": "3",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stba7bb5fa-5",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-ba7bb5fa",
+      "street": "вул. Молодіжна",
+      "house": "5",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stba7bb5fa-7",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-ba7bb5fa",
+      "street": "вул. Молодіжна",
+      "house": "7",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stba7bb5fa-9",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-ba7bb5fa",
+      "street": "вул. Молодіжна",
+      "house": "9",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st87e28cf7-1",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-87e28cf7",
+      "street": "вул. Садова",
+      "house": "1",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st87e28cf7-11",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-87e28cf7",
+      "street": "вул. Садова",
+      "house": "11",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st87e28cf7-13",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-87e28cf7",
+      "street": "вул. Садова",
+      "house": "13",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st87e28cf7-17",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-87e28cf7",
+      "street": "вул. Садова",
+      "house": "17",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st87e28cf7-19",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-87e28cf7",
+      "street": "вул. Садова",
+      "house": "19",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st87e28cf7-21",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-87e28cf7",
+      "street": "вул. Садова",
+      "house": "21",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st87e28cf7-25",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-87e28cf7",
+      "street": "вул. Садова",
+      "house": "25",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st87e28cf7-27",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-87e28cf7",
+      "street": "вул. Садова",
+      "house": "27",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st87e28cf7-35",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-87e28cf7",
+      "street": "вул. Садова",
+      "house": "35",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st87e28cf7-5",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-87e28cf7",
+      "street": "вул. Садова",
+      "house": "5",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st87e28cf7-7",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-87e28cf7",
+      "street": "вул. Садова",
+      "house": "7",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st87e28cf7-9",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-87e28cf7",
+      "street": "вул. Садова",
+      "house": "9",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-1",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "1",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-11",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "11",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-12",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "12",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-16",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "16",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-17",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "17",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-19",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "19",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-20",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "20",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-20-1",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "20/1",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-21",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "21",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-22",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "22",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-23",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "23",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-24",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "24",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-28",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "28",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-3",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "3",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-30",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "30",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-32",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "32",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-34",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "34",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-36",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "36",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-4",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "4",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-40",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "40",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-43",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "43",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-49",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "49",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-5",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "5",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-50",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "50",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-6",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "6",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st8b926369-7",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-8b926369",
+      "street": "вул. Центральна",
+      "house": "7",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6a167d84-1",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-6a167d84",
+      "street": "вул. Шкільна",
+      "house": "1",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6a167d84-10",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-6a167d84",
+      "street": "вул. Шкільна",
+      "house": "10",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6a167d84-11",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-6a167d84",
+      "street": "вул. Шкільна",
+      "house": "11",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6a167d84-12",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-6a167d84",
+      "street": "вул. Шкільна",
+      "house": "12",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6a167d84-15",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-6a167d84",
+      "street": "вул. Шкільна",
+      "house": "15",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6a167d84-17",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-6a167d84",
+      "street": "вул. Шкільна",
+      "house": "17",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6a167d84-2",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-6a167d84",
+      "street": "вул. Шкільна",
+      "house": "2",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6a167d84-23",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-6a167d84",
+      "street": "вул. Шкільна",
+      "house": "23",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6a167d84-4",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-6a167d84",
+      "street": "вул. Шкільна",
+      "house": "4",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6a167d84-5",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-6a167d84",
+      "street": "вул. Шкільна",
+      "house": "5",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6a167d84-6",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-6a167d84",
+      "street": "вул. Шкільна",
+      "house": "6",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6a167d84-7",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-6a167d84",
+      "street": "вул. Шкільна",
+      "house": "7",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6a167d84-8",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-6a167d84",
+      "street": "вул. Шкільна",
+      "house": "8",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6a167d84-9",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390100055340",
+      "settlement": "с. Вербородинці",
+      "street_id": "st-6a167d84",
+      "street": "вул. Шкільна",
+      "house": "9",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st2c11b949-1",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-2c11b949",
+      "street": "вул. Загребельна",
+      "house": "1",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st2c11b949-12",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-2c11b949",
+      "street": "вул. Загребельна",
+      "house": "12",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st2c11b949-14",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-2c11b949",
+      "street": "вул. Загребельна",
+      "house": "14",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st2c11b949-15",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-2c11b949",
+      "street": "вул. Загребельна",
+      "house": "15",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st2c11b949-16",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-2c11b949",
+      "street": "вул. Загребельна",
+      "house": "16",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st2c11b949-18",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-2c11b949",
+      "street": "вул. Загребельна",
+      "house": "18",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st2c11b949-21",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-2c11b949",
+      "street": "вул. Загребельна",
+      "house": "21",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st2c11b949-25",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-2c11b949",
+      "street": "вул. Загребельна",
+      "house": "25",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st2c11b949-29",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-2c11b949",
+      "street": "вул. Загребельна",
+      "house": "29",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st2c11b949-3",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-2c11b949",
+      "street": "вул. Загребельна",
+      "house": "3",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st2c11b949-5",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-2c11b949",
+      "street": "вул. Загребельна",
+      "house": "5",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st2c11b949-6",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-2c11b949",
+      "street": "вул. Загребельна",
+      "house": "6",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st2c11b949-7",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-2c11b949",
+      "street": "вул. Загребельна",
+      "house": "7",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-1",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "1",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-11",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "11",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-12",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "12",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-14",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "14",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-19",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "19",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-2",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "2",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-20",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "20",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-22",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "22",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-23",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "23",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-24",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "24",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-25",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "25",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-26",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "26",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-27",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "27",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-2-sub",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "2Б",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-3",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "3",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-30",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "30",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-32",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "32",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-33",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "33",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-35",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "35",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-37",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "37",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-39",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "39",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-40",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "40",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-42",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "42",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-43",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "43",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-45",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "45",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-48",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "48",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-6",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "6",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stf542a23c-9",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-f542a23c",
+      "street": "вул. Лесі Українки",
+      "house": "9",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stb2cbf246-10",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-b2cbf246",
+      "street": "вул. Перемоги",
+      "house": "10",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stb2cbf246-11",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-b2cbf246",
+      "street": "вул. Перемоги",
+      "house": "11А",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stb2cbf246-14",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-b2cbf246",
+      "street": "вул. Перемоги",
+      "house": "14",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stb2cbf246-15",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-b2cbf246",
+      "street": "вул. Перемоги",
+      "house": "15",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stb2cbf246-16",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-b2cbf246",
+      "street": "вул. Перемоги",
+      "house": "16",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stb2cbf246-18",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-b2cbf246",
+      "street": "вул. Перемоги",
+      "house": "18",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stb2cbf246-2",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-b2cbf246",
+      "street": "вул. Перемоги",
+      "house": "2",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stb2cbf246-20",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-b2cbf246",
+      "street": "вул. Перемоги",
+      "house": "20",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stb2cbf246-25",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-b2cbf246",
+      "street": "вул. Перемоги",
+      "house": "25",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stb2cbf246-3",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-b2cbf246",
+      "street": "вул. Перемоги",
+      "house": "3",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stb2cbf246-35",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-b2cbf246",
+      "street": "вул. Перемоги",
+      "house": "35",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stb2cbf246-37",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-b2cbf246",
+      "street": "вул. Перемоги",
+      "house": "37",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stb2cbf246-5",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-b2cbf246",
+      "street": "вул. Перемоги",
+      "house": "5",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stb2cbf246-6",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-b2cbf246",
+      "street": "вул. Перемоги",
+      "house": "6",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stb2cbf246-7",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-b2cbf246",
+      "street": "вул. Перемоги",
+      "house": "7",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stb2cbf246-7-1",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-b2cbf246",
+      "street": "вул. Перемоги",
+      "house": "7/1",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stb2cbf246-8",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-b2cbf246",
+      "street": "вул. Перемоги",
+      "house": "8",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stb2cbf246-9",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-b2cbf246",
+      "street": "вул. Перемоги",
+      "house": "9",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stdeaefe43-1",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-deaefe43",
+      "street": "вул. Травнева",
+      "house": "1",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stdeaefe43-11",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-deaefe43",
+      "street": "вул. Травнева",
+      "house": "11",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stdeaefe43-12",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-deaefe43",
+      "street": "вул. Травнева",
+      "house": "12",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stdeaefe43-13",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-deaefe43",
+      "street": "вул. Травнева",
+      "house": "13",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stdeaefe43-15",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-deaefe43",
+      "street": "вул. Травнева",
+      "house": "15",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stdeaefe43-18",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-deaefe43",
+      "street": "вул. Травнева",
+      "house": "18",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stdeaefe43-19",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-deaefe43",
+      "street": "вул. Травнева",
+      "house": "19",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stdeaefe43-2",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-deaefe43",
+      "street": "вул. Травнева",
+      "house": "2",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stdeaefe43-22",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-deaefe43",
+      "street": "вул. Травнева",
+      "house": "22",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stdeaefe43-25",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-deaefe43",
+      "street": "вул. Травнева",
+      "house": "25",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stdeaefe43-26",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-deaefe43",
+      "street": "вул. Травнева",
+      "house": "26",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stdeaefe43-29",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-deaefe43",
+      "street": "вул. Травнева",
+      "house": "29",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stdeaefe43-3",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-deaefe43",
+      "street": "вул. Травнева",
+      "house": "3",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stdeaefe43-31",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-deaefe43",
+      "street": "вул. Травнева",
+      "house": "31",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stdeaefe43-4",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-deaefe43",
+      "street": "вул. Травнева",
+      "house": "4",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stdeaefe43-5",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-deaefe43",
+      "street": "вул. Травнева",
+      "house": "5",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-stdeaefe43-6",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390140039734",
+      "settlement": "с. Гнатки",
+      "street_id": "st-deaefe43",
+      "street": "вул. Травнева",
+      "house": "6",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6aa4f7bd-1",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-6aa4f7bd",
+      "street": "вул. Європейська",
+      "house": "1",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6aa4f7bd-16",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-6aa4f7bd",
+      "street": "вул. Європейська",
+      "house": "16",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6aa4f7bd-18",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-6aa4f7bd",
+      "street": "вул. Європейська",
+      "house": "18",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6aa4f7bd-19",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-6aa4f7bd",
+      "street": "вул. Європейська",
+      "house": "19",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6aa4f7bd-21",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-6aa4f7bd",
+      "street": "вул. Європейська",
+      "house": "21",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6aa4f7bd-29",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-6aa4f7bd",
+      "street": "вул. Європейська",
+      "house": "29",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6aa4f7bd-32",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-6aa4f7bd",
+      "street": "вул. Європейська",
+      "house": "32",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6aa4f7bd-36",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-6aa4f7bd",
+      "street": "вул. Європейська",
+      "house": "36",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6aa4f7bd-4",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-6aa4f7bd",
+      "street": "вул. Європейська",
+      "house": "4",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6aa4f7bd-45",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-6aa4f7bd",
+      "street": "вул. Європейська",
+      "house": "45",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6aa4f7bd-7",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-6aa4f7bd",
+      "street": "вул. Європейська",
+      "house": "7",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st6aa4f7bd-8",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-6aa4f7bd",
+      "street": "вул. Європейська",
+      "house": "8",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-1",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "1",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-1-1",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "1/1",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-12",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "12",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-17",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "17",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-19",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "19",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-23",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "23",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-25",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "25",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-28",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "28",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-30",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "30",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-33",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "33",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-34",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "34",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-36",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "36",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-37",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "37",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-46",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "46",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-57",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "57",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-60",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "60",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-69",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "69",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-71",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "71",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-76",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "76",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-78",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "78",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-79",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "79",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-80",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "80",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-83",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "83",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st797a2cb9-85",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-797a2cb9",
+      "street": "вул. Дружби",
+      "house": "85",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st4dd64768-15",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-4dd64768",
+      "street": "вул. Загірнянська",
+      "house": "15",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st4dd64768-17",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-4dd64768",
+      "street": "вул. Загірнянська",
+      "house": "17",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st4dd64768-21",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-4dd64768",
+      "street": "вул. Загірнянська",
+      "house": "21",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st4dd64768-3",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-4dd64768",
+      "street": "вул. Загірнянська",
+      "house": "3",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st4dd64768-5",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-4dd64768",
+      "street": "вул. Загірнянська",
+      "house": "5",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st7d3b79d1-1",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "subqueue_changed",
+      "settlement_id": "UA68040390240069418",
+      "settlement": "с. Загірне",
+      "street_id": "st-7d3b79d1",
+      "street": "пров. Праці",
+      "house": "1",
+      "old_subqueues": [
+        "2.1"
+      ],
+      "new_subqueues": [
+        "3.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st5a63c54f-1",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "added",
+      "settlement_id": "UA68040390440017228",
+      "settlement": "с. Немирівка",
+      "street_id": "st-5a63c54f",
+      "street": "пров. Садовий",
+      "house": "1",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "6.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st83e8371f-103",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "added",
+      "settlement_id": "UA68040390600099719",
+      "settlement": "с. Самчики",
+      "street_id": "st-83e8371f",
+      "street": "вул. Остриківці",
+      "house": "103",
+      "old_subqueues": [],
+      "new_subqueues": [
+        "2.1"
+      ]
+    },
+    {
+      "change_id": "chg-20261222-st441545ff-59-1",
+      "detected_at": "2026-12-22T14:48:33+02:00",
+      "reference_version": "2026-12-22",
+      "previous_reference_version": "2026-12-18",
+      "change_type": "added",
+      "settlement_id": "UA68040390610077858",
+      "settlement": "с. Сахнівці",
+      "street_id": "st-441545ff",
+      "street": "вул. Центральна",
+      "house": "59/1",
       "old_subqueues": [],
       "new_subqueues": [
         "2.1"
