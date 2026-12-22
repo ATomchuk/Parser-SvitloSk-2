@@ -4,7 +4,7 @@
     "major": 1,
     "minor": 1
   },
-  "generated_at": "2026-12-22T16:20:48+02:00",
+  "generated_at": "2026-12-22T17:06:17+02:00",
   "datasets": {
     "emergency/today": {
       "path": "data/emergency/today.json",
@@ -68,22 +68,6 @@
       "sha256": "9edfaf3d3b036b623b81d67fd3d1db62c5e6462a288be2efe76e24018dd628b3",
       "generated_at": "2026-12-22T00:03:30+02:00",
       "date": "2026-12-21",
-      "status": "ok"
-    },
-    "stats/monthly": {
-      "path": "data/stats/monthly.json",
-      "schema_version": "1.0",
-      "sha256": "e24e2e1dd15ab15922f820727ba2c2fa729203f6b85c77fea0e5321c1568e9a0",
-      "generated_at": "2026-12-22T11:21:00+02:00",
-      "date": null,
-      "status": "ok"
-    },
-    "stats/monthly/2026-11": {
-      "path": "data/archive/stats/monthly/2026-11.json",
-      "schema_version": "1.0",
-      "sha256": "e24e2e1dd15ab15922f820727ba2c2fa729203f6b85c77fea0e5321c1568e9a0",
-      "generated_at": "2026-12-22T11:21:00+02:00",
-      "date": null,
       "status": "ok"
     },
     "stats/ops-weekly": {
