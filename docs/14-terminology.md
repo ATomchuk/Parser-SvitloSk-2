@@ -303,6 +303,7 @@
 | `dataset.archive` | архів | archive | data/archive/ |
 | `dataset.subqueues` | довідник підчерг | subqueue directory | data/subqueues/, data/status/subqueues-sync.json, data/status/subqueues-review.json, data/status/subqueues-excluded.json |
 | `dataset.stats` | аналітика відключень | outage analytics | data/stats/, data/archive/stats/ |
+| `dataset.stats_monthly` | місячна аналітика відключень | monthly outage analytics | data/stats/monthly.json, data/archive/stats/monthly/ |
 | `dataset.stats_ops` | операційна аналітика контурів | operational contour analytics | data/stats/ops-weekly.json, data/archive/stats/ops/ |
 
 ---

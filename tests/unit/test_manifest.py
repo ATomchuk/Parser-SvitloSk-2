@@ -110,7 +110,7 @@ def test_build_manifest_validates_against_schema() -> None:
         generated_at=datetime(2026, 11, 29, 12, 10, 0, tzinfo=KYIV_TZ),
     )
 
-    assert manifest["data_contract"] == {"major": 1, "minor": 0}
+    assert manifest["data_contract"] == {"major": 1, "minor": 1}
     assert list(manifest["datasets"].keys()) == [
         "emergency/today",
         "gpv/today",
@@ -118,6 +118,44 @@ def test_build_manifest_validates_against_schema() -> None:
     ]
     assert manifest["datasets"]["gpv/today"]["status"] == "ok"
     assert manifest["datasets"]["planned/upcoming"]["date"] is None
+
+    schema = json.loads((ROOT / "schemas" / "manifest.schema.json").read_text(encoding="utf-8"))
+    Draft202012Validator(schema, format_checker=FormatChecker()).validate(manifest)
+
+
+def test_refresh_manifest_includes_stats_archives_and_skips_corrupt(tmp_path: Path) -> None:
+    from src.core.storage import atomic_write_json, refresh_manifest
+
+    weekly_arch = {
+        "schema_version": "1.0",
+        "generated_at": "2026-12-22T00:03:00+02:00",
+        "status": "ok",
+    }
+    monthly_arch = {
+        "schema_version": "1.0",
+        "generated_at": "2027-01-01T00:03:00+02:00",
+        "status": "ok",
+    }
+    atomic_write_json(tmp_path / "stats" / "monthly.json", monthly_arch)
+    atomic_write_json(tmp_path / "archive" / "stats" / "weekly" / "2026-W51.json", weekly_arch)
+    atomic_write_json(tmp_path / "archive" / "stats" / "monthly" / "2026-12.json", monthly_arch)
+    (tmp_path / "archive" / "stats" / "weekly" / "2026-W50.json").write_text(
+        "{corrupt", encoding="utf-8"
+    )
+    atomic_write_json(tmp_path / "archive" / "stats" / "weekly" / "notes.json", weekly_arch)
+
+    manifest = refresh_manifest(tmp_path, datetime(2027, 1, 1, 0, 5, tzinfo=KYIV_TZ))
+    assert manifest["data_contract"] == {"major": 1, "minor": 1}
+    ds = manifest["datasets"]
+    assert "stats/monthly" in ds
+    assert "stats/weekly/2026-W51" in ds
+    assert "stats/monthly/2026-12" in ds
+    assert "stats/weekly/2026-W50" not in ds
+    assert "stats/weekly/notes" not in ds
+    assert ds["stats/weekly/2026-W51"]["path"] == "data/archive/stats/weekly/2026-W51.json"
+    assert ds["stats/weekly/2026-W51"]["sha256"] == canonical_sha256(weekly_arch)
+    assert ds["stats/monthly/2026-12"]["path"] == "data/archive/stats/monthly/2026-12.json"
+    assert ds["stats/monthly/2026-12"]["sha256"] == canonical_sha256(monthly_arch)
 
     schema = json.loads((ROOT / "schemas" / "manifest.schema.json").read_text(encoding="utf-8"))
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(manifest)

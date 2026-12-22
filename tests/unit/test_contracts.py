@@ -22,6 +22,7 @@ REQUIRED_SCHEMAS = frozenset(
         "gpv-slice.schema.json",
         "manifest.schema.json",
         "stats-daily.schema.json",
+        "stats-monthly.schema.json",
         "stats-ops-weekly.schema.json",
         "stats-weekly.schema.json",
         "status.schema.json",
@@ -74,6 +75,7 @@ def test_terminology_valid_and_synced_with_schemas() -> None:
     status_schema = _load_json(ROOT / "schemas" / "status.schema.json")
     stats_daily_schema = _load_json(ROOT / "schemas" / "stats-daily.schema.json")
     stats_weekly_schema = _load_json(ROOT / "schemas" / "stats-weekly.schema.json")
+    stats_monthly_schema = _load_json(ROOT / "schemas" / "stats-monthly.schema.json")
     sq_registry_schema = _load_json(ROOT / "schemas" / "subqueue-registry.schema.json")
     sq_changes_schema = _load_json(ROOT / "schemas" / "subqueue-changes.schema.json")
 
@@ -91,6 +93,7 @@ def test_terminology_valid_and_synced_with_schemas() -> None:
     }
     assert enum_map["enum.coverage"] == set(stats_daily_schema["$defs"]["coverage"]["enum"])
     assert enum_map["enum.coverage"] == set(stats_weekly_schema["$defs"]["coverage"]["enum"])
+    assert enum_map["enum.coverage"] == set(stats_monthly_schema["$defs"]["coverage"]["enum"])
     assert enum_map["enum.street_match"] == set(sq_registry_schema["$defs"]["streetMatch"]["enum"])
     assert enum_map["enum.house_kind"] == set(sq_registry_schema["$defs"]["houseKind"]["enum"])
     assert enum_map["enum.subqueue_change_type"] == set(
@@ -108,6 +111,7 @@ def test_doc_examples_validate_against_schemas() -> None:
         "unrecognized-addresses.schema.json",
         "stats-daily.schema.json",
         "stats-weekly.schema.json",
+        "stats-monthly.schema.json",
         "stats-ops-weekly.schema.json",
         "subqueue-tree.schema.json",
         "subqueue-registry.schema.json",

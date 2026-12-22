@@ -298,7 +298,7 @@ data/
 }
 ```
 
-> **Версіонування контракту:** `src/core/manifest.py` емітує `"data_contract": {"major": 1, "minor": 0}`. Поле у `schemas/manifest.schema.json` наразі опціональне (для зворотної сумісності під час синхронного переходу з `Publisher-SvitloSk-2`). `major` збільшується лише за несумісних змін, `minor` — за сумісних доповнень.
+> **Версіонування контракту:** `src/core/manifest.py` емітує `"data_contract": {"major": 1, "minor": 1}` (містить `stats/monthly` та архівні ключі `stats/weekly/<YYYY-WNN>`, `stats/monthly/<YYYY-MM>` із канонічним `sha256`). Поле `data_contract` у `schemas/manifest.schema.json` опціональне для зворотної сумісності. `major` збільшується лише за несумісних змін, `minor` — за сумісних доповнень.
 
 ---
 
@@ -326,9 +326,9 @@ data/
 
 ---
 
-## 9.1. Аналітика відключень (`stats/daily.json`, `stats/weekly.json`)
+## 9.1. Аналітика відключень (`stats/daily.json`, `stats/weekly.json`, `stats/monthly.json`)
 
-Схеми: `schemas/stats-daily.schema.json` та `schemas/stats-weekly.schema.json`.
+Схеми: `schemas/stats-daily.schema.json`, `schemas/stats-weekly.schema.json` та `schemas/stats-monthly.schema.json`.
 
 ```json
 {
@@ -558,6 +558,196 @@ data/
     ],
     "unmatched_by_street": [],
     "summary_text": "Сукупно за тиждень 30.11–06.12.2026: 14 654 з 14 654 будинків (100.0%) зачеплено; 755 120.5 будинко-год."
+  }
+}
+```
+
+### 9.1.0. Місячна аналітика (`stats/monthly.json`)
+
+Схема: [`schemas/stats-monthly.schema.json`](../schemas/stats-monthly.schema.json).
+
+```json
+{
+  "schema_version": "1.0",
+  "community_id": "UA68040390000011141",
+  "month": "2026-12",
+  "period": {
+    "from": "2026-12-01",
+    "to": "2026-12-31",
+    "covered_days": 31,
+    "expected_days": 31,
+    "missing_days": [],
+    "recompute_frozen": true
+  },
+  "generated_at": "2027-01-01T00:03:30+02:00",
+  "finalized_at": "2027-01-01T00:03:30+02:00",
+  "revision": 1,
+  "status": "ok",
+  "weeks": [
+    {
+      "from": "2026-12-01",
+      "to": "2026-12-06",
+      "covered_days": 6,
+      "expected_days": 6,
+      "coverage": "complete",
+      "combined_avg_daily_hours_per_affected_house": 7.5,
+      "gpv_avg_daily_outage_hours": 7.2
+    },
+    {
+      "from": "2026-12-07",
+      "to": "2026-12-13",
+      "covered_days": 7,
+      "expected_days": 7,
+      "coverage": "complete",
+      "combined_avg_daily_hours_per_affected_house": 7.8,
+      "gpv_avg_daily_outage_hours": 7.4
+    },
+    {
+      "from": "2026-12-14",
+      "to": "2026-12-20",
+      "covered_days": 7,
+      "expected_days": 7,
+      "coverage": "complete",
+      "combined_avg_daily_hours_per_affected_house": 7.6,
+      "gpv_avg_daily_outage_hours": 7.3
+    },
+    {
+      "from": "2026-12-21",
+      "to": "2026-12-27",
+      "covered_days": 7,
+      "expected_days": 7,
+      "coverage": "complete",
+      "combined_avg_daily_hours_per_affected_house": 7.4,
+      "gpv_avg_daily_outage_hours": 7.1
+    },
+    {
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "covered_days": 4,
+      "expected_days": 4,
+      "coverage": "complete",
+      "combined_avg_daily_hours_per_affected_house": 7.2,
+      "gpv_avg_daily_outage_hours": 7.0
+    }
+  ],
+  "emergency": {
+    "data_available": true,
+    "coverage": "complete",
+    "events_count": 42,
+    "canceled_count": 2,
+    "affected_settlements": 14,
+    "unique_houses_month": 5120,
+    "house_outage_occurrences": 9410,
+    "total_house_hours": 32410.5,
+    "avg_hours_per_affected_house": 6.3,
+    "open_ended_events_count": 0,
+    "estimated_open_ended_house_hours": 0.0,
+    "affected_addresses_pct": 34.4,
+    "telemetry_issues_count": 0,
+    "peak_day": {
+      "date": "2026-12-15",
+      "unique_houses": 1420,
+      "total_house_hours": 5412.0
+    },
+    "top_settlements": [
+      {
+        "settlement_id": "UA68040390010018125",
+        "settlement": "м. Старокостянтинів",
+        "events_count": 19,
+        "unique_houses_month": 3100,
+        "total_house_hours": 19820.0
+      }
+    ],
+    "days": [
+      {
+        "date": "2026-12-01",
+        "data_available": true,
+        "events_count": 2,
+        "unique_houses": 410,
+        "avg_hours_per_house": 3.2,
+        "total_house_hours": 1312.0
+      }
+    ],
+    "summary_text": "Аварійні за місяць 01–31.12.2026: 42 подій у 14 н.п., зачеплено 5 120 унікальних будинків (32410.5 будинко-годин)."
+  },
+  "planned": {
+    "data_available": true,
+    "coverage": "state_at_rollover",
+    "events_count": 28,
+    "canceled_count": 1,
+    "affected_settlements": 11,
+    "unique_houses_month": 2890,
+    "house_outage_occurrences": 4120,
+    "total_house_hours": 18240.0,
+    "avg_hours_per_affected_house": 6.3,
+    "open_ended_events_count": 0,
+    "estimated_open_ended_house_hours": 0.0,
+    "affected_addresses_pct": 19.4,
+    "telemetry_issues_count": 0,
+    "peak_day": {
+      "date": "2026-12-10",
+      "unique_houses": 720,
+      "total_house_hours": 2880.0
+    },
+    "top_settlements": [],
+    "days": [
+      {
+        "date": "2026-12-01",
+        "data_available": true,
+        "events_count": 1,
+        "unique_houses": 120,
+        "avg_hours_per_house": 4.0,
+        "total_house_hours": 480.0
+      }
+    ],
+    "summary_text": "Планові за місяць 01–31.12.2026 (зафіксовано до закриття діб): 28 подій у 11 н.п., зачеплено 2 890 унікальних будинків (18240.0 будинко-годин)."
+  },
+  "gpv": {
+    "data_available": true,
+    "coverage": "complete",
+    "duration_semantics": "wall_clock_capsules_30m",
+    "covered_days": 31,
+    "avg_daily_outage_hours": 7.2,
+    "total_hours_by_subqueue": {
+      "1.1": 223.0, "1.2": 221.5, "2.1": 224.0, "2.2": 222.0,
+      "3.1": 223.5, "3.2": 221.0, "4.1": 222.5, "4.2": 223.0,
+      "5.1": 224.0, "5.2": 222.5, "6.1": 221.5, "6.2": 223.5
+    },
+    "days": [
+      { "date": "2026-12-01", "data_available": true, "canceled": false, "avg_outage_hours": 7.2 }
+    ],
+    "affected_houses_month": 14884,
+    "total_house_hours": 3322108.0,
+    "avg_hours_per_affected_house": 223.2,
+    "registry_reference_version": "2026-12-18",
+    "telemetry_issues_count": 0,
+    "summary_text": "ГПВ за місяць 01–31.12.2026: у середньому 7.2 капсуло-год/добу по громаді (31/31 діб)."
+  },
+  "combined": {
+    "data_available": true,
+    "coverage": "complete",
+    "total_registry_houses": 14884,
+    "affected_houses_month": 14884,
+    "affected_addresses_pct": 100.0,
+    "total_house_hours": 3354120.5,
+    "avg_hours_per_affected_house": 225.3,
+    "avg_daily_hours_per_affected_house": 7.3,
+    "overlap_house_hours": 18638.0,
+    "unmatched_event_houses": 142,
+    "registry_reference_version": "2026-12-18",
+    "by_okruh": [
+      {
+        "okruh_id": "city_center",
+        "okruh_name": "м. Старокостянтинів",
+        "total_houses": 6277,
+        "affected_houses": 6277,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 1412325.0,
+        "avg_hours_per_house": 225.0
+      }
+    ],
+    "unmatched_by_street": [],
+    "summary_text": "Сукупно за місяць 01–31.12.2026: 14 884 з 14 884 будинків (100.0%) зачеплено; 3354120.5 будинко-год."
   }
 }
 ```

@@ -61,11 +61,12 @@ outages:
 
 retention:
   operational_days: 10
-  archive_days: 30
-  stats_days: 30
+  archive_days: 35
+  stats_days: 35
   stats_weekly_weeks: 12
+  stats_monthly_months: 14
   subqueues_changes_days: 30
-  subqueues_archive_days: 30
+  subqueues_archive_days: 35
 
 stats:
   weekly_recompute_weeks: 4

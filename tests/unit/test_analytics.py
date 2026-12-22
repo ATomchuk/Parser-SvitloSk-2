@@ -11,6 +11,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 from src.core.analytics import (
     build_daily_stats,
+    build_monthly_stats,
     build_subqueues_registry_index,
     build_waiting_stats_placeholders,
     build_weekly_stats,
@@ -18,7 +19,11 @@ from src.core.analytics import (
 )
 from src.core.clock import KYIV_TZ
 from src.core.constants import ALL_LIGHT_GRID_48, SUBQUEUE_IDS
-from src.core.stats_guard import validate_daily_stats, validate_weekly_stats
+from src.core.stats_guard import (
+    validate_daily_stats,
+    validate_monthly_stats,
+    validate_weekly_stats,
+)
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 COMMUNITY_ID = "UA68040390000011141"
@@ -1157,3 +1162,193 @@ def test_combined_dst_spring_forward_consistent_hours() -> None:
     # Both houses get 23 real hours (not 23 for event+GPV and 24 for GPV-only).
     assert daily["combined"]["total_house_hours"] == 46.0
     assert daily["combined"]["avg_hours_per_house"] == 23.0
+
+
+def test_monthly_stats_lengths_fragments_empty_and_dst() -> None:
+    import calendar
+    from datetime import timedelta
+
+    for year, month, expected_days in (
+        (2027, 2, 28),
+        (2028, 2, 29),
+        (2026, 11, 30),
+        (2026, 12, 31),
+        (2027, 3, 31),  # DST spring-forward month
+    ):
+        empty = build_monthly_stats(
+            year,
+            month,
+            community_id=COMMUNITY_ID,
+            generated_at=datetime(year, month, expected_days, 23, 59, tzinfo=KYIV_TZ),
+            daily_raw_archives={},
+        )
+        _validate("stats-monthly.schema.json", empty)
+        assert validate_monthly_stats(empty) == []
+        assert empty["status"] == "waiting"
+        assert empty["period"]["expected_days"] == expected_days
+        assert empty["period"]["covered_days"] == 0
+        assert len(empty["period"]["missing_days"]) == expected_days
+
+        weeks = empty["weeks"]
+        assert 4 <= len(weeks) <= 6
+        assert sum(w["expected_days"] for w in weeks) == expected_days
+        assert sum(w["covered_days"] for w in weeks) == 0
+        assert weeks[0]["from"] == date(year, month, 1).isoformat()
+        assert weeks[-1]["to"] == date(year, month, expected_days).isoformat()
+        for prev_w, next_w in zip(weeks, weeks[1:], strict=False):
+            prev_to = date.fromisoformat(prev_w["to"])
+            next_from = date.fromisoformat(next_w["from"])
+            assert prev_to + timedelta(days=1) == next_from
+
+    # Full 31-day DST month (March 2027) with GPV every day
+    okruh_map = {"UA_CITY": ("city_center", "м. Старокостянтинів")}
+    reg = build_subqueues_registry_index(
+        {
+            "reference_version": "2027-03-01",
+            "items": [
+                {
+                    "settlement_id": "UA_CITY",
+                    "settlement": "м. Старокостянтинів",
+                    "canonical_street": "Миру",
+                    "aliases": [],
+                    "house_key": "1",
+                    "subqueues": ["1.1"],
+                },
+            ],
+        },
+        settlement_to_okruh=okruh_map,
+    )
+    assert reg is not None
+    raw_mar: dict[date, dict[str, Any]] = {}
+    for d_num in range(1, calendar.monthrange(2027, 3)[1] + 1):
+        d_cur = date(2027, 3, d_num)
+        raw_mar[d_cur] = {
+            "emergency": None,
+            "planned": None,
+            "gpv": {
+                "schema_version": "1.0",
+                "dataset": "gpv",
+                "slice": "today",
+                "date": d_cur.isoformat(),
+                "generated_at": f"{d_cur.isoformat()}T23:00:00+02:00",
+                "status": "updated",
+                "revision": 1,
+                "subqueues": {
+                    **{sq: {"grid_48": ALL_LIGHT_GRID_48} for sq in SUBQUEUE_IDS},
+                    "1.1": {"grid_48": "0" * 48 if d_num == 28 else ("0" * 4 + "1" * 44)},
+                },
+            },
+        }
+    mar = build_monthly_stats(
+        2027,
+        3,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2027, 4, 1, 0, 3, tzinfo=KYIV_TZ),
+        daily_raw_archives=raw_mar,
+        registry_index=reg,
+    )
+    _validate("stats-monthly.schema.json", mar)
+    assert validate_monthly_stats(mar) == []
+    assert mar["status"] == "ok"
+    assert mar["period"]["covered_days"] == 31
+    assert sum(w["covered_days"] for w in mar["weeks"]) == 31
+    assert all(w["coverage"] == "complete" for w in mar["weeks"])
+    # 30 normal days * 2.0h + 1 DST spring-forward day * 23.0h = 83.0h (real hours in combined)
+    assert mar["combined"]["total_house_hours"] == 83.0
+    assert mar["combined"]["avg_hours_per_affected_house"] == 83.0
+    assert mar["combined"]["avg_daily_hours_per_affected_house"] == 2.7
+
+
+def test_monthly_stats_partial_and_alias_dedup() -> None:
+    d_1 = date(2026, 12, 1)
+    d_15 = date(2026, 12, 15)
+    okruh_map = {"UA_CITY": ("city_center", "м. Старокостянтинів")}
+    reg_v1 = build_subqueues_registry_index(
+        {
+            "reference_version": "2026-12-01",
+            "items": [
+                {
+                    "settlement_id": "UA_CITY",
+                    "settlement": "м. Старокостянтинів",
+                    "canonical_street": "Миру",
+                    "aliases": [],
+                    "house_key": "1",
+                    "subqueues": ["1.1"],
+                },
+            ],
+        },
+        settlement_to_okruh=okruh_map,
+    )
+    reg_v2 = build_subqueues_registry_index(
+        {
+            "reference_version": "2026-12-15",
+            "items": [
+                {
+                    "settlement_id": "UA_CITY",
+                    "settlement": "м. Старокостянтинів",
+                    "canonical_street": "Мирна",
+                    "aliases": ["Миру"],
+                    "house_key": "1",
+                    "subqueues": ["1.1"],
+                },
+            ],
+        },
+        settlement_to_okruh=okruh_map,
+    )
+    assert reg_v1 is not None and reg_v2 is not None
+    em_1 = _addr_slice(
+        "emergency",
+        d_1,
+        [
+            _addr_event(
+                "m-1",
+                settlement_id="UA_CITY",
+                street="Миру",
+                starts_at="2026-12-01T08:00:00+02:00",
+                ends_at="2026-12-01T10:00:00+02:00",
+                resolved_at="2026-12-01T10:00:00+02:00",
+                last_seen_at="2026-12-01T10:00:00+02:00",
+                houses=["1"],
+            )
+        ],
+    )
+    em_15 = _addr_slice(
+        "emergency",
+        d_15,
+        [
+            _addr_event(
+                "m-2",
+                settlement_id="UA_CITY",
+                street="Мирна",
+                starts_at="2026-12-15T08:00:00+02:00",
+                ends_at="2026-12-15T12:00:00+02:00",
+                resolved_at="2026-12-15T12:00:00+02:00",
+                last_seen_at="2026-12-15T12:00:00+02:00",
+                houses=["1"],
+            )
+        ],
+    )
+    monthly = build_monthly_stats(
+        2026,
+        12,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2027, 1, 1, 0, 3, tzinfo=KYIV_TZ),
+        daily_raw_archives={
+            d_1: {"emergency": em_1, "planned": None, "gpv": None},
+            d_15: {"emergency": em_15, "planned": None, "gpv": None},
+        },
+        daily_registries={d_1: reg_v1, d_15: reg_v2},
+    )
+    _validate("stats-monthly.schema.json", monthly)
+    assert validate_monthly_stats(monthly) == []
+    assert monthly["period"]["covered_days"] == 2
+    assert len(monthly["period"]["missing_days"]) == 29
+    assert monthly["combined"]["total_registry_houses"] == 1
+    assert monthly["combined"]["affected_houses_month"] == 1
+    assert monthly["combined"]["affected_addresses_pct"] == 100.0
+    assert monthly["combined"]["total_house_hours"] == 6.0
+    assert monthly["combined"]["avg_hours_per_affected_house"] == 6.0
+    assert monthly["combined"]["avg_daily_hours_per_affected_house"] == 3.0
+    assert monthly["emergency"]["affected_addresses_pct"] == 100.0
+    assert monthly["weeks"][0]["coverage"] == "partial"
+    assert monthly["weeks"][1]["coverage"] == "missing"

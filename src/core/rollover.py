@@ -213,6 +213,7 @@ def _parse_iso_date_stem(stem: str) -> date | None:
 
 
 _ISO_WEEK_STEM_RE = re.compile(r"^(\d{4})-W(\d{2})$")
+_ISO_MONTH_STEM_RE = re.compile(r"^(\d{4})-(0[1-9]|1[0-2])$")
 
 
 def _parse_iso_week_stem(stem: str) -> tuple[int, int] | None:
@@ -228,6 +229,13 @@ def _parse_iso_week_stem(stem: str) -> tuple[int, int] | None:
     return year, week
 
 
+def _parse_iso_month_stem(stem: str) -> tuple[int, int] | None:
+    match = _ISO_MONTH_STEM_RE.fullmatch(stem)
+    if match is None:
+        return None
+    return int(match.group(1)), int(match.group(2))
+
+
 def prune_retention(
     data_dir: Path,
     target_date: date,
@@ -238,10 +246,24 @@ def prune_retention(
     daily_archive_datasets: Sequence[str] = ("emergency", "planned", "gpv"),
     stats_days: int | None = None,
     stats_weekly_weeks: int | None = None,
+    stats_monthly_months: int | None = None,
 ) -> list[str]:
     """Delete archive .json and operational raw/revisions/runs older than retention window."""
     pruned: list[str] = []
     archive_cutoff = target_date - timedelta(days=archive_days)
+    prev_end = target_date.replace(day=1) - timedelta(days=1)
+    prev_month_archive = (
+        data_dir
+        / "archive"
+        / "stats"
+        / "monthly"
+        / f"{prev_end.year:04d}-{prev_end.month:02d}.json"
+    )
+    protect_prev_month_ym: tuple[int, int] | None = (
+        (prev_end.year, prev_end.month)
+        if stats_monthly_months is not None and not prev_month_archive.is_file()
+        else None
+    )
     for dataset in daily_archive_datasets:
         ds_dir = data_dir / "archive" / dataset
         if not ds_dir.is_dir():
@@ -249,6 +271,11 @@ def prune_retention(
         for item in sorted(ds_dir.glob("*.json")):
             stem_date = _parse_iso_date_stem(item.stem)
             if stem_date is not None and stem_date < archive_cutoff:
+                if (
+                    protect_prev_month_ym is not None
+                    and (stem_date.year, stem_date.month) == protect_prev_month_ym
+                ):
+                    continue
                 item.unlink()
                 pruned.append(item.relative_to(data_dir).as_posix())
 
@@ -283,6 +310,18 @@ def prune_retention(
                         item.unlink()
                         pruned.append(item.relative_to(data_dir).as_posix())
 
+    if stats_monthly_months is not None:
+        monthly_dir = data_dir / "archive" / "stats" / "monthly"
+        if monthly_dir.is_dir():
+            target_ordinal = target_date.year * 12 + target_date.month
+            for item in sorted(monthly_dir.glob("*.json")):
+                parsed_month = _parse_iso_month_stem(item.stem)
+                if parsed_month is not None:
+                    month_ordinal = parsed_month[0] * 12 + parsed_month[1]
+                    if target_ordinal - month_ordinal > stats_monthly_months:
+                        item.unlink()
+                        pruned.append(item.relative_to(data_dir).as_posix())
+
     op_cutoff = target_date - timedelta(days=operational_days)
     for bucket in ("raw", "revisions"):
         bucket_dir = data_dir / "operational" / bucket
@@ -301,6 +340,11 @@ def prune_retention(
         for item in sorted(telemetry_dir.glob("*.jsonl")):
             stem_date = _parse_iso_date_stem(item.stem)
             if stem_date is not None and stem_date < archive_cutoff:
+                if (
+                    protect_prev_month_ym is not None
+                    and (stem_date.year, stem_date.month) == protect_prev_month_ym
+                ):
+                    continue
                 item.unlink()
                 pruned.append(item.relative_to(data_dir).as_posix())
 
@@ -971,6 +1015,7 @@ def run_rollover(
         operational_dir=operational_dir,
         stats_days=config.retention.stats_days,
         stats_weekly_weeks=config.retention.stats_weekly_weeks,
+        stats_monthly_months=config.retention.stats_monthly_months,
     )
     changes_pruned, subq_pruned = prune_subqueues_history(
         data_dir,

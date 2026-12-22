@@ -432,6 +432,11 @@ def _render_changelog_and_links(data_dir: Path, *, data_prefix: str) -> str:
         ("planned/upcoming.json", f"{data_prefix}/planned/upcoming.json"),
         ("stats/daily.json", f"{data_prefix}/stats/daily.json"),
         ("stats/weekly.json", f"{data_prefix}/stats/weekly.json"),
+        *(
+            (("stats/monthly.json", f"{data_prefix}/stats/monthly.json"),)
+            if (data_dir / "stats" / "monthly.json").is_file()
+            else ()
+        ),
         ("subqueues/tree.json", f"{data_prefix}/subqueues/tree.json"),
         ("subqueues/registry.json", f"{data_prefix}/subqueues/registry.json"),
         ("subqueues/changes.json", f"{data_prefix}/subqueues/changes.json"),
@@ -453,6 +458,7 @@ def _render_changelog_and_links(data_dir: Path, *, data_prefix: str) -> str:
 def _render_stats_section(data_dir: Path, *, data_prefix: str) -> str:
     daily = _read_mapping(data_dir / "stats" / "daily.json")
     weekly = _read_mapping(data_dir / "stats" / "weekly.json")
+    monthly = _read_mapping(data_dir / "stats" / "monthly.json")
     ops_weekly = _read_mapping(data_dir / "stats" / "ops-weekly.json")
 
     def _section_summary(payload: Mapping[str, Any], key: str) -> str:
@@ -517,10 +523,35 @@ def _render_stats_section(data_dir: Path, *, data_prefix: str) -> str:
         "</article>"
     )
 
+    m_card = ""
+    if monthly:
+        m_raw_period = monthly.get("period")
+        m_period: Mapping[str, Any] = m_raw_period if isinstance(m_raw_period, Mapping) else {}
+        m_id = _esc(monthly.get("month") or "очікування")
+        m_from = _esc(m_period.get("from") or "—")
+        m_to = _esc(m_period.get("to") or "—")
+        m_cov = _esc(
+            m_period.get("covered_days") if m_period.get("covered_days") is not None else 0
+        )
+        m_exp = _esc(m_period.get("expected_days") or "—")
+        m_card = (
+            '<article class="card">'
+            '<div class="card-head"><strong>Місячна статистика</strong>'
+            f'<span class="meta"><code>{m_id}</code> ({m_from} .. {m_to}, '
+            f"{m_cov}/{m_exp} діб)</span></div>"
+            f'<div class="meta"><b>Аварійні:</b> {_section_summary(monthly, "emergency")}</div>'
+            f'<div class="meta"><b>Планові:</b> {_section_summary(monthly, "planned")}</div>'
+            f'<div class="meta"><b>ГПВ:</b> {_section_summary(monthly, "gpv")}</div>'
+            f"{_unmatched_note(monthly)}"
+            f'<div class="meta"><a href="{_esc(data_prefix)}/stats/monthly.json">'
+            "<code>stats/monthly.json</code></a></div>"
+            "</article>"
+        )
+
     return (
         "<section>"
         "<h2>5. Аналітика відключень</h2>"
-        f'<div class="grid-5">{d_card}{w_card}</div>'
+        f'<div class="grid-5">{d_card}{w_card}{m_card}</div>'
         "</section>"
     )
 

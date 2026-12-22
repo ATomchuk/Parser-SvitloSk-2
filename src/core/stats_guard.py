@@ -7,10 +7,11 @@ dev-only dependency; this module enforces domain invariants before publishing.
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from typing import Any, TypeGuard
+from typing import Any, Literal, TypeGuard
 
 _MAX_DAILY_HOURS = 25.0  # Europe/Kyiv fall-back DST day
 _MAX_WEEKLY_HOURS = 175.0  # 7 * 25.0h DST upper bound
+_MAX_MONTHLY_HOURS = 775.0  # 31 * 25.0h DST upper bound
 
 
 def _is_number(value: Any) -> TypeGuard[int | float]:
@@ -52,12 +53,24 @@ def _check_max_hours(violations: list[str], path: str, value: Any, limit: float)
 def _validate_common(
     payload: Mapping[str, Any],
     *,
-    is_weekly: bool,
+    period_kind: Literal["daily", "weekly", "monthly"],
 ) -> list[str]:
     violations: list[str] = []
-    affected_field = "affected_houses_week" if is_weekly else "affected_houses"
-    avg_field = "avg_hours_per_affected_house" if is_weekly else "avg_hours_per_house"
-    hours_limit = _MAX_WEEKLY_HOURS if is_weekly else _MAX_DAILY_HOURS
+    if period_kind == "daily":
+        affected_field = "affected_houses"
+        unique_field = "unique_houses"
+        avg_field = "avg_hours_per_house"
+        hours_limit = _MAX_DAILY_HOURS
+    elif period_kind == "weekly":
+        affected_field = "affected_houses_week"
+        unique_field = "unique_houses_week"
+        avg_field = "avg_hours_per_affected_house"
+        hours_limit = _MAX_WEEKLY_HOURS
+    else:
+        affected_field = "affected_houses_month"
+        unique_field = "unique_houses_month"
+        avg_field = "avg_hours_per_affected_house"
+        hours_limit = _MAX_MONTHLY_HOURS
 
     for section_name in ("emergency", "planned"):
         section = payload.get(section_name)
@@ -75,8 +88,8 @@ def _validate_common(
         )
         _check_non_negative(
             violations,
-            f"{section_name}.unique_houses_week" if is_weekly else f"{section_name}.unique_houses",
-            section.get("unique_houses_week" if is_weekly else "unique_houses"),
+            f"{section_name}.{unique_field}",
+            section.get(unique_field),
         )
         _check_non_negative(
             violations,
@@ -89,7 +102,7 @@ def _validate_common(
             section.get(avg_field),
             hours_limit,
         )
-        if not is_weekly:
+        if period_kind == "daily":
             _check_max_hours(
                 violations,
                 f"{section_name}.max_hours",
@@ -133,6 +146,13 @@ def _validate_common(
             combined.get(avg_field),
             hours_limit,
         )
+        if period_kind == "monthly":
+            _check_max_hours(
+                violations,
+                "combined.avg_daily_hours_per_affected_house",
+                combined.get("avg_daily_hours_per_affected_house"),
+                _MAX_DAILY_HOURS,
+            )
 
         if _is_number(total_reg) and _is_number(comb_affected) and comb_affected > total_reg:
             violations.append(
@@ -199,14 +219,58 @@ def _validate_common(
                         f"{affected_field} {int(comb_affected)}"
                     )
 
+    if period_kind == "monthly":
+        weeks = payload.get("weeks")
+        if isinstance(weeks, Sequence) and not isinstance(weeks, (str, bytes)):
+            sum_covered = 0
+            has_weeks = False
+            for idx, week in enumerate(weeks):
+                if not isinstance(week, Mapping):
+                    continue
+                has_weeks = True
+                w_cov = week.get("covered_days")
+                w_exp = week.get("expected_days")
+                _check_non_negative(violations, f"weeks[{idx}].covered_days", w_cov)
+                _check_non_negative(violations, f"weeks[{idx}].expected_days", w_exp)
+                if _is_number(w_cov) and _is_number(w_exp):
+                    sum_covered += int(w_cov)
+                    if w_cov > w_exp:
+                        violations.append(
+                            f"weeks[{idx}]: covered_days {w_cov} > expected_days {w_exp}"
+                        )
+                _check_max_hours(
+                    violations,
+                    f"weeks[{idx}].combined_avg_daily_hours_per_affected_house",
+                    week.get("combined_avg_daily_hours_per_affected_house"),
+                    _MAX_DAILY_HOURS,
+                )
+                _check_max_hours(
+                    violations,
+                    f"weeks[{idx}].gpv_avg_daily_outage_hours",
+                    week.get("gpv_avg_daily_outage_hours"),
+                    24.0,
+                )
+            period = payload.get("period")
+            if has_weeks and isinstance(period, Mapping):
+                p_cov = period.get("covered_days")
+                if _is_number(p_cov) and sum_covered != int(p_cov):
+                    violations.append(
+                        f"weeks: sum covered_days {sum_covered} != period.covered_days {int(p_cov)}"
+                    )
+
     return violations
 
 
 def validate_daily_stats(payload: Mapping[str, Any]) -> list[str]:
     """Validate logical invariants of a daily stats payload."""
-    return _validate_common(payload, is_weekly=False)
+    return _validate_common(payload, period_kind="daily")
 
 
 def validate_weekly_stats(payload: Mapping[str, Any]) -> list[str]:
     """Validate logical invariants of a weekly stats payload."""
-    return _validate_common(payload, is_weekly=True)
+    return _validate_common(payload, period_kind="weekly")
+
+
+def validate_monthly_stats(payload: Mapping[str, Any]) -> list[str]:
+    """Validate logical invariants of a monthly stats payload."""
+    return _validate_common(payload, period_kind="monthly")

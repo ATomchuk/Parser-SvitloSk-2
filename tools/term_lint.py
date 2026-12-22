@@ -88,6 +88,7 @@ def main() -> int:
     status_schema = load_json(ROOT / "schemas" / "status.schema.json")
     stats_daily_schema = load_json(ROOT / "schemas" / "stats-daily.schema.json")
     stats_weekly_schema = load_json(ROOT / "schemas" / "stats-weekly.schema.json")
+    stats_monthly_schema = load_json(ROOT / "schemas" / "stats-monthly.schema.json")
     subqueue_registry_schema = load_json(ROOT / "schemas" / "subqueue-registry.schema.json")
     subqueue_changes_schema = load_json(ROOT / "schemas" / "subqueue-changes.schema.json")
 
@@ -115,6 +116,10 @@ def main() -> int:
         stats_daily_schema["$defs"]["coverage"]["enum"]
     ):
         errors.append("Coverage enum mismatch between stats-daily and stats-weekly schemas")
+    if set(stats_monthly_schema["$defs"]["coverage"]["enum"]) != set(
+        stats_daily_schema["$defs"]["coverage"]["enum"]
+    ):
+        errors.append("Coverage enum mismatch between stats-daily and stats-monthly schemas")
     for enum_id, schema_vals in schema_checks:
         if enum_id not in enum_map:
             errors.append(f"Missing {enum_id} in terminology/terms.yaml")

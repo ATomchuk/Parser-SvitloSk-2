@@ -49,7 +49,10 @@ def _validate_all_outputs(data_dir: Path) -> None:
     assert manifest is not None
     _validate("manifest.schema.json", manifest)
     for ds_key, ds_entry in manifest["datasets"].items():
-        assert ds_entry["path"] == f"data/{ds_key}.json"
+        if ds_key.startswith(("stats/weekly/", "stats/monthly/")):
+            assert ds_entry["path"] == f"data/archive/{ds_key}.json"
+        else:
+            assert ds_entry["path"] == f"data/{ds_key}.json"
 
     rollover_status = read_json(data_dir / "status" / "rollover.json")
     assert rollover_status is not None
@@ -89,6 +92,15 @@ def _validate_all_outputs(data_dir: Path) -> None:
             archived = read_json(arch_file)
             assert archived is not None
             _validate("stats-weekly.schema.json", archived)
+    stats_monthly = read_json(data_dir / "stats" / "monthly.json")
+    if stats_monthly is not None:
+        _validate("stats-monthly.schema.json", stats_monthly)
+    stats_monthly_arch_dir = stats_arch_dir / "monthly"
+    if stats_monthly_arch_dir.is_dir():
+        for arch_file in stats_monthly_arch_dir.glob("*.json"):
+            archived = read_json(arch_file)
+            assert archived is not None
+            _validate("stats-monthly.schema.json", archived)
 
 
 def _sample_event(

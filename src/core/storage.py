@@ -5,6 +5,7 @@ from __future__ import annotations
 import gzip
 import json
 import os
+import re
 import tempfile
 from collections.abc import Mapping
 from datetime import datetime
@@ -24,6 +25,7 @@ SHOWCASE_DATASETS: tuple[tuple[str, str, tuple[str, str]], ...] = (
     ("gpv/tomorrow", "gpv", ("gpv", "tomorrow.json")),
     ("stats/daily", "stats", ("stats", "daily.json")),
     ("stats/weekly", "stats", ("stats", "weekly.json")),
+    ("stats/monthly", "stats", ("stats", "monthly.json")),
     ("stats/ops-weekly", "stats", ("stats", "ops-weekly.json")),
     ("subqueues/tree", "subqueues", ("subqueues", "tree.json")),
     ("subqueues/registry", "subqueues", ("subqueues", "registry.json")),
@@ -115,8 +117,34 @@ def read_gzip_json(path: Path) -> Any | None:
     return json.loads(raw.decode("utf-8"))
 
 
+_WEEKLY_ARCHIVE_RE = re.compile(r"^\d{4}-W(?:0[1-9]|[1-4]\d|5[0-3])$")
+_MONTHLY_ARCHIVE_RE = re.compile(r"^\d{4}-(?:0[1-9]|1[0-2])$")
+
+
+def _scan_stats_archives(
+    data_dir: Path,
+    rel_dir: tuple[str, ...],
+    key_prefix: str,
+    stem_re: re.Pattern[str],
+    datasets: dict[str, tuple[str, Mapping[str, Any]]],
+) -> None:
+    archive_dir = data_dir.joinpath(*rel_dir)
+    if not archive_dir.is_dir():
+        return
+    for item in sorted(archive_dir.glob("*.json")):
+        if not stem_re.fullmatch(item.stem):
+            continue
+        try:
+            payload = read_json(item)
+        except (OSError, json.JSONDecodeError):
+            continue
+        if isinstance(payload, Mapping) and "generated_at" in payload and "status" in payload:
+            rel_path = f"data/{'/'.join(rel_dir)}/{item.name}"
+            datasets[f"{key_prefix}/{item.stem}"] = (rel_path, payload)
+
+
 def refresh_manifest(data_dir: Path, generated_at: datetime) -> dict[str, Any]:
-    """Rebuild data/manifest.json from present showcase JSON files."""
+    """Rebuild data/manifest.json from present showcase and stats archive JSON files."""
     aware_now = ensure_aware(generated_at)
     datasets: dict[str, tuple[str, Mapping[str, Any]]] = {}
     for key, _dataset_kind, rel_parts in SHOWCASE_DATASETS:
@@ -124,6 +152,21 @@ def refresh_manifest(data_dir: Path, generated_at: datetime) -> dict[str, Any]:
         payload = read_json(file_path)
         if isinstance(payload, Mapping):
             datasets[key] = (f"data/{'/'.join(rel_parts)}", payload)
+
+    _scan_stats_archives(
+        data_dir,
+        ("archive", "stats", "weekly"),
+        "stats/weekly",
+        _WEEKLY_ARCHIVE_RE,
+        datasets,
+    )
+    _scan_stats_archives(
+        data_dir,
+        ("archive", "stats", "monthly"),
+        "stats/monthly",
+        _MONTHLY_ARCHIVE_RE,
+        datasets,
+    )
 
     manifest = build_manifest(datasets, aware_now)
     manifest_path = data_dir / "manifest.json"

@@ -1,12 +1,12 @@
 # 21. Специфікація модуля аналітики (`stats`)
 
-> Статус: **актуально** · Клас: **нормативний** · Оновлено: 2026-12-21 · Джерело істини: цей документ + [`schemas/stats-daily.schema.json`](../schemas/stats-daily.schema.json) + [`schemas/stats-weekly.schema.json`](../schemas/stats-weekly.schema.json) + [`schemas/stats-ops-weekly.schema.json`](../schemas/stats-ops-weekly.schema.json) · Мова: uk
+> Статус: **актуально** · Клас: **нормативний** · Оновлено: 2026-12-22 · Джерело істини: цей документ + [`schemas/stats-daily.schema.json`](../schemas/stats-daily.schema.json) + [`schemas/stats-weekly.schema.json`](../schemas/stats-weekly.schema.json) + [`schemas/stats-monthly.schema.json`](../schemas/stats-monthly.schema.json) + [`schemas/stats-ops-weekly.schema.json`](../schemas/stats-ops-weekly.schema.json) · Мова: uk
 
 ---
 
 ## 1. Призначення та межі модуля
 
-Модуль **`stats`** формує похідну добову (`data/stats/daily.json`) і тижневу (`data/stats/weekly.json`) аналітику електропостачання у **Старокостянтинівській міській територіальній громаді** (`UA68040390000011141`, 67 н.п. — м. Старокостянтинів і 22 старостинські округи).
+Модуль **`stats`** формує похідну добову (`data/stats/daily.json`), тижневу (`data/stats/weekly.json`) і місячну (`data/stats/monthly.json`) аналітику електропостачання у **Старокостянтинівській міській територіальній громаді** (`UA68040390000011141`, 67 н.п. — м. Старокостянтинів і 22 старостинські округи).
 
 Ключові межі за [`ADR-009`](adr/0001-architecture-and-owner-decisions.md):
 
@@ -117,16 +117,25 @@ $$\text{affected\_addresses\_pct} = \text{round}\!\left(\frac{\text{affected\_ma
 
 ### 6.4. Валідаційний гейт ([`src/core/stats_guard.py`](../src/core/stats_guard.py))
 
-Перед записом `daily.json` і `weekly.json` (а також їхніх архівних копій) виконується чиста логічна перевірка інваріантів (без runtime-залежності від `jsonschema`):
+Перед записом `daily.json`, `weekly.json` і `monthly.json` (а також їхніх архівних копій) виконується чиста логічна перевірка інваріантів (`validate_daily_stats`, `validate_weekly_stats`, `validate_monthly_stats`, без runtime-залежності від `jsonschema`):
 
 - усі значення `affected_addresses_pct` (`emergency`, `planned`, `combined`, `by_okruh[]`) перебувають у `[0, 100]`;
-- `combined.affected_houses` / `affected_houses_week <= combined.total_registry_houses`;
+- `combined.affected_houses` / `affected_houses_week` / `affected_houses_month <= combined.total_registry_houses`;
 - для кожного округу `affected_houses <= total_houses`, `Σ total_houses == combined.total_registry_houses`, `Σ affected_houses == combined.affected_*`;
-- `gpv.affected_houses` / `affected_houses_week <= combined.total_registry_houses` (коли секція `combined` присутня);
-- середні/максимальні години не перевищують DST-меж (`25.0` год/добу, `175.0` год/тиждень);
+- `gpv.affected_* <= combined.total_registry_houses` (коли секція `combined` присутня);
+- середні/максимальні години не перевищують DST-меж (`25.0` год/добу, `175.0` год/тиждень, `775.0` год/місяць; для `monthly` також `combined.avg_daily_hours_per_affected_house <= 25.0`, `weeks[].combined_avg_daily_hours_per_affected_house <= 25.0`, `weeks[].gpv_avg_daily_outage_hours <= 24.0`, `Σ weeks[].covered_days == period.covered_days`);
 - лічильники будинків і `total_house_hours` невід'ємні.
 
 У разі порушення хоча б одного інваріанта файл **не записується** (попередня валідна вітрина лишається недоторканною), а `data/status/stats.json` переводиться у `status: "error"` із переліком порушень у `details.gate_violations`. Тихе обрізання `min(100.0, ...)` та `min(24.0, ...)` прибрано.
+
+### 6.5. Місячна аналітика (`stats/monthly.json`)
+
+Місячний зріз будується безпосередньо із сирих добових архівів календарного місяця (`build_monthly_stats`), а не сумуванням тижневих архівів:
+
+- `period` має ті самі 6 полів, що й `weekly` (`from`, `to`, `covered_days`, `expected_days` у `28..31`, `missing_days`, `recompute_frozen: true`);
+- `weeks[]` — 4–6 календарних Пн–Нд фрагментів, обрізаних межами місяця, з `covered_days`, `expected_days`, `coverage`, `combined_avg_daily_hours_per_affected_house` і `gpv_avg_daily_outage_hours`;
+- у `combined` додається `avg_daily_hours_per_affected_house = round((matched_hours_sum / affected_houses_month) / covered_days, 1)` (та сама «чиста» формула за зіставленими будинками еталонного реєстру місяця, що й `avg_hours_per_affected_house`);
+- вітрина `data/stats/monthly.json` і архів `data/archive/stats/monthly/YYYY-MM.json` формуються лише після завершення календарного місяця з наявними сирими даними й одразу заморожуються (`recompute_frozen: true`).
 
 ---
 
@@ -152,15 +161,16 @@ $$\text{affected\_addresses\_pct} = \text{round}\!\left(\frac{\text{affected\_ma
 ### 7.3. Статуси, retention і заморозка тижнів
 
 - **`data/status/stats.json`:** `ok` (усе обчислено без пропусків і попереджень), `attention` (відсутній сирий архів за `D-1` або `community-profile.json` недоступний за наявного реєстру `subqueues` — `by_okruh` відкочується до н.п.), `error` (збій валідаційного гейту або пошкоджений JSON сирого архіву; попередня валідна вітрина зберігається недоторканною). Якщо архів тижня ще не існує, а одна доба тижня пошкоджена, тиждень формується з позначкою неповних даних (`missing_days` / `partial`), але статус лишається `error` із `details.corrupt_days`. У `details` також фіксуються `gate_violations`, `warnings`, `registry_retroactive_days` і `weekly_registry_dropped_keys`.
-- **Retention ([`config.yaml`](../config.yaml)):** добові архіви `archive/stats/` зберігаються **30 днів**, тижневі `archive/stats/weekly/` — **12 тижнів**.
-- **Заморозка тижнів:** тижні, чий понеділок старіший за `reference_date − archive_days` (30 дн.) і які вже мають `period.recompute_frozen = true`, повторно не перераховуються після вилучення сирих добових архівів.
-- **Тижневі перерахунки:** при кожній ротації перераховуються останні `weekly_recompute_weeks` завершені тижні (за замовчуванням `2`), вітрина `data/stats/weekly.json` містить останній завершений ISO-тиждень (`Пн–Нд`).
+- **Retention ([`config.yaml`](../config.yaml)):** сирі архіви (`archive_days`), добова аналітика (`stats_days`) та історичні знімки підчерг (`subqueues_archive_days`) зберігаються **35 днів** (із 4-денним запасом на 31-денний місяць плюс захист сирих архівів попереднього місяця в `prune_retention`, поки `archive/stats/monthly/YYYY-MM.json` не записано); тижневі `archive/stats/weekly/` і `ops/` — **12 тижнів**; місячні `archive/stats/monthly/` — **14 місяців** (`stats_monthly_months`).
+- **Заморозка тижнів і місяців:** тижні, чий понеділок старіший за `reference_date − archive_days` (35 дн.) і які вже мають `period.recompute_frozen = true`, повторно не перераховуються; місячні архіви заморожуються одразу після першої успішної побудови (`recompute_frozen: true`).
+- **Маніфест і SHA-256 архівів ([`src/core/storage.py`](../src/core/storage.py), `data_contract: {major: 1, minor: 1}`):** `refresh_manifest()` публікує у `manifest.datasets` не лише вітрини (`stats/daily`, `stats/weekly`, `stats/monthly`, `stats/ops-weekly`), а й архівні зрізи `stats/weekly/<YYYY-WNN>` і `stats/monthly/<YYYY-MM>` із канонічним `sha256`; після `prune_retention` видалені архіви автоматично зникають із маніфесту.
+- **Тижневі перерахунки:** при кожній ротації перераховуються останні `weekly_recompute_weeks` завершені тижні (за замовчуванням `4`), вітрина `data/stats/weekly.json` містить останній завершений ISO-тиждень (`Пн–Нд`).
 
 ---
 
 ## 8. Архітектура коду, схеми та розвиток
 
-- **Схеми контрактів:** [`schemas/stats-daily.schema.json`](../schemas/stats-daily.schema.json), [`schemas/stats-weekly.schema.json`](../schemas/stats-weekly.schema.json), [`schemas/stats-ops-weekly.schema.json`](../schemas/stats-ops-weekly.schema.json), приклади `#6–#8` у [`docs/07-data-contracts.md`](07-data-contracts.md), терміни у [`terminology/terms.yaml`](../terminology/terms.yaml) і [`docs/14-terminology.md`](14-terminology.md).
+- **Схеми контрактів:** [`schemas/stats-daily.schema.json`](../schemas/stats-daily.schema.json), [`schemas/stats-weekly.schema.json`](../schemas/stats-weekly.schema.json), [`schemas/stats-monthly.schema.json`](../schemas/stats-monthly.schema.json), [`schemas/stats-ops-weekly.schema.json`](../schemas/stats-ops-weekly.schema.json), приклади у [`docs/07-data-contracts.md`](07-data-contracts.md), терміни у [`terminology/terms.yaml`](../terminology/terms.yaml) і [`docs/14-terminology.md`](14-terminology.md).
 - **Модулі Python:** [`src/core/analytics.py`](../src/core/analytics.py) (чисте ядро відключень), [`src/core/stats_guard.py`](../src/core/stats_guard.py) (чистий валідаційний гейт інваріантів), [`src/core/ops_analytics.py`](../src/core/ops_analytics.py) (чисте ядро операційної аналітики кронів — `ST-11`), [`src/core/stats_pipeline.py`](../src/core/stats_pipeline.py) (I/O-пайплайн із per-run кешуванням архівів і телеметрії), [`src/core/rollover.py`](../src/core/rollover.py) (виклик `_sync_stats_for_date` і retention).
 - **Реалізовано в Хвилі 3 (`2026-12-21`):**
   - **`ST-9` (`combined.unmatched_by_street`):** групування незіставлених житлових адрес подій (крім `excluded`) за `(settlement_id, street)` із лімітом `25` вулиць і до `10` прикладів будинків.

@@ -112,10 +112,11 @@ class OutagesConfig:
 class RetentionConfig:
     operational_days: int
     archive_days: int
-    stats_days: int = 30
+    stats_days: int = 35
     stats_weekly_weeks: int = 12
+    stats_monthly_months: int = 14
     subqueues_changes_days: int = 30
-    subqueues_archive_days: int = 30
+    subqueues_archive_days: int = 35
 
 
 @dataclass(frozen=True, slots=True)
@@ -393,13 +394,14 @@ def load_config(path: Path) -> AppConfig:
     retention = RetentionConfig(
         operational_days=_require_int(retention_raw, "operational_days", minimum=1),
         archive_days=_require_int(retention_raw, "archive_days", minimum=1),
-        stats_days=_optional_int(retention_raw, "stats_days", 30, minimum=1),
+        stats_days=_optional_int(retention_raw, "stats_days", 35, minimum=1),
         stats_weekly_weeks=_optional_int(retention_raw, "stats_weekly_weeks", 12, minimum=1),
+        stats_monthly_months=_optional_int(retention_raw, "stats_monthly_months", 14, minimum=1),
         subqueues_changes_days=_optional_int(
             retention_raw, "subqueues_changes_days", 30, minimum=1
         ),
         subqueues_archive_days=_optional_int(
-            retention_raw, "subqueues_archive_days", 30, minimum=1
+            retention_raw, "subqueues_archive_days", 35, minimum=1
         ),
     )
 

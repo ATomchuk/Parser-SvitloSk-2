@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import calendar
 import json
 import re
 from collections.abc import Mapping, Sequence
@@ -14,6 +15,7 @@ from zoneinfo import ZoneInfo
 from src.core.analytics import (
     SubqueuesRegistryIndex,
     build_daily_stats,
+    build_monthly_stats,
     build_subqueues_registry_index,
     build_weekly_stats,
     weekly_registry_dropped_keys,
@@ -21,7 +23,11 @@ from src.core.analytics import (
 from src.core.community import CommunityIndex
 from src.core.config import AppConfig
 from src.core.ops_analytics import build_ops_weekly_stats
-from src.core.stats_guard import validate_daily_stats, validate_weekly_stats
+from src.core.stats_guard import (
+    validate_daily_stats,
+    validate_monthly_stats,
+    validate_weekly_stats,
+)
 from src.core.status import StatusLevel, update_contour_status
 from src.core.storage import read_gzip_json, read_json, write_json_if_changed
 
@@ -90,6 +96,11 @@ def _last_completed_iso_week(effective_date: date) -> tuple[int, int]:
     prev_sunday = effective_date - timedelta(days=effective_date.weekday() + 1)
     iso = prev_sunday.isocalendar()
     return iso.year, iso.week
+
+
+def _last_completed_calendar_month(effective_date: date) -> tuple[int, int]:
+    prev_end = effective_date.replace(day=1) - timedelta(days=1)
+    return prev_end.year, prev_end.month
 
 
 def _read_archive_safe(path: Path) -> tuple[Mapping[str, Any] | None, bool]:
@@ -493,6 +504,118 @@ def finalize_ops_weekly_stats(
     return arch_changed or showcase_changed
 
 
+def finalize_monthly_stats(
+    data_dir: Path,
+    year: int,
+    month: int,
+    *,
+    config: AppConfig,
+    now: datetime,
+    tz: ZoneInfo,
+    write_showcase_monthly: bool,
+    settlement_to_okruh: Mapping[str, tuple[str, str]] | None = None,
+    registry_cache: dict[Path, SubqueuesRegistryIndex | None] | None = None,
+    snapshots: Sequence[tuple[date, Path]] | None = None,
+    run_cache: _RunCache | None = None,
+    report: _StatsRunReport | None = None,
+) -> tuple[bool, bool]:
+    """Compute and persist calendar-month stats from raw archives, freezing once built."""
+    month_id = f"{year:04d}-{month:02d}"
+    archive_path = data_dir / "archive" / "stats" / "monthly" / f"{month_id}.json"
+    showcase_path = data_dir / "stats" / "monthly.json"
+    ignore = frozenset({"generated_at", "finalized_at"})
+
+    if archive_path.is_file():
+        existing = read_json(archive_path)
+        if isinstance(existing, Mapping):
+            period = existing.get("period")
+            if isinstance(period, Mapping) and period.get("recompute_frozen") is True:
+                showcase_changed = False
+                if write_showcase_monthly:
+                    current_show = read_json(showcase_path)
+                    if not (
+                        isinstance(current_show, Mapping) and current_show.get("month") == month_id
+                    ):
+                        showcase_changed = write_json_if_changed(
+                            showcase_path, existing, ignore_keys=ignore
+                        )
+                return showcase_changed, False
+
+    okruh_map = (
+        settlement_to_okruh
+        if settlement_to_okruh is not None
+        else load_settlement_to_okruh(data_dir)
+    )
+    snap_list = snapshots if snapshots is not None else _list_subqueues_snapshots(data_dir)
+    cache = registry_cache if registry_cache is not None else {}
+    io_cache = run_cache if run_cache is not None else _RunCache(data_dir)
+
+    days_in_month = calendar.monthrange(year, month)[1]
+    raw_archives: dict[date, dict[str, Mapping[str, Any] | None]] = {}
+    daily_registries: dict[date, SubqueuesRegistryIndex] = {}
+    telemetry_by_date: dict[date, list[Mapping[str, Any]]] = {}
+    month_has_corrupt = False
+
+    for day_num in range(1, days_in_month + 1):
+        day = date(year, month, day_num)
+        payloads, corrupt_ds = io_cache.raw(day)
+        if corrupt_ds:
+            month_has_corrupt = True
+            if report is not None:
+                report.corrupt_days.add(day)
+        if any(payloads[ds] is not None for ds in _RAW_DATASETS):
+            raw_archives[day] = {
+                "emergency": payloads["emergency"],
+                "planned": payloads["planned"],
+                "gpv": payloads["gpv"],
+            }
+        if report is not None and _is_registry_retroactive(snap_list, day):
+            report.retroactive_days.add(day)
+        reg = load_subqueues_registry_for_day(
+            data_dir,
+            day,
+            settlement_to_okruh=okruh_map,
+            cache=cache,
+            snapshots=snap_list,
+        )
+        if reg is not None:
+            daily_registries[day] = reg
+        day_tel = io_cache.telemetry(day)
+        if day_tel is not None:
+            telemetry_by_date[day] = day_tel
+
+    if not raw_archives:
+        return False, month_has_corrupt
+
+    if month_has_corrupt and archive_path.is_file():
+        return False, True
+
+    monthly_payload = build_monthly_stats(
+        year,
+        month,
+        community_id=config.community.community_id,
+        generated_at=now,
+        daily_raw_archives=raw_archives,
+        tz=tz,
+        schema_version=config.project.schema_version,
+        recompute_frozen=True,
+        finalized_at=now,
+        daily_registries=daily_registries or None,
+        telemetry_by_date=telemetry_by_date or None,
+    )
+    violations = validate_monthly_stats(monthly_payload)
+    if violations:
+        if report is not None:
+            report.gate_violations.extend(f"{month_id}: {v}" for v in violations)
+        return False, month_has_corrupt
+
+    arch_changed = write_json_if_changed(archive_path, monthly_payload, ignore_keys=ignore)
+    showcase_changed = False
+    if write_showcase_monthly:
+        showcase_changed = write_json_if_changed(showcase_path, monthly_payload, ignore_keys=ignore)
+    return arch_changed or showcase_changed, month_has_corrupt
+
+
 def _stats_ready(data_dir: Path, effective_date: date, config: AppConfig) -> bool:
     if not (data_dir / "status" / "stats.json").is_file():
         return False
@@ -527,6 +650,19 @@ def _stats_ready(data_dir: Path, effective_date: date, config: AppConfig) -> boo
         weekly_showcase = read_json(data_dir / "stats" / "weekly.json")
         if not (
             isinstance(weekly_showcase, Mapping) and weekly_showcase.get("iso_week") == week_id
+        ):
+            return False
+
+    my, mm = _last_completed_calendar_month(effective_date)
+    days_in_month = calendar.monthrange(my, mm)[1]
+    month_dates = {date(my, mm, d) for d in range(1, days_in_month + 1)}
+    if raw_dates & month_dates:
+        month_id = f"{my:04d}-{mm:02d}"
+        if not (data_dir / "archive" / "stats" / "monthly" / f"{month_id}.json").is_file():
+            return False
+        monthly_showcase = read_json(data_dir / "stats" / "monthly.json")
+        if not (
+            isinstance(monthly_showcase, Mapping) and monthly_showcase.get("month") == month_id
         ):
             return False
 
@@ -628,6 +764,27 @@ def _sync_stats_for_date(
             report=report,
         )
         any_changed = any_changed or ops_changed
+
+    my, mm = _last_completed_calendar_month(effective_date)
+    days_in_month = calendar.monthrange(my, mm)[1]
+    month_dates = {date(my, mm, d) for d in range(1, days_in_month + 1)}
+    if (raw_dates & month_dates) or (days_to_finalize & month_dates):
+        m_changed, m_corrupt = finalize_monthly_stats(
+            data_dir,
+            my,
+            mm,
+            config=config,
+            now=now,
+            tz=tz,
+            write_showcase_monthly=True,
+            settlement_to_okruh=okruh_map,
+            registry_cache=registry_cache,
+            snapshots=snapshots,
+            run_cache=run_cache,
+            report=report,
+        )
+        any_changed = any_changed or m_changed
+        any_corrupt = any_corrupt or m_corrupt
 
     stats_status: StatusLevel = "ok"
     stats_error: str | None = None

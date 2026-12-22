@@ -2,6 +2,17 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Місячна аналітика (`stats/monthly.json`), SHA-256 архівів у маніфесті та `data_contract 1.1` — 2026-12-22
+
+### Додано
+- **Місячна аналітика ([`src/core/analytics.py`](src/core/analytics.py), [`src/core/stats_guard.py`](src/core/stats_guard.py), [`src/core/stats_pipeline.py`](src/core/stats_pipeline.py)):** реалізовано `build_monthly_stats()`, `validate_monthly_stats()` і `finalize_monthly_stats()` за завершений календарний місяць із календарними тижневими фрагментами `weeks[]`, приведенням до еталонної версії реєстру місяця, чистим `combined.avg_daily_hours_per_affected_house` і негайним заморожуванням (`recompute_frozen: true`).
+- **Схема та контракт:** створено [`schemas/stats-monthly.schema.json`](schemas/stats-monthly.schema.json); синхронізовано [`schemas/README.md`](schemas/README.md), [`terminology/terms.yaml`](terminology/terms.yaml), [`docs/14-terminology.md`](docs/14-terminology.md), [`docs/07-data-contracts.md`](docs/07-data-contracts.md), [`docs/21-stats-specification.md`](docs/21-stats-specification.md), [`tools/validate_schemas.py`](tools/validate_schemas.py), [`tools/term_lint.py`](tools/term_lint.py) і [`tests/unit/test_contracts.py`](tests/unit/test_contracts.py).
+- **Архіви статистики в маніфесті ([`src/core/storage.py`](src/core/storage.py), [`src/core/manifest.py`](src/core/manifest.py)):** `refresh_manifest()` додає `stats/monthly`, `stats/weekly/<YYYY-WNN>` і `stats/monthly/<YYYY-MM>` із канонічним `sha256` (пропускаючи пошкоджені файли); версію `data_contract` підвищено до `{major: 1, minor: 1}`.
+- **Панель ([`src/core/panel.py`](src/core/panel.py)):** додано картку та посилання на `stats/monthly.json` (коли файл наявний).
+
+### Змінено
+- **Retention із запасом на 31-денний місяць ([`config.yaml`](config.yaml), [`src/core/config.py`](src/core/config.py), [`src/core/rollover.py`](src/core/rollover.py)):** `archive_days`, `stats_days` і `subqueues_archive_days` збільшено з `30` до `35` діб; додано `stats_monthly_months: 14` (`_parse_iso_month_stem` у `prune_retention`) та захист сирих архівів і телеметрії попереднього календарного місяця до запису `archive/stats/monthly/YYYY-MM.json`.
+
 ## Аудит модуля статистики: еталонний реєстр тижня, валідаційний гейт і тихі збої — 2026-12-21
 
 ### Виправлено

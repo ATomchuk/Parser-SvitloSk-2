@@ -639,3 +639,96 @@ def test_missing_community_profile_sets_attention_and_run_cache_reads_once(
     assert st is not None
     assert st["status"] == "attention"
     assert any("community-profile.json" in w for w in st["details"]["warnings"])
+
+
+def test_monthly_rollover_freeze_ready_manifest_and_retention(tmp_path: Path) -> None:
+    from src.core.rollover import prune_retention
+    from src.core.stats_pipeline import _stats_ready
+    from src.core.storage import refresh_manifest
+
+    cfg = load_config(ROOT / "config.yaml")
+    assert cfg.retention.archive_days == 35
+    assert cfg.retention.stats_days == 35
+    assert cfg.retention.subqueues_archive_days == 35
+    assert cfg.retention.stats_monthly_months == 14
+
+    # Before a completed calendar month has raw data, stats/monthly.json must not appear.
+    run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2026, 12, 15, 0, 3, tzinfo=KYIV_TZ)))
+    assert not (tmp_path / "stats" / "monthly.json").exists()
+
+    # Seed Dec 2026 raw archives (1st and 15th) and run rollover on 2027-01-01.
+    _seed_raw_day(
+        tmp_path,
+        date(2026, 12, 1),
+        em_events=[_sample_event("m1", "emergency", date(2026, 12, 1), "08:00", "10:00", ["1"])],
+    )
+    _seed_raw_day(
+        tmp_path,
+        date(2026, 12, 15),
+        em_events=[_sample_event("m2", "emergency", date(2026, 12, 15), "08:00", "11:00", ["1"])],
+    )
+
+    # Without archive/stats/monthly/2026-12.json, prune_retention must protect Dec 2026 raw day 1.
+    dec1_path = tmp_path / "archive" / "emergency" / "2026-12-01.json"
+    pruned_protected = prune_retention(
+        tmp_path,
+        date(2027, 1, 10),
+        archive_days=35,
+        operational_days=10,
+        stats_monthly_months=14,
+    )
+    assert dec1_path.exists()
+    assert "archive/emergency/2026-12-01.json" not in pruned_protected
+
+    # _stats_ready must return False while Dec 2026 monthly archive is missing.
+    assert _stats_ready(tmp_path, date(2027, 1, 1), cfg) is False
+
+    # Plant old monthly archives (14th month kept, 15th month pruned).
+    m_dir = tmp_path / "archive" / "stats" / "monthly"
+    m_dir.mkdir(parents=True, exist_ok=True)
+    keep_m = {
+        "schema_version": "1.0",
+        "generated_at": "2025-12-01T00:03:00+02:00",
+        "status": "ok",
+    }
+    atomic_write_json(m_dir / "2025-11.json", keep_m)
+    atomic_write_json(m_dir / "2025-09.json", keep_m)
+
+    res = run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2027, 1, 1, 0, 3, tzinfo=KYIV_TZ)))
+    assert "archive/stats/monthly/2025-09.json" in res.pruned
+    assert (m_dir / "2025-11.json").exists()
+    assert not (m_dir / "2025-09.json").exists()
+
+    monthly_arch_path = m_dir / "2026-12.json"
+    monthly_show_path = tmp_path / "stats" / "monthly.json"
+    assert monthly_arch_path.exists() and monthly_show_path.exists()
+    monthly_payload = read_json(monthly_arch_path)
+    assert monthly_payload is not None
+    _validate("stats-monthly.schema.json", monthly_payload)
+    assert monthly_payload["month"] == "2026-12"
+    assert monthly_payload["period"]["recompute_frozen"] is True
+    assert _stats_ready(tmp_path, date(2027, 1, 1), cfg) is True
+
+    # Manifest must contain stats/monthly, stats/monthly/2026-12, and weekly archives,
+    # and must NOT contain pruned 2025-09.
+    manifest = read_json(tmp_path / "manifest.json")
+    assert manifest is not None
+    assert manifest["data_contract"] == {"major": 1, "minor": 1}
+    assert manifest["datasets"]["stats/monthly"]["sha256"] == canonical_sha256(monthly_payload)
+    assert manifest["datasets"]["stats/monthly/2026-12"]["sha256"] == canonical_sha256(
+        monthly_payload
+    )
+    assert "stats/monthly/2025-11" in manifest["datasets"]
+    assert "stats/monthly/2025-09" not in manifest["datasets"]
+    assert any(k.startswith("stats/weekly/2026-W") for k in manifest["datasets"])
+
+    # Frozen monthly archive must NOT be overwritten even if raw archives disappear.
+    before_bytes = monthly_arch_path.read_bytes()
+    dec1_path.unlink()
+    run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2027, 1, 2, 0, 3, tzinfo=KYIV_TZ)))
+    assert monthly_arch_path.read_bytes() == before_bytes
+
+    # Manual refresh after removing an archive removes it from manifest.
+    (m_dir / "2025-11.json").unlink()
+    refreshed = refresh_manifest(tmp_path, datetime(2027, 1, 2, 0, 5, tzinfo=KYIV_TZ))
+    assert "stats/monthly/2025-11" not in refreshed["datasets"]

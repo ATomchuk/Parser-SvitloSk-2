@@ -1163,13 +1163,26 @@ terms:
     kind: dataset
     uk: аналітика відключень
     en: outage analytics
-    definition_uk: Похідні добові та тижневі зведення з наявних архівів.
-    definition_en: Derived daily and weekly summaries from existing archives.
+    definition_uk: Похідні добові, тижневі та місячні зведення з наявних архівів.
+    definition_en: Derived daily, weekly, and monthly summaries from existing archives.
     data_paths: [data/stats/, data/archive/stats/]
     data_branch: true
     status: canonical
     since: "1.0"
-    notes: Схеми stats-daily.schema.json та stats-weekly.schema.json.
+    notes: Схеми stats-daily.schema.json, stats-weekly.schema.json та stats-monthly.schema.json.
+
+  - id: dataset.stats_monthly
+    kind: dataset
+    uk: місячна аналітика відключень
+    en: monthly outage analytics
+    definition_uk: Похідне зведення відключень і ГПВ за завершений календарний місяць із календарними тижневими фрагментами.
+    definition_en: Derived outage and GPV summary for a completed calendar month with calendar-clipped weekly fragments.
+    code_refs: [src/core/analytics.py, src/core/stats_guard.py, src/core/stats_pipeline.py]
+    data_paths: [data/stats/monthly.json, data/archive/stats/monthly/]
+    data_branch: true
+    status: canonical
+    since: "1.0"
+    notes: Схема stats-monthly.schema.json (data_contract 1.1).
 
   - id: dataset.stats_ops
     kind: dataset
