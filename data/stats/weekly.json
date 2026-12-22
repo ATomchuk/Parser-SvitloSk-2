@@ -10,8 +10,8 @@
     "missing_days": [],
     "recompute_frozen": false
   },
-  "generated_at": "2026-12-22T00:03:30+02:00",
-  "finalized_at": "2026-12-22T00:03:30+02:00",
+  "generated_at": "2026-12-23T00:03:31+02:00",
+  "finalized_at": "2026-12-23T00:03:31+02:00",
   "revision": 1,
   "status": "ok",
   "emergency": {
@@ -373,8 +373,8 @@
         "avg_outage_hours": 4.7
       }
     ],
-    "affected_houses_week": 14884,
-    "total_house_hours": 752119.5,
+    "affected_houses_week": 14879,
+    "total_house_hours": 752022.5,
     "avg_hours_per_affected_house": 50.5,
     "registry_reference_version": "2026-12-18",
     "telemetry_issues_count": 0,
@@ -383,10 +383,10 @@
   "combined": {
     "data_available": true,
     "coverage": "state_at_rollover",
-    "total_registry_houses": 14884,
-    "affected_houses_week": 14884,
+    "total_registry_houses": 14879,
+    "affected_houses_week": 14879,
     "affected_addresses_pct": 100.0,
-    "total_house_hours": 782151.2,
+    "total_house_hours": 782054.2,
     "avg_hours_per_affected_house": 52.5,
     "overlap_house_hours": 17366.1,
     "unmatched_event_houses": 26,
@@ -395,19 +395,19 @@
       {
         "okruh_id": "city_center",
         "okruh_name": "м. Старокостянтинів",
-        "total_houses": 6277,
-        "affected_houses": 6277,
+        "total_houses": 6276,
+        "affected_houses": 6276,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 326634.0,
-        "avg_hours_per_house": 52.0
+        "total_house_hours": 326701.0,
+        "avg_hours_per_house": 52.1
       },
       {
         "okruh_id": "pashkovetskyi",
         "okruh_name": "Пашковецький старостинський округ",
-        "total_houses": 848,
-        "affected_houses": 848,
+        "total_houses": 847,
+        "affected_houses": 847,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 43327.6,
+        "total_house_hours": 43307.6,
         "avg_hours_per_house": 51.1
       },
       {
@@ -422,10 +422,10 @@
       {
         "okruh_id": "samchykivskyi",
         "okruh_name": "Самчиківський старостинський округ",
-        "total_houses": 614,
-        "affected_houses": 614,
+        "total_houses": 613,
+        "affected_houses": 613,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 29136.5,
+        "total_house_hours": 29117.5,
         "avg_hours_per_house": 47.5
       },
       {
@@ -467,10 +467,10 @@
       {
         "okruh_id": "penkivskyi",
         "okruh_name": "Пеньківський старостинський округ",
-        "total_houses": 463,
-        "affected_houses": 463,
+        "total_houses": 462,
+        "affected_houses": 462,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 23552.0,
+        "total_house_hours": 23534.0,
         "avg_hours_per_house": 50.9
       },
       {
@@ -494,11 +494,11 @@
       {
         "okruh_id": "bereznenskyi",
         "okruh_name": "Березненський старостинський округ",
-        "total_houses": 401,
-        "affected_houses": 401,
+        "total_houses": 400,
+        "affected_houses": 400,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 20418.0,
-        "avg_hours_per_house": 50.9
+        "total_house_hours": 20400.0,
+        "avg_hours_per_house": 51.0
       },
       {
         "okruh_id": "ohiivskyi",
@@ -557,11 +557,11 @@
       {
         "okruh_id": "reshnivetskyi",
         "okruh_name": "Решнівецький старостинський округ",
-        "total_houses": 251,
-        "affected_houses": 251,
+        "total_houses": 250,
+        "affected_houses": 250,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 13410.5,
-        "avg_hours_per_house": 53.4
+        "total_house_hours": 13389.5,
+        "avg_hours_per_house": 53.6
       },
       {
         "okruh_id": "rosolivetskyi",
@@ -584,10 +584,10 @@
       {
         "okruh_id": "volytse_kerekeshynskyi",
         "okruh_name": "Волице-Керекешинський старостинський округ",
-        "total_houses": 156,
-        "affected_houses": 156,
+        "total_houses": 157,
+        "affected_houses": 157,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 7811.0,
+        "total_house_hours": 7861.0,
         "avg_hours_per_house": 50.1
       },
       {
@@ -732,6 +732,6 @@
         ]
       }
     ],
-    "summary_text": "Сукупно за тиждень 14–20.12.2026: 14 884 з 14 884 будинків (100.0%) зачеплено; 782151.2 будинко-год."
+    "summary_text": "Сукупно за тиждень 14–20.12.2026: 14 879 з 14 879 будинків (100.0%) зачеплено; 782054.2 будинко-год."
   }
 }
