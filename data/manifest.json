@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "data_contract": {
     "major": 1,
-    "minor": 0
+    "minor": 1
   },
-  "generated_at": "2026-12-22T11:02:33+02:00",
+  "generated_at": "2026-12-22T11:21:00+02:00",
   "datasets": {
     "emergency/today": {
       "path": "data/emergency/today.json",
@@ -41,16 +41,16 @@
     "planned/today": {
       "path": "data/planned/today.json",
       "schema_version": "1.0",
-      "sha256": "defe0ddea04499848cd0c79c7a1950a1937a35d64f0564be7f9e26af55ae4b94",
-      "generated_at": "2026-12-22T06:20:49+02:00",
+      "sha256": "361bdeaa3b6d6f18f07b1d7062e352e8e60ec63223664b56822e151aa98e08b3",
+      "generated_at": "2026-12-22T11:21:00+02:00",
       "date": "2026-12-22",
       "status": "ok"
     },
     "planned/tomorrow": {
       "path": "data/planned/tomorrow.json",
       "schema_version": "1.0",
-      "sha256": "23433cb587b486227e0065eff050850c067672ad48c4dbab42107a69e94ceef1",
-      "generated_at": "2026-12-22T00:03:30+02:00",
+      "sha256": "a1957ef5a0b17c08c26358217c98d95413b7959b4c2e656973d97f2c72bef31b",
+      "generated_at": "2026-12-22T11:21:00+02:00",
       "date": "2026-12-23",
       "status": "ok"
     },
@@ -70,6 +70,22 @@
       "date": "2026-12-21",
       "status": "ok"
     },
+    "stats/monthly": {
+      "path": "data/stats/monthly.json",
+      "schema_version": "1.0",
+      "sha256": "e24e2e1dd15ab15922f820727ba2c2fa729203f6b85c77fea0e5321c1568e9a0",
+      "generated_at": "2026-12-22T11:21:00+02:00",
+      "date": null,
+      "status": "ok"
+    },
+    "stats/monthly/2026-11": {
+      "path": "data/archive/stats/monthly/2026-11.json",
+      "schema_version": "1.0",
+      "sha256": "e24e2e1dd15ab15922f820727ba2c2fa729203f6b85c77fea0e5321c1568e9a0",
+      "generated_at": "2026-12-22T11:21:00+02:00",
+      "date": null,
+      "status": "ok"
+    },
     "stats/ops-weekly": {
       "path": "data/stats/ops-weekly.json",
       "schema_version": "1.0",
@@ -80,6 +96,30 @@
     },
     "stats/weekly": {
       "path": "data/stats/weekly.json",
+      "schema_version": "1.0",
+      "sha256": "f716a2db02d1816f6b58aa993adafdf04415c434dbe2e9f852ac37985a83cfb4",
+      "generated_at": "2026-12-22T00:03:30+02:00",
+      "date": null,
+      "status": "ok"
+    },
+    "stats/weekly/2026-W49": {
+      "path": "data/archive/stats/weekly/2026-W49.json",
+      "schema_version": "1.0",
+      "sha256": "c06cb7564a77a58bdeeb9b6efd7f299e726a9f48373e300b312536d6f77dbec8",
+      "generated_at": "2026-12-22T00:03:30+02:00",
+      "date": null,
+      "status": "ok"
+    },
+    "stats/weekly/2026-W50": {
+      "path": "data/archive/stats/weekly/2026-W50.json",
+      "schema_version": "1.0",
+      "sha256": "0059f0763586a3368a41a4beccc3d181dab4b61f9297bad81f29858cb25625de",
+      "generated_at": "2026-12-22T00:03:30+02:00",
+      "date": null,
+      "status": "ok"
+    },
+    "stats/weekly/2026-W51": {
+      "path": "data/archive/stats/weekly/2026-W51.json",
       "schema_version": "1.0",
       "sha256": "f716a2db02d1816f6b58aa993adafdf04415c434dbe2e9f852ac37985a83cfb4",
       "generated_at": "2026-12-22T00:03:30+02:00",
