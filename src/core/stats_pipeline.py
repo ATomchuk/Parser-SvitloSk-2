@@ -605,6 +605,8 @@ def finalize_monthly_stats(
     freeze_cutoff = ref_date - timedelta(days=config.retention.archive_days)
     is_complete_month = (len(raw_archives) == days_in_month) and not month_has_corrupt
     is_past_retention = date(year, month, 1) < freeze_cutoff
+    if not archive_path.is_file() and is_past_retention and not is_complete_month:
+        return False, month_has_corrupt
     should_freeze = is_complete_month or is_past_retention
 
     monthly_payload = build_monthly_stats(
@@ -678,7 +680,10 @@ def _stats_ready(data_dir: Path, effective_date: date, config: AppConfig) -> boo
         month_id = f"{my:04d}-{mm:02d}"
         month_archive_path = data_dir / "archive" / "stats" / "monthly" / f"{month_id}.json"
         if not month_archive_path.is_file():
-            return False
+            is_past_retention = date(my, mm, 1) < effective_date - timedelta(
+                days=config.retention.archive_days
+            )
+            return is_past_retention and len(raw_in_month) < days_in_month
         monthly_showcase, show_corrupt = _read_archive_safe(data_dir / "stats" / "monthly.json")
         if show_corrupt or not (
             isinstance(monthly_showcase, Mapping) and monthly_showcase.get("month") == month_id

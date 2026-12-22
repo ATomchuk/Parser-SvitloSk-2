@@ -255,9 +255,17 @@ def prune_retention(
     pruned: list[str] = []
     archive_cutoff = target_date - timedelta(days=archive_days)
     prev_end = target_date.replace(day=1) - timedelta(days=1)
+    prev_month_archive = (
+        data_dir
+        / "archive"
+        / "stats"
+        / "monthly"
+        / f"{prev_end.year:04d}-{prev_end.month:02d}.json"
+    )
     protect_prev_month_ym: tuple[int, int] | None = (
         (prev_end.year, prev_end.month)
         if stats_monthly_months is not None
+        and prev_month_archive.is_file()
         and not _is_monthly_archive_frozen(data_dir, prev_end.year, prev_end.month)
         else None
     )
@@ -447,7 +455,10 @@ def prune_subqueues_history(
         baseline_date: date | None = None
         if protect_unfrozen_prev_month:
             pe = target_date.replace(day=1) - timedelta(days=1)
-            if not _is_monthly_archive_frozen(data_dir, pe.year, pe.month):
+            prev_arch = (
+                data_dir / "archive" / "stats" / "monthly" / f"{pe.year:04d}-{pe.month:02d}.json"
+            )
+            if prev_arch.is_file() and not _is_monthly_archive_frozen(data_dir, pe.year, pe.month):
                 prev_end = pe
                 prev_start = date(pe.year, pe.month, 1)
                 baseline_date = max((d for d, _, _ in candidates if d <= prev_start), default=None)

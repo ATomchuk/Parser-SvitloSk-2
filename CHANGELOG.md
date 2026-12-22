@@ -21,6 +21,7 @@
 - **Стійкість до битого UTF-8 ([`src/core/storage.py`](src/core/storage.py), [`src/core/stats_pipeline.py`](src/core/stats_pipeline.py)):** `_scan_stats_archives()`, `_read_archive_safe()` і `load_day_telemetry()` перехоплюють `UnicodeError` разом із `OSError` та `json.JSONDecodeError`.
 - **Захист історичних знімків `subqueues` ([`src/core/rollover.py`](src/core/rollover.py)):** `prune_retention()` і `prune_subqueues_history()` захищають сирі архіви, телеметрію та знімки підчерг попереднього місяця (разом із базовим знімком `<= 1-го числа`), поки `archive/stats/monthly/YYYY-MM.json` не заморожено (`_is_monthly_archive_frozen`).
 - **Приклад маніфесту ([`docs/07-data-contracts.md`](docs/07-data-contracts.md)):** синхронізовано `data_contract.minor` із `0` на `1`.
+- **Без створення «хвостових» часткових місяців ([`src/core/stats_pipeline.py`](src/core/stats_pipeline.py)):** `finalize_monthly_stats()` не створює новий неповний місячний архів із нуля, якщо початок місяця вже старший за `archive_days` (`35` дн.), а `_stats_ready()` не вимагає такий архів.
 
 ## Аудит модуля статистики: еталонний реєстр тижня, валідаційний гейт і тихі збої — 2026-12-21
 

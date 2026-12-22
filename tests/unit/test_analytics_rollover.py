@@ -668,8 +668,19 @@ def test_monthly_rollover_freeze_ready_manifest_and_retention(tmp_path: Path) ->
         em_events=[_sample_event("m2", "emergency", date(2026, 12, 15), "08:00", "11:00", ["1"])],
     )
 
-    # Without archive/stats/monthly/2026-12.json, prune_retention must protect Dec 2026 raw day 1.
+    # Without a frozen archive/stats/monthly/2026-12.json, prune_retention protects Dec 2026 raw.
     dec1_path = tmp_path / "archive" / "emergency" / "2026-12-01.json"
+    m_dir = tmp_path / "archive" / "stats" / "monthly"
+    m_dir.mkdir(parents=True, exist_ok=True)
+    atomic_write_json(
+        m_dir / "2026-12.json",
+        {
+            "schema_version": "1.0",
+            "generated_at": "2027-01-01T00:03:00+02:00",
+            "status": "ok",
+            "period": {"recompute_frozen": False},
+        },
+    )
     pruned_protected = prune_retention(
         tmp_path,
         date(2027, 1, 10),
@@ -679,13 +690,12 @@ def test_monthly_rollover_freeze_ready_manifest_and_retention(tmp_path: Path) ->
     )
     assert dec1_path.exists()
     assert "archive/emergency/2026-12-01.json" not in pruned_protected
+    (m_dir / "2026-12.json").unlink()
 
     # _stats_ready must return False while Dec 2026 monthly archive is missing.
     assert _stats_ready(tmp_path, date(2027, 1, 1), cfg) is False
 
     # Plant old monthly archives (14th month kept, 15th month pruned).
-    m_dir = tmp_path / "archive" / "stats" / "monthly"
-    m_dir.mkdir(parents=True, exist_ok=True)
     keep_m = {
         "schema_version": "1.0",
         "generated_at": "2025-12-01T00:03:00+02:00",
@@ -775,3 +785,25 @@ def test_monthly_rollover_freeze_ready_manifest_and_retention(tmp_path: Path) ->
     (m_dir / "2025-11.json").unlink()
     refreshed = refresh_manifest(tmp_path, datetime(2027, 1, 11, 0, 5, tzinfo=KYIV_TZ))
     assert "stats/monthly/2025-11" not in refreshed["datasets"]
+
+
+def test_monthly_bootstrap_tail_past_retention_is_not_created(tmp_path: Path) -> None:
+    from src.core.stats_pipeline import _stats_ready
+
+    cfg = load_config(ROOT / "config.yaml")
+    # Seed only the tail day 2026-11-30 (like initial launch in live data branch).
+    _seed_raw_day(
+        tmp_path,
+        date(2026, 11, 30),
+        em_events=[_sample_event("t1", "emergency", date(2026, 11, 30), "08:00", "10:00", ["1"])],
+    )
+    # On 2026-12-22, 2026-11-01 < 2026-12-22 - 35d (2026-11-17) and only 1/30 days exist.
+    run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2026, 12, 22, 0, 3, tzinfo=KYIV_TZ)))
+
+    assert not (tmp_path / "archive" / "stats" / "monthly" / "2026-11.json").exists()
+    assert not (tmp_path / "stats" / "monthly.json").exists()
+    manifest = read_json(tmp_path / "manifest.json")
+    assert manifest is not None
+    assert "stats/monthly" not in manifest["datasets"]
+    assert "stats/monthly/2026-11" not in manifest["datasets"]
+    assert _stats_ready(tmp_path, date(2026, 12, 22), cfg) is True
