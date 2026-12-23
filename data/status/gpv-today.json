@@ -2,21 +2,21 @@
   "schema_version": "1.0",
   "contour": "gpv-today",
   "status": "ok",
-  "last_checked_at": "2026-12-23T01:05:39+02:00",
-  "last_success_at": "2026-12-23T01:05:39+02:00",
+  "last_checked_at": "2026-12-24T00:54:52+02:00",
+  "last_success_at": "2026-12-24T00:54:52+02:00",
   "last_data_change_at": "2026-12-19T20:35:38+02:00",
   "source_state": "ok",
   "consecutive_failures": 0,
   "last_error": null,
   "details": {
-    "target_date": "2026-12-23",
+    "target_date": "2026-12-24",
     "revision": 1,
     "slice_status": "initial",
     "seen_news_urls": [
-      "https://hoe.com.ua/post/prognoz-gpv-na-23-grudnja.html"
+      "https://hoe.com.ua/post/prognoz-gpv-na-24-grudnja.html"
     ],
     "seen_news_titles": {
-      "https://hoe.com.ua/post/prognoz-gpv-na-23-grudnja.html": "Прогноз ГПВ на 23 грудня"
+      "https://hoe.com.ua/post/prognoz-gpv-na-24-grudnja.html": "Прогноз ГПВ на 24 грудня"
     }
   }
 }
