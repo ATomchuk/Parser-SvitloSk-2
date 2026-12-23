@@ -3,7 +3,7 @@
   "dataset": "emergency",
   "slice": "today",
   "date": "2026-12-23",
-  "generated_at": "2026-12-23T14:32:35+02:00",
+  "generated_at": "2026-12-23T15:02:44+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
   "status": "ok",
   "events": [
@@ -258,7 +258,7 @@
       "ends_at": "2026-12-23T19:15:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-23T13:29:25+02:00",
-      "last_seen_at": "2026-12-23T14:32:35+02:00",
+      "last_seen_at": "2026-12-23T15:02:44+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -849,7 +849,7 @@
       "ends_at": "2026-12-23T19:15:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-23T13:29:25+02:00",
-      "last_seen_at": "2026-12-23T14:32:35+02:00",
+      "last_seen_at": "2026-12-23T15:02:44+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -1073,7 +1073,7 @@
       "ends_at": "2026-12-23T19:15:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-23T13:29:25+02:00",
-      "last_seen_at": "2026-12-23T14:32:35+02:00",
+      "last_seen_at": "2026-12-23T15:02:44+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -1289,7 +1289,7 @@
       "ends_at": "2026-12-23T19:15:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-23T13:29:25+02:00",
-      "last_seen_at": "2026-12-23T14:32:35+02:00",
+      "last_seen_at": "2026-12-23T15:02:44+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -1464,7 +1464,7 @@
       "ends_at": "2026-12-23T19:15:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-23T13:29:25+02:00",
-      "last_seen_at": "2026-12-23T14:32:35+02:00",
+      "last_seen_at": "2026-12-23T15:02:44+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
