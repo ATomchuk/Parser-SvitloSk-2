@@ -1,21 +1,165 @@
-"""Pure logical validation gates for daily and weekly stats payloads.
+"""Pure logical validation gates for daily, weekly and monthly stats payloads.
 
 Runtime JSON Schema validation is intentionally omitted because jsonschema is a
 dev-only dependency; this module enforces domain invariants before publishing.
+The period readiness primitives are re-exported from
+:mod:`src.core.stats_readiness` so callers may import them from either module.
 """
 
 from __future__ import annotations
 
+import calendar
+import re
 from collections.abc import Mapping, Sequence
+from datetime import date, timedelta
 from typing import Any, Literal, TypeGuard
+
+from src.core.stats_readiness import (
+    period_ready as period_ready,
+)
+from src.core.stats_readiness import (
+    period_state as period_state,
+)
 
 _MAX_DAILY_HOURS = 25.0  # Europe/Kyiv fall-back DST day
 _MAX_WEEKLY_HOURS = 175.0  # 7 * 25.0h DST upper bound
 _MAX_MONTHLY_HOURS = 775.0  # 31 * 25.0h DST upper bound
+_MAX_GPV_DAY_HOURS = 24.0
+_ISO_WEEK_RE = re.compile(r"^(\d{4})-W(\d{2})$")
+_ISO_MONTH_RE = re.compile(r"^(\d{4})-(0[1-9]|1[0-2])$")
+_WEEK_COVERAGE_VALUES: frozenset[str] = frozenset({"complete", "partial", "missing"})
 
 
 def _is_number(value: Any) -> TypeGuard[int | float]:
     return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def _is_int(value: Any) -> TypeGuard[int]:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _parse_date(value: Any) -> date | None:
+    if not isinstance(value, str):
+        return None
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def _check_close(
+    violations: list[str],
+    path: str,
+    actual: Any,
+    expected: float,
+    *,
+    tolerance: float = 0.2,
+) -> None:
+    if _is_number(actual) and abs(float(actual) - expected) > tolerance:
+        violations.append(
+            f"{path}: {actual} inconsistent with {expected:.1f} (tolerance {tolerance})"
+        )
+
+
+def _calendar_period_bounds(
+    payload: Mapping[str, Any], period_kind: Literal["weekly", "monthly"]
+) -> tuple[date, date, int] | None:
+    """Return expected inclusive calendar bounds and length for the period id."""
+    if period_kind == "weekly":
+        match = _ISO_WEEK_RE.fullmatch(str(payload.get("iso_week", "")))
+        if match is None:
+            return None
+        try:
+            start = date.fromisocalendar(int(match.group(1)), int(match.group(2)), 1)
+        except ValueError:
+            return None
+        return start, start + timedelta(days=6), 7
+    match = _ISO_MONTH_RE.fullmatch(str(payload.get("month", "")))
+    if match is None:
+        return None
+    try:
+        year, month = int(match.group(1)), int(match.group(2))
+        expected_days = calendar.monthrange(year, month)[1]
+        start = date(year, month, 1)
+    except ValueError:
+        return None
+    return start, start + timedelta(days=expected_days - 1), expected_days
+
+
+def _validate_period(
+    payload: Mapping[str, Any],
+    period_kind: Literal["weekly", "monthly"],
+    violations: list[str],
+) -> None:
+    """Validate period bounds, calendar length, coverage and status consistency."""
+    period = payload.get("period")
+    if not isinstance(period, Mapping):
+        violations.append("period: missing or not an object")
+        return
+
+    bounds = _calendar_period_bounds(payload, period_kind)
+    if bounds is None:
+        id_field = "iso_week" if period_kind == "weekly" else "month"
+        violations.append(f"{id_field}: invalid value {payload.get(id_field)!r}")
+        return
+    expected_from, expected_to, expected_days = bounds
+
+    if period.get("from") != expected_from.isoformat():
+        violations.append(
+            f"period.from: {period.get('from')!r} != expected {expected_from.isoformat()!r}"
+        )
+    if period.get("to") != expected_to.isoformat():
+        violations.append(
+            f"period.to: {period.get('to')!r} != expected {expected_to.isoformat()!r}"
+        )
+
+    p_expected = period.get("expected_days")
+    if p_expected != expected_days:
+        violations.append(f"period.expected_days: {p_expected!r} != expected {expected_days}")
+
+    raw_covered = period.get("covered_days")
+    p_covered: int | None = None
+    if not _is_int(raw_covered):
+        violations.append(f"period.covered_days: expected integer, got {raw_covered!r}")
+    else:
+        p_covered = raw_covered
+        if p_covered < 0 or p_covered > expected_days:
+            violations.append(f"period.covered_days: {p_covered} outside [0, {expected_days}]")
+
+    missing = period.get("missing_days")
+    if not isinstance(missing, list):
+        violations.append("period.missing_days: expected array")
+    else:
+        seen_missing: set[str] = set()
+        for raw_missing in missing:
+            parsed = _parse_date(raw_missing)
+            if parsed is None or not (expected_from <= parsed <= expected_to):
+                violations.append(
+                    f"period.missing_days: invalid date {raw_missing!r} outside period"
+                )
+            elif raw_missing in seen_missing:
+                violations.append(f"period.missing_days: duplicate date {raw_missing!r}")
+            else:
+                seen_missing.add(raw_missing)
+        if p_covered is not None and len(missing) != expected_days - p_covered:
+            violations.append(
+                f"period.missing_days: {len(missing)} entries != "
+                f"expected_days - covered_days ({expected_days - p_covered})"
+            )
+
+    if payload.get("status") != "ok":
+        return
+    if p_covered is not None and p_covered != expected_days:
+        violations.append(
+            f"status: 'ok' requires full coverage, got {p_covered}/{expected_days} days"
+        )
+    if isinstance(missing, list) and missing:
+        violations.append("status: 'ok' requires empty period.missing_days")
+    combined = payload.get("combined")
+    if not isinstance(combined, Mapping):
+        violations.append("status: 'ok' requires a combined section")
+    elif combined.get("data_available") is not True:
+        violations.append("status: 'ok' requires combined.data_available true")
 
 
 def _check_pct(violations: list[str], path: str, value: Any) -> None:
@@ -48,6 +192,98 @@ def _check_max_hours(violations: list[str], path: str, value: Any, limit: float)
         violations.append(f"{path}: negative value {value}")
     elif value > limit:
         violations.append(f"{path}: {value} exceeds {limit}")
+
+
+def _validate_monthly_weeks(
+    payload: Mapping[str, Any],
+    violations: list[str],
+) -> None:
+    weeks = payload.get("weeks")
+    if not isinstance(weeks, Sequence) or isinstance(weeks, (str, bytes)):
+        violations.append("weeks: expected array")
+        return
+    if len(weeks) < 4 or len(weeks) > 6:
+        violations.append(f"weeks: expected 4..6 fragments, got {len(weeks)}")
+
+    period = payload.get("period")
+    month_start: date | None = None
+    month_end: date | None = None
+    if isinstance(period, Mapping):
+        month_start = _parse_date(period.get("from"))
+        month_end = _parse_date(period.get("to"))
+
+    sum_covered = 0
+    sum_expected = 0
+    has_weeks = False
+    previous_end: date | None = None
+    for idx, week in enumerate(weeks):
+        if not isinstance(week, Mapping):
+            violations.append(f"weeks[{idx}]: expected object")
+            continue
+        has_weeks = True
+        w_cov = week.get("covered_days")
+        w_exp = week.get("expected_days")
+        _check_non_negative(violations, f"weeks[{idx}].covered_days", w_cov)
+        _check_non_negative(violations, f"weeks[{idx}].expected_days", w_exp)
+        if _is_number(w_cov) and _is_number(w_exp):
+            sum_covered += int(w_cov)
+            sum_expected += int(w_exp)
+            if w_cov > w_exp:
+                violations.append(f"weeks[{idx}]: covered_days {w_cov} > expected_days {w_exp}")
+        coverage = week.get("coverage")
+        if coverage not in _WEEK_COVERAGE_VALUES:
+            violations.append(f"weeks[{idx}].coverage: unsupported value {coverage!r}")
+
+        w_from = _parse_date(week.get("from"))
+        w_to = _parse_date(week.get("to"))
+        if w_from is None or w_to is None:
+            violations.append(f"weeks[{idx}]: from/to must be ISO dates")
+        else:
+            expected_start = previous_end + timedelta(days=1) if previous_end else month_start
+            if expected_start is not None and w_from != expected_start:
+                if previous_end is None:
+                    violations.append(f"weeks[{idx}].from: {w_from} != period.from {month_start}")
+                else:
+                    violations.append(
+                        f"weeks[{idx}]: from {w_from} is not contiguous with {previous_end}"
+                    )
+            if w_to < w_from:
+                violations.append(f"weeks[{idx}]: to {w_to} before from {w_from}")
+            else:
+                if month_end is not None and w_to > month_end:
+                    violations.append(f"weeks[{idx}].to: {w_to} outside period ending {month_end}")
+                previous_end = w_to
+                if _is_number(w_exp) and int(w_exp) != (w_to - w_from).days + 1:
+                    violations.append(
+                        f"weeks[{idx}].expected_days: {w_exp} != "
+                        f"fragment length {(w_to - w_from).days + 1}"
+                    )
+        _check_max_hours(
+            violations,
+            f"weeks[{idx}].combined_avg_daily_hours_per_affected_house",
+            week.get("combined_avg_daily_hours_per_affected_house"),
+            _MAX_DAILY_HOURS,
+        )
+        _check_max_hours(
+            violations,
+            f"weeks[{idx}].gpv_avg_daily_outage_hours",
+            week.get("gpv_avg_daily_outage_hours"),
+            _MAX_GPV_DAY_HOURS,
+        )
+
+    if has_weeks and isinstance(period, Mapping):
+        p_cov = period.get("covered_days")
+        if _is_number(p_cov) and sum_covered != int(p_cov):
+            violations.append(
+                f"weeks: sum covered_days {sum_covered} != period.covered_days {int(p_cov)}"
+            )
+        p_exp = period.get("expected_days")
+        if _is_number(p_exp) and sum_expected != int(p_exp):
+            violations.append(
+                f"weeks: sum expected_days {sum_expected} != period.expected_days {int(p_exp)}"
+            )
+    if month_end is not None and previous_end is not None and previous_end != month_end:
+        violations.append(f"weeks: last fragment ends at {previous_end}, not period.to {month_end}")
 
 
 def _validate_common(
@@ -109,12 +345,37 @@ def _validate_common(
                 section.get("max_hours"),
                 hours_limit,
             )
+        else:
+            unique_value = section.get(unique_field)
+            section_hours = section.get("total_house_hours")
+            section_avg = section.get(avg_field)
+            if (
+                _is_number(unique_value)
+                and unique_value > 0
+                and _is_number(section_hours)
+                and _is_number(section_avg)
+            ):
+                _check_close(
+                    violations,
+                    f"{section_name}.{avg_field}",
+                    section_avg,
+                    float(section_hours) / float(unique_value),
+                    tolerance=0.15,
+                )
 
     gpv = payload.get("gpv")
     if isinstance(gpv, Mapping):
         _check_non_negative(violations, f"gpv.{affected_field}", gpv.get(affected_field))
         _check_non_negative(violations, "gpv.total_house_hours", gpv.get("total_house_hours"))
         _check_max_hours(violations, f"gpv.{avg_field}", gpv.get(avg_field), hours_limit)
+        if period_kind in ("weekly", "monthly"):
+            _check_non_negative(violations, "gpv.covered_days", gpv.get("covered_days"))
+            _check_max_hours(
+                violations,
+                "gpv.avg_daily_outage_hours",
+                gpv.get("avg_daily_outage_hours"),
+                _MAX_GPV_DAY_HOURS,
+            )
 
     combined = payload.get("combined")
     if isinstance(combined, Mapping):
@@ -146,6 +407,21 @@ def _validate_common(
             combined.get(avg_field),
             hours_limit,
         )
+        if (
+            _is_int(total_reg)
+            and total_reg > 0
+            and _is_int(comb_affected)
+            and comb_affected <= total_reg
+            and _is_number(combined.get("affected_addresses_pct"))
+        ):
+            expected_pct = round(float(comb_affected) / float(total_reg) * 100.0, 1)
+            _check_close(
+                violations,
+                "combined.affected_addresses_pct",
+                combined.get("affected_addresses_pct"),
+                expected_pct,
+                tolerance=0.11,
+            )
         if period_kind == "monthly":
             _check_max_hours(
                 violations,
@@ -153,6 +429,24 @@ def _validate_common(
                 combined.get("avg_daily_hours_per_affected_house"),
                 _MAX_DAILY_HOURS,
             )
+            period = payload.get("period")
+            if isinstance(period, Mapping):
+                covered = period.get("covered_days")
+                avg_hours = combined.get("avg_hours_per_affected_house")
+                avg_daily = combined.get("avg_daily_hours_per_affected_house")
+                if (
+                    _is_number(covered)
+                    and covered > 0
+                    and _is_number(avg_hours)
+                    and _is_number(avg_daily)
+                ):
+                    _check_close(
+                        violations,
+                        "combined.avg_daily_hours_per_affected_house",
+                        avg_daily,
+                        float(avg_hours) / float(covered),
+                        tolerance=0.2,
+                    )
 
         if _is_number(total_reg) and _is_number(comb_affected) and comb_affected > total_reg:
             violations.append(
@@ -199,6 +493,36 @@ def _validate_common(
                     f"combined.by_okruh[{okruh_id}].affected_addresses_pct",
                     row.get("affected_addresses_pct"),
                 )
+                row_hours = row.get("total_house_hours")
+                row_avg = row.get("avg_hours_per_house")
+                if (
+                    _is_number(row_affected)
+                    and row_affected > 0
+                    and _is_number(row_hours)
+                    and _is_number(row_avg)
+                ):
+                    _check_close(
+                        violations,
+                        f"combined.by_okruh[{okruh_id}].avg_hours_per_house",
+                        row_avg,
+                        float(row_hours) / float(row_affected),
+                        tolerance=0.2,
+                    )
+                if (
+                    _is_number(row_total)
+                    and row_total > 0
+                    and _is_number(row_affected)
+                    and row_affected <= row_total
+                    and _is_number(row.get("affected_addresses_pct"))
+                ):
+                    expected_row_pct = round(float(row_affected) / float(row_total) * 100.0, 1)
+                    _check_close(
+                        violations,
+                        f"combined.by_okruh[{okruh_id}].affected_addresses_pct",
+                        row.get("affected_addresses_pct"),
+                        expected_row_pct,
+                        tolerance=0.11,
+                    )
                 if _is_number(row_total) and _is_number(row_affected):
                     sum_total += int(row_total)
                     sum_affected += int(row_affected)
@@ -220,43 +544,10 @@ def _validate_common(
                     )
 
     if period_kind == "monthly":
-        weeks = payload.get("weeks")
-        if isinstance(weeks, Sequence) and not isinstance(weeks, (str, bytes)):
-            sum_covered = 0
-            has_weeks = False
-            for idx, week in enumerate(weeks):
-                if not isinstance(week, Mapping):
-                    continue
-                has_weeks = True
-                w_cov = week.get("covered_days")
-                w_exp = week.get("expected_days")
-                _check_non_negative(violations, f"weeks[{idx}].covered_days", w_cov)
-                _check_non_negative(violations, f"weeks[{idx}].expected_days", w_exp)
-                if _is_number(w_cov) and _is_number(w_exp):
-                    sum_covered += int(w_cov)
-                    if w_cov > w_exp:
-                        violations.append(
-                            f"weeks[{idx}]: covered_days {w_cov} > expected_days {w_exp}"
-                        )
-                _check_max_hours(
-                    violations,
-                    f"weeks[{idx}].combined_avg_daily_hours_per_affected_house",
-                    week.get("combined_avg_daily_hours_per_affected_house"),
-                    _MAX_DAILY_HOURS,
-                )
-                _check_max_hours(
-                    violations,
-                    f"weeks[{idx}].gpv_avg_daily_outage_hours",
-                    week.get("gpv_avg_daily_outage_hours"),
-                    24.0,
-                )
-            period = payload.get("period")
-            if has_weeks and isinstance(period, Mapping):
-                p_cov = period.get("covered_days")
-                if _is_number(p_cov) and sum_covered != int(p_cov):
-                    violations.append(
-                        f"weeks: sum covered_days {sum_covered} != period.covered_days {int(p_cov)}"
-                    )
+        _validate_monthly_weeks(payload, violations)
+
+    if period_kind in ("weekly", "monthly"):
+        _validate_period(payload, period_kind, violations)
 
     return violations
 

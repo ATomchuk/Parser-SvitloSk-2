@@ -1208,6 +1208,49 @@ terms:
     since: "1.0"
     notes: Додано в хвилі 3 (ST-9) у секції combined.
 
+  - id: field.recompute_frozen
+    kind: field
+    uk: заморожене перерахування
+    en: recompute frozen
+    definition_uk: "Ознака period.recompute_frozen у weekly/monthly архівах: true означає, що архів заморожено й ніколи не переписується; частковий місяць лишається false до повного місяця або дедлайну завершення."
+    definition_en: "The period.recompute_frozen flag of weekly/monthly archives; true means the archive is frozen and never rewritten; a partial month stays false until complete or until the completion deadline."
+    code_refs: [src/core/analytics.py, src/core/stats_pipeline.py]
+    status: canonical
+    since: "1.0"
+    notes: Для monthly керує життєвим циклом чернетки; для weekly — заморозкою після archive_days.
+
+  - id: field.monthly_completion_grace_days
+    kind: field
+    uk: пільговий період завершення місяця, днів
+    en: monthly completion grace days
+    definition_uk: Кількість днів після першого числа наступного місяця, протягом яких неповний місячний архів лишається незамороженою чернеткою; на дедлайн чернетка заморожується, а захист сирих даних попереднього місяця припиняється.
+    definition_en: Days after the first day of the next month during which an incomplete monthly archive stays an unfrozen draft; on the deadline the draft is frozen and previous-month raw data protection ends.
+    code_refs: [src/core/config.py, src/core/stats_pipeline.py, src/core/rollover.py]
+    data_paths: [config.yaml]
+    status: canonical
+    since: "1.0"
+    notes: retention.monthly_completion_grace_days, типово 7, ціле >= 0.
+
+  - id: field.weekly_digest
+    kind: field
+    uk: готовність тижневого дайджесту
+    en: weekly digest readiness
+    definition_uk: Об'єкт у status/stats.json details для очікуваного останнього завершеного ISO-тижня з ключами period, covered_days, expected_days, ready, frozen, revision; ready = period_ready(payload), за відсутності архіву — null-поля та ready=false.
+    definition_en: Object in status/stats.json details for the expected last completed ISO week with keys period, covered_days, expected_days, ready, frozen, revision; ready = period_ready(payload), with null fields and ready=false when the archive is absent.
+    code_refs: [src/core/stats_pipeline.py, src/core/stats_readiness.py]
+    status: canonical
+    since: "1.0"
+
+  - id: field.monthly_digest
+    kind: field
+    uk: готовність місячного дайджесту
+    en: monthly digest readiness
+    definition_uk: Об'єкт у status/stats.json details для очікуваного останнього завершеного календарного місяця з ключами period, covered_days, expected_days, ready, frozen, revision; ready = period_ready(payload), за відсутності архіву — null-поля та ready=false.
+    definition_en: Object in status/stats.json details for the expected last completed calendar month with keys period, covered_days, expected_days, ready, frozen, revision; ready = period_ready(payload), with null fields and ready=false when the archive is absent.
+    code_refs: [src/core/stats_pipeline.py, src/core/stats_readiness.py]
+    status: canonical
+    since: "1.0"
+
   - id: process.subqueues_sync
     kind: process
     uk: контур довідника підчерг
@@ -1225,11 +1268,11 @@ terms:
     kind: process
     uk: контур аналітики
     en: analytics contour
-    definition_uk: У складі run_daily_rollover о 00:03 фіналізує добову й тижневу аналітику без нових HTTP.
-    definition_en: Within run_daily_rollover at 00:03 finalizes daily and weekly analytics without new HTTP.
-    code_refs: [src/core/analytics.py]
+    definition_uk: У складі run_daily_rollover о 00:03 фіналізує добову, тижневу й місячну аналітику без нових HTTP; ручний бекфіл місяця — --month YYYY-MM.
+    definition_en: Within run_daily_rollover at 00:03 finalizes daily, weekly and monthly analytics without new HTTP; manual monthly backfill via --month YYYY-MM.
+    code_refs: [src/core/analytics.py, src/core/stats_pipeline.py, src/runners/run_daily_rollover.py]
     data_paths: [data/stats/, data/archive/stats/]
     data_branch: true
     status: canonical
     since: "1.0"
-    notes: Контур status/stats.json; єдиний writer — run_daily_rollover.
+    notes: Контур status/stats.json (details.weekly_digest, details.monthly_digest); єдиний writer — run_daily_rollover.

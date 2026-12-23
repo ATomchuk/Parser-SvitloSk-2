@@ -2,6 +2,24 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Готовність періодів, стабільні редакції архівів і життєвий цикл місячної чернетки — 2026-12-23
+
+### Додано
+- **Чистий контракт готовності періоду ([`src/core/stats_readiness.py`](src/core/stats_readiness.py)):** `period_state(kind, payload)` повертає `"ok"` лише за повного календарного періоду (`covered_days == expected_days == calendar_days`, `missing_days == []`, `combined.data_available is True`), інакше `"waiting"`; `period_ready(payload)` додатково вимагає `status == "ok"` і визначає `kind` за `iso_week`/`month`. Обидві функції реекспортовано зі [`src/core/stats_guard.py`](src/core/stats_guard.py); builders [`src/core/analytics.py`](src/core/analytics.py) ставлять `status` через `period_state`.
+- **Готовність дайджестів у `status/stats.json.details` ([`src/core/stats_pipeline.py`](src/core/stats_pipeline.py)):** точні ключі `weekly_digest` і `monthly_digest` з об'єктами `{period, covered_days, expected_days, ready, frozen, revision}` для очікуваних періодів; за відсутності/пошкодження архіву — очікуваний `period` і `null`-поля, `ready: false`. Вкладений `digest_readiness` прибрано.
+- **Ручний бекфіл місяця ([`src/runners/run_daily_rollover.py`](src/runners/run_daily_rollover.py), `backfill_monthly_stats()` у [`src/core/stats_pipeline.py`](src/core/stats_pipeline.py)):** `--month YYYY-MM` перебудовує місячний архів без ротації/retention; старіші місяці — archive-only, останній завершений — також вітрина (якщо місяць готовий); незавершений/некоректний місяць → код 2, збій gate → код 1; `refresh_manifest()` оновлює SHA.
+- **Конфіг ([`config.yaml`](config.yaml), [`src/core/config.py`](src/core/config.py)):** `retention.monthly_completion_grace_days` (типово 7, ціле >= 0).
+
+### Змінено
+- **Валідаційний гейт weekly/monthly ([`src/core/stats_guard.py`](src/core/stats_guard.py)):** календарні межі й `expected_days`, узгодженість `covered_days`/`missing_days`, `status: "ok"` лише за повного покриття й `combined.data_available: true`, 4–6 неперервних `weeks[]` із сумами для місяця, узгодженість `avg_hours_per_house`/`avg_hours_per_affected_house`/`avg_daily_hours_per_affected_house` і `affected_addresses_pct` із сумами (паритет із Publisher gate).
+- **Стабільні редакції архівів ([`src/core/stats_pipeline.py`](src/core/stats_pipeline.py)):** `revision` weekly/monthly стартує з 1 і збільшується лише за семантичної зміни payload (канонічне порівняння ігнорує `generated_at`, `finalized_at`, `revision`); timestamp-only перезбірка не переписує архів і не змінює редакцію; заморожений архів ніколи не переписується. Для weekly вітрина може синхронізуватися із замороженого архіву.
+- **Життєвий цикл місяця ([`src/core/stats_pipeline.py`](src/core/stats_pipeline.py)):** частковий місяць → чернетка `archive/stats/monthly/YYYY-MM.json` зі `status: "waiting"` і `recompute_frozen: false`; `stats/monthly.json` оновлюється лише для готового повного непошкодженого місяця; `_stats_ready` приймає чернетку без вітрини й перезбирає її, коли зростає кількість сирих діб; на `monthly_completion_deadline` (перше число наступного місяця + grace days) неповний місяць заморожується як `waiting` без вітрини; bootstrap-tail guard — після дедлайну новий неповний місячний архів із нуля не створюється.
+- **Retention ([`src/core/rollover.py`](src/core/rollover.py)):** захист сирих архівів, телеметрії та знімків `subqueues` попереднього місяця (разом із базовим знімком `<= 1-го числа`) діє за часом до `monthly_completion_deadline` навіть без чернетки, а також поки наявний архів незаморожений; `prune_retention`/`prune_subqueues_history` отримали `monthly_completion_grace_days`.
+
+### Документація та тести
+- Оновлено [`docs/21-stats-specification.md`](docs/21-stats-specification.md) (§6.5 контракт готовності, §6.6 життєвий цикл місяця, §7.3–7.4 статуси/редакції/бекфіл), [`docs/07-data-contracts.md`](docs/07-data-contracts.md), [`schemas/stats-weekly.schema.json`](schemas/stats-weekly.schema.json), [`schemas/stats-monthly.schema.json`](schemas/stats-monthly.schema.json) (описи `revision`/`status`/`recompute_frozen`, без нових обов'язкових полів), [`terminology/terms.yaml`](terminology/terms.yaml), [`docs/14-terminology.md`](docs/14-terminology.md).
+- Додано [`tests/unit/test_stats_readiness.py`](tests/unit/test_stats_readiness.py); розширено [`tests/unit/test_stats_guard.py`](tests/unit/test_stats_guard.py) і [`tests/unit/test_analytics_rollover.py`](tests/unit/test_analytics_rollover.py) (редакції, чернетки/grace, bootstrap-tail, захист retention, статус-об'єкти, `--month`); оновлено очікування старого тесту, де частковий місяць отримував вітрину.
+
 ## Місячна аналітика (`stats/monthly.json`), SHA-256 архівів у маніфесті та `data_contract 1.1` — 2026-12-22
 
 ### Додано

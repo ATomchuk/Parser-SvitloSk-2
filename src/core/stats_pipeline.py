@@ -22,12 +22,14 @@ from src.core.analytics import (
 )
 from src.core.community import CommunityIndex
 from src.core.config import AppConfig
+from src.core.manifest import canonical_json_bytes
 from src.core.ops_analytics import build_ops_weekly_stats
 from src.core.stats_guard import (
     validate_daily_stats,
     validate_monthly_stats,
     validate_weekly_stats,
 )
+from src.core.stats_readiness import period_ready
 from src.core.status import StatusLevel, update_contour_status
 from src.core.storage import read_gzip_json, read_json, write_json_if_changed
 
@@ -123,6 +125,50 @@ def _is_monthly_archive_frozen(data_dir: Path, year: int, month: int) -> bool:
         return False
     period = payload.get("period")
     return isinstance(period, Mapping) and period.get("recompute_frozen") is True
+
+
+def _monthly_completion_deadline(year: int, month: int, grace_days: int) -> date:
+    """Return the first date on which an incomplete monthly draft is finalized."""
+    next_month_start = date(year + 1, 1, 1) if month == 12 else date(year, month + 1, 1)
+    return next_month_start + timedelta(days=grace_days)
+
+
+def _today_month_deadline(config: AppConfig, year: int, month: int) -> date:
+    return _monthly_completion_deadline(year, month, config.retention.monthly_completion_grace_days)
+
+
+def _existing_revision(payload: Mapping[str, Any] | None) -> int:
+    """Return a valid existing archive revision, defaulting to 1."""
+    if isinstance(payload, Mapping):
+        raw_revision = payload.get("revision")
+        if (
+            isinstance(raw_revision, int)
+            and not isinstance(raw_revision, bool)
+            and raw_revision >= 1
+        ):
+            return raw_revision
+    return 1
+
+
+def _month_showcase_eligible(payload: Mapping[str, Any]) -> bool:
+    """Showcase only a ready (complete, non-corrupt, combined-available) month."""
+    return period_ready(payload)
+
+
+def _without_timestamps(payload: Mapping[str, Any], ignore_keys: frozenset[str]) -> dict[str, Any]:
+    return {key: value for key, value in payload.items() if key not in ignore_keys}
+
+
+def _semantic_content_changed(
+    previous: Mapping[str, Any],
+    next_payload: Mapping[str, Any],
+    ignore_keys: frozenset[str],
+) -> bool:
+    """Compare semantic content, ignoring timestamps and the revision counter itself."""
+    semantic_ignore = ignore_keys | {"revision"}
+    return canonical_json_bytes(
+        _without_timestamps(previous, semantic_ignore)
+    ) != canonical_json_bytes(_without_timestamps(next_payload, semantic_ignore))
 
 
 def _available_raw_archive_dates(data_dir: Path) -> set[date]:
@@ -372,18 +418,20 @@ def finalize_weekly_stats(
     freeze_cutoff = reference_date - timedelta(days=config.retention.archive_days)
     is_frozen_window = monday < freeze_cutoff
     ignore = frozenset({"generated_at", "finalized_at"})
+    existing_archive, existing_corrupt = _read_archive_safe(archive_path)
+    existing_revision = _existing_revision(existing_archive if not existing_corrupt else None)
 
-    if is_frozen_window and archive_path.is_file():
-        existing = read_json(archive_path)
-        if isinstance(existing, Mapping):
-            period = existing.get("period")
-            if isinstance(period, Mapping) and period.get("recompute_frozen") is True:
-                showcase_changed = False
-                if write_showcase_weekly and not showcase_path.is_file():
-                    showcase_changed = write_json_if_changed(
-                        showcase_path, existing, ignore_keys=ignore
-                    )
-                return showcase_changed, False
+    if isinstance(existing_archive, Mapping) and not existing_corrupt:
+        period = existing_archive.get("period")
+        if isinstance(period, Mapping) and period.get("recompute_frozen") is True:
+            # A frozen weekly archive is never rewritten; the showcase may still
+            # be resynchronised from it (canonical compare ignores timestamps).
+            showcase_changed = False
+            if write_showcase_weekly:
+                showcase_changed = write_json_if_changed(
+                    showcase_path, existing_archive, ignore_keys=ignore
+                )
+            return showcase_changed, False
 
     okruh_map = (
         settlement_to_okruh
@@ -439,10 +487,13 @@ def finalize_weekly_stats(
         tz=tz,
         schema_version=config.project.schema_version,
         recompute_frozen=is_frozen_window,
+        revision=existing_revision,
         finalized_at=now,
         daily_registries=daily_registries or None,
         telemetry_by_date=telemetry_by_date or None,
     )
+    if week_has_corrupt and weekly_payload.get("status") == "ok":
+        weekly_payload["status"] = "waiting"
     violations = validate_weekly_stats(weekly_payload)
     if violations:
         if report is not None:
@@ -451,6 +502,13 @@ def finalize_weekly_stats(
 
     if write_showcase_weekly and report is not None and daily_registries:
         report.dropped_registry_keys = weekly_registry_dropped_keys(daily_registries)
+
+    if (
+        isinstance(existing_archive, Mapping)
+        and not existing_corrupt
+        and (_semantic_content_changed(existing_archive, weekly_payload, ignore))
+    ):
+        weekly_payload["revision"] = existing_revision + 1
 
     arch_changed = write_json_if_changed(archive_path, weekly_payload, ignore_keys=ignore)
     showcase_changed = False
@@ -535,22 +593,20 @@ def finalize_monthly_stats(
     archive_path = data_dir / "archive" / "stats" / "monthly" / f"{month_id}.json"
     showcase_path = data_dir / "stats" / "monthly.json"
     ignore = frozenset({"generated_at", "finalized_at"})
+    existing_archive, existing_corrupt = _read_archive_safe(archive_path)
+    existing_revision = _existing_revision(existing_archive if not existing_corrupt else None)
 
-    if archive_path.is_file():
-        existing, existing_corrupt = _read_archive_safe(archive_path)
-        if not existing_corrupt and isinstance(existing, Mapping):
-            period = existing.get("period")
-            if isinstance(period, Mapping) and period.get("recompute_frozen") is True:
-                showcase_changed = False
-                if write_showcase_monthly:
-                    current_show, show_corrupt = _read_archive_safe(showcase_path)
-                    if show_corrupt or not (
-                        isinstance(current_show, Mapping) and current_show.get("month") == month_id
-                    ):
-                        showcase_changed = write_json_if_changed(
-                            showcase_path, existing, ignore_keys=ignore
-                        )
-                return showcase_changed, False
+    if isinstance(existing_archive, Mapping) and not existing_corrupt:
+        period = existing_archive.get("period")
+        if isinstance(period, Mapping) and period.get("recompute_frozen") is True:
+            # A frozen monthly archive is never rewritten; only an eligible
+            # (ready, complete, non-corrupt) frozen month may refresh the showcase.
+            showcase_changed = False
+            if write_showcase_monthly and _month_showcase_eligible(existing_archive):
+                showcase_changed = write_json_if_changed(
+                    showcase_path, existing_archive, ignore_keys=ignore
+                )
+            return showcase_changed, False
 
     okruh_map = (
         settlement_to_okruh
@@ -602,12 +658,11 @@ def finalize_monthly_stats(
         return False, True
 
     ref_date = reference_date if reference_date is not None else now.astimezone(tz).date()
-    freeze_cutoff = ref_date - timedelta(days=config.retention.archive_days)
     is_complete_month = (len(raw_archives) == days_in_month) and not month_has_corrupt
-    is_past_retention = date(year, month, 1) < freeze_cutoff
-    if not archive_path.is_file() and is_past_retention and not is_complete_month:
+    is_after_grace = ref_date >= _today_month_deadline(config, year, month)
+    if not archive_path.is_file() and is_after_grace and not is_complete_month:
         return False, month_has_corrupt
-    should_freeze = is_complete_month or is_past_retention
+    should_freeze = is_complete_month or is_after_grace
 
     monthly_payload = build_monthly_stats(
         year,
@@ -618,21 +673,147 @@ def finalize_monthly_stats(
         tz=tz,
         schema_version=config.project.schema_version,
         recompute_frozen=should_freeze,
+        revision=existing_revision,
         finalized_at=now,
         daily_registries=daily_registries or None,
         telemetry_by_date=telemetry_by_date or None,
     )
+    if month_has_corrupt and monthly_payload.get("status") == "ok":
+        monthly_payload["status"] = "waiting"
     violations = validate_monthly_stats(monthly_payload)
     if violations:
         if report is not None:
             report.gate_violations.extend(f"{month_id}: {v}" for v in violations)
         return False, month_has_corrupt
 
+    if (
+        isinstance(existing_archive, Mapping)
+        and not existing_corrupt
+        and (_semantic_content_changed(existing_archive, monthly_payload, ignore))
+    ):
+        monthly_payload["revision"] = existing_revision + 1
+
     arch_changed = write_json_if_changed(archive_path, monthly_payload, ignore_keys=ignore)
     showcase_changed = False
-    if write_showcase_monthly:
+    if write_showcase_monthly and _month_showcase_eligible(monthly_payload):
         showcase_changed = write_json_if_changed(showcase_path, monthly_payload, ignore_keys=ignore)
     return arch_changed or showcase_changed, month_has_corrupt
+
+
+@dataclass(slots=True)
+class MonthlyBackfillResult:
+    """Summary of a manual ``--month YYYY-MM`` backfill run."""
+
+    month: str
+    changed: bool
+    archive_exists: bool
+    showcase_exists: bool
+    frozen: bool | None
+    status: str | None
+    revision: int | None
+    corrupt: bool
+    gate_violations: list[str]
+    warnings: list[str]
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "month": self.month,
+            "changed": self.changed,
+            "archive_exists": self.archive_exists,
+            "showcase_exists": self.showcase_exists,
+            "frozen": self.frozen,
+            "status": self.status,
+            "revision": self.revision,
+            "corrupt": self.corrupt,
+            "gate_violations": self.gate_violations,
+            "warnings": self.warnings,
+        }
+
+
+def parse_month_id(value: str) -> tuple[int, int] | None:
+    """Parse a ``YYYY-MM`` month identifier, returning ``None`` when invalid."""
+    match = re.fullmatch(r"(\d{4})-(0[1-9]|1[0-2])", value)
+    if match is None:
+        return None
+    year = int(match.group(1))
+    if year < 1:
+        return None
+    return year, int(match.group(2))
+
+
+def backfill_monthly_stats(
+    data_dir: Path,
+    year: int,
+    month: int,
+    *,
+    config: AppConfig,
+    now: datetime,
+    tz: ZoneInfo,
+    reference_date: date | None = None,
+) -> MonthlyBackfillResult:
+    """Rebuild one completed calendar month without running the daily rollover.
+
+    Older months are archive-only; only the latest completed calendar month may
+    also refresh ``stats/monthly.json``.  A month that has not completed yet is
+    rejected, and a frozen archive is never rewritten.
+    """
+    if month < 1 or month > 12 or year < 1:
+        raise ValueError(f"Invalid calendar month: {year:04d}-{month:02d}")
+    ref_date = reference_date if reference_date is not None else now.astimezone(tz).date()
+    latest_year, latest_month = _last_completed_calendar_month(ref_date)
+    month_id = f"{year:04d}-{month:02d}"
+    if (year, month) > (latest_year, latest_month):
+        raise ValueError(
+            f"Month {month_id} is not completed yet; latest completed month is "
+            f"{latest_year:04d}-{latest_month:02d}"
+        )
+    write_showcase = (year, month) == (latest_year, latest_month)
+
+    report = _StatsRunReport()
+    okruh_map = load_settlement_to_okruh(data_dir)
+    snapshots = _list_subqueues_snapshots(data_dir)
+    if not okruh_map and snapshots:
+        report.warnings.append(
+            "community-profile.json unavailable: by_okruh falls back to settlements"
+        )
+    changed, corrupt = finalize_monthly_stats(
+        data_dir,
+        year,
+        month,
+        config=config,
+        now=now,
+        tz=tz,
+        write_showcase_monthly=write_showcase,
+        reference_date=ref_date,
+        settlement_to_okruh=okruh_map,
+        snapshots=snapshots,
+        run_cache=_RunCache(data_dir),
+        report=report,
+    )
+
+    archive_payload, archive_corrupt = _read_archive_safe(
+        data_dir / "archive" / "stats" / "monthly" / f"{month_id}.json"
+    )
+    showcase_payload, showcase_corrupt = _read_archive_safe(data_dir / "stats" / "monthly.json")
+    period = archive_payload.get("period") if isinstance(archive_payload, Mapping) else None
+    period_map: Mapping[str, Any] = period if isinstance(period, Mapping) else {}
+    raw_status = archive_payload.get("status") if isinstance(archive_payload, Mapping) else None
+    raw_revision = archive_payload.get("revision") if isinstance(archive_payload, Mapping) else None
+    archive_exists = isinstance(archive_payload, Mapping) and not archive_corrupt
+    return MonthlyBackfillResult(
+        month=month_id,
+        changed=changed,
+        archive_exists=archive_exists,
+        showcase_exists=isinstance(showcase_payload, Mapping) and not showcase_corrupt,
+        frozen=(period_map.get("recompute_frozen") is True) if archive_exists else None,
+        status=raw_status if isinstance(raw_status, str) else None,
+        revision=raw_revision
+        if isinstance(raw_revision, int) and not isinstance(raw_revision, bool)
+        else None,
+        corrupt=corrupt or archive_corrupt,
+        gate_violations=list(report.gate_violations),
+        warnings=list(report.warnings),
+    )
 
 
 def _stats_ready(data_dir: Path, effective_date: date, config: AppConfig) -> bool:
@@ -676,32 +857,76 @@ def _stats_ready(data_dir: Path, effective_date: date, config: AppConfig) -> boo
     days_in_month = calendar.monthrange(my, mm)[1]
     month_dates = {date(my, mm, d) for d in range(1, days_in_month + 1)}
     raw_in_month = raw_dates & month_dates
-    if raw_in_month:
-        month_id = f"{my:04d}-{mm:02d}"
-        month_archive_path = data_dir / "archive" / "stats" / "monthly" / f"{month_id}.json"
-        if not month_archive_path.is_file():
-            is_past_retention = date(my, mm, 1) < effective_date - timedelta(
-                days=config.retention.archive_days
-            )
-            return is_past_retention and len(raw_in_month) < days_in_month
-        monthly_showcase, show_corrupt = _read_archive_safe(data_dir / "stats" / "monthly.json")
-        if show_corrupt or not (
-            isinstance(monthly_showcase, Mapping) and monthly_showcase.get("month") == month_id
-        ):
-            return False
-        existing_month, month_corrupt = _read_archive_safe(month_archive_path)
-        if month_corrupt or existing_month is None:
-            return False
-        existing_period = existing_month.get("period")
-        if not isinstance(existing_period, Mapping):
-            return False
-        if existing_period.get("recompute_frozen") is not True:
-            if len(raw_in_month) != existing_period.get("covered_days"):
-                return False
-            if date(my, mm, 1) < effective_date - timedelta(days=config.retention.archive_days):
-                return False
+    if not raw_in_month:
+        return True
 
-    return True
+    month_id = f"{my:04d}-{mm:02d}"
+    month_archive_path = data_dir / "archive" / "stats" / "monthly" / f"{month_id}.json"
+    deadline = _today_month_deadline(config, my, mm)
+    existing_month, month_corrupt = _read_archive_safe(month_archive_path)
+    if existing_month is None and not month_corrupt:
+        # Missing archive: a complete raw month must be archived, a partial month
+        # becomes a draft before the deadline, and after the deadline an
+        # incomplete month is intentionally skipped (bootstrap-tail guard).
+        if len(raw_in_month) >= days_in_month:
+            return False
+        return effective_date >= deadline
+    if month_corrupt or existing_month is None:
+        return False
+    existing_period = existing_month.get("period")
+    if not isinstance(existing_period, Mapping):
+        return False
+    if existing_period.get("recompute_frozen") is True:
+        if _month_showcase_eligible(existing_month):
+            monthly_showcase, show_corrupt = _read_archive_safe(data_dir / "stats" / "monthly.json")
+            if show_corrupt or not (
+                isinstance(monthly_showcase, Mapping) and monthly_showcase.get("month") == month_id
+            ):
+                return False
+        return True
+    # Unfrozen draft: rebuild when raw days grow or when the grace deadline passed.
+    if len(raw_in_month) != existing_period.get("covered_days"):
+        return False
+    return effective_date < deadline
+
+
+def _digest_readiness(archive_path: Path, expected_period: str) -> dict[str, Any]:
+    """Return the compact digest-readiness object for the expected period."""
+    payload, corrupt = _read_archive_safe(archive_path)
+    if corrupt or not isinstance(payload, Mapping):
+        return {
+            "period": expected_period,
+            "covered_days": None,
+            "expected_days": None,
+            "ready": False,
+            "frozen": None,
+            "revision": None,
+        }
+    period = payload.get("period")
+    period_map: Mapping[str, Any] = period if isinstance(period, Mapping) else {}
+    covered = period_map.get("covered_days")
+    expected = period_map.get("expected_days")
+    revision = payload.get("revision")
+    payload_period = payload.get("iso_week")
+    if not isinstance(payload_period, str) or not payload_period:
+        payload_period = payload.get("month")
+    period_id = (
+        payload_period if isinstance(payload_period, str) and payload_period else expected_period
+    )
+    return {
+        "period": period_id,
+        "covered_days": covered
+        if isinstance(covered, int) and not isinstance(covered, bool)
+        else None,
+        "expected_days": expected
+        if isinstance(expected, int) and not isinstance(expected, bool)
+        else None,
+        "ready": period_ready(payload) and period_id == expected_period,
+        "frozen": period_map.get("recompute_frozen") is True,
+        "revision": revision
+        if isinstance(revision, int) and not isinstance(revision, bool)
+        else None,
+    }
 
 
 def _sync_stats_for_date(
@@ -841,6 +1066,17 @@ def _sync_stats_for_date(
         parts.extend(report.warnings)
         stats_error = "; ".join(parts)
 
+    week_id = f"{last_wy:04d}-W{last_wn:02d}"
+    month_id = f"{my:04d}-{mm:02d}"
+    weekly_readiness = _digest_readiness(
+        data_dir / "archive" / "stats" / "weekly" / f"{week_id}.json",
+        expected_period=week_id,
+    )
+    monthly_readiness = _digest_readiness(
+        data_dir / "archive" / "stats" / "monthly" / f"{month_id}.json",
+        expected_period=month_id,
+    )
+
     update_contour_status(
         data_dir,
         "stats",
@@ -861,6 +1097,8 @@ def _sync_stats_for_date(
             ],
             "corrupt_days": sorted(d.isoformat() for d in report.corrupt_days)[:31],
             "weekly_registry_dropped_keys": report.dropped_registry_keys,
+            "weekly_digest": weekly_readiness,
+            "monthly_digest": monthly_readiness,
         },
         record_telemetry=True,
         run_id=run_id,

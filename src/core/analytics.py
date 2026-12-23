@@ -18,6 +18,7 @@ from src.core.clock import KYIV_TZ, day_bounds, ensure_aware, format_iso
 from src.core.community import normalize_lookup_text
 from src.core.constants import ALL_LIGHT_GRID_48, SUBQUEUE_IDS
 from src.core.houses import classify_house_token
+from src.core.stats_readiness import period_state
 
 _UNAVAILABLE_SLICE_STATUSES: frozenset[str] = frozenset({"waiting", "stale", "error"})
 _CLOSED_STATES: frozenset[str] = frozenset({"restored", "completed"})
@@ -1862,7 +1863,6 @@ def build_weekly_stats(
         "generated_at": format_iso(aware_gen, tz),
         "finalized_at": format_iso(aware_fin, tz),
         "revision": revision,
-        "status": "ok" if covered_days > 0 else "waiting",
         "emergency": em_section,
         "planned": pl_section,
         "gpv": gpv_section,
@@ -1882,6 +1882,7 @@ def build_weekly_stats(
             period_kind="weekly",
             covered_days=covered_days,
         )
+    payload["status"] = period_state("weekly", payload)
     return payload
 
 
@@ -2092,7 +2093,6 @@ def build_monthly_stats(
         "generated_at": format_iso(aware_gen, tz),
         "finalized_at": format_iso(aware_fin, tz),
         "revision": revision,
-        "status": "ok" if covered_days > 0 else "waiting",
         "weeks": weeks_list,
         "emergency": em_section,
         "planned": pl_section,
@@ -2100,6 +2100,7 @@ def build_monthly_stats(
     }
     if combined_section is not None:
         payload["combined"] = combined_section
+    payload["status"] = period_state("monthly", payload)
     return payload
 
 

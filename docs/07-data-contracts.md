@@ -273,6 +273,33 @@ data/
 
 `rollover.json` додатково містить `last_rollover_date`, `archived[]`, `advanced[]`.
 
+Для контуру `stats` у `details` присутні два об'єкти готовності дайджестів із точними ключами `weekly_digest` і `monthly_digest`:
+
+```text
+{
+  "details": {
+    "weekly_digest": {
+      "period": "2026-W52",
+      "covered_days": 7,
+      "expected_days": 7,
+      "ready": true,
+      "frozen": false,
+      "revision": 1
+    },
+    "monthly_digest": {
+      "period": "2026-12",
+      "covered_days": 31,
+      "expected_days": 31,
+      "ready": true,
+      "frozen": true,
+      "revision": 1
+    }
+  }
+}
+```
+
+`period` — очікуваний останній завершений ISO-тиждень / календарний місяць. `ready = period_ready(payload)`: `true` лише коли `status: "ok"`, `period.covered_days == period.expected_days` (календарна довжина), `missing_days == []` і `combined.data_available: true` (контракт `src/core/stats_readiness.py`, реекспортований зі `stats_guard.py`). `frozen = period.recompute_frozen is True`. Якщо архів відсутній або пошкоджений, об'єкт усе одно присутній: `period` = очікуваний id, `covered_days`/`expected_days`/`frozen`/`revision` = `null`, `ready: false`. Вкладеного ключа `digest_readiness` немає.
+
 ---
 
 ## 8. Маніфест (`manifest.json`)
@@ -564,6 +591,8 @@ data/
 
 ### 9.1.0. Місячна аналітика (`stats/monthly.json`)
 
+**Статус, редакції та готовність (для `weekly` і `monthly`).** `status: "ok"` ставиться лише за повного календарного періоду з `combined.data_available: true` (див. `src/core/stats_readiness.py`); частковий період → `status: "waiting"` і валідний для гейту. `revision` починається з `1` і збільшується на `1` лише за семантичної зміни payload порівняно з наявним архівом (порівняння ігнорує `generated_at`, `finalized_at` і сам `revision`); повторна збірка з лише новими часовими мітками не переписує архів і не змінює `revision`; заморожений архів (`period.recompute_frozen: true`) не переписується ніколи. Гейт (`validate_weekly_stats` / `validate_monthly_stats`) додатково звіряє календарні межі й `expected_days`, `missing_days`, 4–6 неперервних `weeks[]` із сумами та узгодженість середніх/часток із сумами (паритет із Publisher gate).
+
 Схема: [`schemas/stats-monthly.schema.json`](../schemas/stats-monthly.schema.json).
 
 ```json
@@ -751,6 +780,8 @@ data/
   }
 }
 ```
+
+**Життєвий цикл місяця.** `archive/stats/monthly/YYYY-MM.json` для останнього завершеного місяця створюється одразу як чернетка, навіть якщо місяць неповний: неповна чернетка має `status: "waiting"` і `period.recompute_frozen: false`, автоматично перезбирається при появі нових сирих діб і не оновлює вітрину `stats/monthly.json`. Вітрина місяця формується лише для повного непошкодженого місяця, готового до публікації (`status: "ok"`, `covered_days == expected_days`, `missing_days == []`, `combined.data_available: true`). На дату завершення `monthly_completion_deadline = перше число наступного місяця + retention.monthly_completion_grace_days` (типово 7 днів) неповний місяць заморожується (`recompute_frozen: true`, `status: "waiting"`) без вітрини; після дедлайну новий неповний архів із нуля не створюється (bootstrap-tail guard, див. `docs/21` §6.6). `revision` місячного архіву змінюється за тими самими правилами, що й тижневого, включно з чернетками. Захист сирих архівів, телеметрії та знімків `subqueues` попереднього місяця діє до `monthly_completion_deadline` навіть за відсутності чернетки. Ручний бекфіл: `python -m src.runners.run_daily_rollover --month YYYY-MM` (для старіших місяців — лише архів, для останнього завершеного — також вітрина, якщо місяць готовий).
 
 ### 9.1.1. Операційна аналітика кронів (`stats/ops-weekly.json`)
 
@@ -1018,7 +1049,7 @@ data/
 |---|---|---|
 | Вітрина | `emergency/`, `planned/`, `gpv/`, `status/` | постійно |
 | Контроль | `operational/` | 10 днів |
-| Архів | `archive/` | 30 днів |
+| Архів | `archive/` | 35 днів (місячні `archive/stats/monthly/` — 14 міс.; дані попереднього місяця захищені до `monthly_completion_deadline`) |
 | Довідники | `reference/` | безстроково |
 
 ---

@@ -115,6 +115,7 @@ class RetentionConfig:
     stats_days: int = 35
     stats_weekly_weeks: int = 12
     stats_monthly_months: int = 14
+    monthly_completion_grace_days: int = 7
     subqueues_changes_days: int = 30
     subqueues_archive_days: int = 35
 
@@ -397,6 +398,9 @@ def load_config(path: Path) -> AppConfig:
         stats_days=_optional_int(retention_raw, "stats_days", 35, minimum=1),
         stats_weekly_weeks=_optional_int(retention_raw, "stats_weekly_weeks", 12, minimum=1),
         stats_monthly_months=_optional_int(retention_raw, "stats_monthly_months", 14, minimum=1),
+        monthly_completion_grace_days=_optional_int(
+            retention_raw, "monthly_completion_grace_days", 7, minimum=0
+        ),
         subqueues_changes_days=_optional_int(
             retention_raw, "subqueues_changes_days", 30, minimum=1
         ),

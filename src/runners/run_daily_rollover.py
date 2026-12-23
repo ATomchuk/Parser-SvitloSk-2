@@ -10,9 +10,11 @@ from datetime import date, datetime, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from src.core.clock import Clock, FixedClock, SystemClock
+from src.core.clock import Clock, FixedClock, SystemClock, ensure_aware
 from src.core.config import load_config
 from src.core.rollover import run_rollover
+from src.core.stats_pipeline import backfill_monthly_stats, parse_month_id
+from src.core.storage import refresh_manifest
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -49,11 +51,23 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Skip rewriting status/rollover.json when rollover already completed for target_date.",
     )
+    parser.add_argument(
+        "--month",
+        type=str,
+        default=None,
+        metavar="YYYY-MM",
+        help=(
+            "Manual monthly backfill for one completed calendar month: rebuild "
+            "archive/stats/monthly/YYYY-MM.json without running the daily rollover. "
+            "Older months are archive-only; only the latest completed month may "
+            "also refresh stats/monthly.json."
+        ),
+    )
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Run daily rollover and print JSON summary to stdout."""
+    """Run daily rollover or a manual monthly backfill and print JSON to stdout."""
     args = build_parser().parse_args(argv)
     config = load_config(args.config)
     tz = ZoneInfo(config.project.timezone)
@@ -65,6 +79,37 @@ def main(argv: Sequence[str] | None = None) -> int:
         clock = FixedClock(datetime.combine(target_date, time(0, 3), tzinfo=tz), tz=tz)
     else:
         clock = SystemClock(tz=tz)
+
+    if args.month is not None:
+        parsed_month = parse_month_id(args.month)
+        if parsed_month is None:
+            print(
+                json.dumps(
+                    {"error": f"Invalid --month value {args.month!r}: expected YYYY-MM"},
+                    ensure_ascii=False,
+                )
+            )
+            return 2
+        year, month = parsed_month
+        now = ensure_aware(clock.now(), tz)
+        try:
+            backfill = backfill_monthly_stats(
+                args.data_dir,
+                year,
+                month,
+                config=config,
+                now=now,
+                tz=tz,
+                reference_date=target_date,
+            )
+        except ValueError as exc:
+            print(json.dumps({"error": str(exc)}, ensure_ascii=False))
+            return 2
+        refresh_manifest(args.data_dir, now)
+        print(json.dumps(backfill.as_dict(), ensure_ascii=False))
+        if backfill.gate_violations or backfill.corrupt:
+            return 1
+        return 0
 
     result = run_rollover(
         args.data_dir,

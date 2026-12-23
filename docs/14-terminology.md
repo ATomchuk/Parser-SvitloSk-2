@@ -39,7 +39,7 @@
 | `process.rollover` | естафета доби | daily rollover | `src/runners/run_daily_rollover.py` | data/archive/ |
 | `process.watchdog` | watchdog | watchdog | `src/runners/run_watchdog.py` | — |
 | `process.subqueues_sync` | контур довідника підчерг | subqueue directory contour | `src/runners/run_subqueues_sync.py` | data/subqueues/, data/status/subqueues-sync.json |
-| `process.stats` | контур аналітики | analytics contour | `src/core/analytics.py` | data/stats/, data/archive/stats/ |
+| `process.stats` | контур аналітики | analytics contour | `src/core/analytics.py, src/core/stats_pipeline.py, src/runners/run_daily_rollover.py` | data/stats/, data/archive/stats/ |
 
 ---
 
@@ -116,6 +116,10 @@
 | `field.by_okruh` | розбивка по старостинських округах | breakdown by starosta okruhs | Масив метрик у секції combined по старостинських округах громади та окремо для м. Старокостянтинів. |
 | `field.registry_reference_version` | версія довідника в аналітиці | analytics registry reference version | Дата версії довідника підчерг (YYYY-MM-DD), застосованої при розрахунку добової або тижневої аналітики. |
 | `field.unmatched_by_street` | незіставлені будинки за вулицями | unmatched houses by street | Групування житлових адрес із подій (крім excluded), яких немає в довіднику підчерг, за населеним пунктом і вулицею. |
+| `field.recompute_frozen` | заморожене перерахування | recompute frozen | Ознака period.recompute_frozen у weekly/monthly архівах: true означає, що архів заморожено й ніколи не переписується; частковий місяць лишається false до повного місяця або дедлайну завершення. |
+| `field.monthly_completion_grace_days` | пільговий період завершення місяця, днів | monthly completion grace days | Кількість днів після першого числа наступного місяця, протягом яких неповний місячний архів лишається незамороженою чернеткою; на дедлайн чернетка заморожується, а захист сирих даних попереднього місяця припиняється. |
+| `field.weekly_digest` | готовність тижневого дайджесту | weekly digest readiness | Об'єкт у status/stats.json details для очікуваного останнього завершеного ISO-тижня з ключами period, covered_days, expected_days, ready, frozen, revision; ready = period_ready(payload), за відсутності архіву — null-поля та ready=false. |
+| `field.monthly_digest` | готовність місячного дайджесту | monthly digest readiness | Об'єкт у status/stats.json details для очікуваного останнього завершеного календарного місяця з ключами period, covered_days, expected_days, ready, frozen, revision; ready = period_ready(payload), за відсутності архіву — null-поля та ready=false. |
 
 ### 4.1. Застарілі позначення
 

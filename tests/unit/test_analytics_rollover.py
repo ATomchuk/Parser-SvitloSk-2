@@ -119,6 +119,32 @@ def _seed_raw_day(
     atomic_write_json(data_dir / "archive" / "gpv" / f"{day.isoformat()}.json", gpv_slice)
 
 
+def _seed_subqueues_registry(data_dir: Path, reference_version: str = "2026-12-01") -> None:
+    """Write a minimal live subqueues registry matching _sample_event addresses."""
+    items = [
+        {
+            "address_key": f"UA68040390010084208|острозького|{house}",
+            "settlement_id": "UA68040390010084208",
+            "settlement": "м. Старокостянтинів",
+            "canonical_street": "вул. Острозького",
+            "aliases": [],
+            "house_key": house,
+            "subqueues": ["1.1"],
+        }
+        for house in ("1", "2")
+    ]
+    atomic_write_json(
+        data_dir / "subqueues" / "registry.json",
+        {
+            "schema_version": "1.0",
+            "generated_at": f"{reference_version}T05:48:00+02:00",
+            "reference_version": reference_version,
+            "status": "ok",
+            "items": items,
+        },
+    )
+
+
 def test_day0_bootstrap_creates_waiting_stats_and_ok_status(tmp_path: Path) -> None:
     cfg = load_config(ROOT / "config.yaml")
     clock = FixedClock(datetime(2026, 12, 1, 0, 3, tzinfo=KYIV_TZ))
@@ -642,8 +668,7 @@ def test_missing_community_profile_sets_attention_and_run_cache_reads_once(
 
 
 def test_monthly_rollover_freeze_ready_manifest_and_retention(tmp_path: Path) -> None:
-    from src.core.rollover import prune_retention
-    from src.core.stats_pipeline import _stats_ready
+    from src.core.stats_pipeline import _stats_ready, finalize_monthly_stats
     from src.core.storage import refresh_manifest
 
     cfg = load_config(ROOT / "config.yaml")
@@ -651,6 +676,7 @@ def test_monthly_rollover_freeze_ready_manifest_and_retention(tmp_path: Path) ->
     assert cfg.retention.stats_days == 35
     assert cfg.retention.subqueues_archive_days == 35
     assert cfg.retention.stats_monthly_months == 14
+    assert cfg.retention.monthly_completion_grace_days == 7
 
     # Before a completed calendar month has raw data, stats/monthly.json must not appear.
     run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2026, 12, 15, 0, 3, tzinfo=KYIV_TZ)))
@@ -668,31 +694,11 @@ def test_monthly_rollover_freeze_ready_manifest_and_retention(tmp_path: Path) ->
         em_events=[_sample_event("m2", "emergency", date(2026, 12, 15), "08:00", "11:00", ["1"])],
     )
 
-    # Without a frozen archive/stats/monthly/2026-12.json, prune_retention protects Dec 2026 raw.
-    dec1_path = tmp_path / "archive" / "emergency" / "2026-12-01.json"
     m_dir = tmp_path / "archive" / "stats" / "monthly"
     m_dir.mkdir(parents=True, exist_ok=True)
-    atomic_write_json(
-        m_dir / "2026-12.json",
-        {
-            "schema_version": "1.0",
-            "generated_at": "2027-01-01T00:03:00+02:00",
-            "status": "ok",
-            "period": {"recompute_frozen": False},
-        },
-    )
-    pruned_protected = prune_retention(
-        tmp_path,
-        date(2027, 1, 10),
-        archive_days=35,
-        operational_days=10,
-        stats_monthly_months=14,
-    )
-    assert dec1_path.exists()
-    assert "archive/emergency/2026-12-01.json" not in pruned_protected
-    (m_dir / "2026-12.json").unlink()
 
-    # _stats_ready must return False while Dec 2026 monthly archive is missing.
+    # _stats_ready must return False while Dec 2026 monthly archive is missing
+    # (the draft has not been built yet; the grace deadline is 2027-01-08).
     assert _stats_ready(tmp_path, date(2027, 1, 1), cfg) is False
 
     # Plant old monthly archives (14th month kept, 15th month pruned).
@@ -711,30 +717,61 @@ def test_monthly_rollover_freeze_ready_manifest_and_retention(tmp_path: Path) ->
 
     monthly_arch_path = m_dir / "2026-12.json"
     monthly_show_path = tmp_path / "stats" / "monthly.json"
-    assert monthly_arch_path.exists() and monthly_show_path.exists()
+    assert monthly_arch_path.exists()
+    # Partial month (Dec 1 + catch-up Dec 15..31 = 18/31): draft archive only,
+    # waiting, unfrozen, no showcase within the 7-day grace window.
     monthly_payload = read_json(monthly_arch_path)
     assert monthly_payload is not None
     _validate("stats-monthly.schema.json", monthly_payload)
     assert monthly_payload["month"] == "2026-12"
-    # Partial month (Dec 1 + catch-up Dec 15..31 = 18/31) within 35d window must NOT be frozen yet
     assert monthly_payload["period"]["covered_days"] == 18
     assert monthly_payload["period"]["recompute_frozen"] is False
+    assert monthly_payload["status"] == "waiting"
+    assert monthly_payload["revision"] == 1
+    assert not monthly_show_path.exists()
     assert _stats_ready(tmp_path, date(2027, 1, 1), cfg) is True
 
-    # Manifest must contain stats/monthly, stats/monthly/2026-12, and weekly archives,
-    # and must NOT contain pruned 2025-09.
+    stats_status = read_json(tmp_path / "status" / "stats.json")
+    assert stats_status is not None and stats_status["status"] == "ok"
+    assert "digest_readiness" not in stats_status["details"]
+    assert stats_status["details"]["monthly_digest"] == {
+        "period": "2026-12",
+        "covered_days": 18,
+        "expected_days": 31,
+        "ready": False,
+        "frozen": False,
+        "revision": 1,
+    }
+
     manifest = read_json(tmp_path / "manifest.json")
     assert manifest is not None
     assert manifest["data_contract"] == {"major": 1, "minor": 1}
-    assert manifest["datasets"]["stats/monthly"]["sha256"] == canonical_sha256(monthly_payload)
     assert manifest["datasets"]["stats/monthly/2026-12"]["sha256"] == canonical_sha256(
         monthly_payload
     )
+    assert "stats/monthly" not in manifest["datasets"]
     assert "stats/monthly/2025-11" in manifest["datasets"]
     assert "stats/monthly/2025-09" not in manifest["datasets"]
     assert any(k.startswith("stats/weekly/2026-W") for k in manifest["datasets"])
 
-    # Adding a missing Dec 2026 day triggers recompute of the unfrozen partial month.
+    # A timestamp-only rebuild of the draft neither rewrites it nor bumps revision.
+    draft_bytes = monthly_arch_path.read_bytes()
+    changed_ts, corrupt_ts = finalize_monthly_stats(
+        tmp_path,
+        2026,
+        12,
+        config=cfg,
+        now=datetime(2027, 1, 1, 6, 0, tzinfo=KYIV_TZ),
+        tz=KYIV_TZ,
+        write_showcase_monthly=True,
+        reference_date=date(2027, 1, 1),
+    )
+    assert changed_ts is False and corrupt_ts is False
+    assert monthly_arch_path.read_bytes() == draft_bytes
+    timestamp_only = read_json(monthly_arch_path)
+    assert timestamp_only is not None and timestamp_only["revision"] == 1
+
+    # Adding a missing Dec 2026 day triggers recompute and bumps the draft revision.
     _seed_raw_day(
         tmp_path,
         date(2026, 12, 3),
@@ -746,44 +783,44 @@ def test_monthly_rollover_freeze_ready_manifest_and_retention(tmp_path: Path) ->
     assert rebuilt is not None
     assert rebuilt["period"]["covered_days"] == 19
     assert rebuilt["period"]["recompute_frozen"] is False
+    assert rebuilt["revision"] == 2
+    assert not monthly_show_path.exists()
 
-    # Past 35-day retention cutoff (2027-01-10: 2026-12-01 < 2026-12-06), archive freezes.
-    # Also verify subqueues snapshots (baseline <= Dec 1 + Dec 10) are protected while unfrozen.
-    from src.core.rollover import prune_subqueues_history
-
-    sq_arch = tmp_path / "archive" / "subqueues"
-    sq_arch.mkdir(parents=True, exist_ok=True)
-    for name in (
-        "2026-11-20_aaaa1111.json.gz",
-        "2026-12-05_bbbb2222.json.gz",
-        "2026-12-20_cccc3333.json.gz",
-        "2027-01-05_dddd4444.json.gz",
-    ):
-        (sq_arch / name).write_bytes(b"gz")
-    _, pruned_sq_before = prune_subqueues_history(
-        tmp_path,
-        date(2027, 1, 10),
-        archive_days=35,
-        now=datetime(2027, 1, 10, 0, 3, tzinfo=KYIV_TZ),
-        protect_unfrozen_prev_month=True,
-    )
-    assert "archive/subqueues/2026-11-20_aaaa1111.json.gz" not in pruned_sq_before
-    assert "archive/subqueues/2026-12-05_bbbb2222.json.gz" not in pruned_sq_before
-
-    run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2027, 1, 10, 0, 3, tzinfo=KYIV_TZ)))
+    # On the grace deadline (2027-01-08) the still-incomplete draft is frozen as
+    # waiting without a showcase; frozen archives are never rewritten afterwards.
+    assert _stats_ready(tmp_path, date(2027, 1, 8), cfg) is False
+    run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2027, 1, 8, 0, 3, tzinfo=KYIV_TZ)))
     frozen = read_json(monthly_arch_path)
-    assert frozen is not None and frozen["period"]["recompute_frozen"] is True
-    assert not (sq_arch / "2026-11-20_aaaa1111.json.gz").exists()
+    assert frozen is not None
+    assert frozen["period"]["recompute_frozen"] is True
+    assert frozen["status"] == "waiting"
+    assert frozen["revision"] == 3
+    assert not monthly_show_path.exists()
+    assert _stats_ready(tmp_path, date(2027, 1, 8), cfg) is True
+    # Retention on the deadline no longer protects December raw archives.
+    assert not (tmp_path / "archive" / "emergency" / "2026-12-01.json").exists()
 
     # Frozen monthly archive must NOT be overwritten even if raw archives disappear.
-    before_bytes = monthly_arch_path.read_bytes()
-    dec1_path.unlink(missing_ok=True)
-    run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2027, 1, 11, 0, 3, tzinfo=KYIV_TZ)))
-    assert monthly_arch_path.read_bytes() == before_bytes
+    frozen_bytes = monthly_arch_path.read_bytes()
+    (tmp_path / "archive" / "emergency" / "2026-12-15.json").unlink()
+    changed_frozen, corrupt_frozen = finalize_monthly_stats(
+        tmp_path,
+        2026,
+        12,
+        config=cfg,
+        now=datetime(2027, 1, 9, 0, 3, tzinfo=KYIV_TZ),
+        tz=KYIV_TZ,
+        write_showcase_monthly=True,
+        reference_date=date(2027, 1, 9),
+    )
+    assert changed_frozen is False and corrupt_frozen is False
+    assert monthly_arch_path.read_bytes() == frozen_bytes
+    run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2027, 1, 9, 0, 3, tzinfo=KYIV_TZ)))
+    assert monthly_arch_path.read_bytes() == frozen_bytes
 
     # Manual refresh after removing an archive removes it from manifest.
     (m_dir / "2025-11.json").unlink()
-    refreshed = refresh_manifest(tmp_path, datetime(2027, 1, 11, 0, 5, tzinfo=KYIV_TZ))
+    refreshed = refresh_manifest(tmp_path, datetime(2027, 1, 9, 0, 5, tzinfo=KYIV_TZ))
     assert "stats/monthly/2025-11" not in refreshed["datasets"]
 
 
@@ -807,3 +844,497 @@ def test_monthly_bootstrap_tail_past_retention_is_not_created(tmp_path: Path) ->
     assert "stats/monthly" not in manifest["datasets"]
     assert "stats/monthly/2026-11" not in manifest["datasets"]
     assert _stats_ready(tmp_path, date(2026, 12, 22), cfg) is True
+
+
+def test_status_digest_readiness_absent_archives_are_null_objects(tmp_path: Path) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2026, 12, 1, 0, 3, tzinfo=KYIV_TZ)))
+
+    st = read_json(tmp_path / "status" / "stats.json")
+    assert st is not None
+    details = st["details"]
+    assert "digest_readiness" not in details
+    assert details["weekly_digest"] == {
+        "period": "2026-W48",
+        "covered_days": None,
+        "expected_days": None,
+        "ready": False,
+        "frozen": None,
+        "revision": None,
+    }
+    assert details["monthly_digest"] == {
+        "period": "2026-11",
+        "covered_days": None,
+        "expected_days": None,
+        "ready": False,
+        "frozen": None,
+        "revision": None,
+    }
+    _validate("status.schema.json", st)
+
+
+def test_status_digest_readiness_full_month_showcase_and_revision(tmp_path: Path) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    (tmp_path / "reference").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "reference" / "community-profile.json").write_text(
+        (ROOT / "data" / "reference" / "community-profile.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    _seed_subqueues_registry(tmp_path, "2026-12-01")
+    for day_num in range(1, 32):
+        d = date(2026, 12, day_num)
+        events = (
+            [_sample_event("full-em", "emergency", d, "08:00", "10:00", ["1"])]
+            if day_num == 10
+            else []
+        )
+        _seed_raw_day(tmp_path, d, em_events=events)
+
+    run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2027, 1, 1, 0, 3, tzinfo=KYIV_TZ)))
+
+    monthly_path = tmp_path / "archive" / "stats" / "monthly" / "2026-12.json"
+    weekly_path = tmp_path / "archive" / "stats" / "weekly" / "2026-W52.json"
+    monthly_arch = read_json(monthly_path)
+    monthly_show = read_json(tmp_path / "stats" / "monthly.json")
+    assert monthly_arch is not None and monthly_show is not None
+    _validate("stats-monthly.schema.json", monthly_arch)
+    assert monthly_arch["status"] == "ok"
+    assert monthly_arch["period"]["covered_days"] == 31
+    assert monthly_arch["period"]["expected_days"] == 31
+    assert monthly_arch["period"]["recompute_frozen"] is True
+    assert monthly_arch["revision"] == 1
+    assert monthly_show["month"] == "2026-12"
+    assert canonical_sha256(monthly_show) == canonical_sha256(monthly_arch)
+
+    weekly_show = read_json(tmp_path / "stats" / "weekly.json")
+    assert weekly_show is not None
+    _validate("stats-weekly.schema.json", weekly_show)
+    assert weekly_show["iso_week"] == "2026-W52"
+    assert weekly_show["status"] == "ok"
+    assert weekly_show["period"]["covered_days"] == 7
+    assert weekly_show["period"]["recompute_frozen"] is False
+    assert weekly_show["revision"] == 1
+
+    st = read_json(tmp_path / "status" / "stats.json")
+    assert st is not None and st["status"] == "ok"
+    _validate("status.schema.json", st)
+    details = st["details"]
+    assert "digest_readiness" not in details
+    assert set(details["weekly_digest"]) == {
+        "period",
+        "covered_days",
+        "expected_days",
+        "ready",
+        "frozen",
+        "revision",
+    }
+    assert details["weekly_digest"] == {
+        "period": "2026-W52",
+        "covered_days": 7,
+        "expected_days": 7,
+        "ready": True,
+        "frozen": False,
+        "revision": 1,
+    }
+    assert details["monthly_digest"] == {
+        "period": "2026-12",
+        "covered_days": 31,
+        "expected_days": 31,
+        "ready": True,
+        "frozen": True,
+        "revision": 1,
+    }
+
+    manifest = read_json(tmp_path / "manifest.json")
+    assert manifest is not None
+    assert manifest["datasets"]["stats/monthly"]["sha256"] == canonical_sha256(monthly_arch)
+    assert manifest["datasets"]["stats/monthly/2026-12"]["sha256"] == canonical_sha256(monthly_arch)
+    assert manifest["datasets"]["stats/weekly"]["sha256"] == canonical_sha256(weekly_show)
+    assert manifest["datasets"]["stats/weekly/2026-W52"]["sha256"] == canonical_sha256(weekly_show)
+
+    # Next rollover: timestamp-only rebuild keeps frozen month and stable week untouched.
+    monthly_bytes = monthly_path.read_bytes()
+    weekly_bytes = weekly_path.read_bytes()
+    run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2027, 1, 2, 0, 3, tzinfo=KYIV_TZ)))
+    assert monthly_path.read_bytes() == monthly_bytes
+    assert weekly_path.read_bytes() == weekly_bytes
+    st2 = read_json(tmp_path / "status" / "stats.json")
+    assert st2 is not None
+    assert st2["details"]["weekly_digest"]["revision"] == 1
+    assert st2["details"]["monthly_digest"]["revision"] == 1
+
+
+def test_monthly_draft_grace_bootstrap_tail_and_time_based_protection(tmp_path: Path) -> None:
+    from src.core.rollover import prune_retention, prune_subqueues_history
+    from src.core.stats_pipeline import _stats_ready
+
+    cfg = load_config(ROOT / "config.yaml")
+    _seed_raw_day(
+        tmp_path,
+        date(2026, 12, 1),
+        em_events=[_sample_event("p1", "emergency", date(2026, 12, 1), "08:00", "10:00", ["1"])],
+    )
+    _seed_raw_day(
+        tmp_path,
+        date(2026, 12, 15),
+        em_events=[_sample_event("p2", "emergency", date(2026, 12, 15), "08:00", "10:00", ["1"])],
+    )
+    tel = tmp_path / "operational" / "telemetry" / "2026-12-01.jsonl"
+    tel.parent.mkdir(parents=True, exist_ok=True)
+    tel.write_text('{"contour":"emergency","source_state":"ok","status":"ok"}\n', encoding="utf-8")
+    sq_arch = tmp_path / "archive" / "subqueues"
+    sq_arch.mkdir(parents=True, exist_ok=True)
+    for name in (
+        "2026-11-20_aaaa1111.json.gz",
+        "2026-12-03_bbbb2222.json.gz",
+        "2026-12-20_cccc3333.json.gz",
+        "2027-01-05_dddd4444.json.gz",
+    ):
+        (sq_arch / name).write_bytes(b"gz")
+
+    # Before the deadline (Jan 8) the previous month is protected by time even
+    # though no monthly draft archive exists yet.
+    assert not (tmp_path / "archive" / "stats" / "monthly" / "2026-12.json").exists()
+    now_before = datetime(2027, 1, 7, 0, 3, tzinfo=KYIV_TZ)
+    pruned_before = prune_retention(
+        tmp_path,
+        date(2027, 1, 7),
+        archive_days=35,
+        operational_days=10,
+        stats_monthly_months=14,
+    )
+    assert (tmp_path / "archive" / "emergency" / "2026-12-01.json").is_file()
+    assert tel.is_file()
+    assert "archive/emergency/2026-12-01.json" not in pruned_before
+    assert "operational/telemetry/2026-12-01.jsonl" not in pruned_before
+
+    _, pruned_sq_before = prune_subqueues_history(
+        tmp_path,
+        date(2027, 1, 7),
+        archive_days=35,
+        now=now_before,
+        protect_unfrozen_prev_month=True,
+    )
+    assert pruned_sq_before == []
+    assert (sq_arch / "2026-11-20_aaaa1111.json.gz").is_file()
+    assert (sq_arch / "2026-12-03_bbbb2222.json.gz").is_file()
+
+    # After the deadline without an archive the protection ends and old data is pruned.
+    now_after = datetime(2027, 1, 9, 0, 3, tzinfo=KYIV_TZ)
+    pruned_after = prune_retention(
+        tmp_path,
+        date(2027, 1, 9),
+        archive_days=35,
+        operational_days=10,
+        stats_monthly_months=14,
+    )
+    assert not (tmp_path / "archive" / "emergency" / "2026-12-01.json").exists()
+    assert not tel.exists()
+    assert "archive/emergency/2026-12-01.json" in pruned_after
+    assert "operational/telemetry/2026-12-01.jsonl" in pruned_after
+
+    _, pruned_sq_after = prune_subqueues_history(
+        tmp_path,
+        date(2027, 1, 9),
+        archive_days=35,
+        now=now_after,
+        protect_unfrozen_prev_month=True,
+    )
+    assert "archive/subqueues/2026-11-20_aaaa1111.json.gz" in pruned_sq_after
+    assert "archive/subqueues/2026-12-03_bbbb2222.json.gz" in pruned_sq_after
+    assert (sq_arch / "2026-12-20_cccc3333.json.gz").is_file()
+
+    # Bootstrap-tail guard: a partial month after the deadline creates no archive/showcase.
+    run_rollover(tmp_path, cfg, clock=FixedClock(now_after))
+    assert not (tmp_path / "archive" / "stats" / "monthly" / "2026-12.json").exists()
+    assert not (tmp_path / "stats" / "monthly.json").exists()
+    manifest = read_json(tmp_path / "manifest.json")
+    assert manifest is not None
+    assert "stats/monthly" not in manifest["datasets"]
+    assert "stats/monthly/2026-12" not in manifest["datasets"]
+    assert _stats_ready(tmp_path, date(2027, 1, 9), cfg) is True
+
+
+def test_monthly_draft_revision_semantic_changes_and_frozen_immutability(tmp_path: Path) -> None:
+    from src.core.stats_pipeline import finalize_monthly_stats
+
+    cfg = load_config(ROOT / "config.yaml")
+    d1, d2, d3, d4 = (date(2026, 12, n) for n in (1, 2, 3, 4))
+    _seed_raw_day(
+        tmp_path,
+        d1,
+        em_events=[_sample_event("r1", "emergency", d1, "08:00", "10:00", ["1"])],
+    )
+    _seed_raw_day(tmp_path, d2)
+
+    arch_path = tmp_path / "archive" / "stats" / "monthly" / "2026-12.json"
+    show_path = tmp_path / "stats" / "monthly.json"
+
+    def _finalize(now: datetime, ref: date) -> tuple[bool, bool]:
+        return finalize_monthly_stats(
+            tmp_path,
+            2026,
+            12,
+            config=cfg,
+            now=now,
+            tz=KYIV_TZ,
+            write_showcase_monthly=True,
+            reference_date=ref,
+        )
+
+    assert _finalize(datetime(2027, 1, 2, 0, 3, tzinfo=KYIV_TZ), date(2027, 1, 2)) == (True, False)
+    payload = read_json(arch_path)
+    assert payload is not None
+    assert payload["status"] == "waiting"
+    assert payload["period"]["covered_days"] == 2
+    assert payload["period"]["recompute_frozen"] is False
+    assert payload["revision"] == 1
+    assert not show_path.exists()
+
+    # Timestamp-only rebuild: no rewrite, no revision bump.
+    first_bytes = arch_path.read_bytes()
+    assert _finalize(datetime(2027, 1, 2, 6, 0, tzinfo=KYIV_TZ), date(2027, 1, 2)) == (
+        False,
+        False,
+    )
+    assert arch_path.read_bytes() == first_bytes
+    after_ts = read_json(arch_path)
+    assert after_ts is not None and after_ts["revision"] == 1
+
+    # Semantic change while still a draft bumps the revision.
+    _seed_raw_day(
+        tmp_path,
+        d3,
+        em_events=[_sample_event("r3", "emergency", d3, "08:00", "09:00", ["1"])],
+    )
+    assert _finalize(datetime(2027, 1, 3, 0, 3, tzinfo=KYIV_TZ), date(2027, 1, 3)) == (True, False)
+    payload3 = read_json(arch_path)
+    assert payload3 is not None
+    assert payload3["period"]["covered_days"] == 3
+    assert payload3["period"]["recompute_frozen"] is False
+    assert payload3["revision"] == 2
+    assert not show_path.exists()
+
+    # At the grace deadline the incomplete draft freezes as waiting (revision 3), no showcase.
+    assert _finalize(datetime(2027, 1, 8, 0, 3, tzinfo=KYIV_TZ), date(2027, 1, 8)) == (True, False)
+    payload4 = read_json(arch_path)
+    assert payload4 is not None
+    assert payload4["period"]["recompute_frozen"] is True
+    assert payload4["status"] == "waiting"
+    assert payload4["revision"] == 3
+    assert not show_path.exists()
+    frozen_bytes = arch_path.read_bytes()
+
+    # Frozen archive is never rewritten, even when raw archives change.
+    _seed_raw_day(
+        tmp_path,
+        d4,
+        em_events=[_sample_event("r4", "emergency", d4, "08:00", "10:00", ["1"])],
+    )
+    assert _finalize(datetime(2027, 1, 9, 0, 3, tzinfo=KYIV_TZ), date(2027, 1, 9)) == (
+        False,
+        False,
+    )
+    assert arch_path.read_bytes() == frozen_bytes
+    after_frozen = read_json(arch_path)
+    assert after_frozen is not None and after_frozen["revision"] == 3
+
+
+def test_weekly_archive_revision_semantic_changes_and_frozen_immutability(tmp_path: Path) -> None:
+    from src.core.stats_pipeline import finalize_weekly_stats
+
+    cfg = load_config(ROOT / "config.yaml")
+    monday = date(2026, 11, 30)
+    _seed_subqueues_registry(tmp_path, "2026-11-30")
+    for offset in range(7):
+        d = monday + timedelta(days=offset)
+        events = (
+            [_sample_event("w-em", "emergency", d, "08:00", "10:00", ["1"])] if offset == 1 else []
+        )
+        _seed_raw_day(tmp_path, d, em_events=events)
+
+    arch_path = tmp_path / "archive" / "stats" / "weekly" / "2026-W49.json"
+    show_path = tmp_path / "stats" / "weekly.json"
+
+    def _finalize(now: datetime, ref: date) -> tuple[bool, bool]:
+        return finalize_weekly_stats(
+            tmp_path,
+            2026,
+            49,
+            config=cfg,
+            now=now,
+            tz=KYIV_TZ,
+            write_showcase_weekly=True,
+            reference_date=ref,
+        )
+
+    assert _finalize(datetime(2026, 12, 7, 0, 3, tzinfo=KYIV_TZ), date(2026, 12, 7)) == (
+        True,
+        False,
+    )
+    payload = read_json(arch_path)
+    assert payload is not None
+    _validate("stats-weekly.schema.json", payload)
+    assert payload["status"] == "ok"
+    assert payload["period"]["covered_days"] == 7
+    assert payload["period"]["recompute_frozen"] is False
+    assert payload["revision"] == 1
+    assert show_path.is_file()
+    first_bytes = arch_path.read_bytes()
+    show_bytes = show_path.read_bytes()
+
+    # Timestamp-only rebuild: no archive rewrite, no revision bump, no showcase rewrite.
+    assert _finalize(datetime(2026, 12, 7, 6, 0, tzinfo=KYIV_TZ), date(2026, 12, 7)) == (
+        False,
+        False,
+    )
+    assert arch_path.read_bytes() == first_bytes
+    assert show_path.read_bytes() == show_bytes
+    weekly_after_ts = read_json(arch_path)
+    assert weekly_after_ts is not None and weekly_after_ts["revision"] == 1
+
+    # Semantic change: revision increments and the archive is rewritten.
+    tue = date(2026, 12, 1)
+    _seed_raw_day(
+        tmp_path,
+        tue,
+        em_events=[
+            _sample_event("w-em", "emergency", tue, "08:00", "10:00", ["1"]),
+            _sample_event("w-em2", "emergency", tue, "12:00", "13:00", ["2"]),
+        ],
+    )
+    assert _finalize(datetime(2026, 12, 8, 0, 3, tzinfo=KYIV_TZ), date(2026, 12, 8)) == (
+        True,
+        False,
+    )
+    payload3 = read_json(arch_path)
+    assert payload3 is not None
+    assert payload3["revision"] == 2
+    assert payload3["emergency"]["unique_houses_week"] == 2
+    assert payload3["emergency"]["total_house_hours"] == 3.0
+    weekly_after_change = read_json(show_path)
+    assert weekly_after_change is not None and weekly_after_change["revision"] == 2
+
+    # A freshly frozen old week is written once (revision 3), then never rewritten again.
+    assert _finalize(datetime(2027, 2, 1, 0, 3, tzinfo=KYIV_TZ), date(2027, 2, 1)) == (
+        True,
+        False,
+    )
+    payload4 = read_json(arch_path)
+    assert payload4 is not None
+    assert payload4["period"]["recompute_frozen"] is True
+    assert payload4["revision"] == 3
+    frozen_bytes = arch_path.read_bytes()
+
+    _seed_raw_day(
+        tmp_path,
+        tue,
+        em_events=[_sample_event("w-em3", "emergency", tue, "08:00", "09:00", ["1"])],
+    )
+    assert _finalize(datetime(2027, 2, 2, 0, 3, tzinfo=KYIV_TZ), date(2027, 2, 2)) == (
+        False,
+        False,
+    )
+    assert arch_path.read_bytes() == frozen_bytes
+    weekly_after_frozen = read_json(arch_path)
+    assert weekly_after_frozen is not None and weekly_after_frozen["revision"] == 3
+
+
+def test_manual_month_backfill_cli_archive_only_and_latest_showcase(
+    tmp_path: Path, capsys: Any
+) -> None:
+    from src.runners.run_daily_rollover import main as rollover_main
+
+    _seed_subqueues_registry(tmp_path, "2026-11-01")
+    for month, month_days in ((11, 30), (12, 31)):
+        for day_num in range(1, month_days + 1):
+            d = date(2026, month, day_num)
+            events = (
+                [_sample_event(f"bf-{month}-{day_num}", "emergency", d, "08:00", "10:00", ["1"])]
+                if day_num == 5
+                else []
+            )
+            _seed_raw_day(tmp_path, d, em_events=events)
+
+    def _run_month(month: str, target: str = "2027-01-10") -> tuple[int, dict[str, Any]]:
+        code = rollover_main(
+            [
+                "--config",
+                str(ROOT / "config.yaml"),
+                "--data-dir",
+                str(tmp_path),
+                "--date",
+                target,
+                "--month",
+                month,
+            ]
+        )
+        output = capsys.readouterr().out.strip().splitlines()
+        return code, json.loads(output[-1])
+
+    nov_arch = tmp_path / "archive" / "stats" / "monthly" / "2026-11.json"
+    dec_arch = tmp_path / "archive" / "stats" / "monthly" / "2026-12.json"
+    showcase = tmp_path / "stats" / "monthly.json"
+
+    # Latest completed month: archive + showcase.
+    code, summary = _run_month("2026-12")
+    assert code == 0
+    assert summary["month"] == "2026-12"
+    assert summary["archive_exists"] is True
+    assert summary["showcase_exists"] is True
+    assert summary["frozen"] is True
+    assert summary["status"] == "ok"
+    assert summary["revision"] == 1
+    assert summary["gate_violations"] == []
+    dec_payload = read_json(dec_arch)
+    assert dec_payload is not None
+    assert dec_payload["month"] == "2026-12"
+    assert dec_payload["period"]["covered_days"] == 31
+    assert dec_payload["period"]["recompute_frozen"] is True
+    assert dec_payload["status"] == "ok"
+    dec_showcase = read_json(showcase)
+    assert dec_showcase is not None and dec_showcase["month"] == "2026-12"
+    manifest = read_json(tmp_path / "manifest.json")
+    assert manifest is not None
+    assert manifest["datasets"]["stats/monthly"]["sha256"] == canonical_sha256(dec_payload)
+    assert manifest["datasets"]["stats/monthly/2026-12"]["sha256"] == canonical_sha256(dec_payload)
+
+    # Older month: archive-only; the December showcase is left byte-for-byte untouched.
+    showcase_bytes = showcase.read_bytes()
+    code, summary = _run_month("2026-11")
+    assert code == 0
+    assert summary["month"] == "2026-11"
+    assert summary["archive_exists"] is True
+    assert summary["frozen"] is True
+    assert summary["status"] == "ok"
+    assert summary["gate_violations"] == []
+    nov_payload = read_json(nov_arch)
+    assert nov_payload is not None
+    assert nov_payload["month"] == "2026-11"
+    assert nov_payload["period"]["covered_days"] == 30
+    assert nov_payload["period"]["recompute_frozen"] is True
+    assert showcase.read_bytes() == showcase_bytes
+    manifest = read_json(tmp_path / "manifest.json")
+    assert manifest is not None
+    assert manifest["datasets"]["stats/monthly/2026-11"]["sha256"] == canonical_sha256(nov_payload)
+    assert manifest["datasets"]["stats/monthly/2026-12"]["sha256"] == canonical_sha256(dec_payload)
+    assert manifest["datasets"]["stats/monthly"]["sha256"] == canonical_sha256(dec_payload)
+
+    # Re-running a frozen month is a no-op: no rewrite, no revision bump.
+    dec_bytes = dec_arch.read_bytes()
+    code, summary = _run_month("2026-12")
+    assert code == 0
+    assert summary["changed"] is False
+    assert summary["revision"] == 1
+    assert dec_arch.read_bytes() == dec_bytes
+    assert showcase.read_bytes() == showcase_bytes
+
+    # A month that has not completed yet and a malformed month id are rejected.
+    code, summary = _run_month("2027-01")
+    assert code == 2
+    assert "not completed" in summary["error"]
+    assert not (tmp_path / "archive" / "stats" / "monthly" / "2027-01.json").exists()
+
+    code, summary = _run_month("2026-13")
+    assert code == 2
+    assert "Invalid --month" in summary["error"]

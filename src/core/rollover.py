@@ -27,6 +27,9 @@ from src.core.stats_pipeline import (
     _last_completed_iso_week as _last_completed_iso_week,
 )
 from src.core.stats_pipeline import (
+    _monthly_completion_deadline as _monthly_completion_deadline,
+)
+from src.core.stats_pipeline import (
     _read_archive_safe as _read_archive_safe,
 )
 from src.core.stats_pipeline import (
@@ -239,6 +242,44 @@ def _parse_iso_month_stem(stem: str) -> tuple[int, int] | None:
     return int(match.group(1)), int(match.group(2))
 
 
+def _prev_month_archive_unfrozen(data_dir: Path, year: int, month: int) -> bool:
+    """Return True only when an existing previous-month archive is a draft."""
+    path = data_dir / "archive" / "stats" / "monthly" / f"{year:04d}-{month:02d}.json"
+    payload, corrupt = _read_archive_safe(path)
+    if corrupt or payload is None:
+        return False
+    period = payload.get("period")
+    return isinstance(period, Mapping) and period.get("recompute_frozen") is not True
+
+
+def _protected_prev_month(
+    data_dir: Path,
+    target_date: date,
+    *,
+    monthly_retention_enabled: bool,
+    monthly_completion_grace_days: int,
+) -> tuple[int, int] | None:
+    """Return the previous calendar month whose raw data must still be retained.
+
+    Protection is time-based: the previous month stays protected until its
+    completion deadline (first day of the next month + grace days) even when no
+    draft archive exists yet, and also while an existing archive is still
+    unfrozen (for example if the deadline has passed but finalization did not
+    run yet).
+    """
+    if not monthly_retention_enabled:
+        return None
+    prev_end = target_date.replace(day=1) - timedelta(days=1)
+    deadline = _monthly_completion_deadline(
+        prev_end.year, prev_end.month, monthly_completion_grace_days
+    )
+    if target_date < deadline or _prev_month_archive_unfrozen(
+        data_dir, prev_end.year, prev_end.month
+    ):
+        return (prev_end.year, prev_end.month)
+    return None
+
+
 def prune_retention(
     data_dir: Path,
     target_date: date,
@@ -250,24 +291,16 @@ def prune_retention(
     stats_days: int | None = None,
     stats_weekly_weeks: int | None = None,
     stats_monthly_months: int | None = None,
+    monthly_completion_grace_days: int = 7,
 ) -> list[str]:
     """Delete archive .json and operational raw/revisions/runs older than retention window."""
     pruned: list[str] = []
     archive_cutoff = target_date - timedelta(days=archive_days)
-    prev_end = target_date.replace(day=1) - timedelta(days=1)
-    prev_month_archive = (
-        data_dir
-        / "archive"
-        / "stats"
-        / "monthly"
-        / f"{prev_end.year:04d}-{prev_end.month:02d}.json"
-    )
-    protect_prev_month_ym: tuple[int, int] | None = (
-        (prev_end.year, prev_end.month)
-        if stats_monthly_months is not None
-        and prev_month_archive.is_file()
-        and not _is_monthly_archive_frozen(data_dir, prev_end.year, prev_end.month)
-        else None
+    protect_prev_month_ym = _protected_prev_month(
+        data_dir,
+        target_date,
+        monthly_retention_enabled=stats_monthly_months is not None,
+        monthly_completion_grace_days=monthly_completion_grace_days,
     )
     for dataset in daily_archive_datasets:
         ds_dir = data_dir / "archive" / dataset
@@ -394,6 +427,7 @@ def prune_subqueues_history(
     archive_days: int = 30,
     now: datetime,
     protect_unfrozen_prev_month: bool = False,
+    monthly_completion_grace_days: int = 7,
 ) -> tuple[bool, list[str]]:
     """Prune stale changes.json entries (keeping pinned latest batch) and old subqueue archives."""
     changes_changed = False
@@ -455,10 +489,10 @@ def prune_subqueues_history(
         baseline_date: date | None = None
         if protect_unfrozen_prev_month:
             pe = target_date.replace(day=1) - timedelta(days=1)
-            prev_arch = (
-                data_dir / "archive" / "stats" / "monthly" / f"{pe.year:04d}-{pe.month:02d}.json"
+            deadline = _monthly_completion_deadline(
+                pe.year, pe.month, monthly_completion_grace_days
             )
-            if prev_arch.is_file() and not _is_monthly_archive_frozen(data_dir, pe.year, pe.month):
+            if target_date < deadline or _prev_month_archive_unfrozen(data_dir, pe.year, pe.month):
                 prev_end = pe
                 prev_start = date(pe.year, pe.month, 1)
                 baseline_date = max((d for d, _, _ in candidates if d <= prev_start), default=None)
@@ -1043,6 +1077,7 @@ def run_rollover(
         stats_days=config.retention.stats_days,
         stats_weekly_weeks=config.retention.stats_weekly_weeks,
         stats_monthly_months=config.retention.stats_monthly_months,
+        monthly_completion_grace_days=config.retention.monthly_completion_grace_days,
     )
     changes_pruned, subq_pruned = prune_subqueues_history(
         data_dir,
@@ -1051,6 +1086,7 @@ def run_rollover(
         archive_days=config.retention.subqueues_archive_days,
         now=now,
         protect_unfrozen_prev_month=True,
+        monthly_completion_grace_days=config.retention.monthly_completion_grace_days,
     )
     pruned_paths.extend(subq_pruned)
     refresh_manifest(data_dir, now)

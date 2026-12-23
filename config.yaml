@@ -65,6 +65,7 @@ retention:
   stats_days: 35
   stats_weekly_weeks: 12
   stats_monthly_months: 14
+  monthly_completion_grace_days: 7
   subqueues_changes_days: 30
   subqueues_archive_days: 35
 
