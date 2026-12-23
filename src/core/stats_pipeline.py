@@ -47,6 +47,7 @@ class _StatsRunReport:
     retroactive_days: set[date] = field(default_factory=set)
     corrupt_days: set[date] = field(default_factory=set)
     dropped_registry_keys: int = 0
+    monthly_skip_reason: str | None = None
 
 
 class _RunCache:
@@ -153,6 +154,16 @@ def _existing_revision(payload: Mapping[str, Any] | None) -> int:
 def _month_showcase_eligible(payload: Mapping[str, Any]) -> bool:
     """Showcase only a ready (complete, non-corrupt, combined-available) month."""
     return period_ready(payload)
+
+
+def _weekly_showcase_should_update(showcase_path: Path, candidate: Mapping[str, Any]) -> bool:
+    """Preserve an existing ready weekly showcase from being replaced by a waiting week."""
+    if period_ready(candidate):
+        return True
+    existing, corrupt = _read_archive_safe(showcase_path)
+    if corrupt or not isinstance(existing, Mapping):
+        return True
+    return not period_ready(existing)
 
 
 def _without_timestamps(payload: Mapping[str, Any], ignore_keys: frozenset[str]) -> dict[str, Any]:
@@ -427,7 +438,9 @@ def finalize_weekly_stats(
             # A frozen weekly archive is never rewritten; the showcase may still
             # be resynchronised from it (canonical compare ignores timestamps).
             showcase_changed = False
-            if write_showcase_weekly:
+            if write_showcase_weekly and _weekly_showcase_should_update(
+                showcase_path, existing_archive
+            ):
                 showcase_changed = write_json_if_changed(
                     showcase_path, existing_archive, ignore_keys=ignore
                 )
@@ -512,7 +525,7 @@ def finalize_weekly_stats(
 
     arch_changed = write_json_if_changed(archive_path, weekly_payload, ignore_keys=ignore)
     showcase_changed = False
-    if write_showcase_weekly:
+    if write_showcase_weekly and _weekly_showcase_should_update(showcase_path, weekly_payload):
         showcase_changed = write_json_if_changed(showcase_path, weekly_payload, ignore_keys=ignore)
     return arch_changed or showcase_changed, week_has_corrupt
 
@@ -606,6 +619,8 @@ def finalize_monthly_stats(
                 showcase_changed = write_json_if_changed(
                     showcase_path, existing_archive, ignore_keys=ignore
                 )
+            if report is not None:
+                report.monthly_skip_reason = None if showcase_changed else "already_frozen"
             return showcase_changed, False
 
     okruh_map = (
@@ -652,15 +667,21 @@ def finalize_monthly_stats(
             telemetry_by_date[day] = day_tel
 
     if not raw_archives:
+        if report is not None:
+            report.monthly_skip_reason = "no_raw_archives"
         return False, month_has_corrupt
 
     if month_has_corrupt and archive_path.is_file():
+        if report is not None:
+            report.monthly_skip_reason = "corrupt_raw_existing_archive"
         return False, True
 
     ref_date = reference_date if reference_date is not None else now.astimezone(tz).date()
     is_complete_month = (len(raw_archives) == days_in_month) and not month_has_corrupt
     is_after_grace = ref_date >= _today_month_deadline(config, year, month)
     if not archive_path.is_file() and is_after_grace and not is_complete_month:
+        if report is not None:
+            report.monthly_skip_reason = "after_grace_incomplete"
         return False, month_has_corrupt
     should_freeze = is_complete_month or is_after_grace
 
@@ -683,6 +704,7 @@ def finalize_monthly_stats(
     violations = validate_monthly_stats(monthly_payload)
     if violations:
         if report is not None:
+            report.monthly_skip_reason = "gate_violation"
             report.gate_violations.extend(f"{month_id}: {v}" for v in violations)
         return False, month_has_corrupt
 
@@ -697,7 +719,10 @@ def finalize_monthly_stats(
     showcase_changed = False
     if write_showcase_monthly and _month_showcase_eligible(monthly_payload):
         showcase_changed = write_json_if_changed(showcase_path, monthly_payload, ignore_keys=ignore)
-    return arch_changed or showcase_changed, month_has_corrupt
+    changed = arch_changed or showcase_changed
+    if report is not None:
+        report.monthly_skip_reason = None if changed else "unchanged"
+    return changed, month_has_corrupt
 
 
 @dataclass(slots=True)
@@ -714,6 +739,7 @@ class MonthlyBackfillResult:
     corrupt: bool
     gate_violations: list[str]
     warnings: list[str]
+    skipped_reason: str | None = None
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -727,6 +753,7 @@ class MonthlyBackfillResult:
             "corrupt": self.corrupt,
             "gate_violations": self.gate_violations,
             "warnings": self.warnings,
+            "skipped_reason": self.skipped_reason,
         }
 
 
@@ -741,6 +768,77 @@ def parse_month_id(value: str) -> tuple[int, int] | None:
     return year, int(match.group(2))
 
 
+def _sync_stats_status_after_monthly_backfill(
+    data_dir: Path,
+    *,
+    month_id: str,
+    ref_date: date,
+    config: AppConfig,
+    now: datetime,
+    changed: bool,
+    corrupt: bool,
+    report: _StatsRunReport,
+    run_id: str | None = None,
+    trigger: str | None = None,
+) -> None:
+    """Refresh ``status/stats.json`` digest readiness after latest-month backfill."""
+    prev_status, prev_corrupt = _read_archive_safe(data_dir / "status" / "stats.json")
+    prev_map: Mapping[str, Any] = (
+        prev_status if isinstance(prev_status, Mapping) and not prev_corrupt else {}
+    )
+    prev_details = prev_map.get("details")
+    details: dict[str, Any] = dict(prev_details) if isinstance(prev_details, Mapping) else {}
+    details["monthly_digest"] = _digest_readiness(
+        data_dir / "archive" / "stats" / "monthly" / f"{month_id}.json",
+        expected_period=month_id,
+    )
+    if not isinstance(details.get("weekly_digest"), Mapping):
+        last_wy, last_wn = _last_completed_iso_week(ref_date)
+        week_id = f"{last_wy:04d}-W{last_wn:02d}"
+        details["weekly_digest"] = _digest_readiness(
+            data_dir / "archive" / "stats" / "weekly" / f"{week_id}.json",
+            expected_period=week_id,
+        )
+    if report.gate_violations:
+        details["gate_violations"] = report.gate_violations[:10]
+    if report.warnings:
+        details["warnings"] = list(report.warnings)
+
+    stats_status: StatusLevel = "ok"
+    stats_error: str | None = None
+    if report.gate_violations:
+        stats_status = "error"
+        extra = len(report.gate_violations) - 1
+        stats_error = f"Stats validation gate failed: {report.gate_violations[0]}" + (
+            f" (+{extra} more)" if extra > 0 else ""
+        )
+    elif corrupt:
+        stats_status = "error"
+        stats_error = "Corrupt raw archive encountered during monthly backfill"
+    elif report.warnings:
+        stats_status = "attention"
+        stats_error = "; ".join(report.warnings)
+    elif prev_map.get("status") == "attention":
+        stats_status = "attention"
+        prev_err = prev_map.get("last_error")
+        stats_error = prev_err if isinstance(prev_err, str) else None
+
+    update_contour_status(
+        data_dir,
+        "stats",
+        schema_version=config.project.schema_version,
+        status=stats_status,
+        source_state=None,
+        checked_at=now,
+        data_changed=changed,
+        error=stats_error,
+        details=details,
+        record_telemetry=True,
+        run_id=run_id,
+        trigger=trigger,
+    )
+
+
 def backfill_monthly_stats(
     data_dir: Path,
     year: int,
@@ -750,6 +848,8 @@ def backfill_monthly_stats(
     now: datetime,
     tz: ZoneInfo,
     reference_date: date | None = None,
+    run_id: str | None = None,
+    trigger: str | None = None,
 ) -> MonthlyBackfillResult:
     """Rebuild one completed calendar month without running the daily rollover.
 
@@ -800,6 +900,20 @@ def backfill_monthly_stats(
     raw_status = archive_payload.get("status") if isinstance(archive_payload, Mapping) else None
     raw_revision = archive_payload.get("revision") if isinstance(archive_payload, Mapping) else None
     archive_exists = isinstance(archive_payload, Mapping) and not archive_corrupt
+    is_corrupt = corrupt or archive_corrupt
+    if write_showcase:
+        _sync_stats_status_after_monthly_backfill(
+            data_dir,
+            month_id=month_id,
+            ref_date=ref_date,
+            config=config,
+            now=now,
+            changed=changed,
+            corrupt=is_corrupt,
+            report=report,
+            run_id=run_id,
+            trigger=trigger,
+        )
     return MonthlyBackfillResult(
         month=month_id,
         changed=changed,
@@ -810,9 +924,10 @@ def backfill_monthly_stats(
         revision=raw_revision
         if isinstance(raw_revision, int) and not isinstance(raw_revision, bool)
         else None,
-        corrupt=corrupt or archive_corrupt,
+        corrupt=is_corrupt,
         gate_violations=list(report.gate_violations),
         warnings=list(report.warnings),
+        skipped_reason=report.monthly_skip_reason,
     )
 
 
@@ -843,15 +958,34 @@ def _stats_ready(data_dir: Path, effective_date: date, config: AppConfig) -> boo
     wy, wn = _last_completed_iso_week(effective_date)
     monday = date.fromisocalendar(wy, wn, 1)
     week_dates = {monday + timedelta(days=offset) for offset in range(7)}
-    if raw_dates & week_dates:
+    raw_in_week = raw_dates & week_dates
+    if raw_in_week:
         week_id = f"{wy:04d}-W{wn:02d}"
-        if not (data_dir / "archive" / "stats" / "weekly" / f"{week_id}.json").is_file():
+        week_archive_path = data_dir / "archive" / "stats" / "weekly" / f"{week_id}.json"
+        existing_week, week_corrupt = _read_archive_safe(week_archive_path)
+        if week_corrupt or not isinstance(existing_week, Mapping):
             return False
-        weekly_showcase = read_json(data_dir / "stats" / "weekly.json")
-        if not (
-            isinstance(weekly_showcase, Mapping) and weekly_showcase.get("iso_week") == week_id
-        ):
+        existing_week_period = existing_week.get("period")
+        if not isinstance(existing_week_period, Mapping):
             return False
+        if existing_week_period.get("recompute_frozen") is not True and len(
+            raw_in_week
+        ) != existing_week_period.get("covered_days"):
+            return False
+        weekly_showcase_path = data_dir / "stats" / "weekly.json"
+        if _weekly_showcase_should_update(weekly_showcase_path, existing_week):
+            weekly_showcase, w_show_corrupt = _read_archive_safe(weekly_showcase_path)
+            if (
+                w_show_corrupt
+                or not isinstance(weekly_showcase, Mapping)
+                or weekly_showcase.get("iso_week") != week_id
+            ):
+                return False
+            w_show_period = weekly_showcase.get("period")
+            if not isinstance(w_show_period, Mapping) or w_show_period.get(
+                "covered_days"
+            ) != existing_week_period.get("covered_days"):
+                return False
 
     my, mm = _last_completed_calendar_month(effective_date)
     days_in_month = calendar.monthrange(my, mm)[1]

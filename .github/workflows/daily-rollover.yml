@@ -7,6 +7,10 @@ on:
         description: "Optional target date YYYY-MM-DD (defaults to Europe/Kyiv today)"
         required: false
         type: string
+      month:
+        description: "Optional manual monthly backfill YYYY-MM (rebuilds one completed month without daily rollover)"
+        required: false
+        type: string
   schedule:
     - cron: "5 21,22 * * *"
 
@@ -72,21 +76,24 @@ jobs:
       - name: Run daily rollover
         id: run
         if: steps.dedup.outputs.skip != 'true'
+        env:
+          INPUT_DATE: ${{ inputs.date }}
+          INPUT_MONTH: ${{ inputs.month }}
         run: |
+          set -o pipefail
           mkdir -p tmp/runs
           RUN_DATE="$(TZ=Europe/Kyiv date +%Y-%m-%d)"
-          if [ -n "${{ inputs.date }}" ]; then
-            uv run python -m src.runners.run_daily_rollover \
-              --config config.yaml \
-              --data-dir data_branch/data \
-              --date "${{ inputs.date }}" \
-              --quiet-noop | tee -a "tmp/runs/${RUN_DATE}.jsonl"
-          else
-            uv run python -m src.runners.run_daily_rollover \
-              --config config.yaml \
-              --data-dir data_branch/data \
-              --quiet-noop | tee -a "tmp/runs/${RUN_DATE}.jsonl"
+          ARGS=(--config config.yaml --data-dir data_branch/data)
+          if [ -n "${INPUT_DATE}" ]; then
+            ARGS+=(--date "${INPUT_DATE}")
           fi
+          if [ -n "${INPUT_MONTH}" ]; then
+            ARGS+=(--month "${INPUT_MONTH}")
+          else
+            ARGS+=(--quiet-noop)
+          fi
+          uv run python -m src.runners.run_daily_rollover "${ARGS[@]}" \
+            | tee -a "tmp/runs/${RUN_DATE}.jsonl"
 
       - name: Upload operational run log artifact
         if: always() && steps.dedup.outputs.skip != 'true'
@@ -100,6 +107,8 @@ jobs:
       - name: Commit and push data changes
         id: commit-data
         if: steps.dedup.outputs.skip != 'true'
+        env:
+          INPUT_MONTH: ${{ inputs.month }}
         run: |
           cd data_branch
           git config user.name "github-actions[bot]"
@@ -110,7 +119,11 @@ jobs:
             exit 0
           fi
           RUN_DATE="$(TZ=Europe/Kyiv date +%Y-%m-%d)"
-          git commit -m "data: rollover ${RUN_DATE} daily slice advance"
+          if [ -n "${INPUT_MONTH}" ]; then
+            git commit -m "data: monthly stats backfill ${INPUT_MONTH}"
+          else
+            git commit -m "data: rollover ${RUN_DATE} daily slice advance"
+          fi
           for attempt in 1 2 3; do
             if git pull --rebase origin data && git push origin data; then
               echo "pushed=true" >> "$GITHUB_OUTPUT"

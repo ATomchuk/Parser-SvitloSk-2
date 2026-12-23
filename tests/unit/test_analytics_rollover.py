@@ -1245,6 +1245,11 @@ def test_manual_month_backfill_cli_archive_only_and_latest_showcase(
 ) -> None:
     from src.runners.run_daily_rollover import main as rollover_main
 
+    (tmp_path / "reference").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "reference" / "community-profile.json").write_text(
+        (ROOT / "data" / "reference" / "community-profile.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
     _seed_subqueues_registry(tmp_path, "2026-11-01")
     for month, month_days in ((11, 30), (12, 31)):
         for day_num in range(1, month_days + 1):
@@ -1286,6 +1291,7 @@ def test_manual_month_backfill_cli_archive_only_and_latest_showcase(
     assert summary["status"] == "ok"
     assert summary["revision"] == 1
     assert summary["gate_violations"] == []
+    assert summary["skipped_reason"] is None
     dec_payload = read_json(dec_arch)
     assert dec_payload is not None
     assert dec_payload["month"] == "2026-12"
@@ -1294,13 +1300,25 @@ def test_manual_month_backfill_cli_archive_only_and_latest_showcase(
     assert dec_payload["status"] == "ok"
     dec_showcase = read_json(showcase)
     assert dec_showcase is not None and dec_showcase["month"] == "2026-12"
+    st = read_json(tmp_path / "status" / "stats.json")
+    assert st is not None and st["status"] == "ok"
+    _validate("status.schema.json", st)
+    assert st["details"]["monthly_digest"] == {
+        "period": "2026-12",
+        "covered_days": 31,
+        "expected_days": 31,
+        "ready": True,
+        "frozen": True,
+        "revision": 1,
+    }
     manifest = read_json(tmp_path / "manifest.json")
     assert manifest is not None
     assert manifest["datasets"]["stats/monthly"]["sha256"] == canonical_sha256(dec_payload)
     assert manifest["datasets"]["stats/monthly/2026-12"]["sha256"] == canonical_sha256(dec_payload)
 
-    # Older month: archive-only; the December showcase is left byte-for-byte untouched.
+    # Older month: archive-only; December showcase and status/stats.json stay untouched.
     showcase_bytes = showcase.read_bytes()
+    status_bytes = (tmp_path / "status" / "stats.json").read_bytes()
     code, summary = _run_month("2026-11")
     assert code == 0
     assert summary["month"] == "2026-11"
@@ -1308,12 +1326,14 @@ def test_manual_month_backfill_cli_archive_only_and_latest_showcase(
     assert summary["frozen"] is True
     assert summary["status"] == "ok"
     assert summary["gate_violations"] == []
+    assert summary["skipped_reason"] is None
     nov_payload = read_json(nov_arch)
     assert nov_payload is not None
     assert nov_payload["month"] == "2026-11"
     assert nov_payload["period"]["covered_days"] == 30
     assert nov_payload["period"]["recompute_frozen"] is True
     assert showcase.read_bytes() == showcase_bytes
+    assert (tmp_path / "status" / "stats.json").read_bytes() == status_bytes
     manifest = read_json(tmp_path / "manifest.json")
     assert manifest is not None
     assert manifest["datasets"]["stats/monthly/2026-11"]["sha256"] == canonical_sha256(nov_payload)
@@ -1326,6 +1346,7 @@ def test_manual_month_backfill_cli_archive_only_and_latest_showcase(
     assert code == 0
     assert summary["changed"] is False
     assert summary["revision"] == 1
+    assert summary["skipped_reason"] == "already_frozen"
     assert dec_arch.read_bytes() == dec_bytes
     assert showcase.read_bytes() == showcase_bytes
 
@@ -1338,3 +1359,247 @@ def test_manual_month_backfill_cli_archive_only_and_latest_showcase(
     code, summary = _run_month("2026-13")
     assert code == 2
     assert "Invalid --month" in summary["error"]
+
+
+def test_monthly_backfill_skip_reasons_and_draft_to_ready_status_sync(
+    tmp_path: Path,
+) -> None:
+    from src.core.stats_pipeline import backfill_monthly_stats
+
+    cfg = load_config(ROOT / "config.yaml")
+    (tmp_path / "reference").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "reference" / "community-profile.json").write_text(
+        (ROOT / "data" / "reference" / "community-profile.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    _seed_subqueues_registry(tmp_path, "2026-12-01")
+
+    # No raw data at all -> no_raw_archives.
+    res_empty = backfill_monthly_stats(
+        tmp_path,
+        2026,
+        12,
+        config=cfg,
+        now=datetime(2027, 1, 2, 0, 3, tzinfo=KYIV_TZ),
+        tz=KYIV_TZ,
+        reference_date=date(2027, 1, 2),
+    )
+    assert res_empty.changed is False
+    assert res_empty.archive_exists is False
+    assert res_empty.skipped_reason == "no_raw_archives"
+
+    # Seed partial December (days 1..30).
+    for day_num in range(1, 31):
+        _seed_raw_day(tmp_path, date(2026, 12, day_num))
+
+    # Past grace deadline without prior archive -> after_grace_incomplete.
+    res_after = backfill_monthly_stats(
+        tmp_path,
+        2026,
+        12,
+        config=cfg,
+        now=datetime(2027, 1, 10, 0, 3, tzinfo=KYIV_TZ),
+        tz=KYIV_TZ,
+        reference_date=date(2027, 1, 10),
+    )
+    assert res_after.changed is False
+    assert res_after.archive_exists is False
+    assert res_after.skipped_reason == "after_grace_incomplete"
+
+    # Within grace window -> draft archive written (waiting), status/stats.json updated.
+    res_draft = backfill_monthly_stats(
+        tmp_path,
+        2026,
+        12,
+        config=cfg,
+        now=datetime(2027, 1, 2, 0, 3, tzinfo=KYIV_TZ),
+        tz=KYIV_TZ,
+        reference_date=date(2027, 1, 2),
+    )
+    assert res_draft.changed is True
+    assert res_draft.archive_exists is True
+    assert res_draft.showcase_exists is False
+    assert res_draft.status == "waiting"
+    assert res_draft.frozen is False
+    assert res_draft.skipped_reason is None
+    st_draft = read_json(tmp_path / "status" / "stats.json")
+    assert st_draft is not None
+    _validate("status.schema.json", st_draft)
+    assert st_draft["details"]["monthly_digest"] == {
+        "period": "2026-12",
+        "covered_days": 30,
+        "expected_days": 31,
+        "ready": False,
+        "frozen": False,
+        "revision": 1,
+    }
+
+    # Timestamp-only draft rebuild -> unchanged.
+    res_same = backfill_monthly_stats(
+        tmp_path,
+        2026,
+        12,
+        config=cfg,
+        now=datetime(2027, 1, 2, 6, 0, tzinfo=KYIV_TZ),
+        tz=KYIV_TZ,
+        reference_date=date(2027, 1, 2),
+    )
+    assert res_same.changed is False
+    assert res_same.revision == 1
+    assert res_same.skipped_reason == "unchanged"
+
+    # Adding the missing day 31 transitions draft -> ready showcase & status/stats.json.
+    _seed_raw_day(tmp_path, date(2026, 12, 31))
+    res_ready = backfill_monthly_stats(
+        tmp_path,
+        2026,
+        12,
+        config=cfg,
+        now=datetime(2027, 1, 3, 0, 3, tzinfo=KYIV_TZ),
+        tz=KYIV_TZ,
+        reference_date=date(2027, 1, 3),
+    )
+    assert res_ready.changed is True
+    assert res_ready.showcase_exists is True
+    assert res_ready.status == "ok"
+    assert res_ready.frozen is True
+    assert res_ready.revision == 2
+    assert res_ready.skipped_reason is None
+    st_ready = read_json(tmp_path / "status" / "stats.json")
+    assert st_ready is not None and st_ready["status"] == "ok"
+    _validate("status.schema.json", st_ready)
+    assert st_ready["details"]["monthly_digest"] == {
+        "period": "2026-12",
+        "covered_days": 31,
+        "expected_days": 31,
+        "ready": True,
+        "frozen": True,
+        "revision": 2,
+    }
+
+
+def test_weekly_showcase_preserved_against_partial_week_and_stats_ready_growth(
+    tmp_path: Path,
+) -> None:
+    from src.core.stats_pipeline import _stats_ready, _sync_stats_for_date
+
+    cfg = load_config(ROOT / "config.yaml")
+    (tmp_path / "reference").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "reference" / "community-profile.json").write_text(
+        (ROOT / "data" / "reference" / "community-profile.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    _seed_subqueues_registry(tmp_path, "2026-12-01")
+
+    # Seed complete week 2026-W50 (2026-12-07 .. 2026-12-13).
+    w50_mon = date(2026, 12, 7)
+    for offset in range(7):
+        d = w50_mon + timedelta(days=offset)
+        evs = (
+            [_sample_event("w50-em", "emergency", d, "08:00", "10:00", ["1"])]
+            if offset == 0
+            else []
+        )
+        _seed_raw_day(tmp_path, d, em_events=evs)
+
+    _sync_stats_for_date(
+        tmp_path,
+        date(2026, 12, 14),
+        config=cfg,
+        now=datetime(2026, 12, 14, 0, 3, tzinfo=KYIV_TZ),
+        tz=KYIV_TZ,
+    )
+    showcase_path = tmp_path / "stats" / "weekly.json"
+    w50_show = read_json(showcase_path)
+    assert w50_show is not None
+    assert w50_show["iso_week"] == "2026-W50"
+    assert w50_show["status"] == "ok"
+    w50_bytes = showcase_path.read_bytes()
+
+    # Seed partial week 2026-W51 (5/7 days: Mon..Fri).
+    w51_mon = date(2026, 12, 14)
+    for offset in range(5):
+        _seed_raw_day(tmp_path, w51_mon + timedelta(days=offset))
+
+    _sync_stats_for_date(
+        tmp_path,
+        date(2026, 12, 21),
+        config=cfg,
+        now=datetime(2026, 12, 21, 0, 3, tzinfo=KYIV_TZ),
+        tz=KYIV_TZ,
+    )
+    w51_arch_path = tmp_path / "archive" / "stats" / "weekly" / "2026-W51.json"
+    w51_5 = read_json(w51_arch_path)
+    assert w51_5 is not None
+    assert w51_5["status"] == "waiting"
+    assert w51_5["period"]["covered_days"] == 5
+    assert w51_5["revision"] == 1
+    assert showcase_path.read_bytes() == w50_bytes
+    st5 = read_json(tmp_path / "status" / "stats.json")
+    assert st5 is not None
+    assert st5["details"]["weekly_digest"] == {
+        "period": "2026-W51",
+        "covered_days": 5,
+        "expected_days": 7,
+        "ready": False,
+        "frozen": False,
+        "revision": 1,
+    }
+    assert _stats_ready(tmp_path, date(2026, 12, 21), cfg) is True
+
+    # Adding day 6 makes _stats_ready False, rebuilds archive to 6/7 (rev 2), keeps W50 showcase.
+    _seed_raw_day(tmp_path, w51_mon + timedelta(days=5))
+    assert _stats_ready(tmp_path, date(2026, 12, 21), cfg) is False
+    _sync_stats_for_date(
+        tmp_path,
+        date(2026, 12, 21),
+        config=cfg,
+        now=datetime(2026, 12, 21, 6, 0, tzinfo=KYIV_TZ),
+        tz=KYIV_TZ,
+    )
+    w51_6 = read_json(w51_arch_path)
+    assert w51_6 is not None
+    assert w51_6["status"] == "waiting"
+    assert w51_6["period"]["covered_days"] == 6
+    assert w51_6["revision"] == 2
+    assert showcase_path.read_bytes() == w50_bytes
+    assert _stats_ready(tmp_path, date(2026, 12, 21), cfg) is True
+
+    # Adding day 7 completes W51 -> status ok (rev 3), advances showcase to W51.
+    _seed_raw_day(tmp_path, w51_mon + timedelta(days=6))
+    assert _stats_ready(tmp_path, date(2026, 12, 21), cfg) is False
+    _sync_stats_for_date(
+        tmp_path,
+        date(2026, 12, 21),
+        config=cfg,
+        now=datetime(2026, 12, 21, 12, 0, tzinfo=KYIV_TZ),
+        tz=KYIV_TZ,
+    )
+    w51_7 = read_json(w51_arch_path)
+    assert w51_7 is not None
+    assert w51_7["status"] == "ok"
+    assert w51_7["period"]["covered_days"] == 7
+    assert w51_7["revision"] == 3
+    w51_show = read_json(showcase_path)
+    assert w51_show is not None and w51_show["iso_week"] == "2026-W51"
+    assert w51_show["status"] == "ok"
+    assert _stats_ready(tmp_path, date(2026, 12, 21), cfg) is True
+
+
+def test_daily_rollover_workflow_defines_month_dispatch_input() -> None:
+    import yaml
+
+    wf_text = (ROOT / ".github" / "workflows" / "daily-rollover.yml").read_text(encoding="utf-8")
+    wf = yaml.safe_load(wf_text)
+    assert isinstance(wf, dict)
+    on_block = wf.get(True) or wf.get("on")
+    assert isinstance(on_block, dict)
+    dispatch = on_block["workflow_dispatch"]
+    month_input = dispatch["inputs"]["month"]
+    assert month_input["required"] is False
+    assert month_input["type"] == "string"
+    steps = wf["jobs"]["rollover"]["steps"]
+    run_step = next(s for s in steps if s.get("id") == "run")
+    assert "set -o pipefail" in run_step["run"]
+    assert 'ARGS+=(--month "${INPUT_MONTH}")' in run_step["run"]
+    assert run_step["env"]["INPUT_MONTH"] == "${{ inputs.month }}"

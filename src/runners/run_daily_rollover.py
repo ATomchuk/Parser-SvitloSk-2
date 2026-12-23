@@ -101,6 +101,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 now=now,
                 tz=tz,
                 reference_date=target_date,
+                run_id=os.environ.get("GITHUB_RUN_ID") or None,
+                trigger=os.environ.get("GITHUB_EVENT_NAME") or None,
             )
         except ValueError as exc:
             print(json.dumps({"error": str(exc)}, ensure_ascii=False))
