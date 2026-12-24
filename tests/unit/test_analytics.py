@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 from datetime import date, datetime
 from pathlib import Path
@@ -1638,3 +1639,91 @@ def test_houses_by_subqueue_weekly_monthly_and_multisubqueue() -> None:
     )
     _validate("stats-weekly.schema.json", waiting_weekly)
     assert waiting_weekly["gpv"]["houses_by_subqueue"] is None
+
+
+def test_gpv_days_hours_by_subqueue_weekly_monthly_and_legacy_compat() -> None:
+    from src.core.analytics import build_monthly_stats
+
+    d_mon = date(2026, 12, 14)
+    d_tue = date(2026, 12, 15)
+    d_wed = date(2026, 12, 16)
+    archives = {
+        d_mon: {
+            "emergency": None,
+            "planned": None,
+            "gpv": _gpv_slice(
+                d_mon,
+                grid_by_subqueue={
+                    "1.1": "0" * 4 + "1" * 44,  # 2.0h
+                    "6.2": "0" * 6 + "1" * 42,  # 3.0h
+                },
+            ),
+        },
+        d_tue: {
+            "emergency": None,
+            "planned": None,
+            "gpv": _gpv_slice(
+                d_tue,
+                grid_by_subqueue={
+                    "1.1": "0" * 2 + "1" * 46,  # 1.0h
+                    "3.2": "0" * 8 + "1" * 40,  # 4.0h
+                },
+            ),
+        },
+        d_wed: {
+            "emergency": None,
+            "planned": None,
+            "gpv": _gpv_slice(d_wed, status="waiting", revision=0),
+        },
+    }
+
+    for kind, payload, schema_name, validator in (
+        (
+            "weekly",
+            build_weekly_stats(
+                2026,
+                51,
+                community_id=COMMUNITY_ID,
+                generated_at=datetime(2026, 12, 21, 0, 3, tzinfo=KYIV_TZ),
+                daily_raw_archives=archives,
+            ),
+            "stats-weekly.schema.json",
+            validate_weekly_stats,
+        ),
+        (
+            "monthly",
+            build_monthly_stats(
+                2026,
+                12,
+                community_id=COMMUNITY_ID,
+                generated_at=datetime(2027, 1, 1, 0, 3, tzinfo=KYIV_TZ),
+                daily_raw_archives=archives,
+            ),
+            "stats-monthly.schema.json",
+            validate_monthly_stats,
+        ),
+    ):
+        _validate(schema_name, payload)
+        assert validator(payload) == [], kind
+        days_by_date = {d["date"]: d for d in payload["gpv"]["days"]}
+        mon_hbs = days_by_date[d_mon.isoformat()]["hours_by_subqueue"]
+        tue_hbs = days_by_date[d_tue.isoformat()]["hours_by_subqueue"]
+        wed_hbs = days_by_date[d_wed.isoformat()]["hours_by_subqueue"]
+
+        assert mon_hbs is not None and set(mon_hbs) == set(SUBQUEUE_IDS)
+        assert mon_hbs["1.1"] == 2.0 and mon_hbs["6.2"] == 3.0 and mon_hbs["3.2"] == 0.0
+        assert tue_hbs is not None and set(tue_hbs) == set(SUBQUEUE_IDS)
+        assert tue_hbs["1.1"] == 1.0 and tue_hbs["3.2"] == 4.0 and tue_hbs["6.2"] == 0.0
+        assert wed_hbs is None
+
+        avail_days = [d for d in payload["gpv"]["days"] if d["data_available"]]
+        for sq in SUBQUEUE_IDS:
+            sq_sum = round(sum(d["hours_by_subqueue"][sq] for d in avail_days), 1)
+            assert sq_sum == payload["gpv"]["total_hours_by_subqueue"][sq], (kind, sq)
+
+        # Legacy frozen archives without hours_by_subqueue remain valid
+        legacy = copy.deepcopy(payload)
+        for day in legacy["gpv"]["days"]:
+            day.pop("hours_by_subqueue", None)
+        _validate(schema_name, legacy)
+        assert validator(legacy) == [], kind

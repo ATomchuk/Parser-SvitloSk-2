@@ -2,6 +2,20 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Подобова розбивка ГПВ `gpv.days[].hours_by_subqueue` та `data_contract 1.3` — 2026-12-24
+
+### Додано
+- **Схеми ([`schemas/stats-weekly.schema.json`](schemas/stats-weekly.schema.json), [`schemas/stats-monthly.schema.json`](schemas/stats-monthly.schema.json)):** додано опціональне nullable-поле `hours_by_subqueue` у `gpvWeeklyDay` і `gpvMonthlyDay` (12 ключів `"1.1"…"6.2"`, `number` у `[0, 24]`, або `null`) для сумісності із замороженими старими архівами.
+- **Обчислення ([`src/core/analytics.py`](src/core/analytics.py)):** у `_build_period_gpv_section()` кожен елемент `gpv.days[]` тепер містить `hours_by_subqueue` зі значеннями `f.by_subqueue[sq]["outage_hours"]` для доступних діб або `None` для недоступних.
+- **Валідаційний гейт ([`src/core/stats_guard.py`](src/core/stats_guard.py)):** у спільному `_validate_common()` для `weekly`/`monthly` перевіряється точний набір 12 ключів, числові значення (без `bool`) у `[0, 24]`, а коли `hours_by_subqueue` заповнене для всіх доступних діб — збіг суми по днях із `gpv.total_hours_by_subqueue[sq]` (допуск `0.2`).
+
+### Змінено
+- **Версія контракту ([`src/core/manifest.py`](src/core/manifest.py)):** `DATA_CONTRACT_MINOR` підвищено з `2` до `3` (`data_contract: {major: 1, minor: 3}`).
+
+### Документація та тести
+- Синхронізовано [`terminology/terms.yaml`](terminology/terms.yaml) (`field.hours_by_subqueue`), [`docs/14-terminology.md`](docs/14-terminology.md), [`docs/07-data-contracts.md`](docs/07-data-contracts.md) (приклади `manifest`, `stats-weekly`, `stats-monthly`), [`docs/21-stats-specification.md`](docs/21-stats-specification.md) (§5, §6.4, §7.3).
+- Додано тести подобової розбивки, збігу сум і зворотної сумісності зі старими архівами у [`tests/unit/test_analytics.py`](tests/unit/test_analytics.py) і [`tests/unit/test_stats_guard.py`](tests/unit/test_stats_guard.py); оновлено очікування `data_contract.minor == 3` у [`tests/unit/test_manifest.py`](tests/unit/test_manifest.py) та [`tests/unit/test_analytics_rollover.py`](tests/unit/test_analytics_rollover.py).
+
 ## Розбивка будинків по підчергах `gpv.houses_by_subqueue` та `data_contract 1.2` — 2026-12-24
 
 ### Додано

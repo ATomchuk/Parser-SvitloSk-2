@@ -568,3 +568,68 @@ def test_guard_houses_by_subqueue_weekly_and_monthly() -> None:
         assert "gpv.houses_by_subqueue: expected object or null, got list" in "\n".join(
             validator(non_map)
         ), kind
+
+
+def test_guard_gpv_days_hours_by_subqueue_weekly_and_monthly() -> None:
+    cases = [
+        ("weekly", _guard_full_weekly(), validate_weekly_stats),
+        ("monthly", _guard_full_monthly(), validate_monthly_stats),
+    ]
+    for kind, base, validator in cases:
+        assert validator(base) == [], kind
+
+        # Legacy frozen archive: hours_by_subqueue omitted or None passes
+        omitted = copy.deepcopy(base)
+        for day in omitted["gpv"]["days"]:
+            day.pop("hours_by_subqueue", None)
+        assert validator(omitted) == [], kind
+
+        with_none = copy.deepcopy(base)
+        for day in with_none["gpv"]["days"]:
+            day["hours_by_subqueue"] = None
+        assert validator(with_none) == [], kind
+
+        # Out-of-range values (> 24 or < 0) rejected
+        bad_range = copy.deepcopy(base)
+        bad_range["gpv"]["days"][0]["hours_by_subqueue"]["1.1"] = 24.5
+        bad_range["gpv"]["days"][0]["hours_by_subqueue"]["1.2"] = -0.5
+        joined_range = "\n".join(validator(bad_range))
+        assert "gpv.days[0].hours_by_subqueue[1.1]: 24.5 outside [0, 24.0]" in joined_range, kind
+        assert "gpv.days[0].hours_by_subqueue[1.2]: -0.5 outside [0, 24.0]" in joined_range, kind
+
+        # Bool / non-number rejected
+        bad_types = copy.deepcopy(base)
+        bad_types["gpv"]["days"][0]["hours_by_subqueue"]["1.1"] = True
+        bad_types["gpv"]["days"][0]["hours_by_subqueue"]["1.2"] = "2.0"
+        joined_types = "\n".join(validator(bad_types))
+        assert "gpv.days[0].hours_by_subqueue[1.1]: expected number, got True" in joined_types, kind
+        assert (
+            "gpv.days[0].hours_by_subqueue[1.2]: expected number, got '2.0'" in joined_types
+        ), kind
+
+        # Missing key and unexpected extra key rejected
+        bad_keys = copy.deepcopy(base)
+        day_hbs = {sq: 0.0 for sq in SUBQUEUE_IDS if sq != "6.2"}
+        day_hbs["7.1"] = 1.0
+        bad_keys["gpv"]["days"][0]["hours_by_subqueue"] = day_hbs
+        joined_keys = "\n".join(validator(bad_keys))
+        assert "gpv.days[0].hours_by_subqueue: missing keys ['6.2']" in joined_keys, kind
+        assert "gpv.days[0].hours_by_subqueue: unexpected keys ['7.1']" in joined_keys, kind
+
+        # Non-mapping rejected
+        non_map = copy.deepcopy(base)
+        non_map["gpv"]["days"][0]["hours_by_subqueue"] = [0.0] * 12
+        assert "gpv.days[0].hours_by_subqueue: expected object or null, got list" in "\n".join(
+            validator(non_map)
+        ), kind
+
+        # Sum mismatch rejected when all available days carry hours_by_subqueue
+        bad_sum = copy.deepcopy(base)
+        bad_sum["gpv"]["total_hours_by_subqueue"]["1.1"] += 1.0
+        assert "gpv.total_hours_by_subqueue[1.1]" in "\n".join(validator(bad_sum)), kind
+
+        # Sum check skipped if at least one available day lacks hours_by_subqueue (None)
+        partial_hbs = copy.deepcopy(base)
+        partial_hbs["gpv"]["days"][0]["hours_by_subqueue"] = None
+        partial_hbs["gpv"]["total_hours_by_subqueue"]["1.1"] += 1.0
+        assert validator(partial_hbs) == [], kind

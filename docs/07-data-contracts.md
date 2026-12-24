@@ -309,7 +309,7 @@ data/
   "schema_version": "1.0",
   "data_contract": {
     "major": 1,
-    "minor": 2
+    "minor": 3
   },
   "generated_at": "2026-11-28T06:35:15+02:00",
   "datasets": {
@@ -325,7 +325,7 @@ data/
 }
 ```
 
-> **Версіонування контракту:** `src/core/manifest.py` емітує `"data_contract": {"major": 1, "minor": 2}` (містить `stats/monthly`, архівні ключі `stats/weekly/<YYYY-WNN>`, `stats/monthly/<YYYY-MM>` із канонічним `sha256` та опціональне nullable-поле `gpv.houses_by_subqueue` у `stats/weekly` і `stats/monthly`). Поле `data_contract` у `schemas/manifest.schema.json` опціональне для зворотної сумісності. `major` збільшується лише за несумісних змін, `minor` — за сумісних доповнень.
+> **Версіонування контракту:** `src/core/manifest.py` емітує `"data_contract": {"major": 1, "minor": 3}` (містить `stats/monthly`, архівні ключі `stats/weekly/<YYYY-WNN>`, `stats/monthly/<YYYY-MM>` із канонічним `sha256` та опціональні nullable-поля `gpv.houses_by_subqueue` і `gpv.days[].hours_by_subqueue` у `stats/weekly` і `stats/monthly`). Поле `data_contract` у `schemas/manifest.schema.json` опціональне для зворотної сумісності. `major` збільшується лише за несумісних змін, `minor` — за сумісних доповнень.
 
 ---
 
@@ -567,7 +567,19 @@ data/
       "6.1": 1200,
       "6.2": 1190
     },
-    "days": [],
+    "days": [
+      {
+        "date": "2026-11-30",
+        "data_available": true,
+        "canceled": false,
+        "avg_outage_hours": 7.2,
+        "hours_by_subqueue": {
+          "1.1": 6.5, "1.2": 7.0, "2.1": 7.5, "2.2": 8.0,
+          "3.1": 6.0, "3.2": 7.5, "4.1": 7.0, "4.2": 7.5,
+          "5.1": 8.0, "5.2": 6.5, "6.1": 7.5, "6.2": 7.4
+        }
+      }
+    ],
     "affected_houses_week": 14654,
     "total_house_hours": 740027.0,
     "avg_hours_per_affected_house": 50.5,
@@ -762,7 +774,17 @@ data/
       "5.1": 1215, "5.2": 1245, "6.1": 1300, "6.2": 1280
     },
     "days": [
-      { "date": "2026-12-01", "data_available": true, "canceled": false, "avg_outage_hours": 7.2 }
+      {
+        "date": "2026-12-01",
+        "data_available": true,
+        "canceled": false,
+        "avg_outage_hours": 7.2,
+        "hours_by_subqueue": {
+          "1.1": 6.5, "1.2": 7.0, "2.1": 7.5, "2.2": 8.0,
+          "3.1": 6.0, "3.2": 7.5, "4.1": 7.0, "4.2": 7.5,
+          "5.1": 8.0, "5.2": 6.5, "6.1": 7.5, "6.2": 7.4
+        }
+      }
     ],
     "affected_houses_month": 14884,
     "total_house_hours": 3322108.0,

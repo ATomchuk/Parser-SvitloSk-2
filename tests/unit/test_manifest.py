@@ -110,7 +110,7 @@ def test_build_manifest_validates_against_schema() -> None:
         generated_at=datetime(2026, 11, 29, 12, 10, 0, tzinfo=KYIV_TZ),
     )
 
-    assert manifest["data_contract"] == {"major": 1, "minor": 2}
+    assert manifest["data_contract"] == {"major": 1, "minor": 3}
     assert list(manifest["datasets"].keys()) == [
         "emergency/today",
         "gpv/today",
@@ -146,7 +146,7 @@ def test_refresh_manifest_includes_stats_archives_and_skips_corrupt(tmp_path: Pa
     atomic_write_json(tmp_path / "archive" / "stats" / "weekly" / "notes.json", weekly_arch)
 
     manifest = refresh_manifest(tmp_path, datetime(2027, 1, 1, 0, 5, tzinfo=KYIV_TZ))
-    assert manifest["data_contract"] == {"major": 1, "minor": 2}
+    assert manifest["data_contract"] == {"major": 1, "minor": 3}
     ds = manifest["datasets"]
     assert "stats/monthly" in ds
     assert "stats/weekly/2026-W51" in ds

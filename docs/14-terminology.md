@@ -121,6 +121,7 @@
 | `field.weekly_digest` | готовність тижневого дайджесту | weekly digest readiness | Об'єкт у status/stats.json details для очікуваного останнього завершеного ISO-тижня з ключами period, covered_days, expected_days, ready, frozen, revision; ready = period_ready(payload), за відсутності архіву — null-поля та ready=false. |
 | `field.monthly_digest` | готовність місячного дайджесту | monthly digest readiness | Об'єкт у status/stats.json details для очікуваного останнього завершеного календарного місяця з ключами period, covered_days, expected_days, ready, frozen, revision; ready = period_ready(payload), за відсутності архіву — null-поля та ready=false. |
 | `field.houses_by_subqueue` | кількість будинків за підчергами | houses by subqueue | Опціональне nullable-поле gpv.houses_by_subqueue у тижневій і місячній аналітиці зі словником 12 ключів підчерг (1.1…6.2) і цілими невід'ємними лічильниками будинків еталонного реєстру періоду; мультипідчергові будинки враховуються в кожній своїй підчерзі (sum >= total_registry_houses). |
+| `field.hours_by_subqueue` | години відключень ГПВ по підчергах за добу | daily GPV outage hours by subqueue | Опціональне nullable-поле gpv.days[].hours_by_subqueue у тижневій і місячній аналітиці зі словником 12 ключів підчерг (1.1…6.2) і добовими годинами відключень у діапазоні [0, 24] для теплової матриці та діапазону пікового дня; null, якщо доба недоступна. |
 
 ### 4.1. Застарілі позначення
 

@@ -1459,6 +1459,11 @@ def _build_period_gpv_section(
             "data_available": f.data_available,
             "canceled": f.canceled,
             "avg_outage_hours": f.avg_outage_hours,
+            "hours_by_subqueue": (
+                {sq: f.by_subqueue[sq]["outage_hours"] for sq in SUBQUEUE_IDS}
+                if f.data_available and f.by_subqueue is not None
+                else None
+            ),
         }
         for f in day_facts
     ]

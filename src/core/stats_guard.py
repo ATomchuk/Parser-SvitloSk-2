@@ -411,6 +411,73 @@ def _validate_common(
                             violations.append(
                                 f"gpv.houses_by_subqueue[{sq}]: negative value {cnt}"
                             )
+            gpv_days = gpv.get("days")
+            if isinstance(gpv_days, Sequence) and not isinstance(gpv_days, (str, bytes)):
+                expected_sqs = set(SUBQUEUE_IDS)
+                available_days = 0
+                valid_hbs_available_days = 0
+                sq_sums = {sq: 0.0 for sq in SUBQUEUE_IDS}
+                for idx, day in enumerate(gpv_days):
+                    if not isinstance(day, Mapping):
+                        continue
+                    is_avail = day.get("data_available") is True
+                    if is_avail:
+                        available_days += 1
+                    day_hbs = day.get("hours_by_subqueue")
+                    if day_hbs is None:
+                        continue
+                    if not isinstance(day_hbs, Mapping):
+                        violations.append(
+                            f"gpv.days[{idx}].hours_by_subqueue: expected object or null, "
+                            f"got {type(day_hbs).__name__}"
+                        )
+                        continue
+                    actual_sqs = set(day_hbs)
+                    missing_sqs = sorted(expected_sqs - actual_sqs)
+                    extra_sqs = sorted(str(k) for k in actual_sqs - expected_sqs)
+                    if missing_sqs:
+                        violations.append(
+                            f"gpv.days[{idx}].hours_by_subqueue: missing keys {missing_sqs}"
+                        )
+                    if extra_sqs:
+                        violations.append(
+                            f"gpv.days[{idx}].hours_by_subqueue: unexpected keys {extra_sqs}"
+                        )
+                    day_valid = not missing_sqs and not extra_sqs
+                    for sq in SUBQUEUE_IDS:
+                        if sq not in day_hbs:
+                            day_valid = False
+                            continue
+                        val = day_hbs[sq]
+                        if not _is_number(val):
+                            violations.append(
+                                f"gpv.days[{idx}].hours_by_subqueue[{sq}]: expected number, "
+                                f"got {val!r}"
+                            )
+                            day_valid = False
+                        elif val < 0.0 or val > _MAX_GPV_DAY_HOURS:
+                            violations.append(
+                                f"gpv.days[{idx}].hours_by_subqueue[{sq}]: {val} "
+                                f"outside [0, {_MAX_GPV_DAY_HOURS}]"
+                            )
+                            day_valid = False
+                    if is_avail and day_valid:
+                        valid_hbs_available_days += 1
+                        for sq in SUBQUEUE_IDS:
+                            sq_sums[sq] += float(day_hbs[sq])
+                if available_days > 0 and valid_hbs_available_days == available_days:
+                    total_by_sq = gpv.get("total_hours_by_subqueue")
+                    if isinstance(total_by_sq, Mapping):
+                        for sq in SUBQUEUE_IDS:
+                            total_val = total_by_sq.get(sq)
+                            if _is_number(total_val):
+                                _check_close(
+                                    violations,
+                                    f"gpv.total_hours_by_subqueue[{sq}]",
+                                    total_val,
+                                    sq_sums[sq],
+                                    tolerance=0.2,
+                                )
 
     combined = payload.get("combined")
     if isinstance(combined, Mapping):
