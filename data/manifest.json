@@ -4,13 +4,13 @@
     "major": 1,
     "minor": 1
   },
-  "generated_at": "2026-12-24T13:02:29+02:00",
+  "generated_at": "2026-12-24T13:29:15+02:00",
   "datasets": {
     "emergency/today": {
       "path": "data/emergency/today.json",
       "schema_version": "1.0",
-      "sha256": "e1ece0af1e356d14fceb66530bd4942da5aadf79c0c844dd04cc05b28d320693",
-      "generated_at": "2026-12-24T13:02:29+02:00",
+      "sha256": "f92853a756bcc03461314dbe28624b8f59eaa82263c786688f6e95faae8ea483",
+      "generated_at": "2026-12-24T13:29:15+02:00",
       "date": "2026-12-24",
       "status": "ok"
     },
