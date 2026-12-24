@@ -2,15 +2,15 @@
   "schema_version": "1.0",
   "contour": "stats",
   "status": "ok",
-  "last_checked_at": "2026-12-24T00:03:30+02:00",
-  "last_success_at": "2026-12-24T00:03:30+02:00",
-  "last_data_change_at": "2026-12-24T00:03:30+02:00",
+  "last_checked_at": "2026-12-25T00:03:29+02:00",
+  "last_success_at": "2026-12-25T00:03:29+02:00",
+  "last_data_change_at": "2026-12-25T00:03:29+02:00",
   "source_state": null,
   "consecutive_failures": 0,
   "last_error": null,
   "details": {
-    "target_date": "2026-12-24",
-    "stats_day": "2026-12-23",
+    "target_date": "2026-12-25",
+    "stats_day": "2026-12-24",
     "missing_raw": false,
     "gate_violations": [],
     "warnings": [],
@@ -46,7 +46,7 @@
       "expected_days": 7,
       "ready": true,
       "frozen": false,
-      "revision": 1
+      "revision": 2
     },
     "monthly_digest": {
       "period": "2026-11",
