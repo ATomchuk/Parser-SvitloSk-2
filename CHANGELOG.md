@@ -2,6 +2,20 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Розбивка будинків по підчергах `gpv.houses_by_subqueue` та `data_contract 1.2` — 2026-12-24
+
+### Додано
+- **Схеми ([`schemas/stats-weekly.schema.json`](schemas/stats-weekly.schema.json), [`schemas/stats-monthly.schema.json`](schemas/stats-monthly.schema.json)):** додано опціональне nullable-поле `gpv.houses_by_subqueue` (12 ключів `"1.1"…"6.2"`, `integer >= 0`) поруч із `total_hours_by_subqueue` для зворотної сумісності із замороженими архівами; `schema_version` лишається `"1.0"`.
+- **Обчислення ([`src/core/analytics.py`](src/core/analytics.py)):** `_build_period_gpv_section()` формує `houses_by_subqueue` із `latest_registry.tuple_counts` (синхронно з `registry_reference_version` і `combined.total_registry_houses`; мультипідчерговий будинок входить у кожну свою підчергу); за відсутності реєстру/даних і в Day-0 плейсхолдері `build_waiting_stats_placeholders()` повертається `None`.
+- **Валідаційний гейт ([`src/core/stats_guard.py`](src/core/stats_guard.py)):** у спільному `_validate_common()` для `weekly` та `monthly` перевіряється точний набір 12 ключів, цілочисельність (`_is_int`, без `bool`) і невід'ємність; за наявності `combined.total_registry_houses` — `val <= total_registry_houses` та `sum >= total_registry_houses` (без вимоги рівності `==`).
+
+### Змінено
+- **Версія контракту ([`src/core/manifest.py`](src/core/manifest.py)):** `DATA_CONTRACT_MINOR` підвищено з `1` до `2` (`data_contract: {major: 1, minor: 2}`).
+
+### Документація та тести
+- Синхронізовано [`terminology/terms.yaml`](terminology/terms.yaml) (`field.houses_by_subqueue`), [`docs/14-terminology.md`](docs/14-terminology.md), [`docs/07-data-contracts.md`](docs/07-data-contracts.md) (приклади `manifest`, `stats-weekly`, `stats-monthly`), [`docs/21-stats-specification.md`](docs/21-stats-specification.md) (§5, §6.4, §7.3).
+- Додано тести мультипідчергової розбивки й інваріантів у [`tests/unit/test_analytics.py`](tests/unit/test_analytics.py) і [`tests/unit/test_stats_guard.py`](tests/unit/test_stats_guard.py); оновлено очікування `data_contract.minor == 2` у [`tests/unit/test_manifest.py`](tests/unit/test_manifest.py) та [`tests/unit/test_analytics_rollover.py`](tests/unit/test_analytics_rollover.py).
+
 ## Готовність періодів, стабільні редакції архівів і життєвий цикл місячної чернетки — 2026-12-23
 
 ### Додано

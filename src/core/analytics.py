@@ -1481,6 +1481,7 @@ def _build_period_gpv_section(
             "covered_days": 0,
             "avg_daily_outage_hours": None,
             "total_hours_by_subqueue": None,
+            "houses_by_subqueue": None,
             "days": days_list,
             affected_field: None,
             "total_house_hours": None,
@@ -1550,6 +1551,15 @@ def _build_period_gpv_section(
             round(kept_hours_raw / affected_houses_period, 1) if affected_houses_period > 0 else 0.0
         )
 
+    houses_by_sq: dict[str, int] | None = None
+    if latest_registry is not None:
+        counts = {sq: 0 for sq in SUBQUEUE_IDS}
+        for sq_tuple, cnt in latest_registry.tuple_counts.items():
+            for sq in sq_tuple:
+                if sq in counts:
+                    counts[sq] += cnt
+        houses_by_sq = counts
+
     summary = (
         f"ГПВ за {period_word} {period_str}: у середньому {avg_daily:.1f} капсуло-год/добу "
         f"по громаді ({len(available_days)}/{len(day_facts)} діб)."
@@ -1562,6 +1572,7 @@ def _build_period_gpv_section(
         "covered_days": len(available_days),
         "avg_daily_outage_hours": avg_daily,
         "total_hours_by_subqueue": total_by_sq,
+        "houses_by_subqueue": houses_by_sq,
         "days": days_list,
         affected_field: affected_houses_period,
         "total_house_hours": total_house_hours,
@@ -2219,6 +2230,7 @@ def build_waiting_stats_placeholders(
             "covered_days": 0,
             "avg_daily_outage_hours": None,
             "total_hours_by_subqueue": None,
+            "houses_by_subqueue": None,
             "days": [],
             "affected_houses_week": None,
             "total_house_hours": None,

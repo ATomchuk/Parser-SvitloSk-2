@@ -9,7 +9,7 @@ from datetime import datetime
 from typing import Any
 
 DATA_CONTRACT_MAJOR = 1
-DATA_CONTRACT_MINOR = 1
+DATA_CONTRACT_MINOR = 2
 
 _STATUS_MAP: dict[str, str] = {
     "ok": "ok",

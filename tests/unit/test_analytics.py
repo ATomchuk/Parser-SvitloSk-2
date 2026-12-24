@@ -1511,3 +1511,130 @@ def test_weekly_address_alias_dedup_and_gpv_missing_subqueue_partial() -> None:
     # Missing subqueue 6.2 on Friday degrades weekly gpv & combined coverage to partial
     assert weekly["gpv"]["coverage"] == "partial"
     assert weekly["combined"]["coverage"] == "partial"
+
+
+def test_houses_by_subqueue_weekly_monthly_and_multisubqueue() -> None:
+    from src.core.analytics import build_monthly_stats, build_waiting_stats_placeholders
+
+    reg_v1 = build_subqueues_registry_index(
+        {
+            "reference_version": "2026-12-10",
+            "items": [
+                {
+                    "settlement_id": "UA_CITY",
+                    "settlement": "м. Старокостянтинів",
+                    "canonical_street": "Миру",
+                    "aliases": [],
+                    "house_key": "1",
+                    "subqueues": ["1.1"],
+                },
+            ],
+        },
+        settlement_to_okruh={"UA_CITY": ("city_center", "м. Старокостянтинів")},
+    )
+    reg_v2 = build_subqueues_registry_index(
+        {
+            "reference_version": "2026-12-18",
+            "items": [
+                {
+                    "settlement_id": "UA_CITY",
+                    "settlement": "м. Старокостянтинів",
+                    "canonical_street": "Миру",
+                    "aliases": [],
+                    "house_key": "1",
+                    "subqueues": ["1.1"],
+                },
+                {
+                    "settlement_id": "UA_CITY",
+                    "settlement": "м. Старокостянтинів",
+                    "canonical_street": "Миру",
+                    "aliases": [],
+                    "house_key": "2",
+                    "subqueues": ["2.1", "2.2"],
+                },
+            ],
+        },
+        settlement_to_okruh={"UA_CITY": ("city_center", "м. Старокостянтинів")},
+    )
+    assert reg_v1 is not None and reg_v2 is not None
+
+    d_mon = date(2026, 12, 14)
+    d_fri = date(2026, 12, 18)
+    archives = {
+        d_mon: {
+            "emergency": None,
+            "planned": None,
+            "gpv": _gpv_slice(d_mon, grid_by_subqueue={"1.1": "0" * 4 + "1" * 44}),
+        },
+        d_fri: {
+            "emergency": None,
+            "planned": None,
+            "gpv": _gpv_slice(d_fri, grid_by_subqueue={"2.1": "0" * 2 + "1" * 46}),
+        },
+    }
+
+    weekly = build_weekly_stats(
+        2026,
+        51,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2026, 12, 21, 0, 3, tzinfo=KYIV_TZ),
+        daily_raw_archives=archives,
+        daily_registries={d_mon: reg_v1, d_fri: reg_v2},
+    )
+    _validate("stats-weekly.schema.json", weekly)
+    assert validate_weekly_stats(weekly) == []
+    weekly_hbs = weekly["gpv"]["houses_by_subqueue"]
+    assert weekly_hbs is not None
+    assert set(weekly_hbs) == set(SUBQUEUE_IDS)
+    assert weekly_hbs["1.1"] == 1
+    assert weekly_hbs["2.1"] == 1
+    assert weekly_hbs["2.2"] == 1
+    assert sum(v for k, v in weekly_hbs.items() if k not in {"1.1", "2.1", "2.2"}) == 0
+    assert sum(weekly_hbs.values()) == 3
+    assert weekly["combined"]["total_registry_houses"] == 2
+    assert weekly["gpv"]["registry_reference_version"] == "2026-12-18"
+
+    monthly = build_monthly_stats(
+        2026,
+        12,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2027, 1, 1, 0, 3, tzinfo=KYIV_TZ),
+        daily_raw_archives=archives,
+        daily_registries={d_mon: reg_v1, d_fri: reg_v2},
+    )
+    _validate("stats-monthly.schema.json", monthly)
+    assert validate_monthly_stats(monthly) == []
+    monthly_hbs = monthly["gpv"]["houses_by_subqueue"]
+    assert monthly_hbs == weekly_hbs
+    assert monthly["combined"]["total_registry_houses"] == 2
+    assert monthly["gpv"]["registry_reference_version"] == "2026-12-18"
+
+    no_reg_weekly = build_weekly_stats(
+        2026,
+        51,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2026, 12, 21, 0, 3, tzinfo=KYIV_TZ),
+        daily_raw_archives=archives,
+    )
+    _validate("stats-weekly.schema.json", no_reg_weekly)
+    assert validate_weekly_stats(no_reg_weekly) == []
+    assert no_reg_weekly["gpv"]["houses_by_subqueue"] is None
+
+    empty_weekly = build_weekly_stats(
+        2026,
+        51,
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2026, 12, 21, 0, 3, tzinfo=KYIV_TZ),
+        daily_raw_archives={},
+        registry_index=reg_v2,
+    )
+    _validate("stats-weekly.schema.json", empty_weekly)
+    assert validate_weekly_stats(empty_weekly) == []
+    assert empty_weekly["gpv"]["houses_by_subqueue"] is None
+
+    _, waiting_weekly = build_waiting_stats_placeholders(
+        community_id=COMMUNITY_ID,
+        generated_at=datetime(2026, 12, 21, 0, 3, tzinfo=KYIV_TZ),
+    )
+    _validate("stats-weekly.schema.json", waiting_weekly)
+    assert waiting_weekly["gpv"]["houses_by_subqueue"] is None

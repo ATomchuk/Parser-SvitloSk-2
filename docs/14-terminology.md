@@ -120,6 +120,7 @@
 | `field.monthly_completion_grace_days` | пільговий період завершення місяця, днів | monthly completion grace days | Кількість днів після першого числа наступного місяця, протягом яких неповний місячний архів лишається незамороженою чернеткою; на дедлайн чернетка заморожується, а захист сирих даних попереднього місяця припиняється. |
 | `field.weekly_digest` | готовність тижневого дайджесту | weekly digest readiness | Об'єкт у status/stats.json details для очікуваного останнього завершеного ISO-тижня з ключами period, covered_days, expected_days, ready, frozen, revision; ready = period_ready(payload), за відсутності архіву — null-поля та ready=false. |
 | `field.monthly_digest` | готовність місячного дайджесту | monthly digest readiness | Об'єкт у status/stats.json details для очікуваного останнього завершеного календарного місяця з ключами period, covered_days, expected_days, ready, frozen, revision; ready = period_ready(payload), за відсутності архіву — null-поля та ready=false. |
+| `field.houses_by_subqueue` | кількість будинків за підчергами | houses by subqueue | Опціональне nullable-поле gpv.houses_by_subqueue у тижневій і місячній аналітиці зі словником 12 ключів підчерг (1.1…6.2) і цілими невід'ємними лічильниками будинків еталонного реєстру періоду; мультипідчергові будинки враховуються в кожній своїй підчерзі (sum >= total_registry_houses). |
 
 ### 4.1. Застарілі позначення
 

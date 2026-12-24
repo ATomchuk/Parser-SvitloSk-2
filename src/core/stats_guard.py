@@ -14,6 +14,7 @@ from collections.abc import Mapping, Sequence
 from datetime import date, timedelta
 from typing import Any, Literal, TypeGuard
 
+from src.core.constants import SUBQUEUE_IDS
 from src.core.stats_readiness import (
     period_ready as period_ready,
 )
@@ -364,6 +365,7 @@ def _validate_common(
                 )
 
     gpv = payload.get("gpv")
+    houses_by_sq: Any = None
     if isinstance(gpv, Mapping):
         _check_non_negative(violations, f"gpv.{affected_field}", gpv.get(affected_field))
         _check_non_negative(violations, "gpv.total_house_hours", gpv.get("total_house_hours"))
@@ -376,6 +378,39 @@ def _validate_common(
                 gpv.get("avg_daily_outage_hours"),
                 _MAX_GPV_DAY_HOURS,
             )
+            houses_by_sq = gpv.get("houses_by_subqueue")
+            if houses_by_sq is not None:
+                if not isinstance(houses_by_sq, Mapping):
+                    violations.append(
+                        f"gpv.houses_by_subqueue: expected object or null, "
+                        f"got {type(houses_by_sq).__name__}"
+                    )
+                else:
+                    expected_sqs = set(SUBQUEUE_IDS)
+                    actual_sqs = set(houses_by_sq)
+                    missing_sqs = sorted(expected_sqs - actual_sqs)
+                    extra_sqs = sorted(str(k) for k in actual_sqs - expected_sqs)
+                    if missing_sqs:
+                        violations.append(
+                            f"gpv.houses_by_subqueue: missing keys {missing_sqs}"
+                        )
+                    if extra_sqs:
+                        violations.append(
+                            f"gpv.houses_by_subqueue: unexpected keys {extra_sqs}"
+                        )
+                    for sq in SUBQUEUE_IDS:
+                        if sq not in houses_by_sq:
+                            continue
+                        cnt = houses_by_sq[sq]
+                        if not _is_int(cnt):
+                            violations.append(
+                                f"gpv.houses_by_subqueue[{sq}]: expected integer, "
+                                f"got {cnt!r}"
+                            )
+                        elif cnt < 0:
+                            violations.append(
+                                f"gpv.houses_by_subqueue[{sq}]: negative value {cnt}"
+                            )
 
     combined = payload.get("combined")
     if isinstance(combined, Mapping):
@@ -460,6 +495,32 @@ def _validate_common(
                     f"gpv: {affected_field} {gpv_affected} > "
                     f"combined.total_registry_houses {total_reg}"
                 )
+            if (
+                period_kind in ("weekly", "monthly")
+                and _is_int(total_reg)
+                and isinstance(houses_by_sq, Mapping)
+            ):
+                all_valid = True
+                total_sq_sum = 0
+                for sq in SUBQUEUE_IDS:
+                    if sq not in houses_by_sq:
+                        all_valid = False
+                        continue
+                    cnt = houses_by_sq[sq]
+                    if not _is_int(cnt) or cnt < 0:
+                        all_valid = False
+                        continue
+                    total_sq_sum += cnt
+                    if cnt > total_reg:
+                        violations.append(
+                            f"gpv.houses_by_subqueue[{sq}]: {cnt} > "
+                            f"combined.total_registry_houses {total_reg}"
+                        )
+                if all_valid and total_sq_sum < total_reg:
+                    violations.append(
+                        f"gpv.houses_by_subqueue: sum {total_sq_sum} < "
+                        f"combined.total_registry_houses {total_reg}"
+                    )
 
         by_okruh = combined.get("by_okruh")
         if isinstance(by_okruh, Sequence) and not isinstance(by_okruh, (str, bytes)):

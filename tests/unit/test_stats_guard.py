@@ -485,3 +485,86 @@ def test_guard_monthly_fragments_and_coverage_rules() -> None:
     waiting_partial = copy.deepcopy(bad_partial_status)
     waiting_partial["status"] = "waiting"
     assert validate_monthly_stats(waiting_partial) == []
+
+
+def test_guard_houses_by_subqueue_weekly_and_monthly() -> None:
+    cases = [
+        ("weekly", _guard_full_weekly(), validate_weekly_stats),
+        ("monthly", _guard_full_monthly(), validate_monthly_stats),
+    ]
+    for kind, base, validator in cases:
+        total_reg = base["combined"]["total_registry_houses"]
+        assert total_reg == 2
+
+        # Valid multi-subqueue case: sum > total_registry_houses, each sq <= total_registry_houses
+        multi = copy.deepcopy(base)
+        hbs_multi = {sq: 0 for sq in SUBQUEUE_IDS}
+        hbs_multi["1.1"] = 1
+        hbs_multi["2.1"] = 1
+        hbs_multi["2.2"] = 1
+        multi["gpv"]["houses_by_subqueue"] = hbs_multi
+        assert validator(multi) == [], kind
+
+        # Frozen-archive compatibility: None or omitted passes
+        with_none = copy.deepcopy(base)
+        with_none["gpv"]["houses_by_subqueue"] = None
+        assert validator(with_none) == [], kind
+        omitted = copy.deepcopy(base)
+        omitted["gpv"].pop("houses_by_subqueue", None)
+        assert validator(omitted) == [], kind
+
+        # Value > total_registry_houses rejected
+        too_big = copy.deepcopy(base)
+        hbs_big = {sq: 0 for sq in SUBQUEUE_IDS}
+        hbs_big["1.1"] = total_reg + 1
+        too_big["gpv"]["houses_by_subqueue"] = hbs_big
+        expected_msg = (
+            f"gpv.houses_by_subqueue[1.1]: {total_reg + 1} > "
+            f"combined.total_registry_houses {total_reg}"
+        )
+        assert expected_msg in "\n".join(validator(too_big)), kind
+
+        # Negative value rejected
+        neg = copy.deepcopy(base)
+        hbs_neg = {sq: 0 for sq in SUBQUEUE_IDS}
+        hbs_neg["1.1"] = total_reg
+        hbs_neg["3.2"] = -1
+        neg["gpv"]["houses_by_subqueue"] = hbs_neg
+        assert "gpv.houses_by_subqueue[3.2]: negative value -1" in "\n".join(validator(neg)), kind
+
+        # Bool / float value rejected
+        bad_types = copy.deepcopy(base)
+        hbs_types: dict[str, Any] = {sq: 0 for sq in SUBQUEUE_IDS}
+        hbs_types["1.1"] = True
+        hbs_types["1.2"] = 1.0
+        bad_types["gpv"]["houses_by_subqueue"] = hbs_types
+        joined_types = "\n".join(validator(bad_types))
+        assert "gpv.houses_by_subqueue[1.1]: expected integer, got True" in joined_types, kind
+        assert "gpv.houses_by_subqueue[1.2]: expected integer, got 1.0" in joined_types, kind
+
+        # Missing key and unexpected extra key rejected
+        bad_keys = copy.deepcopy(base)
+        hbs_keys = {sq: 0 for sq in SUBQUEUE_IDS if sq != "6.2"}
+        hbs_keys["1.1"] = total_reg
+        hbs_keys["7.1"] = 0
+        bad_keys["gpv"]["houses_by_subqueue"] = hbs_keys
+        joined_keys = "\n".join(validator(bad_keys))
+        assert "gpv.houses_by_subqueue: missing keys ['6.2']" in joined_keys, kind
+        assert "gpv.houses_by_subqueue: unexpected keys ['7.1']" in joined_keys, kind
+
+        # Sum < total_registry_houses rejected
+        too_small = copy.deepcopy(base)
+        hbs_small = {sq: 0 for sq in SUBQUEUE_IDS}
+        hbs_small["1.1"] = 1
+        too_small["gpv"]["houses_by_subqueue"] = hbs_small
+        assert (
+            f"gpv.houses_by_subqueue: sum 1 < combined.total_registry_houses {total_reg}"
+            in "\n".join(validator(too_small))
+        ), kind
+
+        # Non-mapping rejected
+        non_map = copy.deepcopy(base)
+        non_map["gpv"]["houses_by_subqueue"] = [1, 2]
+        assert "gpv.houses_by_subqueue: expected object or null, got list" in "\n".join(
+            validator(non_map)
+        ), kind

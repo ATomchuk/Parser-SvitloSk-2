@@ -1251,6 +1251,17 @@ terms:
     status: canonical
     since: "1.0"
 
+  - id: field.houses_by_subqueue
+    kind: field
+    uk: кількість будинків за підчергами
+    en: houses by subqueue
+    definition_uk: Опціональне nullable-поле gpv.houses_by_subqueue у тижневій і місячній аналітиці зі словником 12 ключів підчерг (1.1…6.2) і цілими невід'ємними лічильниками будинків еталонного реєстру періоду; мультипідчергові будинки враховуються в кожній своїй підчерзі (sum >= total_registry_houses).
+    definition_en: Optional nullable gpv.houses_by_subqueue field in weekly and monthly analytics mapping the 12 subqueue keys (1.1…6.2) to non-negative integer house counts from the period reference registry; multi-subqueue houses count toward each assigned subqueue (sum >= total_registry_houses).
+    code_refs: [src/core/analytics.py, src/core/stats_guard.py]
+    status: canonical
+    since: "1.0"
+    notes: Схеми stats-weekly.schema.json і stats-monthly.schema.json (data_contract 1.2).
+
   - id: process.subqueues_sync
     kind: process
     uk: контур довідника підчерг
