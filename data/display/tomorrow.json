@@ -3,23 +3,66 @@
   "dataset": "display",
   "slice": "tomorrow",
   "date": "2026-12-26",
-  "generated_at": "2026-12-25T21:23:28+02:00",
-  "last_change_at": null,
+  "generated_at": "2026-12-25T21:32:33+02:00",
+  "last_change_at": "2026-12-25T21:32:33+02:00",
   "sources_checked_at": {
-    "emergency": "2026-12-25T21:02:49+02:00",
+    "emergency": "2026-12-25T21:32:33+02:00",
     "planned": "2026-12-25T21:20:49+02:00"
   },
   "status": "ok",
   "counts": {
-    "total_events": 0,
-    "emergency_active": 0,
+    "total_events": 1,
+    "emergency_active": 1,
     "planned_active": 0,
     "upcoming": 0,
     "completed": 0,
-    "settlements": 0,
-    "houses": 0
+    "settlements": 1,
+    "houses": 28
   },
-  "sections": [],
+  "sections": [
+    {
+      "unit_type": "starostynskyi_okrug",
+      "okrug_id": "baglaivskyi",
+      "name": "Баглаївський старостинський округ",
+      "settlements": [
+        {
+          "settlement_id": "UA68040390240069418",
+          "name": "с. Загірне",
+          "events": [
+            {
+              "id": "em-UA68040390240069418-20261225T2117-02ecdf",
+              "kind": "emergency",
+              "state": "active",
+              "is_overdue": false,
+              "starts_at": "2026-12-25T21:17:00+02:00",
+              "ends_at": "2026-12-26T03:17:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-25T21:32:33+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Дружби",
+                  "houses_count": 14
+                },
+                {
+                  "name": "вул. Європейська",
+                  "houses_count": 10
+                },
+                {
+                  "name": "вул. Загірнянська",
+                  "houses_count": 3
+                },
+                {
+                  "name": "пров. Праці",
+                  "houses_count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "upcoming_preview": {
     "events_count": 0,
     "next_date": null,
