@@ -4,7 +4,7 @@
     "major": 1,
     "minor": 3
   },
-  "generated_at": "2026-12-25T00:03:29+02:00",
+  "generated_at": "2026-12-25T06:20:48+02:00",
   "datasets": {
     "emergency/today": {
       "path": "data/emergency/today.json",
@@ -41,26 +41,26 @@
     "planned/today": {
       "path": "data/planned/today.json",
       "schema_version": "1.0",
-      "sha256": "1ad6c6b16afa3a423c7f7d7d50e2951c0d40762b501e9aa4dd52f9841b0be10e",
-      "generated_at": "2026-12-25T00:03:29+02:00",
+      "sha256": "29943be883b694bac45a9b70d93714816d9e5b62490a28a96ce7428b694491b3",
+      "generated_at": "2026-12-25T06:20:48+02:00",
       "date": "2026-12-25",
       "status": "ok"
     },
     "planned/tomorrow": {
       "path": "data/planned/tomorrow.json",
       "schema_version": "1.0",
-      "sha256": "7130388d39f6d2e2dba458b6914f5ab7fcc505cc74dc7958e0d34c8a3c615021",
-      "generated_at": "2026-12-25T00:03:29+02:00",
+      "sha256": "b714b353bdead419546f4fd25db9e0727d087edd025835fdff2ab6ffb79e41c1",
+      "generated_at": "2026-12-25T06:20:48+02:00",
       "date": "2026-12-26",
-      "status": "waiting"
+      "status": "ok"
     },
     "planned/upcoming": {
       "path": "data/planned/upcoming.json",
       "schema_version": "1.0",
-      "sha256": "0cedcf0f6dd76c1242f52baf1affa366c2abfc850a283aceb4a65f5c7a303adc",
-      "generated_at": "2026-12-25T00:03:29+02:00",
+      "sha256": "5a6dec542fa77a2969dff05a14021a4f029782745f82be5bae62aea7ba363fc4",
+      "generated_at": "2026-12-25T06:20:48+02:00",
       "date": null,
-      "status": "waiting"
+      "status": "ok"
     },
     "stats/daily": {
       "path": "data/stats/daily.json",
