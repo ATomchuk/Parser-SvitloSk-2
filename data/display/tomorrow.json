@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "dataset": "display",
+  "slice": "tomorrow",
+  "date": "2026-12-26",
+  "generated_at": "2026-12-25T21:23:28+02:00",
+  "last_change_at": null,
+  "sources_checked_at": {
+    "emergency": "2026-12-25T21:02:49+02:00",
+    "planned": "2026-12-25T21:20:49+02:00"
+  },
+  "status": "ok",
+  "counts": {
+    "total_events": 0,
+    "emergency_active": 0,
+    "planned_active": 0,
+    "upcoming": 0,
+    "completed": 0,
+    "settlements": 0,
+    "houses": 0
+  },
+  "sections": [],
+  "upcoming_preview": {
+    "events_count": 0,
+    "next_date": null,
+    "horizon_to": "2027-01-01"
+  }
+}

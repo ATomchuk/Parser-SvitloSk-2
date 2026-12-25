@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "dataset": "display",
+  "slice": "summary",
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T21:23:28+02:00",
+  "status": "ok",
+  "outages_today": {
+    "emergency_active": 0,
+    "planned_active": 0,
+    "upcoming": 0,
+    "completed": 1,
+    "settlements": 1,
+    "houses": 95,
+    "has_overdue": false,
+    "last_change_at": "2026-12-25T16:20:49+02:00"
+  },
+  "gpv": {
+    "today": {
+      "date": "2026-12-25",
+      "status": "waiting",
+      "revision": 0,
+      "updated_at": "2026-12-25T00:03:29+02:00",
+      "has_outages": false,
+      "intervals": {
+        "1.1": [],
+        "1.2": [],
+        "2.1": [],
+        "2.2": [],
+        "3.1": [],
+        "3.2": [],
+        "4.1": [],
+        "4.2": [],
+        "5.1": [],
+        "5.2": [],
+        "6.1": [],
+        "6.2": []
+      },
+      "hours_by_subqueue": {
+        "1.1": 0.0,
+        "1.2": 0.0,
+        "2.1": 0.0,
+        "2.2": 0.0,
+        "3.1": 0.0,
+        "3.2": 0.0,
+        "4.1": 0.0,
+        "4.2": 0.0,
+        "5.1": 0.0,
+        "5.2": 0.0,
+        "6.1": 0.0,
+        "6.2": 0.0
+      }
+    },
+    "tomorrow": {
+      "date": "2026-12-26",
+      "status": "initial",
+      "revision": 1,
+      "updated_at": "2026-12-25T21:23:28+02:00",
+      "has_outages": true,
+      "max_hours": 3.0
+    }
+  },
+  "yesterday": {
+    "date": "2026-12-24",
+    "emergency_events": 8,
+    "planned_events": 2,
+    "affected_houses": 9669,
+    "affected_pct": 64.9,
+    "gpv_avg_hours": 1.7,
+    "combined_avg_hours": 3.1,
+    "max_outage_hours": 11.5,
+    "top_settlement": {
+      "name": "с. Драчі",
+      "events": 2,
+      "houses": 125,
+      "max_hours": 11.5
+    }
+  },
+  "subqueues": {
+    "reference_version": "2026-12-22",
+    "addresses_total": 14887,
+    "last_batch_changes": 217
+  },
+  "health": {
+    "state": "ok",
+    "checked_at": "2026-12-25T21:23:28+02:00",
+    "stale_contours": []
+  }
+}
