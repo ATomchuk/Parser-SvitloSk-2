@@ -603,9 +603,9 @@ def test_guard_gpv_days_hours_by_subqueue_weekly_and_monthly() -> None:
         bad_types["gpv"]["days"][0]["hours_by_subqueue"]["1.2"] = "2.0"
         joined_types = "\n".join(validator(bad_types))
         assert "gpv.days[0].hours_by_subqueue[1.1]: expected number, got True" in joined_types, kind
-        assert (
-            "gpv.days[0].hours_by_subqueue[1.2]: expected number, got '2.0'" in joined_types
-        ), kind
+        assert "gpv.days[0].hours_by_subqueue[1.2]: expected number, got '2.0'" in joined_types, (
+            kind
+        )
 
         # Missing key and unexpected extra key rejected
         bad_keys = copy.deepcopy(base)

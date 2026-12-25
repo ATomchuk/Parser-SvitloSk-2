@@ -207,7 +207,10 @@ def write_subqueues_outputs(
         data_dir / "subqueues" / "tree.json", build.tree_payload, ignore_keys=ignore_gen
     )
     registry_changed = write_json_if_changed(
-        data_dir / "subqueues" / "registry.json", build.registry_payload, ignore_keys=ignore_gen
+        data_dir / "subqueues" / "registry.json",
+        build.registry_payload,
+        ignore_keys=ignore_gen,
+        indent=None,
     )
     changes_changed = write_json_if_changed(
         data_dir / "subqueues" / "changes.json", build.changes_payload, ignore_keys=ignore_gen

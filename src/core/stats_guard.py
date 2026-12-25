@@ -391,26 +391,19 @@ def _validate_common(
                     missing_sqs = sorted(expected_sqs - actual_sqs)
                     extra_sqs = sorted(str(k) for k in actual_sqs - expected_sqs)
                     if missing_sqs:
-                        violations.append(
-                            f"gpv.houses_by_subqueue: missing keys {missing_sqs}"
-                        )
+                        violations.append(f"gpv.houses_by_subqueue: missing keys {missing_sqs}")
                     if extra_sqs:
-                        violations.append(
-                            f"gpv.houses_by_subqueue: unexpected keys {extra_sqs}"
-                        )
+                        violations.append(f"gpv.houses_by_subqueue: unexpected keys {extra_sqs}")
                     for sq in SUBQUEUE_IDS:
                         if sq not in houses_by_sq:
                             continue
                         cnt = houses_by_sq[sq]
                         if not _is_int(cnt):
                             violations.append(
-                                f"gpv.houses_by_subqueue[{sq}]: expected integer, "
-                                f"got {cnt!r}"
+                                f"gpv.houses_by_subqueue[{sq}]: expected integer, got {cnt!r}"
                             )
                         elif cnt < 0:
-                            violations.append(
-                                f"gpv.houses_by_subqueue[{sq}]: negative value {cnt}"
-                            )
+                            violations.append(f"gpv.houses_by_subqueue[{sq}]: negative value {cnt}")
             gpv_days = gpv.get("days")
             if isinstance(gpv_days, Sequence) and not isinstance(gpv_days, (str, bytes)):
                 expected_sqs = set(SUBQUEUE_IDS)

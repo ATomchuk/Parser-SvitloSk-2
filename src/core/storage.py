@@ -56,9 +56,14 @@ def atomic_write_bytes(path: Path, data: bytes) -> None:
         raise
 
 
-def atomic_write_json(path: Path, payload: Any, *, indent: int = 2) -> None:
-    """Serialize payload as UTF-8 LF JSON and write atomically."""
-    encoded = (json.dumps(payload, indent=indent, ensure_ascii=False) + "\n").encode("utf-8")
+def atomic_write_json(path: Path, payload: Any, *, indent: int | None = 2) -> None:
+    """Serialize payload as UTF-8 LF JSON (compact when indent=None) and write atomically."""
+    if indent is None:
+        encoded = (json.dumps(payload, separators=(",", ":"), ensure_ascii=False) + "\n").encode(
+            "utf-8"
+        )
+    else:
+        encoded = (json.dumps(payload, indent=indent, ensure_ascii=False) + "\n").encode("utf-8")
     atomic_write_bytes(path, encoded)
 
 
@@ -78,6 +83,7 @@ def write_json_if_changed(
     payload: Mapping[str, Any],
     *,
     ignore_keys: frozenset[str] = frozenset({"generated_at"}),
+    indent: int | None = 2,
 ) -> bool:
     """Write JSON atomically only when semantic payload differs from existing file."""
     try:
@@ -89,7 +95,7 @@ def write_json_if_changed(
         next_bytes = canonical_json_bytes(_strip_ignored(payload, ignore_keys))
         if prev_bytes == next_bytes:
             return False
-    atomic_write_json(path, payload)
+    atomic_write_json(path, payload, indent=indent)
     return True
 
 

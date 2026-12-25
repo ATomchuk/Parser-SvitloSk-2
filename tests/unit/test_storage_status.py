@@ -11,6 +11,7 @@ import pytest
 from jsonschema import Draft202012Validator, FormatChecker
 
 from src.core.clock import KYIV_TZ
+from src.core.manifest import canonical_sha256
 from src.core.status import (
     UnrecognizedObservation,
     update_contour_status,
@@ -305,3 +306,48 @@ def test_skip_write_if_unchanged_behavior(tmp_path: Path) -> None:
     assert st_next["last_checked_at"] == "2026-12-05T00:05:00+02:00"
     tel_day2 = tmp_path / "operational" / "telemetry" / "2026-12-05.jsonl"
     assert len(tel_day2.read_text(encoding="utf-8").splitlines()) == 1
+
+
+def test_write_json_if_changed_compact_and_manifest_sha(tmp_path: Path) -> None:
+    target = tmp_path / "subqueues" / "registry.json"
+    base_payload: dict[str, Any] = {
+        "schema_version": "1.0",
+        "generated_at": "2026-12-25T10:00:00+02:00",
+        "status": "ok",
+        "items": [{"street": "вул. Миру", "houses": ["1", "2"]}],
+    }
+
+    # First write as pretty JSON and record manifest sha256.
+    atomic_write_json(target, base_payload, indent=2)
+    pretty_bytes = target.read_bytes()
+    pretty_sha = canonical_sha256(read_json(target))
+
+    # Rewriting compactly with same semantic payload and newer generated_at is a no-op.
+    same_semantic = {**base_payload, "generated_at": "2026-12-25T11:00:00+02:00"}
+    assert write_json_if_changed(target, same_semantic, indent=None) is False
+    assert target.read_bytes() == pretty_bytes
+
+    # Writing updated semantic payload with indent=None produces compact single-line JSON.
+    updated_payload = {
+        **base_payload,
+        "generated_at": "2026-12-25T12:00:00+02:00",
+        "items": [{"street": "вул. Миру", "houses": ["1", "2", "3"]}],
+    }
+    assert write_json_if_changed(target, updated_payload, indent=None) is True
+    compact_bytes = target.read_bytes()
+    assert compact_bytes.endswith(b"\n")
+    assert compact_bytes.count(b"\n") == 1
+    assert b": " not in compact_bytes
+    assert len(compact_bytes) < len(
+        (json.dumps(updated_payload, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    )
+    assert canonical_sha256(read_json(target)) == canonical_sha256(updated_payload)
+    assert canonical_sha256(read_json(target)) != pretty_sha
+
+    # Repeating compact write with only generated_at changed returns False.
+    updated_same = {**updated_payload, "generated_at": "2026-12-25T13:00:00+02:00"}
+    assert write_json_if_changed(target, updated_same, indent=None) is False
+
+    # Manifest sha256 matches canonical_sha256 regardless of on-disk indent.
+    manifest = refresh_manifest(tmp_path, datetime(2026, 12, 25, 13, 5, tzinfo=KYIV_TZ))
+    assert manifest["datasets"]["subqueues/registry"]["sha256"] == canonical_sha256(updated_payload)

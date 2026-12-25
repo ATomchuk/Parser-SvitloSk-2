@@ -827,6 +827,14 @@ def build_pages_site(
                         parsed = read_json(target_file)
                         if parsed is not None:
                             atomic_write_bytes(target_file, canonical_json_bytes(parsed))
+            elif subdir == "display":
+                # Minify display channel files in the Pages artifact while keeping data/ readable.
+                for display_name in ("today.json", "tomorrow.json", "summary.json"):
+                    target_file = site_data / "display" / display_name
+                    if target_file.is_file():
+                        parsed = read_json(target_file)
+                        if parsed is not None:
+                            atomic_write_bytes(target_file, canonical_json_bytes(parsed))
 
     return output_dir / "status" / "index.html"
 

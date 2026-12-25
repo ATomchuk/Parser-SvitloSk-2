@@ -2,6 +2,18 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Оптимізації Фази 1: CI-форматування, мініфікація `display/` на Pages і компактний `registry.json` — 2026-12-25
+
+### Змінено
+- **Мініфікація `data/display/` у GitHub Pages ([`src/core/panel.py`](src/core/panel.py)):** при збірці `_site/data/display/` файли `today.json`, `tomorrow.json` та `summary.json` записуються компактно через `canonical_json_bytes()` зі збереженням читабельного вигляду в гілці `data`.
+- **Компактний запис `subqueues/registry.json` ([`src/core/storage.py`](src/core/storage.py), [`src/core/subqueues/serialize.py`](src/core/subqueues/serialize.py)):** `atomic_write_json()` і `write_json_if_changed()` отримали параметр `indent: int | None = 2` (при `None` — `separators=(",", ":")`); `registry.json` тепер зберігається компактно без зміни `canonical_sha256` у `manifest.json` (`tree.json` і `changes.json` лишаються у `indent=2`).
+
+### Виправлено
+- **CI `ruff format` ([`src/core/stats_guard.py`](src/core/stats_guard.py), [`tests/unit/test_stats_guard.py`](tests/unit/test_stats_guard.py)):** приведено форматування до стандарту проєкту (`ruff format --check` знову зелений на всіх файлах).
+
+### Тести
+- Додано перевірки мініфікації `_site/data/display/*.json` та незмінності `canonical_sha256` у [`tests/unit/test_panel.py`](tests/unit/test_panel.py) і тест компактного запису/ідемпотентності `write_json_if_changed(..., indent=None)` у [`tests/unit/test_storage_status.py`](tests/unit/test_storage_status.py).
+
 ## Похідний канал для табло дисплея `data/display/` та `data_contract 1.4` — 2026-12-25
 
 ### Додано

@@ -10,6 +10,7 @@ from typing import Any
 from src.core.clock import KYIV_TZ, FixedClock
 from src.core.config import load_config
 from src.core.gpv import ALL_LIGHT_GRID_48, SUBQUEUE_IDS
+from src.core.manifest import canonical_sha256
 from src.core.panel import build_pages_site, render_panel_html
 from src.core.rollover import build_empty_gpv_slice, run_rollover
 from src.core.status import (
@@ -146,6 +147,42 @@ def test_render_panel_html_and_build_pages_site_with_xss_escaping(tmp_path: Path
         },
     )
     atomic_write_json(
+        data_dir / "display" / "today.json",
+        {
+            "schema_version": "1.0",
+            "dataset": "display",
+            "slice": "today",
+            "date": "2026-11-29",
+            "generated_at": "2026-11-29T12:00:00+02:00",
+            "status": "ok",
+            "sections": [],
+        },
+    )
+    atomic_write_json(
+        data_dir / "display" / "tomorrow.json",
+        {
+            "schema_version": "1.0",
+            "dataset": "display",
+            "slice": "tomorrow",
+            "date": "2026-11-30",
+            "generated_at": "2026-11-29T12:00:00+02:00",
+            "status": "ok",
+            "sections": [],
+        },
+    )
+    atomic_write_json(
+        data_dir / "display" / "summary.json",
+        {
+            "schema_version": "1.0",
+            "dataset": "display",
+            "slice": "summary",
+            "date": "2026-11-29",
+            "generated_at": "2026-11-29T12:00:00+02:00",
+            "status": "ok",
+            "health": {"state": "ok", "checked_at": None, "stale_contours": []},
+        },
+    )
+    atomic_write_json(
         data_dir / "status" / "subqueues-review.json",
         {
             "items": [
@@ -193,6 +230,14 @@ def test_render_panel_html_and_build_pages_site_with_xss_escaping(tmp_path: Path
     assert len(site_reg_bytes) <= len(src_reg_bytes)
     assert json.loads(site_reg_bytes.decode("utf-8")) == json.loads(src_reg_bytes.decode("utf-8"))
     assert (site_dir / "data" / "subqueues" / "changes.json").is_file()
+    for disp_name in ("today.json", "tomorrow.json", "summary.json"):
+        src_disp_bytes = (data_dir / "display" / disp_name).read_bytes()
+        site_disp_bytes = (site_dir / "data" / "display" / disp_name).read_bytes()
+        assert b"\n" not in site_disp_bytes
+        assert len(site_disp_bytes) < len(src_disp_bytes)
+        src_disp_obj = json.loads(src_disp_bytes.decode("utf-8"))
+        site_disp_obj = json.loads(site_disp_bytes.decode("utf-8"))
+        assert canonical_sha256(site_disp_obj) == canonical_sha256(src_disp_obj)
     assert not (site_dir / "data" / "subqueues" / "state.json").exists()
     assert not (site_dir / "data" / "operational").exists()
 
