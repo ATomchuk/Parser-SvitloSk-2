@@ -10,3 +10,4 @@
 {"at":"2026-12-25T10:02:41+02:00","contour":"emergency","data_changed":false,"details":{"events_count":0,"pages_fetched":1,"unrecognized_count":0},"error":null,"run_id":"51751905225","source_state":"ok","status":"ok","trigger":"workflow_dispatch"}
 {"at":"2026-12-25T11:20:50+02:00","contour":"planned","data_changed":true,"details":{"events_count":1,"pages_fetched":1,"unrecognized_count":0},"error":null,"run_id":"51762036039","source_state":"ok","status":"ok","trigger":"workflow_dispatch"}
 {"at":"2026-12-25T12:32:48+02:00","contour":"emergency","data_changed":false,"details":{"events_count":0,"pages_fetched":1,"unrecognized_count":0},"error":null,"run_id":"51771033172","source_state":"ok","status":"ok","trigger":"workflow_dispatch"}
+{"at":"2026-12-25T13:41:29+02:00","contour":"planned","data_changed":true,"details":{"events_count":1,"pages_fetched":1,"unrecognized_count":0},"error":null,"run_id":"51779430869","source_state":"ok","status":"ok","trigger":"schedule"}
