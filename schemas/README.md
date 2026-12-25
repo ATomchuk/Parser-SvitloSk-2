@@ -23,6 +23,8 @@
 | [`community-profile.schema.json`](community-profile.schema.json) | Профіль громади | `data/reference/community-profile.json` |
 | [`address-rules.schema.json`](address-rules.schema.json) | Редакторські правила адрес | `data/reference/address-rules.json` |
 | [`exclusions.schema.json`](exclusions.schema.json) | Чорний список | `data/reference/exclusions.json` |
+| [`display-outages.schema.json`](display-outages.schema.json) | Легка стрічка аварійних і планових відключень для табло SvitloSk | `data/display/today.json`, `data/display/tomorrow.json` |
+| [`display-summary.schema.json`](display-summary.schema.json) | Оперативне зведення «Зараз + Вчора» для табло SvitloSk | `data/display/summary.json` |
 
 ## Валідація
 
@@ -30,7 +32,7 @@
 uv run python tools/validate_schemas.py
 ```
 
-Скрипт перевіряє всі 18 активних схем Draft 2020-12, `terminology/terms.yaml`, приклади в [`docs/07`](../docs/07-data-contracts.md) та [`docs/03`](../docs/03-community-profile.md), `config.yaml` і довідники `data/reference/*.json`.
+Скрипт перевіряє всі 20 активних схем Draft 2020-12, `terminology/terms.yaml`, приклади в [`docs/07`](../docs/07-data-contracts.md) та [`docs/03`](../docs/03-community-profile.md), `config.yaml` і довідники `data/reference/*.json`.
 
 ## Правила зміни
 

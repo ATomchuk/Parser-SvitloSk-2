@@ -311,6 +311,7 @@
 | `dataset.stats` | аналітика відключень | outage analytics | data/stats/, data/archive/stats/ |
 | `dataset.stats_monthly` | місячна аналітика відключень | monthly outage analytics | data/stats/monthly.json, data/archive/stats/monthly/ |
 | `dataset.stats_ops` | операційна аналітика контурів | operational contour analytics | data/stats/ops-weekly.json, data/archive/stats/ops/ |
+| `dataset.display` | канал дисплея SvitloSk | SvitloSk display channel | data/display/today.json, data/display/tomorrow.json, data/display/summary.json |
 
 ---
 

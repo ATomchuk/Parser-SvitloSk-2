@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from src.core.clock import format_iso
+from src.core.display import refresh_display_channel
 from src.core.houses import natural_sort_key
 from src.core.storage import refresh_manifest, write_gzip_json, write_json_if_changed
 
@@ -231,6 +232,7 @@ def write_subqueues_outputs(
 
     manifest_refreshed = False
     if tree_changed or registry_changed or changes_changed:
+        refresh_display_channel(data_dir, now, current_contour_ok="subqueues-sync")
         refresh_manifest(data_dir, now)
         manifest_refreshed = True
 

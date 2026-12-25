@@ -14,6 +14,7 @@ from zoneinfo import ZoneInfo
 
 from src.core.clock import KYIV_TZ, Clock, SystemClock, ensure_aware, format_iso
 from src.core.config import AppConfig, GpvSelectorsConfig, NewsSelectorsConfig, load_config
+from src.core.display import refresh_display_channel
 from src.core.gpv.grammar import (
     ALL_LIGHT_GRID_48,
     SUBQUEUE_IDS,
@@ -703,6 +704,7 @@ def run_gpv_contour(
 
     changed = write_json_if_changed(slice_path, updated_slice)
     if changed or not (data_dir / "manifest.json").is_file():
+        refresh_display_channel(data_dir, now, current_contour_ok=contour)
         refresh_manifest(data_dir, now)
 
     raw_paths: list[str] = []

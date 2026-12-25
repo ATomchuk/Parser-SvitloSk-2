@@ -745,7 +745,7 @@ def test_monthly_rollover_freeze_ready_manifest_and_retention(tmp_path: Path) ->
 
     manifest = read_json(tmp_path / "manifest.json")
     assert manifest is not None
-    assert manifest["data_contract"] == {"major": 1, "minor": 3}
+    assert manifest["data_contract"] == {"major": 1, "minor": 4}
     assert manifest["datasets"]["stats/monthly/2026-12"]["sha256"] == canonical_sha256(
         monthly_payload
     )

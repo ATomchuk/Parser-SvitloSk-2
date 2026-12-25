@@ -84,6 +84,8 @@ def main() -> int:
         "subqueue-state.schema.json",
         "subqueue-review.schema.json",
         "subqueue-excluded.schema.json",
+        "display-outages.schema.json",
+        "display-summary.schema.json",
     ]
     if len(docs07_blocks) != len(expected_07):
         print(

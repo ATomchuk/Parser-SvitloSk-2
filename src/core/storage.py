@@ -30,6 +30,9 @@ SHOWCASE_DATASETS: tuple[tuple[str, str, tuple[str, str]], ...] = (
     ("subqueues/tree", "subqueues", ("subqueues", "tree.json")),
     ("subqueues/registry", "subqueues", ("subqueues", "registry.json")),
     ("subqueues/changes", "subqueues", ("subqueues", "changes.json")),
+    ("display/today", "display", ("display", "today.json")),
+    ("display/tomorrow", "display", ("display", "tomorrow.json")),
+    ("display/summary", "display", ("display", "summary.json")),
 )
 
 

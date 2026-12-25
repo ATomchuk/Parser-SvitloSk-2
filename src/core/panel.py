@@ -45,6 +45,7 @@ _COPY_DIRS: tuple[str, ...] = (
     "emergency",
     "planned",
     "gpv",
+    "display",
     "stats",
     "subqueues",
     "status",
@@ -426,6 +427,21 @@ def _render_changelog_and_links(data_dir: Path, *, data_prefix: str) -> str:
         ("manifest.json", f"{data_prefix}/manifest.json"),
         ("gpv/today.json", f"{data_prefix}/gpv/today.json"),
         ("gpv/tomorrow.json", f"{data_prefix}/gpv/tomorrow.json"),
+        *(
+            (("display/today.json", f"{data_prefix}/display/today.json"),)
+            if (data_dir / "display" / "today.json").is_file()
+            else ()
+        ),
+        *(
+            (("display/tomorrow.json", f"{data_prefix}/display/tomorrow.json"),)
+            if (data_dir / "display" / "tomorrow.json").is_file()
+            else ()
+        ),
+        *(
+            (("display/summary.json", f"{data_prefix}/display/summary.json"),)
+            if (data_dir / "display" / "summary.json").is_file()
+            else ()
+        ),
         ("emergency/today.json", f"{data_prefix}/emergency/today.json"),
         ("planned/today.json", f"{data_prefix}/planned/today.json"),
         ("planned/tomorrow.json", f"{data_prefix}/planned/tomorrow.json"),

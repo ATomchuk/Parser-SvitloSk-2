@@ -14,6 +14,7 @@ from zoneinfo import ZoneInfo
 from src.core.clock import KYIV_TZ, Clock, SystemClock, ensure_aware
 from src.core.community import CommunityIndex, SettlementRecord
 from src.core.config import AppConfig, EventlistSelectorsConfig, load_config
+from src.core.display import refresh_display_channel
 from src.core.html import (
     block_sha256,
     element_has_classes,
@@ -605,6 +606,7 @@ def run_outages_contour(
             raw_paths.append(raw_file.relative_to(data_dir).as_posix())
 
     if changed or not (data_dir / "manifest.json").is_file():
+        refresh_display_channel(data_dir, now, current_contour_ok=kind)
         refresh_manifest(data_dir, now)
 
     update_contour_status(

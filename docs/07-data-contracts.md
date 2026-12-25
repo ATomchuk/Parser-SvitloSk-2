@@ -1,6 +1,6 @@
 # 07. Контракти даних
 
-> Актуально · Оновлено: 2026-12-24 · Джерело істини: цей документ + `schemas/*.schema.json`
+> Актуально · Оновлено: 2026-12-25 · Джерело істини: цей документ + `schemas/*.schema.json`
 
 Власний формат даних `schema_version: "1.0"`. Без зворотної сумісності зі старим SvitloSk.
 
@@ -25,6 +25,10 @@ data/
   gpv/
     today.json
     tomorrow.json
+  display/
+    today.json
+    tomorrow.json
+    summary.json
   status/
     emergency.json
     planned.json
@@ -309,7 +313,7 @@ data/
   "schema_version": "1.0",
   "data_contract": {
     "major": 1,
-    "minor": 3
+    "minor": 4
   },
   "generated_at": "2026-11-28T06:35:15+02:00",
   "datasets": {
@@ -325,7 +329,7 @@ data/
 }
 ```
 
-> **Версіонування контракту:** `src/core/manifest.py` емітує `"data_contract": {"major": 1, "minor": 3}` (містить `stats/monthly`, архівні ключі `stats/weekly/<YYYY-WNN>`, `stats/monthly/<YYYY-MM>` із канонічним `sha256` та опціональні nullable-поля `gpv.houses_by_subqueue` і `gpv.days[].hours_by_subqueue` у `stats/weekly` і `stats/monthly`). Поле `data_contract` у `schemas/manifest.schema.json` опціональне для зворотної сумісності. `major` збільшується лише за несумісних змін, `minor` — за сумісних доповнень.
+> **Версіонування контракту:** `src/core/manifest.py` емітує `"data_contract": {"major": 1, "minor": 4}` (додано похідний канал для табло дисплея `display/{today,tomorrow,summary}`; раніше — `stats/monthly`, архівні ключі `stats/weekly/<YYYY-WNN>`, `stats/monthly/<YYYY-MM>` із канонічним `sha256` та опціональні nullable-поля `gpv.houses_by_subqueue` і `gpv.days[].hours_by_subqueue` у `stats/weekly` і `stats/monthly`). Поле `data_contract` у `schemas/manifest.schema.json` опціональне для зворотної сумісності. `major` збільшується лише за несумісних змін, `minor` — за сумісних доповнень.
 
 ---
 
@@ -1075,6 +1079,165 @@ data/
 
 ---
 
+## 9.2. Канал для табло дисплея (`display/today.json`, `display/tomorrow.json`, `display/summary.json`)
+
+Похідний zero-HTTP канал (ADR-010), що оновлюється in-process перед `refresh_manifest()`. Схеми: `schemas/display-outages.schema.json` і `schemas/display-summary.schema.json`.
+
+### `display/today.json` / `display/tomorrow.json`
+
+```json
+{
+  "schema_version": "1.0",
+  "dataset": "display",
+  "slice": "today",
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T16:20:49+02:00",
+  "last_change_at": "2026-12-25T16:20:49+02:00",
+  "sources_checked_at": {
+    "emergency": "2026-12-25T16:02:32+02:00",
+    "planned": "2026-12-25T16:20:49+02:00"
+  },
+  "status": "ok",
+  "counts": {
+    "total_events": 1,
+    "emergency_active": 0,
+    "planned_active": 0,
+    "upcoming": 0,
+    "completed": 1,
+    "settlements": 1,
+    "houses": 5
+  },
+  "sections": [
+    {
+      "unit_type": "starostynskyi_okrug",
+      "okrug_id": "velykocherniatynskyi",
+      "name": "Великочернятинський старостинський округ",
+      "settlements": [
+        {
+          "settlement_id": "UA68040390390071245",
+          "name": "с. Малий Чернятин",
+          "events": [
+            {
+              "id": "pl-UA68040390390071245-20261225T0900-556778",
+              "kind": "planned",
+              "state": "completed",
+              "is_overdue": false,
+              "starts_at": "2026-12-25T09:00:00+02:00",
+              "ends_at": "2026-12-25T16:00:00+02:00",
+              "resolved_at": "2026-12-25T16:20:49+02:00",
+              "changed_at": "2026-12-25T16:20:49+02:00",
+              "last_change_type": "state_changed",
+              "streets": [
+                {
+                  "name": "вул. Центральна",
+                  "houses_count": 5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+### `display/summary.json`
+
+```json
+{
+  "schema_version": "1.0",
+  "dataset": "display",
+  "slice": "summary",
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T16:20:49+02:00",
+  "status": "ok",
+  "outages_today": {
+    "emergency_active": 0,
+    "planned_active": 0,
+    "upcoming": 0,
+    "completed": 1,
+    "settlements": 1,
+    "houses": 5,
+    "has_overdue": false,
+    "last_change_at": "2026-12-25T16:20:49+02:00"
+  },
+  "gpv": {
+    "today": {
+      "date": "2026-12-25",
+      "status": "waiting",
+      "revision": 0,
+      "updated_at": "2026-12-25T00:03:29+02:00",
+      "has_outages": false,
+      "intervals": {
+        "1.1": [],
+        "1.2": [],
+        "2.1": [],
+        "2.2": [],
+        "3.1": [],
+        "3.2": [],
+        "4.1": [],
+        "4.2": [],
+        "5.1": [],
+        "5.2": [],
+        "6.1": [],
+        "6.2": []
+      },
+      "hours_by_subqueue": {
+        "1.1": 0.0,
+        "1.2": 0.0,
+        "2.1": 0.0,
+        "2.2": 0.0,
+        "3.1": 0.0,
+        "3.2": 0.0,
+        "4.1": 0.0,
+        "4.2": 0.0,
+        "5.1": 0.0,
+        "5.2": 0.0,
+        "6.1": 0.0,
+        "6.2": 0.0
+      }
+    },
+    "tomorrow": {
+      "date": "2026-12-26",
+      "status": "waiting",
+      "revision": 0,
+      "updated_at": "2026-12-25T00:03:29+02:00",
+      "has_outages": false,
+      "max_hours": 0.0
+    }
+  },
+  "yesterday": {
+    "date": "2026-12-24",
+    "emergency_events": 8,
+    "planned_events": 0,
+    "affected_houses": 262,
+    "affected_pct": 1.8,
+    "gpv_avg_hours": 0.0,
+    "combined_avg_hours": 11.5,
+    "max_outage_hours": 11.5,
+    "top_settlement": {
+      "name": "с. Драчі",
+      "events": 2,
+      "houses": 125,
+      "max_hours": 11.5
+    }
+  },
+  "subqueues": {
+    "reference_version": "2026-12-22",
+    "addresses_total": 14887,
+    "last_batch_changes": 42
+  },
+  "health": {
+    "state": "ok",
+    "checked_at": "2026-12-25T16:20:49+02:00",
+    "stale_contours": []
+  }
+}
+```
+
+---
+
 ## 10. Формат і сумісність (`schema_version`)
 
 - `schema_version` (`"1.0"`) — технічна позначка структури JSON-файлу (не є версією самого парсера чи релізу).
@@ -1104,4 +1267,4 @@ data/
 
 ## 13. Статус контрактів (`canonical`)
 
-> Усі **16 JSON Schema** (`address-slice`, `gpv-slice`, `status`, `unrecognized-addresses`, `manifest`, `stats-{daily,weekly}`, `subqueue-{tree,registry,changes,state,review,excluded}`, `community-profile`, `address-rules`, `exclusions`) та всі процеси й терміни в `terminology/terms.yaml` (включно з `process.subqueues_sync` → [`run_subqueues_sync.py`](../src/runners/run_subqueues_sync.py)) мають статус **`canonical`**.
+> Усі **20 JSON Schema** (`address-slice`, `gpv-slice`, `status`, `unrecognized-addresses`, `manifest`, `stats-{daily,weekly,monthly,ops-weekly}`, `subqueue-{tree,registry,changes,state,review,excluded}`, `display-{outages,summary}`, `community-profile`, `address-rules`, `exclusions`) та всі процеси й терміни в `terminology/terms.yaml` (включно з `process.subqueues_sync` → [`run_subqueues_sync.py`](../src/runners/run_subqueues_sync.py)) мають статус **`canonical`**.

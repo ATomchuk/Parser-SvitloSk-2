@@ -18,6 +18,8 @@ REQUIRED_SCHEMAS = frozenset(
         "address-rules.schema.json",
         "address-slice.schema.json",
         "community-profile.schema.json",
+        "display-outages.schema.json",
+        "display-summary.schema.json",
         "exclusions.schema.json",
         "gpv-slice.schema.json",
         "manifest.schema.json",
@@ -119,6 +121,8 @@ def test_doc_examples_validate_against_schemas() -> None:
         "subqueue-state.schema.json",
         "subqueue-review.schema.json",
         "subqueue-excluded.schema.json",
+        "display-outages.schema.json",
+        "display-summary.schema.json",
     ]
     assert len(blocks_07) == len(expected_07)
     for block, schema_name in zip(blocks_07, expected_07, strict=True):

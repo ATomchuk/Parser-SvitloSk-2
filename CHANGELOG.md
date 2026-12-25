@@ -2,6 +2,20 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Похідний канал для табло дисплея `data/display/` та `data_contract 1.4` — 2026-12-25
+
+### Додано
+- **Схеми та ADR:** додано `ADR-010` у [`docs/adr/0001-architecture-and-owner-decisions.md`](docs/adr/0001-architecture-and-owner-decisions.md) та 2 нові JSON Schema Draft 2020-12: [`schemas/display-outages.schema.json`](schemas/display-outages.schema.json) (`display/today.json`, `display/tomorrow.json`) і [`schemas/display-summary.schema.json`](schemas/display-summary.schema.json) (`display/summary.json`).
+- **Чисте ядро й CLI:** реалізовано [`src/core/display.py`](src/core/display.py) (`build_display_outages()`, `build_display_summary()`, `refresh_display_channel()`) і тонкий раннер [`src/runners/run_display.py`](src/runners/run_display.py). Групування виконується за канонічним порядком громади (адмінцентр → старостинські округи), сортування подій — за станом (`active` → `upcoming` → `restored` → `completed` → `canceled`), типом (`emergency` → `planned`) і `starts_at`; у кожній події замість номерів будинків публікується компактний список `streets: [{name, houses_count}]`, відсортований за `(-houses_count, name)`. У `summary.json` — компактні інтервали ГПВ по 12 підчергах, коротка статистика лише за вчора (`D-1`, включно з `max_outage_hours` і `top_settlement`), версія й зміни `subqueues` та `health`.
+- **Інтеграція без нових cron/HTTP:** `refresh_display_channel()` викликається перед `refresh_manifest()` у [`src/core/eventlist.py`](src/core/eventlist.py), [`src/core/gpv/engine.py`](src/core/gpv/engine.py), [`src/core/rollover.py`](src/core/rollover.py) та [`src/core/subqueues/serialize.py`](src/core/subqueues/serialize.py); набори `display/{today,tomorrow,summary}` додано в `SHOWCASE_DATASETS` ([`src/core/storage.py`](src/core/storage.py)) і у віддзеркалення/посилання [`src/core/panel.py`](src/core/panel.py).
+
+### Змінено
+- **Версія контракту ([`src/core/manifest.py`](src/core/manifest.py)):** `DATA_CONTRACT_MINOR` підвищено з `3` до `4` (`data_contract: {major: 1, minor: 4}`).
+
+### Документація та тести
+- Синхронізовано [`docs/01-charter-and-scope.md`](docs/01-charter-and-scope.md), [`schemas/README.md`](schemas/README.md), [`terminology/terms.yaml`](terminology/terms.yaml) (`dataset.display`), [`docs/14-terminology.md`](docs/14-terminology.md), [`docs/07-data-contracts.md`](docs/07-data-contracts.md) (§1, §8, §9.2, §13), [`tools/validate_schemas.py`](tools/validate_schemas.py) і [`tests/unit/test_contracts.py`](tests/unit/test_contracts.py).
+- Додано [`tests/unit/test_display.py`](tests/unit/test_display.py); оновлено очікування `data_contract.minor == 4` у [`tests/unit/test_manifest.py`](tests/unit/test_manifest.py) та [`tests/unit/test_analytics_rollover.py`](tests/unit/test_analytics_rollover.py).
+
 ## Подобова розбивка ГПВ `gpv.days[].hours_by_subqueue` та `data_contract 1.3` — 2026-12-24
 
 ### Додано

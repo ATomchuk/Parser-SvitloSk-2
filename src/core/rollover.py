@@ -17,6 +17,7 @@ from src.core.clock import KYIV_TZ, Clock, SystemClock, day_bounds, ensure_aware
 from src.core.config import AppConfig
 from src.core.constants import ALL_LIGHT_GRID_48 as ALL_LIGHT_GRID_48
 from src.core.constants import SUBQUEUE_IDS as SUBQUEUE_IDS
+from src.core.display import refresh_display_channel
 from src.core.stats_pipeline import (
     _available_raw_archive_dates as _available_raw_archive_dates,
 )
@@ -933,6 +934,7 @@ def run_rollover(
                 run_id=run_id,
                 trigger=trigger,
             )
+            refresh_display_channel(data_dir, now, current_contour_ok="rollover")
             refresh_manifest(data_dir, now)
             update_contour_status(
                 data_dir,
@@ -1089,6 +1091,7 @@ def run_rollover(
         monthly_completion_grace_days=config.retention.monthly_completion_grace_days,
     )
     pruned_paths.extend(subq_pruned)
+    refresh_display_channel(data_dir, now, current_contour_ok="rollover")
     refresh_manifest(data_dir, now)
 
     update_contour_status(
