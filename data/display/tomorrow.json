@@ -3,19 +3,19 @@
   "dataset": "display",
   "slice": "tomorrow",
   "date": "2026-12-26",
-  "generated_at": "2026-12-25T21:32:33+02:00",
-  "last_change_at": "2026-12-25T21:32:33+02:00",
+  "generated_at": "2026-12-25T22:02:32+02:00",
+  "last_change_at": "2026-12-25T22:02:32+02:00",
   "sources_checked_at": {
-    "emergency": "2026-12-25T21:32:33+02:00",
+    "emergency": "2026-12-25T22:02:32+02:00",
     "planned": "2026-12-25T21:20:49+02:00"
   },
   "status": "ok",
   "counts": {
-    "total_events": 1,
+    "total_events": 2,
     "emergency_active": 1,
     "planned_active": 0,
     "upcoming": 0,
-    "completed": 0,
+    "completed": 1,
     "settlements": 1,
     "houses": 28
   },
@@ -30,15 +30,44 @@
           "name": "с. Загірне",
           "events": [
             {
-              "id": "em-UA68040390240069418-20261225T2117-02ecdf",
+              "id": "em-UA68040390240069418-20261225T1915-02ecdf",
               "kind": "emergency",
               "state": "active",
               "is_overdue": false,
+              "starts_at": "2026-12-25T19:15:00+02:00",
+              "ends_at": "2026-12-26T17:30:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-25T22:02:32+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Дружби",
+                  "houses_count": 14
+                },
+                {
+                  "name": "вул. Європейська",
+                  "houses_count": 10
+                },
+                {
+                  "name": "вул. Загірнянська",
+                  "houses_count": 3
+                },
+                {
+                  "name": "пров. Праці",
+                  "houses_count": 1
+                }
+              ]
+            },
+            {
+              "id": "em-UA68040390240069418-20261225T2117-02ecdf",
+              "kind": "emergency",
+              "state": "restored",
+              "is_overdue": false,
               "starts_at": "2026-12-25T21:17:00+02:00",
               "ends_at": "2026-12-26T03:17:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-25T21:32:33+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-25T22:02:32+02:00",
+              "changed_at": "2026-12-25T22:02:32+02:00",
+              "last_change_type": "restored",
               "streets": [
                 {
                   "name": "вул. Дружби",
