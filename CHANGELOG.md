@@ -2,6 +2,12 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Оптимізації Фази 2: виділення `retention.py` і `subqueues/pipeline.py` — 2026-12-25
+
+### Змінено
+- **Модуль retention ([`src/core/retention.py`](src/core/retention.py), [`src/core/rollover.py`](src/core/rollover.py)):** винесено `prune_retention()`, `prune_subqueues_history()` та допоміжні парсери/захист попереднього місяця в окремий чистий модуль; у `rollover.py` залишено реекспорт для повної сумісності.
+- **Тонкий раннер `subqueues-sync` ([`src/core/subqueues/pipeline.py`](src/core/subqueues/pipeline.py), [`src/runners/run_subqueues_sync.py`](src/runners/run_subqueues_sync.py)):** оркестрацію `execute_subqueues_sync()` і `SubqueuesSyncOutcome` перенесено в чисте ядро, а `run_subqueues_sync.py` зведено до тонкої CLI-обгортки (~85 рядків) із реекспортом.
+
 ## Оптимізації Фази 1: CI-форматування, мініфікація `display/` на Pages і компактний `registry.json` — 2026-12-25
 
 ### Змінено
