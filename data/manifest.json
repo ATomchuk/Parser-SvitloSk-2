@@ -4,94 +4,94 @@
     "major": 1,
     "minor": 4
   },
-  "generated_at": "2026-12-25T23:32:30+02:00",
+  "generated_at": "2026-12-26T00:03:29+02:00",
   "datasets": {
     "display/summary": {
       "path": "data/display/summary.json",
       "schema_version": "1.0",
-      "sha256": "885475289c86f756c45953d292f74ef00444ff3c07f99d10ccfff290e7c1a69c",
-      "generated_at": "2026-12-25T23:32:30+02:00",
-      "date": "2026-12-25",
+      "sha256": "38e6668780626dc01231894c5c0cb9626bdbdc966a1add9aca0c29d517ba9319",
+      "generated_at": "2026-12-26T00:03:29+02:00",
+      "date": "2026-12-26",
       "status": "ok"
     },
     "display/today": {
       "path": "data/display/today.json",
       "schema_version": "1.0",
-      "sha256": "d3263e21a102b92af3fe7cecd4c3755f0499a8c2d91b50c921c00953125283ae",
-      "generated_at": "2026-12-25T23:32:30+02:00",
-      "date": "2026-12-25",
+      "sha256": "6770a9e4cdfa5784371a126a211cbaf41dc46731c24279b2da90ad159953ec0c",
+      "generated_at": "2026-12-26T00:03:29+02:00",
+      "date": "2026-12-26",
       "status": "ok"
     },
     "display/tomorrow": {
       "path": "data/display/tomorrow.json",
       "schema_version": "1.0",
-      "sha256": "7b407ea50fa8697a09e442fce53ba824e16fc77f54db6d311979f9e2735892d6",
-      "generated_at": "2026-12-25T23:32:30+02:00",
-      "date": "2026-12-26",
+      "sha256": "0b3c5005ce5ed295ba8d1ad09a8530d4009ec780260307f4cc2f8d8bbfc01806",
+      "generated_at": "2026-12-26T00:03:29+02:00",
+      "date": "2026-12-27",
       "status": "ok"
     },
     "emergency/today": {
       "path": "data/emergency/today.json",
       "schema_version": "1.0",
-      "sha256": "9f7cbd7f35d0b10cc90734eb4421549b7fd87a92ad544afacb25c3fa19923f31",
-      "generated_at": "2026-12-25T23:32:30+02:00",
-      "date": "2026-12-25",
+      "sha256": "99db0f5907a34840fa79b7e12e7fc50143bc24f6fedf94d3ddb90c89eb2d6c3b",
+      "generated_at": "2026-12-26T00:03:29+02:00",
+      "date": "2026-12-26",
       "status": "ok"
     },
     "emergency/tomorrow": {
       "path": "data/emergency/tomorrow.json",
       "schema_version": "1.0",
-      "sha256": "b2bae42d170ac5da4f34aeaec7064fca7294dd5a2b6674c204b1809449e0c566",
-      "generated_at": "2026-12-25T23:32:30+02:00",
-      "date": "2026-12-26",
+      "sha256": "1fed6a64aa81fb71df2cda26b74509c67829c9fd470c091cdfaaae68c6256e83",
+      "generated_at": "2026-12-26T00:03:29+02:00",
+      "date": "2026-12-27",
       "status": "ok"
     },
     "gpv/today": {
       "path": "data/gpv/today.json",
       "schema_version": "1.0",
-      "sha256": "e68ba06c1f4a66cbf99db48fb53f9fb1c5da8d595261c732552c81c4b0607791",
-      "generated_at": "2026-12-25T00:03:29+02:00",
-      "date": "2026-12-25",
-      "status": "waiting"
+      "sha256": "6ca1ee45973d5e1a569a1a5c73c08a9a1f36bf9b5e5c03eade4337e8aaa13e84",
+      "generated_at": "2026-12-26T00:03:29+02:00",
+      "date": "2026-12-26",
+      "status": "ok"
     },
     "gpv/tomorrow": {
       "path": "data/gpv/tomorrow.json",
       "schema_version": "1.0",
-      "sha256": "b2f708025673df8938ab4fa717c5b5ae3294b85d0dab9a77115290ed513ad385",
-      "generated_at": "2026-12-25T21:23:28+02:00",
-      "date": "2026-12-26",
-      "status": "ok"
+      "sha256": "2877868c6f3504cd67a981085ef09df826a0f48c60cfb49321519e3b4c3aabbb",
+      "generated_at": "2026-12-26T00:03:29+02:00",
+      "date": "2026-12-27",
+      "status": "waiting"
     },
     "planned/today": {
       "path": "data/planned/today.json",
       "schema_version": "1.0",
-      "sha256": "10cb39551412bafc8a464af074572a731b9c856894a6149d272c7133eb17c217",
-      "generated_at": "2026-12-25T16:20:49+02:00",
-      "date": "2026-12-25",
+      "sha256": "3d70165ce74e376ce1e5631f1114abe3eb2bdd54f4e5a2749efdba3c647d51da",
+      "generated_at": "2026-12-26T00:03:29+02:00",
+      "date": "2026-12-26",
       "status": "ok"
     },
     "planned/tomorrow": {
       "path": "data/planned/tomorrow.json",
       "schema_version": "1.0",
-      "sha256": "b714b353bdead419546f4fd25db9e0727d087edd025835fdff2ab6ffb79e41c1",
-      "generated_at": "2026-12-25T06:20:48+02:00",
-      "date": "2026-12-26",
-      "status": "ok"
+      "sha256": "01a02805c8e4b4df8001930d5e95762f5b98079401d1af03d93fd20103eedb3f",
+      "generated_at": "2026-12-26T00:03:29+02:00",
+      "date": "2026-12-27",
+      "status": "waiting"
     },
     "planned/upcoming": {
       "path": "data/planned/upcoming.json",
       "schema_version": "1.0",
-      "sha256": "5a6dec542fa77a2969dff05a14021a4f029782745f82be5bae62aea7ba363fc4",
-      "generated_at": "2026-12-25T06:20:48+02:00",
+      "sha256": "f0a6dec9c8abe672e00cb15635b2dd468640e8396a442a19cfe12b36efad961e",
+      "generated_at": "2026-12-26T00:03:29+02:00",
       "date": null,
-      "status": "ok"
+      "status": "waiting"
     },
     "stats/daily": {
       "path": "data/stats/daily.json",
       "schema_version": "1.0",
-      "sha256": "451e08303d1959dba0f85e9eef1420d7d2fe6d738848b1d5c9e3afa857531606",
-      "generated_at": "2026-12-25T00:03:29+02:00",
-      "date": "2026-12-24",
+      "sha256": "f6a72983902120c72113b959f79e0bec005f55f85db3218547fac86de87deae4",
+      "generated_at": "2026-12-26T00:03:29+02:00",
+      "date": "2026-12-25",
       "status": "ok"
     },
     "stats/ops-weekly": {
