@@ -1,6 +1,6 @@
 # Документи проєкту Parser-SvitloSk 2 — індекс
 
-> Статус: **сервісний індекс (навігація)** · Оновлено: 2026-12-07 · Мова: uk (en — похідна, див. [docs/19 §6](19-core-docs-transformation.md#6-двомовність-uk--en))
+> Статус: **сервісний індекс (навігація)** · Оновлено: 2026-12-25 · Мова: uk (en — похідна, див. [docs/19 §6](19-core-docs-transformation.md#6-двомовність-uk--en))
 > Джерело істини: `schemas/*.schema.json` > [`terminology/terms.yaml`](../terminology/terms.yaml) + [naming-rules](../terminology/naming-rules.md) > [docs/01](01-charter-and-scope.md) + [ADR-0001](adr/0001-architecture-and-owner-decisions.md).
 > **Публікація:** архівні оцінки (`docs/15`, `docs/16`) та окремий пакет `local-inspector/` у публічному репозиторії **не публікуються** (див. `.gitignore`); решта документів, включно з `docs/adr/`, `AGENTS.md` та `.agents/skills/`, доступна публічно.
 > Цей файл **не переозначує факти** — він лише показує, де вони живуть. Правило «один факт — один власник» — [docs/19 §4](19-core-docs-transformation.md#4-карта-власників-фактів-single-source-of-truth).
@@ -25,12 +25,12 @@
 
 ---
 
-## 2. Основні документи `docs/00..20`
+## 2. Основні документи `docs/00..22`
 
 | № | Файл | Клас | Статус | Роль / джерело істини |
 |---|---|---|---|---|
 | 00 | [00-glossary-and-concepts.md](00-glossary-and-concepts.md) | нормативний | актуальний | Глосарій і базові поняття |
-| 01 | [01-charter-and-scope.md](01-charter-and-scope.md) | нормативний | актуальний | Межі проєкту (IN/OUT); узгоджено з `ADR-009` |
+| 01 | [01-charter-and-scope.md](01-charter-and-scope.md) | нормативний | актуальний | Межі проєкту (IN/OUT); узгоджено з `ADR-009`, `ADR-010` |
 | 02 | [02-source-analysis.md](02-source-analysis.md) | нормативний | актуальний | Дос'є `hoe.com.ua`; XLSX — окреме джерело `subqueues` |
 | 03 | [03-community-profile.md](03-community-profile.md) | похідний | актуальний | Профіль громади (67 н.п.) |
 | 04 | [04-address-editorial-rules.md](04-address-editorial-rules.md) | нормативний | актуальний | Адресні правила й виключення |
@@ -49,9 +49,9 @@
 | 17 | [17-modernization-plan.md](17-modernization-plan.md) | робочий | актуальний | Майстер-план `subqueues` + `stats`; **Етап 0.8** — перегляд основної документації |
 | 18 | [18-subqueues-readiness-review.md](18-subqueues-readiness-review.md) | робочий | актуальний | Ревізія готовності: факти, блокери, рекомендації |
 | 19 | [19-core-docs-transformation.md](19-core-docs-transformation.md) | робочий | актуальний | План трансформації документації (W0–W5), двомовність |
-| 20 | [20-modernization-analysis-and-optimization.md](20-modernization-analysis-and-optimization.md) | робочий | актуальний (P0/P1 + Хвилі 1–2 виконано) | Аналіз модернізації (`subqueues` + `stats`), емпірика кронів, беклог оптимізації |
+| 20 | [20-modernization-analysis-and-optimization.md](20-modernization-analysis-and-optimization.md) | робочий | актуальний (P0/P1 + Хвилі 1–3 виконано) | Аналіз модернізації (`subqueues` + `stats`), емпірика кронів, беклог оптимізації |
 | 21 | [21-stats-specification.md](21-stats-specification.md) | нормативний | актуальний | Специфікація модуля аналітики (`stats`: `ST-1`..`ST-13`) |
-| 22 | [22-subqueues-address-quality-and-street-verification.md](22-subqueues-address-quality-and-street-verification.md) | робочий | проєкт | Якість адрес довідника підчерг (`AQ-1`..`AQ-7`) і механізм звірки вулиць громади |
+| 22 | [22-subqueues-address-quality-and-street-verification.md](22-subqueues-address-quality-and-street-verification.md) | робочий | виконано (`AQ-1..7`, `street-verify`) | Якість адрес довідника підчерг (`AQ-1`..`AQ-7`) і механізм звірки вулиць громади |
 | — | [`adr/0001-architecture-and-owner-decisions.md`](adr/0001-architecture-and-owner-decisions.md) | нормативний | актуальний | Консолідовані ADR-001…010 |
 | — | [`en/README.md`](en/README.md) | похідний | B1-пілот | Англомовний інформативний шар (`docs/en/00`, `docs/en/01`); uk — джерело |
 

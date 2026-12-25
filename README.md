@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/ATomchuk/Parser-SvitloSk-2/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ATomchuk/Parser-SvitloSk-2/actions/workflows/ci.yml)
 
-> Стан: production (7 контурів + `subqueues` + `stats`, P0/P1 та Хвилі 1–3) · Оновлено: 2026-12-21 · Python 3.12 · GitHub Actions · GitHub Pages · Беклог: [`docs/20`](docs/20-modernization-analysis-and-optimization.md)
+> Стан: production (7 контурів + `subqueues` + `stats` + `display`, `data_contract 1.4`, Хвилі 1–3) · Оновлено: 2026-12-25 · Python 3.12 · GitHub Actions · GitHub Pages · Беклог: [`docs/20`](docs/20-modernization-analysis-and-optimization.md)
 
 Незалежний відкритий комплекс із **трьох мережевих парсерів**, ізольованого довідника адрес і похідної аналітики, що перетворює офіційні публікації
 АТ «Хмельницькобленерго» на чисті, структуровані JSON-дані про електропостачання у
@@ -25,7 +25,8 @@
 | **Планові знеструмлення** | адреси громади (ремонти) | `data/planned/{today,tomorrow,upcoming}.json` |
 | **ГПВ** | текстові повідомлення, 12 підчерг, без адрес | `data/gpv/{today,tomorrow}.json` |
 | **Довідник підчерг** | офіційний XLSX «Черги на відключення» → житлова адреса → підчерга | `data/subqueues/{tree,registry,changes}.json` |
-| **Аналітика** | похідні добові/тижневі зведення з архівів, без нових HTTP | `data/stats/{daily,weekly}.json` |
+| **Аналітика** | похідні добові/тижневі/місячні та операційні зведення, без нових HTTP | `data/stats/{daily,weekly,monthly,ops-weekly}.json` |
+| **Канал дисплея** | легкі структуровані зрізи для табло SvitloSk (без номерів будинків), без нових HTTP | `data/display/{today,tomorrow,summary}.json` |
 
 Контури виконання (окремі зовнішні крони):
 
@@ -36,7 +37,7 @@
 5. **`subqueues-sync`** — `05:48` / `14:48`, довідник адрес із XLSX.
 6. **`stats`** — у складі `run_daily_rollover` о `00:03`.
 
-Плюс **естафета доби** (`00:03`): ротація `tomorrow → today`, архів, `upcoming → tomorrow`, очищення 10/30 днів.
+Плюс **естафета доби** (`00:03`): ротація `tomorrow → today`, архів, `upcoming → tomorrow`, очищення `10/35` днів (місячні архіви `stats/monthly` — `14` міс.).
 
 ```mermaid
 flowchart LR
@@ -95,7 +96,7 @@ flowchart LR
 | [`docs/21-stats-specification.md`](docs/21-stats-specification.md) | Специфікація модуля аналітики (`stats`) |
 | [`docs/README.md`](docs/README.md) | Індекс усієї документації |
 | [`docs/en/README.md`](docs/en/README.md) | Англомовний інформативний шар (пілот B1; uk — джерело) |
-| [`schemas/`](schemas/) | 16 нормативних JSON Schema Draft 2020-12 |
+| [`schemas/`](schemas/) | 20 нормативних JSON Schema Draft 2020-12 |
 | [`terminology/`](terminology/) | Машинний реєстр термінів (`terms.yaml`) і правила найменування |
 
 > Внутрішні документи (`docs/15`, `docs/16` — архівні оцінки; `local-inspector/` — локальний пакет інспектора) у публічному репозиторії не публікуються (див. [`.gitignore`](.gitignore)); решта документації, включно з `AGENTS.md` та `.agents/skills/`, доступна публічно.
@@ -112,6 +113,7 @@ uv run python -m src.runners.run_planned --config config.yaml --data-dir data
 uv run python -m src.runners.run_gpv_today --config config.yaml --data-dir data
 uv run python -m src.runners.run_gpv_tomorrow --config config.yaml --data-dir data
 uv run python -m src.runners.run_subqueues_sync --config config.yaml --data-dir data
+uv run python -m src.runners.run_display --data-dir data
 uv run python tools/quality_metrics.py --data-dir data
 uv run python tools/schedule_advisor.py --data-dir data
 ```
@@ -130,4 +132,4 @@ uv run python tools/schedule_advisor.py --data-dir data
 дедупліковані `schedule`-запуски, quiet no-op коміти (`--quiet-noop`), умовний деплой панелі GitHub Pages (`panel.yml`) та утиліти перевірки якості, replay і аналізу кронів
 (`tools/quality_metrics.py`, `tools/replay_day.py`, `tools/schedule_advisor.py`).
 
-Модулі `subqueues` і `stats` (Етапи 0–5 плану [`docs/17`](docs/17-modernization-plan.md)) та P0/P1 оптимізації вже в бою; подальший розвиток точності `stats` і архітектурні покращення відстежуються в [`docs/20`](docs/20-modernization-analysis-and-optimization.md).
+Модулі `subqueues`, `stats` (`daily`, `weekly`, `monthly`, `ops-weekly`, `data_contract 1.1–1.3`), канал дисплея `data/display/` (`ADR-010`, `data_contract 1.4`), офлайн-звірка вулиць `tools/street_verifier/` та P0/P1 + Хвилі 1–3 оптимізації реалізовані; беклог v2 відстежується в [`docs/20`](docs/20-modernization-analysis-and-optimization.md) та [`docs/12`](docs/12-implementation-roadmap.md).

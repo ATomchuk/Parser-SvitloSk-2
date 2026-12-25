@@ -1,6 +1,6 @@
 # 12. План реалізації (Фаза B)
 
-> Актуально (реалізовано Етапи 0–7, Етапи 1–5 `docs/17`, P0/P1 та Хвилі 1–2 `docs/20`) · Оновлено: 2026-12-07 · Джерело істини: цей документ для порядку робіт і структури коду · Беклог: [`docs/20`](20-modernization-analysis-and-optimization.md)
+> Актуально (реалізовано Етапи 0–7, Етапи 1–5 `docs/17`, P0/P1, Хвилі 1–3 `docs/20`, `street-verify`, `stats/monthly` і `data/display/`) · Оновлено: 2026-12-25 · Джерело істини: цей документ для порядку робіт і структури коду · Беклог: [`docs/20`](20-modernization-analysis-and-optimization.md)
 
 Порядок виконання після затвердження документації. **Фаза A (docs + schemas), етап A.5 (термінологія) та всі Етапи 0–7 виконані.**
 
@@ -146,12 +146,14 @@ property-тести (`intervals ↔ grid_48`, `base + delta`, зацементо
 | 1.4 | 2026-12-02 | Додано `ADR-009` і скоуп `subqueues`/`stats`; Етап 0.8 (перегляд основної документації) і Етапи 1–5 — у `docs/17`; ревізія — `docs/18`; план трансформації документації — `docs/19` |
 | 1.5 | 2026-12-03 | **Етап 0.8 завершено** (хвилі W0–W5 за `docs/19`): `ADR-009`/`ADR-010`, узгоджений скоуп, терміни/валідатор, операції/DoD, двомовний каркас (en-пілот) |
 | 1.6 | 2026-12-07 | **Етапи 1–5 (`subqueues`, `stats`), P0/P1 і Хвилі 1–2 виконано** у production: `src/core/analytics.py`, `src/core/stats_pipeline.py`, `subqueues-sync`, `combined` + `by_okruh`, специфікація [`docs/21`](21-stats-specification.md) |
+| 1.7 | 2026-12-25 | **Хвиля 3, `street-verify`, `stats/monthly` (`1.1–1.3`) і `data/display/` (`ADR-010`, `1.4`) виконано**: `ops-weekly.json`, `unmatched_by_street`, розведення `gpv-tomorrow`, [`tools/street_verifier/`](../tools/street_verifier/__main__.py), місячна аналітика з чернетками/бекфілом, `gpv.houses_by_subqueue`, `gpv.days[].hours_by_subqueue`, похідний канал `data/display/{today,tomorrow,summary}.json` (`streets: [{name, houses_count}]`, `yesterday.max_outage_hours`, `top_settlement`) |
 
 ---
 
-## 12. Подальші роботи (Хвиля 3 та v2)
+## 12. Подальші роботи (беклог v2)
 
-Базова ітерація (Етапи 0–7), а також Етапи 1–5 плану [`docs/17`](17-modernization-plan.md) (`subqueues`, `stats`) і P0/P1 + Хвилі 1–2 модернізації **реалізовані в production**. Подальший розвиток ведеться за беклогом [`docs/20`](20-modernization-analysis-and-optimization.md):
+Базова ітерація (Етапи 0–7), Етапи 1–5 плану [`docs/17`](17-modernization-plan.md), P0/P1 + Хвилі 1–3 [`docs/20`](20-modernization-analysis-and-optimization.md), якість адрес `AQ-1..7` / `street-verify` ([`docs/22`](22-subqueues-address-quality-and-street-verification.md)), `stats/monthly` та канал дисплея `data/display/` **реалізовані**. У беклозі лишаються:
 
-1. **Хвиля 3 (`docs/20`)** — автоматизована тижнева операційна статистика `ops-weekly.json` (`ST-11` після ≥ 14 діб телеметрії), крос-чек незіставлених адрес із `subqueues` (`ST-9`), оптимізація збірок `panel.yml` і точкове доналаштування слотів кронів.
-2. **Беклог v2** — живий API-верифікатор `subqueues-verify` (окреме дослідження й затвердження).
+1. **`subqueues-verify` (v2)** — живий API-верифікатор підчерг (окреме дослідження й затвердження).
+2. **Двомовний шар документації (`docs/en/`, етап B2)** — повний переклад нормативних документів через `po4a`.
+3. **`local-inspector` (Етап 6, поза публічним репо)** — підтримка багатосегментних архівів і вкладок `subqueues`/`stats`.

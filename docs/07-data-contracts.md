@@ -29,12 +29,26 @@ data/
     today.json
     tomorrow.json
     summary.json
+  stats/
+    daily.json
+    weekly.json
+    monthly.json
+    ops-weekly.json
+  subqueues/
+    tree.json
+    registry.json
+    changes.json
+    state.json
   status/
     emergency.json
     planned.json
     gpv-today.json
     gpv-tomorrow.json
     rollover.json
+    stats.json
+    subqueues-sync.json
+    subqueues-review.json
+    subqueues-excluded.json
     unrecognized-addresses.json
   operational/
     revisions/YYYY-MM-DD/*.jsonl.gz
@@ -44,6 +58,11 @@ data/
     emergency/YYYY-MM-DD.json
     planned/YYYY-MM-DD.json
     gpv/YYYY-MM-DD.json
+    stats/YYYY-MM-DD.json
+    stats/weekly/YYYY-Www.json
+    stats/monthly/YYYY-MM.json
+    stats/ops/YYYY-Www.json
+    subqueues/*.json.gz
 ```
 
 > Примітка: файл вітрини `status/index.html` формується як build-артефакт для GitHub Pages і не комітиться у гілку даних; оперативні логи `operational/runs/YYYY-MM-DD.jsonl` зберігаються як артефакти GitHub Actions (10 днів).
