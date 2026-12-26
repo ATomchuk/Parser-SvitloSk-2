@@ -4,37 +4,37 @@
     "major": 1,
     "minor": 4
   },
-  "generated_at": "2026-12-26T08:02:33+02:00",
+  "generated_at": "2026-12-26T08:32:45+02:00",
   "datasets": {
     "display/summary": {
       "path": "data/display/summary.json",
       "schema_version": "1.0",
-      "sha256": "327b1f8f0846398bb5cc993898aac3c4591b6d69bc8874962b0b2d7e67fe8f6d",
-      "generated_at": "2026-12-26T08:02:33+02:00",
+      "sha256": "f9e298dff4f0c2ca375f57eb5bc62f943bb93fbca93ffec88e2b3ed3b4a7d67d",
+      "generated_at": "2026-12-26T08:32:45+02:00",
       "date": "2026-12-26",
       "status": "ok"
     },
     "display/today": {
       "path": "data/display/today.json",
       "schema_version": "1.0",
-      "sha256": "2cd1851021365b5fc9fe601fb4894c834889836a15f4f84717cd411be36d3388",
-      "generated_at": "2026-12-26T08:02:33+02:00",
+      "sha256": "2cca42ea10aa8b15985dea469718a7a85a8cf92e2bc37f511ddae933e1e97e08",
+      "generated_at": "2026-12-26T08:32:45+02:00",
       "date": "2026-12-26",
       "status": "ok"
     },
     "display/tomorrow": {
       "path": "data/display/tomorrow.json",
       "schema_version": "1.0",
-      "sha256": "a7cf9d66c48f977a7fbd60fe39786709025c5550000d68245e0770fbc15a5284",
-      "generated_at": "2026-12-26T08:02:33+02:00",
+      "sha256": "880c543a0129d20114b29dd39648087dcdc5200f7e643fa9543b7fce07630130",
+      "generated_at": "2026-12-26T08:32:45+02:00",
       "date": "2026-12-27",
       "status": "ok"
     },
     "emergency/today": {
       "path": "data/emergency/today.json",
       "schema_version": "1.0",
-      "sha256": "6ff73e7b309d35d184d90e0eefb88bbb317a5c9350f74d455f034e73c3aec3df",
-      "generated_at": "2026-12-26T08:02:33+02:00",
+      "sha256": "46d261142bb1818f7424b3d143bc9e55ee204219cd5c3564316b7de4b9b29b5d",
+      "generated_at": "2026-12-26T08:32:45+02:00",
       "date": "2026-12-26",
       "status": "ok"
     },
