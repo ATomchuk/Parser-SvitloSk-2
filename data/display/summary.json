@@ -3,7 +3,7 @@
   "dataset": "display",
   "slice": "summary",
   "date": "2026-12-26",
-  "generated_at": "2026-12-26T04:46:52+02:00",
+  "generated_at": "2026-12-26T06:02:33+02:00",
   "status": "ok",
   "outages_today": {
     "emergency_active": 1,
@@ -108,7 +108,7 @@
   },
   "health": {
     "state": "ok",
-    "checked_at": "2026-12-26T04:46:52+02:00",
+    "checked_at": "2026-12-26T06:02:33+02:00",
     "stale_contours": []
   }
 }
