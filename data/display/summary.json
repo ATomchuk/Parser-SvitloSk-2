@@ -2,103 +2,78 @@
   "schema_version": "1.0",
   "dataset": "display",
   "slice": "summary",
-  "date": "2026-12-26",
-  "generated_at": "2026-12-26T21:32:32+02:00",
+  "date": "2026-12-27",
+  "generated_at": "2026-12-27T00:03:28+02:00",
   "status": "ok",
   "outages_today": {
     "emergency_active": 0,
     "planned_active": 0,
     "upcoming": 0,
-    "completed": 2,
-    "settlements": 1,
-    "houses": 28,
+    "completed": 0,
+    "settlements": 0,
+    "houses": 0,
     "has_overdue": false,
-    "last_change_at": "2026-12-26T21:32:32+02:00"
+    "last_change_at": null
   },
   "gpv": {
     "today": {
-      "date": "2026-12-26",
-      "status": "initial",
-      "revision": 1,
-      "updated_at": "2026-12-26T00:03:29+02:00",
-      "has_outages": true,
+      "date": "2026-12-27",
+      "status": "waiting",
+      "revision": 0,
+      "updated_at": "2026-12-27T00:03:28+02:00",
+      "has_outages": false,
       "intervals": {
-        "1.1": [
-          {
-            "from": "20:00",
-            "to": "22:00"
-          }
-        ],
+        "1.1": [],
         "1.2": [],
-        "2.1": [
-          {
-            "from": "17:00",
-            "to": "20:00"
-          }
-        ],
-        "2.2": [
-          {
-            "from": "17:00",
-            "to": "20:00"
-          }
-        ],
+        "2.1": [],
+        "2.2": [],
         "3.1": [],
         "3.2": [],
         "4.1": [],
         "4.2": [],
-        "5.1": [
-          {
-            "from": "15:00",
-            "to": "17:00"
-          }
-        ],
-        "5.2": [
-          {
-            "from": "15:00",
-            "to": "17:00"
-          }
-        ],
+        "5.1": [],
+        "5.2": [],
         "6.1": [],
         "6.2": []
       },
       "hours_by_subqueue": {
-        "1.1": 2.0,
+        "1.1": 0.0,
         "1.2": 0.0,
-        "2.1": 3.0,
-        "2.2": 3.0,
+        "2.1": 0.0,
+        "2.2": 0.0,
         "3.1": 0.0,
         "3.2": 0.0,
         "4.1": 0.0,
         "4.2": 0.0,
-        "5.1": 2.0,
-        "5.2": 2.0,
+        "5.1": 0.0,
+        "5.2": 0.0,
         "6.1": 0.0,
         "6.2": 0.0
       }
     },
     "tomorrow": {
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "status": "waiting",
       "revision": 0,
-      "updated_at": "2026-12-26T00:03:29+02:00",
+      "updated_at": "2026-12-27T00:03:28+02:00",
       "has_outages": false,
       "max_hours": 0.0
     }
   },
   "yesterday": {
-    "date": "2026-12-25",
-    "emergency_events": 2,
-    "planned_events": 1,
-    "affected_houses": 123,
-    "affected_pct": 0.8,
-    "gpv_avg_hours": null,
-    "combined_avg_hours": 6.5,
-    "max_outage_hours": 7.0,
+    "date": "2026-12-26",
+    "emergency_events": 1,
+    "planned_events": 0,
+    "affected_houses": 6499,
+    "affected_pct": 43.7,
+    "gpv_avg_hours": 1.0,
+    "combined_avg_hours": 2.5,
+    "max_outage_hours": 21.5,
     "top_settlement": {
-      "name": "с. Малий Чернятин",
+      "name": "с. Загірне",
       "events": 1,
-      "houses": 95,
-      "max_hours": 7.0
+      "houses": 28,
+      "max_hours": 21.5
     }
   },
   "subqueues": {
@@ -108,7 +83,7 @@
   },
   "health": {
     "state": "ok",
-    "checked_at": "2026-12-26T21:32:32+02:00",
+    "checked_at": "2026-12-27T00:03:28+02:00",
     "stale_contours": []
   }
 }
