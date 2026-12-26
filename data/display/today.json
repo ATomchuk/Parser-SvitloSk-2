@@ -3,10 +3,10 @@
   "dataset": "display",
   "slice": "today",
   "date": "2026-12-26",
-  "generated_at": "2026-12-26T11:32:51+02:00",
-  "last_change_at": "2026-12-25T22:02:32+02:00",
+  "generated_at": "2026-12-26T12:02:36+02:00",
+  "last_change_at": "2026-12-26T12:02:36+02:00",
   "sources_checked_at": {
-    "emergency": "2026-12-26T11:32:51+02:00",
+    "emergency": "2026-12-26T12:02:36+02:00",
     "planned": "2026-12-26T11:20:53+02:00"
   },
   "status": "ok",
@@ -35,10 +35,10 @@
               "state": "active",
               "is_overdue": false,
               "starts_at": "2026-12-25T19:15:00+02:00",
-              "ends_at": "2026-12-26T17:30:00+02:00",
+              "ends_at": "2026-12-26T22:00:00+02:00",
               "resolved_at": null,
-              "changed_at": "2026-12-25T22:02:32+02:00",
-              "last_change_type": "added",
+              "changed_at": "2026-12-26T12:02:36+02:00",
+              "last_change_type": "time_changed",
               "streets": [
                 {
                   "name": "вул. Дружби",
