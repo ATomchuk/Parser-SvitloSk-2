@@ -4,29 +4,29 @@
     "major": 1,
     "minor": 4
   },
-  "generated_at": "2026-12-27T00:03:28+02:00",
+  "generated_at": "2026-12-27T00:54:12+02:00",
   "datasets": {
     "display/summary": {
       "path": "data/display/summary.json",
       "schema_version": "1.0",
-      "sha256": "4c5b49aaf3e84752b28cb598c1d9f405c1cc0d7fee0b3b07ab477cb0d948eac6",
-      "generated_at": "2026-12-27T00:03:28+02:00",
+      "sha256": "f02547017fff64a49b3513afde6b840344c5fce101a89ce3a915acb35fa667db",
+      "generated_at": "2026-12-27T00:54:12+02:00",
       "date": "2026-12-27",
       "status": "ok"
     },
     "display/today": {
       "path": "data/display/today.json",
       "schema_version": "1.0",
-      "sha256": "508c7db04ae0dae1c531d2cf23a3b5a28b2246594bf2557ea814c20d2167526a",
-      "generated_at": "2026-12-27T00:03:28+02:00",
+      "sha256": "caa6c7724ba495057519293fbe71ddb7233e3244114533935a57a34a71e1124e",
+      "generated_at": "2026-12-27T00:54:12+02:00",
       "date": "2026-12-27",
       "status": "ok"
     },
     "display/tomorrow": {
       "path": "data/display/tomorrow.json",
       "schema_version": "1.0",
-      "sha256": "6bc7a1f78c55fbade6336d1741df0a2f640840f98b140a6b443f09f5d36e8e26",
-      "generated_at": "2026-12-27T00:03:28+02:00",
+      "sha256": "b786e778d6ec1e6182d059b60630d5be4d87a739237fce60f0da6385a9c4fb30",
+      "generated_at": "2026-12-27T00:54:12+02:00",
       "date": "2026-12-28",
       "status": "ok"
     },
@@ -73,18 +73,18 @@
     "planned/tomorrow": {
       "path": "data/planned/tomorrow.json",
       "schema_version": "1.0",
-      "sha256": "730ea00ef0f9036ed8b54b2e741f1219e7efbac8ff2ed4ac74cc9ae13526f0a6",
-      "generated_at": "2026-12-27T00:03:28+02:00",
+      "sha256": "78ef131d675bf9b944d2a07bb1e78dfb9124bb0ec16a06f58f9c36defae48b1b",
+      "generated_at": "2026-12-27T00:54:12+02:00",
       "date": "2026-12-28",
-      "status": "waiting"
+      "status": "ok"
     },
     "planned/upcoming": {
       "path": "data/planned/upcoming.json",
       "schema_version": "1.0",
-      "sha256": "cc10815c14f44d3ea68ece2a5757a4e0a530fe9d2df6323e739f0cd8e6990ea5",
-      "generated_at": "2026-12-27T00:03:28+02:00",
+      "sha256": "c1121d035a454b94b089da34189125b6563c1d1b5ffe7910f29696ea726601ce",
+      "generated_at": "2026-12-27T00:54:12+02:00",
       "date": null,
-      "status": "waiting"
+      "status": "ok"
     },
     "stats/daily": {
       "path": "data/stats/daily.json",
