@@ -1,0 +1,963 @@
+{
+  "schema_version": "1.0",
+  "community_id": "UA68040390000011141",
+  "iso_week": "2026-W52",
+  "period": {
+    "from": "2026-12-21",
+    "to": "2026-12-27",
+    "covered_days": 7,
+    "expected_days": 7,
+    "missing_days": [],
+    "recompute_frozen": false
+  },
+  "generated_at": "2026-12-28T00:03:31+02:00",
+  "finalized_at": "2026-12-28T00:03:31+02:00",
+  "revision": 1,
+  "emergency": {
+    "data_available": true,
+    "coverage": "complete",
+    "events_count": 47,
+    "canceled_count": 0,
+    "affected_settlements": 31,
+    "unique_houses_week": 2449,
+    "house_outage_occurrences": 3533,
+    "total_house_hours": 7698.5,
+    "avg_hours_per_affected_house": 3.1,
+    "open_ended_events_count": 0,
+    "estimated_open_ended_house_hours": 0,
+    "affected_addresses_pct": 15.3,
+    "telemetry_issues_count": 0,
+    "peak_day": {
+      "date": "2026-12-24",
+      "unique_houses": 262,
+      "total_house_hours": 3014.1
+    },
+    "top_settlements": [
+      {
+        "settlement_id": "UA68040390200058016",
+        "settlement": "с. Драчі",
+        "events_count": 2,
+        "unique_houses_week": 125,
+        "total_house_hours": 1438.0
+      },
+      {
+        "settlement_id": "UA68040390240069418",
+        "settlement": "с. Загірне",
+        "events_count": 4,
+        "unique_houses_week": 28,
+        "total_house_hours": 842.4
+      },
+      {
+        "settlement_id": "UA68040390040075077",
+        "settlement": "с. Березне",
+        "events_count": 2,
+        "unique_houses_week": 53,
+        "total_house_hours": 609.7
+      },
+      {
+        "settlement_id": "UA68040390080057321",
+        "settlement": "с. Великі Мацевичі",
+        "events_count": 2,
+        "unique_houses_week": 204,
+        "total_house_hours": 595.0
+      },
+      {
+        "settlement_id": "UA68040390520057066",
+        "settlement": "с. Пихтії",
+        "events_count": 2,
+        "unique_houses_week": 48,
+        "total_house_hours": 552.2
+      },
+      {
+        "settlement_id": "UA68040390050060240",
+        "settlement": "с. Бовкуни",
+        "events_count": 2,
+        "unique_houses_week": 36,
+        "total_house_hours": 414.1
+      },
+      {
+        "settlement_id": "UA68040390100055340",
+        "settlement": "с. Вербородинці",
+        "events_count": 1,
+        "unique_houses_week": 91,
+        "total_house_hours": 373.9
+      },
+      {
+        "settlement_id": "UA68040390190072798",
+        "settlement": "с. Демківці",
+        "events_count": 2,
+        "unique_houses_week": 103,
+        "total_house_hours": 287.7
+      },
+      {
+        "settlement_id": "UA68040390230066077",
+        "settlement": "с. Жабче",
+        "events_count": 2,
+        "unique_houses_week": 95,
+        "total_house_hours": 265.3
+      },
+      {
+        "settlement_id": "UA68040390140039734",
+        "settlement": "с. Гнатки",
+        "events_count": 1,
+        "unique_houses_week": 60,
+        "total_house_hours": 246.6
+      }
+    ],
+    "days": [
+      {
+        "date": "2026-12-21",
+        "data_available": true,
+        "events_count": 0,
+        "unique_houses": 0,
+        "avg_hours_per_house": 0.0,
+        "total_house_hours": 0
+      },
+      {
+        "date": "2026-12-22",
+        "data_available": true,
+        "events_count": 6,
+        "unique_houses": 514,
+        "avg_hours_per_house": 1.8,
+        "total_house_hours": 931.7
+      },
+      {
+        "date": "2026-12-23",
+        "data_available": true,
+        "events_count": 16,
+        "unique_houses": 714,
+        "avg_hours_per_house": 1.9,
+        "total_house_hours": 1385.9
+      },
+      {
+        "date": "2026-12-24",
+        "data_available": true,
+        "events_count": 8,
+        "unique_houses": 262,
+        "avg_hours_per_house": 11.5,
+        "total_house_hours": 3014.1
+      },
+      {
+        "date": "2026-12-25",
+        "data_available": true,
+        "events_count": 2,
+        "unique_houses": 28,
+        "avg_hours_per_house": 4.8,
+        "total_house_hours": 133.0
+      },
+      {
+        "date": "2026-12-26",
+        "data_available": true,
+        "events_count": 1,
+        "unique_houses": 28,
+        "avg_hours_per_house": 21.5,
+        "total_house_hours": 603.2
+      },
+      {
+        "date": "2026-12-27",
+        "data_available": true,
+        "events_count": 14,
+        "unique_houses": 959,
+        "avg_hours_per_house": 1.7,
+        "total_house_hours": 1630.7
+      }
+    ],
+    "summary_text": "Аварійні за тиждень 21–27.12.2026: 47 подій у 31 н.п., зачеплено 2 449 унікальних будинків (7698.5 будинко-годин)."
+  },
+  "planned": {
+    "data_available": true,
+    "coverage": "state_at_rollover",
+    "events_count": 16,
+    "canceled_count": 0,
+    "affected_settlements": 11,
+    "unique_houses_week": 998,
+    "house_outage_occurrences": 1345,
+    "total_house_hours": 9137.5,
+    "avg_hours_per_affected_house": 9.2,
+    "open_ended_events_count": 0,
+    "estimated_open_ended_house_hours": 0,
+    "affected_addresses_pct": 6.7,
+    "telemetry_issues_count": 0,
+    "peak_day": {
+      "date": "2026-12-23",
+      "unique_houses": 549,
+      "total_house_hours": 4392.0
+    },
+    "top_settlements": [
+      {
+        "settlement_id": "UA68040390010084208",
+        "settlement": "м. Старокостянтинів",
+        "events_count": 3,
+        "unique_houses_week": 237,
+        "total_house_hours": 1944.7
+      },
+      {
+        "settlement_id": "UA68040390540018842",
+        "settlement": "с. Попівці",
+        "events_count": 2,
+        "unique_houses_week": 105,
+        "total_house_hours": 1611.4
+      },
+      {
+        "settlement_id": "UA68040390180015357",
+        "settlement": "с. Губча",
+        "events_count": 1,
+        "unique_houses_week": 162,
+        "total_house_hours": 1296.0
+      },
+      {
+        "settlement_id": "UA68040390390071245",
+        "settlement": "с. Малий Чернятин",
+        "events_count": 2,
+        "unique_houses_week": 95,
+        "total_house_hours": 1119.5
+      },
+      {
+        "settlement_id": "UA68040390260024774",
+        "settlement": "с. Зеленці",
+        "events_count": 1,
+        "unique_houses_week": 101,
+        "total_house_hours": 808.0
+      },
+      {
+        "settlement_id": "UA68040390650033566",
+        "settlement": "с. Хутори",
+        "events_count": 2,
+        "unique_houses_week": 80,
+        "total_house_hours": 613.8
+      },
+      {
+        "settlement_id": "UA68040390330040669",
+        "settlement": "с. Криниця",
+        "events_count": 1,
+        "unique_houses_week": 50,
+        "total_house_hours": 400.0
+      },
+      {
+        "settlement_id": "UA68040390350044106",
+        "settlement": "с. Кучівка",
+        "events_count": 1,
+        "unique_houses_week": 49,
+        "total_house_hours": 392.0
+      },
+      {
+        "settlement_id": "UA68040390420060446",
+        "settlement": "с. Мальки",
+        "events_count": 1,
+        "unique_houses_week": 44,
+        "total_house_hours": 352.0
+      },
+      {
+        "settlement_id": "UA68040390470071335",
+        "settlement": "с. Партинці",
+        "events_count": 1,
+        "unique_houses_week": 38,
+        "total_house_hours": 304.0
+      }
+    ],
+    "days": [
+      {
+        "date": "2026-12-21",
+        "data_available": true,
+        "events_count": 2,
+        "unique_houses": 107,
+        "avg_hours_per_house": 8.0,
+        "total_house_hours": 856.0
+      },
+      {
+        "date": "2026-12-22",
+        "data_available": true,
+        "events_count": 4,
+        "unique_houses": 353,
+        "avg_hours_per_house": 5.9,
+        "total_house_hours": 2071.4
+      },
+      {
+        "date": "2026-12-23",
+        "data_available": true,
+        "events_count": 7,
+        "unique_houses": 549,
+        "avg_hours_per_house": 8.0,
+        "total_house_hours": 4392.0
+      },
+      {
+        "date": "2026-12-24",
+        "data_available": true,
+        "events_count": 2,
+        "unique_houses": 241,
+        "avg_hours_per_house": 4.8,
+        "total_house_hours": 1153.1
+      },
+      {
+        "date": "2026-12-25",
+        "data_available": true,
+        "events_count": 1,
+        "unique_houses": 95,
+        "avg_hours_per_house": 7.0,
+        "total_house_hours": 665.0
+      },
+      {
+        "date": "2026-12-26",
+        "data_available": true,
+        "events_count": 0,
+        "unique_houses": 0,
+        "avg_hours_per_house": 0.0,
+        "total_house_hours": 0
+      },
+      {
+        "date": "2026-12-27",
+        "data_available": true,
+        "events_count": 0,
+        "unique_houses": 0,
+        "avg_hours_per_house": 0.0,
+        "total_house_hours": 0
+      }
+    ],
+    "summary_text": "Планові за тиждень 21–27.12.2026 (зафіксовано до закриття діб): 16 подій у 11 н.п., зачеплено 998 унікальних будинків (9137.5 будинко-годин)."
+  },
+  "gpv": {
+    "data_available": true,
+    "coverage": "partial",
+    "duration_semantics": "wall_clock_capsules_30m",
+    "covered_days": 5,
+    "avg_daily_outage_hours": 3.6,
+    "total_hours_by_subqueue": {
+      "1.1": 21.0,
+      "1.2": 22.0,
+      "2.1": 21.0,
+      "2.2": 16.0,
+      "3.1": 14.0,
+      "3.2": 18.0,
+      "4.1": 13.0,
+      "4.2": 18.0,
+      "5.1": 20.0,
+      "5.2": 15.0,
+      "6.1": 18.0,
+      "6.2": 18.0
+    },
+    "houses_by_subqueue": {
+      "1.1": 1031,
+      "1.2": 2,
+      "2.1": 2259,
+      "2.2": 153,
+      "3.1": 1765,
+      "3.2": 212,
+      "4.1": 2018,
+      "4.2": 1610,
+      "5.1": 2482,
+      "5.2": 564,
+      "6.1": 1754,
+      "6.2": 1142
+    },
+    "days": [
+      {
+        "date": "2026-12-21",
+        "data_available": true,
+        "canceled": false,
+        "avg_outage_hours": 7.2,
+        "hours_by_subqueue": {
+          "1.1": 8.0,
+          "1.2": 8.0,
+          "2.1": 7.0,
+          "2.2": 7.0,
+          "3.1": 6.0,
+          "3.2": 6.0,
+          "4.1": 6.0,
+          "4.2": 8.0,
+          "5.1": 8.0,
+          "5.2": 7.0,
+          "6.1": 8.0,
+          "6.2": 7.0
+        }
+      },
+      {
+        "date": "2026-12-22",
+        "data_available": true,
+        "canceled": false,
+        "avg_outage_hours": 7.2,
+        "hours_by_subqueue": {
+          "1.1": 8.0,
+          "1.2": 8.0,
+          "2.1": 8.0,
+          "2.2": 6.0,
+          "3.1": 6.0,
+          "3.2": 7.0,
+          "4.1": 7.0,
+          "4.2": 7.0,
+          "5.1": 8.0,
+          "5.2": 6.0,
+          "6.1": 7.0,
+          "6.2": 8.0
+        }
+      },
+      {
+        "date": "2026-12-23",
+        "data_available": true,
+        "canceled": false,
+        "avg_outage_hours": 0.8,
+        "hours_by_subqueue": {
+          "1.1": 3.0,
+          "1.2": 3.0,
+          "2.1": 0.0,
+          "2.2": 0.0,
+          "3.1": 2.0,
+          "3.2": 2.0,
+          "4.1": 0.0,
+          "4.2": 0.0,
+          "5.1": 0.0,
+          "5.2": 0.0,
+          "6.1": 0.0,
+          "6.2": 0.0
+        }
+      },
+      {
+        "date": "2026-12-24",
+        "data_available": true,
+        "canceled": false,
+        "avg_outage_hours": 1.7,
+        "hours_by_subqueue": {
+          "1.1": 0.0,
+          "1.2": 3.0,
+          "2.1": 3.0,
+          "2.2": 0.0,
+          "3.1": 0.0,
+          "3.2": 3.0,
+          "4.1": 0.0,
+          "4.2": 3.0,
+          "5.1": 2.0,
+          "5.2": 0.0,
+          "6.1": 3.0,
+          "6.2": 3.0
+        }
+      },
+      {
+        "date": "2026-12-25",
+        "data_available": false,
+        "canceled": false,
+        "avg_outage_hours": null,
+        "hours_by_subqueue": null
+      },
+      {
+        "date": "2026-12-26",
+        "data_available": true,
+        "canceled": false,
+        "avg_outage_hours": 1.0,
+        "hours_by_subqueue": {
+          "1.1": 2.0,
+          "1.2": 0.0,
+          "2.1": 3.0,
+          "2.2": 3.0,
+          "3.1": 0.0,
+          "3.2": 0.0,
+          "4.1": 0.0,
+          "4.2": 0.0,
+          "5.1": 2.0,
+          "5.2": 2.0,
+          "6.1": 0.0,
+          "6.2": 0.0
+        }
+      },
+      {
+        "date": "2026-12-27",
+        "data_available": false,
+        "canceled": false,
+        "avg_outage_hours": null,
+        "hours_by_subqueue": null
+      }
+    ],
+    "affected_houses_week": 14887,
+    "total_house_hours": 264840.0,
+    "avg_hours_per_affected_house": 17.8,
+    "registry_reference_version": "2026-12-22",
+    "telemetry_issues_count": 0,
+    "summary_text": "ГПВ за тиждень 21–27.12.2026: у середньому 3.6 капсуло-год/добу по громаді (5/7 діб)."
+  },
+  "combined": {
+    "data_available": true,
+    "coverage": "partial",
+    "total_registry_houses": 14887,
+    "affected_houses_week": 14887,
+    "affected_addresses_pct": 100.0,
+    "total_house_hours": 279825.1,
+    "avg_hours_per_affected_house": 18.8,
+    "overlap_house_hours": 1819.8,
+    "unmatched_event_houses": 173,
+    "registry_reference_version": "2026-12-22",
+    "by_okruh": [
+      {
+        "okruh_id": "city_center",
+        "okruh_name": "м. Старокостянтинів",
+        "total_houses": 6277,
+        "affected_houses": 6277,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 107360.3,
+        "avg_hours_per_house": 17.1
+      },
+      {
+        "okruh_id": "pashkovetskyi",
+        "okruh_name": "Пашковецький старостинський округ",
+        "total_houses": 848,
+        "affected_houses": 848,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 17651.3,
+        "avg_hours_per_house": 20.8
+      },
+      {
+        "okruh_id": "samchykivskyi",
+        "okruh_name": "Самчиківський старостинський округ",
+        "total_houses": 615,
+        "affected_houses": 615,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 12901.0,
+        "avg_hours_per_house": 21.0
+      },
+      {
+        "okruh_id": "velykocherniatynskyi",
+        "okruh_name": "Великочернятинський старостинський округ",
+        "total_houses": 569,
+        "affected_houses": 569,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 12499.5,
+        "avg_hours_per_house": 22.0
+      },
+      {
+        "okruh_id": "hryhorivskyi",
+        "okruh_name": "Григорівський старостинський округ",
+        "total_houses": 512,
+        "affected_houses": 512,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 10742.0,
+        "avg_hours_per_house": 21.0
+      },
+      {
+        "okruh_id": "sakhnovetskyi",
+        "okruh_name": "Сахновецький старостинський округ",
+        "total_houses": 499,
+        "affected_houses": 499,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 10171.1,
+        "avg_hours_per_house": 20.4
+      },
+      {
+        "okruh_id": "baglaivskyi",
+        "okruh_name": "Баглаївський старостинський округ",
+        "total_houses": 403,
+        "affected_houses": 403,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 8997.3,
+        "avg_hours_per_house": 22.3
+      },
+      {
+        "okruh_id": "penkivskyi",
+        "okruh_name": "Пеньківський старостинський округ",
+        "total_houses": 463,
+        "affected_houses": 463,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 8900.8,
+        "avg_hours_per_house": 19.2
+      },
+      {
+        "okruh_id": "voronkovetskyi",
+        "okruh_name": "Воронковецький старостинський округ",
+        "total_houses": 422,
+        "affected_houses": 422,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 8862.0,
+        "avg_hours_per_house": 21.0
+      },
+      {
+        "okruh_id": "krasnosilskyi",
+        "okruh_name": "Красносільський старостинський округ",
+        "total_houses": 429,
+        "affected_houses": 429,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 8580.0,
+        "avg_hours_per_house": 20.0
+      },
+      {
+        "okruh_id": "vesnianskyi",
+        "okruh_name": "Веснянський старостинський округ",
+        "total_houses": 405,
+        "affected_houses": 405,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 8505.0,
+        "avg_hours_per_house": 21.0
+      },
+      {
+        "okruh_id": "hubchanskyi",
+        "okruh_name": "Губчанський старостинський округ",
+        "total_houses": 384,
+        "affected_houses": 384,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 8128.0,
+        "avg_hours_per_house": 21.2
+      },
+      {
+        "okruh_id": "radkovetskyi",
+        "okruh_name": "Радковецький старостинський округ",
+        "total_houses": 376,
+        "affected_houses": 376,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 8095.1,
+        "avg_hours_per_house": 21.5
+      },
+      {
+        "okruh_id": "irshykivskyi",
+        "okruh_name": "Іршиківський старостинський округ",
+        "total_houses": 425,
+        "affected_houses": 425,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 8088.7,
+        "avg_hours_per_house": 19.0
+      },
+      {
+        "okruh_id": "bereznenskyi",
+        "okruh_name": "Березненський старостинський округ",
+        "total_houses": 401,
+        "affected_houses": 401,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 6809.2,
+        "avg_hours_per_house": 17.0
+      },
+      {
+        "okruh_id": "ohiivskyi",
+        "okruh_name": "Огіївський старостинський округ",
+        "total_houses": 333,
+        "affected_houses": 333,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 5994.0,
+        "avg_hours_per_house": 18.0
+      },
+      {
+        "okruh_id": "velykomatsevytskyi",
+        "okruh_name": "Великомацевицький старостинський округ",
+        "total_houses": 276,
+        "affected_houses": 276,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 5680.5,
+        "avg_hours_per_house": 20.6
+      },
+      {
+        "okruh_id": "reshnivetskyi",
+        "okruh_name": "Решнівецький старостинський округ",
+        "total_houses": 251,
+        "affected_houses": 251,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 4727.5,
+        "avg_hours_per_house": 18.8
+      },
+      {
+        "okruh_id": "stetskivskyi",
+        "okruh_name": "Стецьківський старостинський округ",
+        "total_houses": 272,
+        "affected_houses": 272,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 4340.0,
+        "avg_hours_per_house": 16.0
+      },
+      {
+        "okruh_id": "rosolivetskyi",
+        "okruh_name": "Росолівецький старостинський округ",
+        "total_houses": 257,
+        "affected_houses": 257,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 3390.0,
+        "avg_hours_per_house": 13.2
+      },
+      {
+        "okruh_id": "verborodynskyi",
+        "okruh_name": "Вербородинський старостинський округ",
+        "total_houses": 172,
+        "affected_houses": 172,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 3200.5,
+        "avg_hours_per_house": 18.6
+      },
+      {
+        "okruh_id": "volytse_kerekeshynskyi",
+        "okruh_name": "Волице-Керекешинський старостинський округ",
+        "total_houses": 156,
+        "affected_houses": 156,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 3054.0,
+        "avg_hours_per_house": 19.6
+      },
+      {
+        "okruh_id": "kapustynskyi",
+        "okruh_name": "Капустинський старостинський округ",
+        "total_houses": 142,
+        "affected_houses": 142,
+        "affected_addresses_pct": 100.0,
+        "total_house_hours": 2660.0,
+        "avg_hours_per_house": 18.7
+      }
+    ],
+    "unmatched_by_street": [
+      {
+        "settlement_id": "UA68040390080057321",
+        "settlement": "с. Великі Мацевичі",
+        "street": "вул. Набережна",
+        "unmatched_houses_count": 34,
+        "sample_houses": [
+          "1",
+          "10",
+          "14",
+          "17",
+          "19",
+          "20",
+          "22",
+          "26",
+          "28",
+          "29"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390080057321",
+        "settlement": "с. Великі Мацевичі",
+        "street": "вул. Центральна",
+        "unmatched_houses_count": 16,
+        "sample_houses": [
+          "11",
+          "13",
+          "14",
+          "16",
+          "17",
+          "19",
+          "27",
+          "28",
+          "29",
+          "3"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390640019591",
+        "settlement": "с. Хижники",
+        "street": "вул. Зарічна",
+        "unmatched_houses_count": 16,
+        "sample_houses": [
+          "1",
+          "10",
+          "14",
+          "15",
+          "17",
+          "18",
+          "19",
+          "20",
+          "24",
+          "26"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390080057321",
+        "settlement": "с. Великі Мацевичі",
+        "street": "вул. Оболоня",
+        "unmatched_houses_count": 15,
+        "sample_houses": [
+          "1",
+          "10",
+          "11",
+          "15",
+          "15А",
+          "16",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390400069739",
+        "settlement": "с. Малишівка",
+        "street": "вул. Центральна",
+        "unmatched_houses_count": 13,
+        "sample_houses": [
+          "10",
+          "11",
+          "12",
+          "15",
+          "19",
+          "21",
+          "23",
+          "24",
+          "4",
+          "5"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390340060015",
+        "settlement": "с. Круча",
+        "street": "вул. Садова",
+        "unmatched_houses_count": 12,
+        "sample_houses": [
+          "1",
+          "1/1",
+          "10",
+          "11",
+          "12",
+          "15",
+          "18",
+          "2",
+          "4",
+          "5"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390400069739",
+        "settlement": "с. Малишівка",
+        "street": "вул. Польова",
+        "unmatched_houses_count": 10,
+        "sample_houses": [
+          "12",
+          "18",
+          "2",
+          "24",
+          "28",
+          "30",
+          "32",
+          "34",
+          "4",
+          "8"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390080057321",
+        "settlement": "с. Великі Мацевичі",
+        "street": "вул. Польова",
+        "unmatched_houses_count": 8,
+        "sample_houses": [
+          "1",
+          "11",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "9"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390080057321",
+        "settlement": "с. Великі Мацевичі",
+        "street": "вул. Шкільна",
+        "unmatched_houses_count": 8,
+        "sample_houses": [
+          "13",
+          "17",
+          "19",
+          "20",
+          "21",
+          "24",
+          "25",
+          "26"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390080057321",
+        "settlement": "с. Великі Мацевичі",
+        "street": "вул. Яблунева",
+        "unmatched_houses_count": 8,
+        "sample_houses": [
+          "1",
+          "11",
+          "2",
+          "3",
+          "5",
+          "6",
+          "7",
+          "9"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390570015583",
+        "settlement": "с. Раштівка",
+        "street": "вул. Зарічна",
+        "unmatched_houses_count": 8,
+        "sample_houses": [
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "8",
+          "9"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390080057321",
+        "settlement": "с. Великі Мацевичі",
+        "street": "вул. Затишна",
+        "unmatched_houses_count": 7,
+        "sample_houses": [
+          "2",
+          "3/1",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390080057321",
+        "settlement": "с. Великі Мацевичі",
+        "street": "вул. Вишнева",
+        "unmatched_houses_count": 5,
+        "sample_houses": [
+          "10",
+          "11",
+          "14",
+          "15",
+          "7"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390080057321",
+        "settlement": "с. Великі Мацевичі",
+        "street": "вул. Козацька",
+        "unmatched_houses_count": 5,
+        "sample_houses": [
+          "1",
+          "4",
+          "5",
+          "5/1",
+          "7"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390080057321",
+        "settlement": "с. Великі Мацевичі",
+        "street": "вул. Лісова",
+        "unmatched_houses_count": 5,
+        "sample_houses": [
+          "1",
+          "2",
+          "3",
+          "5",
+          "7"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390560094489",
+        "settlement": "с. Радківці",
+        "street": "вул. Барвінкова",
+        "unmatched_houses_count": 2,
+        "sample_houses": [
+          "18",
+          "18/1"
+        ]
+      },
+      {
+        "settlement_id": "UA68040390040075077",
+        "settlement": "с. Березне",
+        "street": "вул. Партизанська",
+        "unmatched_houses_count": 1,
+        "sample_houses": [
+          "б"
+        ]
+      }
+    ],
+    "summary_text": "Сукупно за тиждень 21–27.12.2026: 14 887 з 14 887 будинків (100.0%) зачеплено; 279825.1 будинко-год."
+  },
+  "status": "ok"
+}

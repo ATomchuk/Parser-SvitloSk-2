@@ -2,15 +2,15 @@
   "schema_version": "1.0",
   "contour": "stats",
   "status": "ok",
-  "last_checked_at": "2026-12-27T00:03:28+02:00",
-  "last_success_at": "2026-12-27T00:03:28+02:00",
-  "last_data_change_at": "2026-12-27T00:03:28+02:00",
+  "last_checked_at": "2026-12-28T00:03:31+02:00",
+  "last_success_at": "2026-12-28T00:03:31+02:00",
+  "last_data_change_at": "2026-12-28T00:03:31+02:00",
   "source_state": null,
   "consecutive_failures": 0,
   "last_error": null,
   "details": {
-    "target_date": "2026-12-27",
-    "stats_day": "2026-12-26",
+    "target_date": "2026-12-28",
+    "stats_day": "2026-12-27",
     "missing_raw": false,
     "gate_violations": [],
     "warnings": [],
@@ -39,14 +39,14 @@
       "2026-11-22"
     ],
     "corrupt_days": [],
-    "weekly_registry_dropped_keys": 13,
+    "weekly_registry_dropped_keys": 4,
     "weekly_digest": {
-      "period": "2026-W51",
+      "period": "2026-W52",
       "covered_days": 7,
       "expected_days": 7,
       "ready": true,
       "frozen": false,
-      "revision": 2
+      "revision": 1
     },
     "monthly_digest": {
       "period": "2026-11",

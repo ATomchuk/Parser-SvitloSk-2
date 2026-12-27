@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "community_id": "UA68040390000011141",
+  "iso_week": "2026-W52",
+  "period": {
+    "from": "2026-12-21",
+    "to": "2026-12-27",
+    "covered_days": 7,
+    "expected_days": 7,
+    "missing_days": []
+  },
+  "generated_at": "2026-12-28T00:03:31+02:00",
+  "finalized_at": "2026-12-28T00:03:31+02:00",
+  "status": "ok",
+  "telemetry_days": 7,
+  "telemetry_records": 231,
+  "triggers": {
+    "schedule": 26,
+    "workflow_dispatch": 202
+  },
+  "contours": [
+    {
+      "contour": "emergency",
+      "total_runs": 148,
+      "changed_runs": 94,
+      "error_runs": 0,
+      "attention_runs": 0,
+      "useful_pct": 63.5
+    },
+    {
+      "contour": "planned",
+      "total_runs": 39,
+      "changed_runs": 34,
+      "error_runs": 0,
+      "attention_runs": 0,
+      "useful_pct": 87.2
+    },
+    {
+      "contour": "gpv-today",
+      "total_runs": 8,
+      "changed_runs": 0,
+      "error_runs": 0,
+      "attention_runs": 0,
+      "useful_pct": 0.0
+    },
+    {
+      "contour": "gpv-tomorrow",
+      "total_runs": 13,
+      "changed_runs": 5,
+      "error_runs": 0,
+      "attention_runs": 0,
+      "useful_pct": 38.5
+    },
+    {
+      "contour": "rollover",
+      "total_runs": 7,
+      "changed_runs": 7,
+      "error_runs": 0,
+      "attention_runs": 0,
+      "useful_pct": 100.0
+    },
+    {
+      "contour": "stats",
+      "total_runs": 8,
+      "changed_runs": 8,
+      "error_runs": 0,
+      "attention_runs": 0,
+      "useful_pct": 100.0
+    },
+    {
+      "contour": "subqueues-sync",
+      "total_runs": 8,
+      "changed_runs": 1,
+      "error_runs": 0,
+      "attention_runs": 0,
+      "useful_pct": 12.5
+    }
+  ],
+  "collisions": [],
+  "outages": [
+    {
+      "dataset": "emergency",
+      "events_analyzed": 42,
+      "events_with_lag": 42,
+      "median_lag_minutes": 8.6,
+      "max_lag_minutes": 167.5
+    },
+    {
+      "dataset": "planned",
+      "events_analyzed": 16,
+      "events_with_lag": 0,
+      "median_lag_minutes": null,
+      "max_lag_minutes": null
+    }
+  ],
+  "gpv": {
+    "days_analyzed": 7,
+    "revisions_analyzed": 5,
+    "earliest_tomorrow_hhmm": "20:15",
+    "median_tomorrow_hhmm": "21:23",
+    "latest_tomorrow_hhmm": "22:08"
+  },
+  "recommendations": [
+    "Telemetry covers only 7 day(s); collect at least 14 full days before tightening or trimming cron slots.",
+    "Earliest next-day GPV forecast observed at 20:15 Kyiv (median 21:23)."
+  ],
+  "summary_text": "Операційний звіт за тиждень 21–27.12.2026: 231 запусків (7/7 діб), 0 колізій."
+}
