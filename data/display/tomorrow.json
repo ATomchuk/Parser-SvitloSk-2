@@ -3,21 +3,21 @@
   "dataset": "display",
   "slice": "tomorrow",
   "date": "2026-12-28",
-  "generated_at": "2026-12-27T21:21:01+02:00",
-  "last_change_at": "2026-12-27T21:02:33+02:00",
+  "generated_at": "2026-12-27T21:32:36+02:00",
+  "last_change_at": "2026-12-27T21:32:36+02:00",
   "sources_checked_at": {
-    "emergency": "2026-12-27T21:02:33+02:00",
+    "emergency": "2026-12-27T21:32:36+02:00",
     "planned": "2026-12-27T21:21:01+02:00"
   },
   "status": "ok",
   "counts": {
-    "total_events": 10,
-    "emergency_active": 6,
+    "total_events": 14,
+    "emergency_active": 10,
     "planned_active": 0,
     "upcoming": 4,
     "completed": 0,
-    "settlements": 9,
-    "houses": 2513
+    "settlements": 13,
+    "houses": 2820
   },
   "sections": [
     {
@@ -397,6 +397,182 @@
     },
     {
       "unit_type": "starostynskyi_okrug",
+      "okrug_id": "velykomatsevytskyi",
+      "name": "Великомацевицький старостинський округ",
+      "settlements": [
+        {
+          "settlement_id": "UA68040390080057321",
+          "name": "с. Великі Мацевичі",
+          "events": [
+            {
+              "id": "em-UA68040390080057321-20261227T2107-a08728",
+              "kind": "emergency",
+              "state": "active",
+              "is_overdue": false,
+              "starts_at": "2026-12-27T21:07:00+02:00",
+              "ends_at": "2026-12-28T03:07:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-27T21:32:36+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Набережна",
+                  "houses_count": 39
+                },
+                {
+                  "name": "вул. Центральна",
+                  "houses_count": 22
+                },
+                {
+                  "name": "вул. Шкільна",
+                  "houses_count": 22
+                },
+                {
+                  "name": "вул. Ветеранів",
+                  "houses_count": 20
+                },
+                {
+                  "name": "вул. Оболоня",
+                  "houses_count": 15
+                },
+                {
+                  "name": "вул. Садова",
+                  "houses_count": 15
+                },
+                {
+                  "name": "вул. Поштова",
+                  "houses_count": 12
+                },
+                {
+                  "name": "вул. Вишнева",
+                  "houses_count": 10
+                },
+                {
+                  "name": "вул. Мирна",
+                  "houses_count": 8
+                },
+                {
+                  "name": "вул. Польова",
+                  "houses_count": 8
+                },
+                {
+                  "name": "вул. Яблунева",
+                  "houses_count": 8
+                },
+                {
+                  "name": "вул. Затишна",
+                  "houses_count": 7
+                },
+                {
+                  "name": "вул. Зелена",
+                  "houses_count": 5
+                },
+                {
+                  "name": "вул. Козацька",
+                  "houses_count": 5
+                },
+                {
+                  "name": "вул. Лісова",
+                  "houses_count": 5
+                },
+                {
+                  "name": "пров. Садовий",
+                  "houses_count": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "settlement_id": "UA68040390340060015",
+          "name": "с. Круча",
+          "events": [
+            {
+              "id": "em-UA68040390340060015-20261227T2107-c8316a",
+              "kind": "emergency",
+              "state": "active",
+              "is_overdue": false,
+              "starts_at": "2026-12-27T21:07:00+02:00",
+              "ends_at": "2026-12-28T03:07:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-27T21:32:36+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Центральна",
+                  "houses_count": 19
+                },
+                {
+                  "name": "вул. Садова",
+                  "houses_count": 12
+                },
+                {
+                  "name": "вул. Лісова",
+                  "houses_count": 11
+                },
+                {
+                  "name": "вул. Зарічна",
+                  "houses_count": 10
+                },
+                {
+                  "name": "вул. П'ятихатки",
+                  "houses_count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "settlement_id": "UA68040390410025607",
+          "name": "с. Малі Мацевичі",
+          "events": [
+            {
+              "id": "em-UA68040390410025607-20261227T2107-f0072a",
+              "kind": "emergency",
+              "state": "active",
+              "is_overdue": false,
+              "starts_at": "2026-12-27T21:07:00+02:00",
+              "ends_at": "2026-12-28T03:07:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-27T21:32:36+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Березівського",
+                  "houses_count": 12
+                },
+                {
+                  "name": "вул. Лісова",
+                  "houses_count": 9
+                },
+                {
+                  "name": "вул. Садова",
+                  "houses_count": 8
+                },
+                {
+                  "name": "вул. Кущова",
+                  "houses_count": 6
+                },
+                {
+                  "name": "вул. Молодіжна",
+                  "houses_count": 5
+                },
+                {
+                  "name": "вул. Набережна",
+                  "houses_count": 5
+                },
+                {
+                  "name": "вул. Зарічна",
+                  "houses_count": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unit_type": "starostynskyi_okrug",
       "okrug_id": "irshykivskyi",
       "name": "Іршиківський старостинський округ",
       "settlements": [
@@ -645,6 +821,29 @@
       "okrug_id": "pashkovetskyi",
       "name": "Пашковецький старостинський округ",
       "settlements": [
+        {
+          "settlement_id": "UA68040390480061964",
+          "name": "с. Пашківці",
+          "events": [
+            {
+              "id": "em-UA68040390480061964-20261227T2107-baee98",
+              "kind": "emergency",
+              "state": "active",
+              "is_overdue": false,
+              "starts_at": "2026-12-27T21:07:00+02:00",
+              "ends_at": "2026-12-28T03:07:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-27T21:32:36+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Молодіжна",
+                  "houses_count": 1
+                }
+              ]
+            }
+          ]
+        },
         {
           "settlement_id": "UA68040390540018842",
           "name": "с. Попівці",
