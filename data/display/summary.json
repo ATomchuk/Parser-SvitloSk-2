@@ -3,7 +3,7 @@
   "dataset": "display",
   "slice": "summary",
   "date": "2026-12-27",
-  "generated_at": "2026-12-27T21:21:01+02:00",
+  "generated_at": "2026-12-27T21:23:28+02:00",
   "status": "ok",
   "outages_today": {
     "emergency_active": 6,
@@ -53,11 +53,11 @@
     },
     "tomorrow": {
       "date": "2026-12-28",
-      "status": "waiting",
-      "revision": 0,
-      "updated_at": "2026-12-27T00:03:28+02:00",
-      "has_outages": false,
-      "max_hours": 0.0
+      "status": "initial",
+      "revision": 1,
+      "updated_at": "2026-12-27T21:23:28+02:00",
+      "has_outages": true,
+      "max_hours": 5.0
     }
   },
   "yesterday": {
@@ -83,7 +83,7 @@
   },
   "health": {
     "state": "ok",
-    "checked_at": "2026-12-27T21:21:01+02:00",
+    "checked_at": "2026-12-27T21:23:28+02:00",
     "stale_contours": []
   }
 }
