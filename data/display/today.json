@@ -3,21 +3,309 @@
   "dataset": "display",
   "slice": "today",
   "date": "2026-12-27",
-  "generated_at": "2026-12-27T20:59:36+02:00",
-  "last_change_at": null,
+  "generated_at": "2026-12-27T21:02:33+02:00",
+  "last_change_at": "2026-12-27T21:02:33+02:00",
   "sources_checked_at": {
-    "emergency": "2026-12-27T20:02:30+02:00",
+    "emergency": "2026-12-27T21:02:33+02:00",
     "planned": "2026-12-27T20:59:36+02:00"
   },
   "status": "ok",
   "counts": {
-    "total_events": 0,
-    "emergency_active": 0,
+    "total_events": 6,
+    "emergency_active": 6,
     "planned_active": 0,
     "upcoming": 0,
     "completed": 0,
-    "settlements": 0,
-    "houses": 0
+    "settlements": 6,
+    "houses": 652
   },
-  "sections": []
+  "sections": [
+    {
+      "unit_type": "starostynskyi_okrug",
+      "okrug_id": "irshykivskyi",
+      "name": "Іршиківський старостинський округ",
+      "settlements": [
+        {
+          "settlement_id": "UA68040390270037207",
+          "name": "с. Іршики",
+          "events": [
+            {
+              "id": "em-UA68040390270037207-20261227T2055-1d54cd",
+              "kind": "emergency",
+              "state": "active",
+              "is_overdue": false,
+              "starts_at": "2026-12-27T20:55:00+02:00",
+              "ends_at": "2026-12-28T02:55:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-27T21:02:33+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Набережна",
+                  "houses_count": 56
+                },
+                {
+                  "name": "вул. Лісова",
+                  "houses_count": 31
+                },
+                {
+                  "name": "вул. Квітнева",
+                  "houses_count": 27
+                },
+                {
+                  "name": "вул. Миру",
+                  "houses_count": 18
+                },
+                {
+                  "name": "вул. Незалежності",
+                  "houses_count": 12
+                },
+                {
+                  "name": "вул. Польова",
+                  "houses_count": 11
+                },
+                {
+                  "name": "вул. Центральна",
+                  "houses_count": 10
+                },
+                {
+                  "name": "вул. Вишнева",
+                  "houses_count": 9
+                },
+                {
+                  "name": "вул. Молодіжна",
+                  "houses_count": 7
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "settlement_id": "UA68040390400069739",
+          "name": "с. Малишівка",
+          "events": [
+            {
+              "id": "em-UA68040390400069739-20261227T2055-0f6373",
+              "kind": "emergency",
+              "state": "active",
+              "is_overdue": false,
+              "starts_at": "2026-12-27T20:55:00+02:00",
+              "ends_at": "2026-12-28T02:55:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-27T21:02:33+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Лесі Українки",
+                  "houses_count": 25
+                },
+                {
+                  "name": "вул. Центральна",
+                  "houses_count": 24
+                },
+                {
+                  "name": "вул. Садова",
+                  "houses_count": 13
+                },
+                {
+                  "name": "вул. Польова",
+                  "houses_count": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "settlement_id": "UA68040390640019591",
+          "name": "с. Хижники",
+          "events": [
+            {
+              "id": "em-UA68040390640019591-20261227T2055-c952af",
+              "kind": "emergency",
+              "state": "active",
+              "is_overdue": false,
+              "starts_at": "2026-12-27T20:55:00+02:00",
+              "ends_at": "2026-12-28T02:55:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-27T21:02:33+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Зарічна",
+                  "houses_count": 33
+                },
+                {
+                  "name": "вул. Технічна",
+                  "houses_count": 19
+                },
+                {
+                  "name": "вул. Центральна",
+                  "houses_count": 18
+                },
+                {
+                  "name": "вул. Доброчаєвої",
+                  "houses_count": 15
+                },
+                {
+                  "name": "вул. Польова",
+                  "houses_count": 15
+                },
+                {
+                  "name": "вул. Центральний",
+                  "houses_count": 8
+                },
+                {
+                  "name": "вул. Доброчаєвої Дарини",
+                  "houses_count": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "settlement_id": "UA68040390670086041",
+          "name": "с. Яремичі",
+          "events": [
+            {
+              "id": "em-UA68040390670086041-20261227T2055-864c94",
+              "kind": "emergency",
+              "state": "active",
+              "is_overdue": false,
+              "starts_at": "2026-12-27T20:55:00+02:00",
+              "ends_at": "2026-12-28T02:55:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-27T21:02:33+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Центральна",
+                  "houses_count": 22
+                },
+                {
+                  "name": "вул. Гуцалюка",
+                  "houses_count": 17
+                },
+                {
+                  "name": "вул. Зарічна",
+                  "houses_count": 12
+                },
+                {
+                  "name": "вул. Вишнева",
+                  "houses_count": 11
+                },
+                {
+                  "name": "пров. Центральний",
+                  "houses_count": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unit_type": "starostynskyi_okrug",
+      "okrug_id": "reshnivetskyi",
+      "name": "Решнівецький старостинський округ",
+      "settlements": [
+        {
+          "settlement_id": "UA68040390580063555",
+          "name": "с. Решнівка",
+          "events": [
+            {
+              "id": "em-UA68040390580063555-20261227T2055-b530bf",
+              "kind": "emergency",
+              "state": "active",
+              "is_overdue": false,
+              "starts_at": "2026-12-27T20:55:00+02:00",
+              "ends_at": "2026-12-28T02:55:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-27T21:02:33+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Фесуна Ніканора",
+                  "houses_count": 45
+                },
+                {
+                  "name": "вул. Заставна",
+                  "houses_count": 28
+                },
+                {
+                  "name": "вул. Зарічна",
+                  "houses_count": 21
+                },
+                {
+                  "name": "вул. Центральна",
+                  "houses_count": 3
+                },
+                {
+                  "name": "вул. Річна",
+                  "houses_count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unit_type": "starostynskyi_okrug",
+      "okrug_id": "sakhnovetskyi",
+      "name": "Сахновецький старостинський округ",
+      "settlements": [
+        {
+          "settlement_id": "UA68040390300062873",
+          "name": "с. Киселі",
+          "events": [
+            {
+              "id": "em-UA68040390300062873-20261227T2055-bfabe2",
+              "kind": "emergency",
+              "state": "active",
+              "is_overdue": false,
+              "starts_at": "2026-12-27T20:55:00+02:00",
+              "ends_at": "2026-12-28T02:55:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-27T21:02:33+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Шевченка",
+                  "houses_count": 25
+                },
+                {
+                  "name": "вул. Миру",
+                  "houses_count": 23
+                },
+                {
+                  "name": "вул. Новосілка",
+                  "houses_count": 19
+                },
+                {
+                  "name": "вул. Незалежності",
+                  "houses_count": 18
+                },
+                {
+                  "name": "вул. Польова",
+                  "houses_count": 17
+                },
+                {
+                  "name": "вул. Лісова",
+                  "houses_count": 12
+                },
+                {
+                  "name": "вул. Молодіжна",
+                  "houses_count": 11
+                },
+                {
+                  "name": "вул. Центральна",
+                  "houses_count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
