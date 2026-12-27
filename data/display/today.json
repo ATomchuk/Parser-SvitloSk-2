@@ -3,19 +3,19 @@
   "dataset": "display",
   "slice": "today",
   "date": "2026-12-27",
-  "generated_at": "2026-12-27T21:32:36+02:00",
-  "last_change_at": "2026-12-27T21:32:36+02:00",
+  "generated_at": "2026-12-27T22:02:40+02:00",
+  "last_change_at": "2026-12-27T22:02:40+02:00",
   "sources_checked_at": {
-    "emergency": "2026-12-27T21:32:36+02:00",
+    "emergency": "2026-12-27T22:02:40+02:00",
     "planned": "2026-12-27T21:21:01+02:00"
   },
   "status": "ok",
   "counts": {
-    "total_events": 10,
-    "emergency_active": 10,
+    "total_events": 14,
+    "emergency_active": 8,
     "planned_active": 0,
     "upcoming": 0,
-    "completed": 0,
+    "completed": 6,
     "settlements": 10,
     "houses": 959
   },
@@ -34,10 +34,87 @@
               "kind": "emergency",
               "state": "active",
               "is_overdue": false,
+              "starts_at": "2026-12-27T21:05:00+02:00",
+              "ends_at": "2026-12-27T23:59:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-27T22:02:40+02:00",
+              "last_change_type": "time_changed",
+              "streets": [
+                {
+                  "name": "вул. Набережна",
+                  "houses_count": 39
+                },
+                {
+                  "name": "вул. Центральна",
+                  "houses_count": 22
+                },
+                {
+                  "name": "вул. Шкільна",
+                  "houses_count": 22
+                },
+                {
+                  "name": "вул. Ветеранів",
+                  "houses_count": 20
+                },
+                {
+                  "name": "вул. Оболоня",
+                  "houses_count": 15
+                },
+                {
+                  "name": "вул. Садова",
+                  "houses_count": 15
+                },
+                {
+                  "name": "вул. Поштова",
+                  "houses_count": 12
+                },
+                {
+                  "name": "вул. Вишнева",
+                  "houses_count": 10
+                },
+                {
+                  "name": "вул. Мирна",
+                  "houses_count": 8
+                },
+                {
+                  "name": "вул. Польова",
+                  "houses_count": 8
+                },
+                {
+                  "name": "вул. Яблунева",
+                  "houses_count": 8
+                },
+                {
+                  "name": "вул. Затишна",
+                  "houses_count": 7
+                },
+                {
+                  "name": "вул. Зелена",
+                  "houses_count": 5
+                },
+                {
+                  "name": "вул. Козацька",
+                  "houses_count": 5
+                },
+                {
+                  "name": "вул. Лісова",
+                  "houses_count": 5
+                },
+                {
+                  "name": "пров. Садовий",
+                  "houses_count": 3
+                }
+              ]
+            },
+            {
+              "id": "em-UA68040390080057321-20261227T2107-a08728",
+              "kind": "emergency",
+              "state": "active",
+              "is_overdue": false,
               "starts_at": "2026-12-27T21:07:00+02:00",
               "ends_at": "2026-12-28T03:07:00+02:00",
               "resolved_at": null,
-              "changed_at": "2026-12-27T21:32:36+02:00",
+              "changed_at": "2026-12-27T22:02:40+02:00",
               "last_change_type": "added",
               "streets": [
                 {
@@ -117,10 +194,43 @@
               "kind": "emergency",
               "state": "active",
               "is_overdue": false,
+              "starts_at": "2026-12-27T21:05:00+02:00",
+              "ends_at": "2026-12-27T23:59:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-27T22:02:40+02:00",
+              "last_change_type": "time_changed",
+              "streets": [
+                {
+                  "name": "вул. Центральна",
+                  "houses_count": 19
+                },
+                {
+                  "name": "вул. Садова",
+                  "houses_count": 12
+                },
+                {
+                  "name": "вул. Лісова",
+                  "houses_count": 11
+                },
+                {
+                  "name": "вул. Зарічна",
+                  "houses_count": 10
+                },
+                {
+                  "name": "вул. П'ятихатки",
+                  "houses_count": 1
+                }
+              ]
+            },
+            {
+              "id": "em-UA68040390340060015-20261227T2107-c8316a",
+              "kind": "emergency",
+              "state": "active",
+              "is_overdue": false,
               "starts_at": "2026-12-27T21:07:00+02:00",
               "ends_at": "2026-12-28T03:07:00+02:00",
               "resolved_at": null,
-              "changed_at": "2026-12-27T21:32:36+02:00",
+              "changed_at": "2026-12-27T22:02:40+02:00",
               "last_change_type": "added",
               "streets": [
                 {
@@ -156,10 +266,51 @@
               "kind": "emergency",
               "state": "active",
               "is_overdue": false,
+              "starts_at": "2026-12-27T21:05:00+02:00",
+              "ends_at": "2026-12-27T23:59:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-27T22:02:40+02:00",
+              "last_change_type": "time_changed",
+              "streets": [
+                {
+                  "name": "вул. Березівського",
+                  "houses_count": 12
+                },
+                {
+                  "name": "вул. Лісова",
+                  "houses_count": 9
+                },
+                {
+                  "name": "вул. Садова",
+                  "houses_count": 8
+                },
+                {
+                  "name": "вул. Кущова",
+                  "houses_count": 6
+                },
+                {
+                  "name": "вул. Молодіжна",
+                  "houses_count": 5
+                },
+                {
+                  "name": "вул. Набережна",
+                  "houses_count": 5
+                },
+                {
+                  "name": "вул. Зарічна",
+                  "houses_count": 4
+                }
+              ]
+            },
+            {
+              "id": "em-UA68040390410025607-20261227T2107-f0072a",
+              "kind": "emergency",
+              "state": "active",
+              "is_overdue": false,
               "starts_at": "2026-12-27T21:07:00+02:00",
               "ends_at": "2026-12-28T03:07:00+02:00",
               "resolved_at": null,
-              "changed_at": "2026-12-27T21:32:36+02:00",
+              "changed_at": "2026-12-27T22:02:40+02:00",
               "last_change_type": "added",
               "streets": [
                 {
@@ -208,13 +359,13 @@
             {
               "id": "em-UA68040390270037207-20261227T2055-1d54cd",
               "kind": "emergency",
-              "state": "active",
+              "state": "restored",
               "is_overdue": false,
               "starts_at": "2026-12-27T20:55:00+02:00",
               "ends_at": "2026-12-28T02:55:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-27T21:02:33+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-27T22:02:40+02:00",
+              "changed_at": "2026-12-27T22:02:40+02:00",
+              "last_change_type": "restored",
               "streets": [
                 {
                   "name": "вул. Набережна",
@@ -263,13 +414,13 @@
             {
               "id": "em-UA68040390400069739-20261227T2055-0f6373",
               "kind": "emergency",
-              "state": "active",
+              "state": "restored",
               "is_overdue": false,
               "starts_at": "2026-12-27T20:55:00+02:00",
               "ends_at": "2026-12-28T02:55:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-27T21:02:33+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-27T22:02:40+02:00",
+              "changed_at": "2026-12-27T22:02:40+02:00",
+              "last_change_type": "restored",
               "streets": [
                 {
                   "name": "вул. Лесі Українки",
@@ -298,13 +449,13 @@
             {
               "id": "em-UA68040390640019591-20261227T2055-c952af",
               "kind": "emergency",
-              "state": "active",
+              "state": "restored",
               "is_overdue": false,
               "starts_at": "2026-12-27T20:55:00+02:00",
               "ends_at": "2026-12-28T02:55:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-27T21:02:33+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-27T22:02:40+02:00",
+              "changed_at": "2026-12-27T22:02:40+02:00",
+              "last_change_type": "restored",
               "streets": [
                 {
                   "name": "вул. Зарічна",
@@ -345,13 +496,13 @@
             {
               "id": "em-UA68040390670086041-20261227T2055-864c94",
               "kind": "emergency",
-              "state": "active",
+              "state": "restored",
               "is_overdue": false,
               "starts_at": "2026-12-27T20:55:00+02:00",
               "ends_at": "2026-12-28T02:55:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-27T21:02:33+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-27T22:02:40+02:00",
+              "changed_at": "2026-12-27T22:02:40+02:00",
+              "last_change_type": "restored",
               "streets": [
                 {
                   "name": "вул. Центральна",
@@ -393,10 +544,27 @@
               "kind": "emergency",
               "state": "active",
               "is_overdue": false,
+              "starts_at": "2026-12-27T21:05:00+02:00",
+              "ends_at": "2026-12-27T23:59:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-27T22:02:40+02:00",
+              "last_change_type": "time_changed",
+              "streets": [
+                {
+                  "name": "вул. Молодіжна",
+                  "houses_count": 1
+                }
+              ]
+            },
+            {
+              "id": "em-UA68040390480061964-20261227T2107-baee98",
+              "kind": "emergency",
+              "state": "active",
+              "is_overdue": false,
               "starts_at": "2026-12-27T21:07:00+02:00",
               "ends_at": "2026-12-28T03:07:00+02:00",
               "resolved_at": null,
-              "changed_at": "2026-12-27T21:32:36+02:00",
+              "changed_at": "2026-12-27T22:02:40+02:00",
               "last_change_type": "added",
               "streets": [
                 {
@@ -421,13 +589,13 @@
             {
               "id": "em-UA68040390580063555-20261227T2055-b530bf",
               "kind": "emergency",
-              "state": "active",
+              "state": "restored",
               "is_overdue": false,
               "starts_at": "2026-12-27T20:55:00+02:00",
               "ends_at": "2026-12-28T02:55:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-27T21:02:33+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-27T22:02:40+02:00",
+              "changed_at": "2026-12-27T22:02:40+02:00",
+              "last_change_type": "restored",
               "streets": [
                 {
                   "name": "вул. Фесуна Ніканора",
@@ -467,13 +635,13 @@
             {
               "id": "em-UA68040390300062873-20261227T2055-bfabe2",
               "kind": "emergency",
-              "state": "active",
+              "state": "restored",
               "is_overdue": false,
               "starts_at": "2026-12-27T20:55:00+02:00",
               "ends_at": "2026-12-28T02:55:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-27T21:02:33+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-27T22:02:40+02:00",
+              "changed_at": "2026-12-27T22:02:40+02:00",
+              "last_change_type": "restored",
               "streets": [
                 {
                   "name": "вул. Шевченка",
