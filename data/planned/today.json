@@ -3,7 +3,7 @@
   "dataset": "planned",
   "slice": "today",
   "date": "2026-12-28",
-  "generated_at": "2026-12-28T11:20:51+02:00",
+  "generated_at": "2026-12-28T15:31:34+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
   "status": "ok",
   "events": [
@@ -19,7 +19,7 @@
       "ends_at": "2026-12-28T17:00:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-27T11:20:50+02:00",
-      "last_seen_at": "2026-12-28T11:20:51+02:00",
+      "last_seen_at": "2026-12-28T15:31:34+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "administrative_center",
@@ -2261,12 +2261,12 @@
       "event_uid": "pl-UA68040390010084208-20261228T0900-e97100",
       "previous_ids": [],
       "kind": "planned",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "23.12.2026",
       "starts_at": "2026-12-28T09:00:00+02:00",
       "ends_at": "2026-12-28T17:00:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-28T15:31:34+02:00",
       "first_seen_at": "2026-12-27T11:20:50+02:00",
       "last_seen_at": "2026-12-28T11:20:51+02:00",
       "territory": {
@@ -2530,6 +2530,11 @@
           "at": "2026-12-28T11:20:51+02:00",
           "type": "state_changed",
           "note": "upcoming -> active"
+        },
+        {
+          "at": "2026-12-28T15:31:34+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Проведення ремонтних робіт"
@@ -2539,12 +2544,12 @@
       "event_uid": "pl-UA68040390440017228-20261228T0900-be2dec",
       "previous_ids": [],
       "kind": "planned",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "24.12.2026",
       "starts_at": "2026-12-28T09:00:00+02:00",
       "ends_at": "2026-12-28T17:00:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-28T15:31:34+02:00",
       "first_seen_at": "2026-12-27T11:20:50+02:00",
       "last_seen_at": "2026-12-28T11:20:51+02:00",
       "territory": {
@@ -2704,6 +2709,11 @@
           "at": "2026-12-28T11:20:51+02:00",
           "type": "state_changed",
           "note": "upcoming -> active"
+        },
+        {
+          "at": "2026-12-28T15:31:34+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Проведення ремонтних робіт"
@@ -2713,12 +2723,12 @@
       "event_uid": "pl-UA68040390540018842-20261228T0900-1d928d",
       "previous_ids": [],
       "kind": "planned",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "01.12.2026",
       "starts_at": "2026-12-28T09:00:00+02:00",
       "ends_at": "2026-12-28T17:00:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-28T15:31:34+02:00",
       "first_seen_at": "2026-12-27T11:20:50+02:00",
       "last_seen_at": "2026-12-28T11:20:51+02:00",
       "territory": {
@@ -2899,6 +2909,11 @@
           "at": "2026-12-28T11:20:51+02:00",
           "type": "state_changed",
           "note": "upcoming -> active"
+        },
+        {
+          "at": "2026-12-28T15:31:34+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Проведення чистки траси"
@@ -2906,7 +2921,7 @@
   ],
   "summary": {
     "total_events": 4,
-    "active_or_upcoming": 4,
+    "active_or_upcoming": 1,
     "affected_settlements": 3
   }
 }
