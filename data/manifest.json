@@ -4,29 +4,29 @@
     "major": 1,
     "minor": 4
   },
-  "generated_at": "2026-12-28T16:21:24+02:00",
+  "generated_at": "2026-12-28T21:20:52+02:00",
   "datasets": {
     "display/summary": {
       "path": "data/display/summary.json",
       "schema_version": "1.0",
-      "sha256": "67d631181ca343056676528cbb94dc3437b88129efc33b6b6b54e1b2708f3bf1",
-      "generated_at": "2026-12-28T16:21:24+02:00",
+      "sha256": "0e34b86077f6c881935ff8cc7684feb50a3dc70973ce718df5756f059c453d45",
+      "generated_at": "2026-12-28T21:20:52+02:00",
       "date": "2026-12-28",
       "status": "ok"
     },
     "display/today": {
       "path": "data/display/today.json",
       "schema_version": "1.0",
-      "sha256": "b2cf5b32daed1f257fdc493d0db8b10c9b7b54983accab66003b0d3f579fa98a",
-      "generated_at": "2026-12-28T16:21:24+02:00",
+      "sha256": "5d4d2e6190a89740e94996d003effdcf78edacf270e6b4ea5dee1c73654f531a",
+      "generated_at": "2026-12-28T21:20:52+02:00",
       "date": "2026-12-28",
       "status": "ok"
     },
     "display/tomorrow": {
       "path": "data/display/tomorrow.json",
       "schema_version": "1.0",
-      "sha256": "cfed4427e0b89a991ab4140174ece65a21b4b7c8ddaf2fdddff8af07bf8df82e",
-      "generated_at": "2026-12-28T16:21:24+02:00",
+      "sha256": "c5622ba61869e9adedeab7c1cc7e0fd649db6d948f0fe52ce6b9d77315e85ae4",
+      "generated_at": "2026-12-28T21:20:52+02:00",
       "date": "2026-12-29",
       "status": "ok"
     },
@@ -65,16 +65,16 @@
     "planned/today": {
       "path": "data/planned/today.json",
       "schema_version": "1.0",
-      "sha256": "e6c8a456aefc12e7d37f25ac3b35b2b5ea2684ac796fc400ef2be44fea8fcaae",
-      "generated_at": "2026-12-28T16:21:24+02:00",
+      "sha256": "52327125768ee29a961033640bc750c1361e1cee91ca342598febe8d85208156",
+      "generated_at": "2026-12-28T21:20:52+02:00",
       "date": "2026-12-28",
       "status": "ok"
     },
     "planned/tomorrow": {
       "path": "data/planned/tomorrow.json",
       "schema_version": "1.0",
-      "sha256": "a919fa9faeb2541d1dbe62fbf8102eb988de3cbe8901827cb22c3fd9a910e803",
-      "generated_at": "2026-12-28T16:21:24+02:00",
+      "sha256": "f007b9b2458c697b4cc7552aa7dee3c168a8d91adf34396be236029360697764",
+      "generated_at": "2026-12-28T21:20:52+02:00",
       "date": "2026-12-29",
       "status": "ok"
     },

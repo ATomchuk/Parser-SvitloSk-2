@@ -3,19 +3,19 @@
   "dataset": "display",
   "slice": "today",
   "date": "2026-12-28",
-  "generated_at": "2026-12-28T16:21:24+02:00",
-  "last_change_at": "2026-12-28T15:31:34+02:00",
+  "generated_at": "2026-12-28T21:20:52+02:00",
+  "last_change_at": "2026-12-28T21:20:52+02:00",
   "sources_checked_at": {
-    "emergency": "2026-12-28T16:02:32+02:00",
-    "planned": "2026-12-28T16:21:24+02:00"
+    "emergency": "2026-12-28T20:02:32+02:00",
+    "planned": "2026-12-28T21:20:52+02:00"
   },
   "status": "ok",
   "counts": {
     "total_events": 23,
     "emergency_active": 0,
-    "planned_active": 1,
+    "planned_active": 0,
     "upcoming": 0,
-    "completed": 22,
+    "completed": 23,
     "settlements": 13,
     "houses": 2822
   },
@@ -30,14 +30,35 @@
           "name": "м. Старокостянтинів",
           "events": [
             {
+              "id": "em-UA68040390010084208-20261228T0803-959cfe",
+              "kind": "emergency",
+              "state": "restored",
+              "is_overdue": false,
+              "starts_at": "2026-12-28T08:03:00+02:00",
+              "ends_at": "2026-12-28T14:03:00+02:00",
+              "resolved_at": "2026-12-28T09:32:34+02:00",
+              "changed_at": "2026-12-28T09:32:34+02:00",
+              "last_change_type": "restored",
+              "streets": [
+                {
+                  "name": "вул. Ессенська",
+                  "houses_count": 1
+                },
+                {
+                  "name": "вул. Софійська",
+                  "houses_count": 1
+                }
+              ]
+            },
+            {
               "id": "pl-UA68040390010084208-20261228T0900-619144",
               "kind": "planned",
-              "state": "active",
+              "state": "completed",
               "is_overdue": false,
               "starts_at": "2026-12-28T09:00:00+02:00",
               "ends_at": "2026-12-28T17:00:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-28T11:20:51+02:00",
+              "resolved_at": "2026-12-28T21:20:52+02:00",
+              "changed_at": "2026-12-28T21:20:52+02:00",
               "last_change_type": "state_changed",
               "streets": [
                 {
@@ -334,27 +355,6 @@
                 },
                 {
                   "name": "пров. Свободи",
-                  "houses_count": 1
-                }
-              ]
-            },
-            {
-              "id": "em-UA68040390010084208-20261228T0803-959cfe",
-              "kind": "emergency",
-              "state": "restored",
-              "is_overdue": false,
-              "starts_at": "2026-12-28T08:03:00+02:00",
-              "ends_at": "2026-12-28T14:03:00+02:00",
-              "resolved_at": "2026-12-28T09:32:34+02:00",
-              "changed_at": "2026-12-28T09:32:34+02:00",
-              "last_change_type": "restored",
-              "streets": [
-                {
-                  "name": "вул. Ессенська",
-                  "houses_count": 1
-                },
-                {
-                  "name": "вул. Софійська",
                   "houses_count": 1
                 }
               ]
