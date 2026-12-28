@@ -3,18 +3,18 @@
   "dataset": "display",
   "slice": "today",
   "date": "2026-12-28",
-  "generated_at": "2026-12-28T09:32:34+02:00",
-  "last_change_at": "2026-12-28T09:32:34+02:00",
+  "generated_at": "2026-12-28T11:20:51+02:00",
+  "last_change_at": "2026-12-28T11:20:51+02:00",
   "sources_checked_at": {
     "emergency": "2026-12-28T09:32:34+02:00",
-    "planned": "2026-12-28T06:20:54+02:00"
+    "planned": "2026-12-28T11:20:51+02:00"
   },
   "status": "ok",
   "counts": {
     "total_events": 23,
     "emergency_active": 0,
-    "planned_active": 0,
-    "upcoming": 4,
+    "planned_active": 4,
+    "upcoming": 0,
     "completed": 19,
     "settlements": 13,
     "houses": 2822
@@ -32,13 +32,13 @@
             {
               "id": "pl-UA68040390010084208-20261228T0900-619144",
               "kind": "planned",
-              "state": "upcoming",
+              "state": "active",
               "is_overdue": false,
               "starts_at": "2026-12-28T09:00:00+02:00",
               "ends_at": "2026-12-28T17:00:00+02:00",
               "resolved_at": null,
-              "changed_at": "2026-12-27T11:20:50+02:00",
-              "last_change_type": "added",
+              "changed_at": "2026-12-28T11:20:51+02:00",
+              "last_change_type": "state_changed",
               "streets": [
                 {
                   "name": "вул. Велика Закузьминська",
@@ -341,13 +341,13 @@
             {
               "id": "pl-UA68040390010084208-20261228T0900-e97100",
               "kind": "planned",
-              "state": "upcoming",
+              "state": "active",
               "is_overdue": false,
               "starts_at": "2026-12-28T09:00:00+02:00",
               "ends_at": "2026-12-28T17:00:00+02:00",
               "resolved_at": null,
-              "changed_at": "2026-12-27T11:20:50+02:00",
-              "last_change_type": "added",
+              "changed_at": "2026-12-28T11:20:51+02:00",
+              "last_change_type": "state_changed",
               "streets": [
                 {
                   "name": "вул. Старомлинська",
@@ -973,13 +973,13 @@
             {
               "id": "pl-UA68040390440017228-20261228T0900-be2dec",
               "kind": "planned",
-              "state": "upcoming",
+              "state": "active",
               "is_overdue": false,
               "starts_at": "2026-12-28T09:00:00+02:00",
               "ends_at": "2026-12-28T17:00:00+02:00",
               "resolved_at": null,
-              "changed_at": "2026-12-27T11:20:50+02:00",
-              "last_change_type": "added",
+              "changed_at": "2026-12-28T11:20:51+02:00",
+              "last_change_type": "state_changed",
               "streets": [
                 {
                   "name": "вул. Шевченка",
@@ -1058,13 +1058,13 @@
             {
               "id": "pl-UA68040390540018842-20261228T0900-1d928d",
               "kind": "planned",
-              "state": "upcoming",
+              "state": "active",
               "is_overdue": false,
               "starts_at": "2026-12-28T09:00:00+02:00",
               "ends_at": "2026-12-28T17:00:00+02:00",
               "resolved_at": null,
-              "changed_at": "2026-12-27T11:20:50+02:00",
-              "last_change_type": "added",
+              "changed_at": "2026-12-28T11:20:51+02:00",
+              "last_change_type": "state_changed",
               "streets": [
                 {
                   "name": "вул. Перемоги",

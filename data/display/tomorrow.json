@@ -3,23 +3,194 @@
   "dataset": "display",
   "slice": "tomorrow",
   "date": "2026-12-29",
-  "generated_at": "2026-12-28T09:32:34+02:00",
-  "last_change_at": null,
+  "generated_at": "2026-12-28T11:20:51+02:00",
+  "last_change_at": "2026-12-28T11:20:51+02:00",
   "sources_checked_at": {
     "emergency": "2026-12-28T09:32:34+02:00",
-    "planned": "2026-12-28T06:20:54+02:00"
+    "planned": "2026-12-28T11:20:51+02:00"
   },
   "status": "ok",
   "counts": {
-    "total_events": 0,
+    "total_events": 3,
     "emergency_active": 0,
     "planned_active": 0,
-    "upcoming": 0,
+    "upcoming": 3,
     "completed": 0,
-    "settlements": 0,
-    "houses": 0
+    "settlements": 3,
+    "houses": 216
   },
-  "sections": [],
+  "sections": [
+    {
+      "unit_type": "administrative_center",
+      "okrug_id": null,
+      "name": "м. Старокостянтинів",
+      "settlements": [
+        {
+          "settlement_id": "UA68040390010084208",
+          "name": "м. Старокостянтинів",
+          "events": [
+            {
+              "id": "pl-UA68040390010084208-20261229T0900-f1b002",
+              "kind": "planned",
+              "state": "upcoming",
+              "is_overdue": false,
+              "starts_at": "2026-12-29T09:00:00+02:00",
+              "ends_at": "2026-12-29T17:00:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-28T11:20:51+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Коновальця",
+                  "houses_count": 30
+                },
+                {
+                  "name": "вул. Острозького",
+                  "houses_count": 13
+                },
+                {
+                  "name": "вул. Авіаторів",
+                  "houses_count": 12
+                },
+                {
+                  "name": "пров. Їжакевича",
+                  "houses_count": 7
+                },
+                {
+                  "name": "вул. Миру",
+                  "houses_count": 1
+                },
+                {
+                  "name": "пров. Багряного",
+                  "houses_count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unit_type": "starostynskyi_okrug",
+      "okrug_id": "velykocherniatynskyi",
+      "name": "Великочернятинський старостинський округ",
+      "settlements": [
+        {
+          "settlement_id": "UA68040390390071245",
+          "name": "с. Малий Чернятин",
+          "events": [
+            {
+              "id": "pl-UA68040390390071245-20261229T0906-556778",
+              "kind": "planned",
+              "state": "upcoming",
+              "is_overdue": false,
+              "starts_at": "2026-12-29T09:06:00+02:00",
+              "ends_at": "2026-12-29T17:06:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-28T11:20:51+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Лісова",
+                  "houses_count": 24
+                },
+                {
+                  "name": "вул. Молодіжна",
+                  "houses_count": 23
+                },
+                {
+                  "name": "вул. Перемоги",
+                  "houses_count": 21
+                },
+                {
+                  "name": "вул. Діброва",
+                  "houses_count": 10
+                },
+                {
+                  "name": "вул. Кооперативна",
+                  "houses_count": 7
+                },
+                {
+                  "name": "вул. Ясельна",
+                  "houses_count": 6
+                },
+                {
+                  "name": "пров. Свободи",
+                  "houses_count": 3
+                },
+                {
+                  "name": "вул. Сковороди",
+                  "houses_count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unit_type": "starostynskyi_okrug",
+      "okrug_id": "krasnosilskyi",
+      "name": "Красносільський старостинський округ",
+      "settlements": [
+        {
+          "settlement_id": "UA68040390440017228",
+          "name": "с. Немирівка",
+          "events": [
+            {
+              "id": "pl-UA68040390440017228-20261229T0900-be2dec",
+              "kind": "planned",
+              "state": "upcoming",
+              "is_overdue": false,
+              "starts_at": "2026-12-29T09:00:00+02:00",
+              "ends_at": "2026-12-29T17:00:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-28T11:20:51+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Шевченка",
+                  "houses_count": 22
+                },
+                {
+                  "name": "вул. Підлісна",
+                  "houses_count": 12
+                },
+                {
+                  "name": "вул. Миру",
+                  "houses_count": 10
+                },
+                {
+                  "name": "вул. Лесі Украінки",
+                  "houses_count": 5
+                },
+                {
+                  "name": "вул. Центральна",
+                  "houses_count": 3
+                },
+                {
+                  "name": "вул. Комсомольська",
+                  "houses_count": 2
+                },
+                {
+                  "name": "вул. Лісова",
+                  "houses_count": 1
+                },
+                {
+                  "name": "пров. Миру",
+                  "houses_count": 1
+                },
+                {
+                  "name": "пров. Садовий",
+                  "houses_count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "upcoming_preview": {
     "events_count": 0,
     "next_date": null,
