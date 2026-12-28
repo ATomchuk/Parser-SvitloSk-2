@@ -3,9 +3,9 @@
   "dataset": "planned",
   "slice": "upcoming",
   "date": null,
-  "generated_at": "2026-12-28T01:03:00+02:00",
+  "generated_at": "2026-12-29T00:03:29+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
-  "status": "ok",
+  "status": "waiting",
   "events": [],
   "summary": {
     "total_events": 0,
@@ -13,7 +13,7 @@
     "affected_settlements": 0
   },
   "horizon": {
-    "from": "2026-12-30",
-    "to": "2027-01-04"
+    "from": "2026-12-31",
+    "to": "2027-01-05"
   }
 }
