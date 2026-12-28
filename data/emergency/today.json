@@ -3,7 +3,7 @@
   "dataset": "emergency",
   "slice": "today",
   "date": "2026-12-28",
-  "generated_at": "2026-12-28T01:02:34+02:00",
+  "generated_at": "2026-12-28T04:02:29+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
   "status": "ok",
   "events": [
@@ -309,12 +309,12 @@
       "event_uid": "em-UA68040390270037207-20261227T2359-1d54cd",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "restored",
       "is_overdue": false,
       "created_at_source": "27.12.2026",
       "starts_at": "2026-12-27T23:59:00+02:00",
       "ends_at": "2026-12-28T05:59:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-28T04:02:29+02:00",
       "first_seen_at": "2026-12-28T01:02:34+02:00",
       "last_seen_at": "2026-12-28T01:02:34+02:00",
       "territory": {
@@ -592,6 +592,10 @@
         {
           "at": "2026-12-28T01:02:34+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-28T04:02:29+02:00",
+          "type": "restored"
         }
       ],
       "work_type_label": "Аварійні"
@@ -601,12 +605,12 @@
       "event_uid": "em-UA68040390270037207-20261227T2359-762bf3",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "restored",
       "is_overdue": false,
       "created_at_source": "27.12.2026",
       "starts_at": "2026-12-27T23:59:00+02:00",
       "ends_at": "2026-12-28T05:59:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-28T04:02:29+02:00",
       "first_seen_at": "2026-12-28T01:02:34+02:00",
       "last_seen_at": "2026-12-28T01:02:34+02:00",
       "territory": {
@@ -633,6 +637,10 @@
         {
           "at": "2026-12-28T01:02:34+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-28T04:02:29+02:00",
+          "type": "restored"
         }
       ],
       "work_type_label": "Аварійні"
@@ -785,12 +793,12 @@
       "event_uid": "em-UA68040390400069739-20261227T2359-a9a31c",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "restored",
       "is_overdue": false,
       "created_at_source": "27.12.2026",
       "starts_at": "2026-12-27T23:59:00+02:00",
       "ends_at": "2026-12-28T05:59:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-28T04:02:29+02:00",
       "first_seen_at": "2026-12-28T01:02:34+02:00",
       "last_seen_at": "2026-12-28T01:02:34+02:00",
       "territory": {
@@ -848,6 +856,10 @@
         {
           "at": "2026-12-28T01:02:34+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-28T04:02:29+02:00",
+          "type": "restored"
         }
       ],
       "work_type_label": "Аварійні"
@@ -857,12 +869,12 @@
       "event_uid": "em-UA68040390400069739-20261227T2359-e1bb80",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "restored",
       "is_overdue": false,
       "created_at_source": "27.12.2026",
       "starts_at": "2026-12-27T23:59:00+02:00",
       "ends_at": "2026-12-28T05:59:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-28T04:02:29+02:00",
       "first_seen_at": "2026-12-28T01:02:34+02:00",
       "last_seen_at": "2026-12-28T01:02:34+02:00",
       "territory": {
@@ -955,6 +967,10 @@
         {
           "at": "2026-12-28T01:02:34+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-28T04:02:29+02:00",
+          "type": "restored"
         }
       ],
       "work_type_label": "Аварійні"
@@ -1172,12 +1188,12 @@
       "event_uid": "em-UA68040390640019591-20261227T2359-c952af",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "restored",
       "is_overdue": false,
       "created_at_source": "27.12.2026",
       "starts_at": "2026-12-27T23:59:00+02:00",
       "ends_at": "2026-12-28T05:59:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-28T04:02:29+02:00",
       "first_seen_at": "2026-12-28T01:02:34+02:00",
       "last_seen_at": "2026-12-28T01:02:34+02:00",
       "territory": {
@@ -1367,6 +1383,10 @@
         {
           "at": "2026-12-28T01:02:34+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-28T04:02:29+02:00",
+          "type": "restored"
         }
       ],
       "work_type_label": "Аварійні"
@@ -1521,12 +1541,12 @@
       "event_uid": "em-UA68040390670086041-20261227T2359-864c94",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "restored",
       "is_overdue": false,
       "created_at_source": "27.12.2026",
       "starts_at": "2026-12-27T23:59:00+02:00",
       "ends_at": "2026-12-28T05:59:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-28T04:02:29+02:00",
       "first_seen_at": "2026-12-28T01:02:34+02:00",
       "last_seen_at": "2026-12-28T01:02:34+02:00",
       "territory": {
@@ -1653,6 +1673,10 @@
         {
           "at": "2026-12-28T01:02:34+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-28T04:02:29+02:00",
+          "type": "restored"
         }
       ],
       "work_type_label": "Аварійні"
@@ -1662,402 +1686,12 @@
       "event_uid": "em-UA68040390080057321-20261227T2107-a08728",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
-      "is_overdue": false,
-      "created_at_source": "27.12.2026",
-      "starts_at": "2026-12-27T21:05:00+02:00",
-      "ends_at": "2026-12-28T02:59:00+02:00",
-      "resolved_at": null,
-      "first_seen_at": "2026-12-27T23:32:48+02:00",
-      "last_seen_at": "2026-12-28T01:02:34+02:00",
-      "territory": {
-        "community_id": "UA68040390000011141",
-        "unit_type": "starostynskyi_okrug",
-        "okrug_id": "velykomatsevytskyi",
-        "okrug_name": "Великомацевицький старостинський округ",
-        "settlement_id": "UA68040390080057321",
-        "settlement": "с. Великі Мацевичі"
-      },
-      "addresses": [
-        {
-          "street": "вул. Ветеранів",
-          "houses": [
-            "1",
-            "3",
-            "4",
-            "5",
-            "7",
-            "9",
-            "10",
-            "11",
-            "12",
-            "13",
-            "15",
-            "21",
-            "22",
-            "25",
-            "27",
-            "28",
-            "40",
-            "44",
-            "50",
-            "52"
-          ],
-          "houses_display": "1, 3, 4, 5, 7, 9, 10, 11, 12, 13, 15, 21, 22, 25, 27, 28, 40, 44, 50, 52",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "вул. Вишнева",
-          "houses": [
-            "1",
-            "1/1",
-            "2",
-            "3",
-            "4",
-            "7",
-            "10",
-            "11",
-            "14",
-            "15"
-          ],
-          "houses_display": "1, 1/1, 2, 3, 4, 7, 10, 11, 14, 15",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "вул. Затишна",
-          "houses": [
-            "2",
-            "3/1",
-            "4",
-            "5",
-            "6",
-            "7",
-            "8"
-          ],
-          "houses_display": "2, 3/1, 4, 5, 6, 7, 8",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "вул. Зелена",
-          "houses": [
-            "4",
-            "7",
-            "9",
-            "10",
-            "11"
-          ],
-          "houses_display": "4, 7, 9, 10, 11",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "вул. Козацька",
-          "houses": [
-            "1",
-            "4",
-            "5",
-            "5/1",
-            "7"
-          ],
-          "houses_display": "1, 4, 5, 5/1, 7",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "вул. Лісова",
-          "houses": [
-            "1",
-            "2",
-            "3",
-            "5",
-            "7"
-          ],
-          "houses_display": "1, 2, 3, 5, 7",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "вул. Мирна",
-          "houses": [
-            "1",
-            "2",
-            "3",
-            "7",
-            "8",
-            "9",
-            "10",
-            "11"
-          ],
-          "houses_display": "1, 2, 3, 7, 8, 9, 10, 11",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "вул. Набережна",
-          "houses": [
-            "1",
-            "3",
-            "4",
-            "5",
-            "6",
-            "7",
-            "8",
-            "9",
-            "10",
-            "14",
-            "17",
-            "19",
-            "20",
-            "22",
-            "26",
-            "28",
-            "29",
-            "30",
-            "32",
-            "33",
-            "34",
-            "35",
-            "36",
-            "37",
-            "38",
-            "39",
-            "41",
-            "43",
-            "45",
-            "46",
-            "49",
-            "50",
-            "51",
-            "52",
-            "53",
-            "54",
-            "55",
-            "56",
-            "57"
-          ],
-          "houses_display": "1, 3, 4, 5, 6, 7, 8, 9, 10, 14, 17, 19, 20, 22, 26, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 41, 43, 45, 46, 49, 50, 51, 52, 53, 54, 55, 56, 57",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "вул. Оболоня",
-          "houses": [
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "6",
-            "7",
-            "7/1",
-            "8",
-            "9",
-            "10",
-            "11",
-            "15",
-            "15А",
-            "16"
-          ],
-          "houses_display": "1, 2, 3, 4, 5, 6, 7, 7/1, 8, 9, 10, 11, 15, 15А, 16",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "вул. Польова",
-          "houses": [
-            "1",
-            "3",
-            "4",
-            "5",
-            "6",
-            "7",
-            "9",
-            "11"
-          ],
-          "houses_display": "1, 3, 4, 5, 6, 7, 9, 11",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "вул. Поштова",
-          "houses": [
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "6",
-            "7",
-            "8",
-            "9",
-            "10",
-            "12",
-            "13"
-          ],
-          "houses_display": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "вул. Садова",
-          "houses": [
-            "1",
-            "3",
-            "4",
-            "5",
-            "7",
-            "8",
-            "9",
-            "10",
-            "11",
-            "12",
-            "12/1",
-            "13",
-            "14",
-            "14/1",
-            "15"
-          ],
-          "houses_display": "1, 3, 4, 5, 7, 8, 9, 10, 11, 12, 12/1, 13, 14, 14/1, 15",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "вул. Центральна",
-          "houses": [
-            "1",
-            "2",
-            "3",
-            "4",
-            "6",
-            "7",
-            "9",
-            "11",
-            "13",
-            "14",
-            "16",
-            "16 блок 3",
-            "17",
-            "19",
-            "20",
-            "21",
-            "24",
-            "27",
-            "28",
-            "29",
-            "31",
-            "34"
-          ],
-          "houses_display": "1, 2, 3, 4, 6, 7, 9, 11, 13, 14, 16, 16 блок 3, 17, 19, 20, 21, 24, 27, 28, 29, 31, 34",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "вул. Шкільна",
-          "houses": [
-            "1",
-            "1/5",
-            "1Б",
-            "2",
-            "2/1",
-            "2/4",
-            "3",
-            "4",
-            "6",
-            "7",
-            "8",
-            "10",
-            "12",
-            "13",
-            "17",
-            "18/1",
-            "19",
-            "20",
-            "21",
-            "24",
-            "25",
-            "26"
-          ],
-          "houses_display": "1, 1/5, 1Б, 2, 2/1, 2/4, 3, 4, 6, 7, 8, 10, 12, 13, 17, 18/1, 19, 20, 21, 24, 25, 26",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "вул. Яблунева",
-          "houses": [
-            "1",
-            "2",
-            "3",
-            "5",
-            "6",
-            "7",
-            "9",
-            "11"
-          ],
-          "houses_display": "1, 2, 3, 5, 6, 7, 9, 11",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "пров. Садовий",
-          "houses": [
-            "1",
-            "3",
-            "8"
-          ],
-          "houses_display": "1, 3, 8",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        }
-      ],
-      "changes": [
-        {
-          "at": "2026-12-27T23:32:48+02:00",
-          "type": "added"
-        },
-        {
-          "at": "2026-12-28T01:02:34+02:00",
-          "type": "rescheduled",
-          "note": "2026-12-27T21:07:00+02:00 -> 2026-12-27T21:05:00+02:00"
-        },
-        {
-          "at": "2026-12-28T01:02:34+02:00",
-          "type": "time_changed",
-          "previous_ends_at": "2026-12-28T03:07:00+02:00",
-          "new_ends_at": "2026-12-28T02:59:00+02:00"
-        }
-      ],
-      "work_type_label": "Аварійні"
-    },
-    {
-      "event_id": "em-UA68040390080057321-20261227T2107-a08728",
-      "event_uid": "em-UA68040390080057321-20261227T2107-a08728",
-      "previous_ids": [],
-      "kind": "emergency",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "27.12.2026",
       "starts_at": "2026-12-27T21:07:00+02:00",
       "ends_at": "2026-12-28T03:07:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-28T04:02:29+02:00",
       "first_seen_at": "2026-12-28T01:02:34+02:00",
       "last_seen_at": "2026-12-28T01:02:34+02:00",
       "territory": {
@@ -2422,6 +2056,11 @@
         {
           "at": "2026-12-28T01:02:34+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-28T04:02:29+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Аварійні"
@@ -2431,152 +2070,12 @@
       "event_uid": "em-UA68040390340060015-20261227T2107-c8316a",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
-      "is_overdue": false,
-      "created_at_source": "27.12.2026",
-      "starts_at": "2026-12-27T21:05:00+02:00",
-      "ends_at": "2026-12-28T02:59:00+02:00",
-      "resolved_at": null,
-      "first_seen_at": "2026-12-27T23:32:48+02:00",
-      "last_seen_at": "2026-12-28T01:02:34+02:00",
-      "territory": {
-        "community_id": "UA68040390000011141",
-        "unit_type": "starostynskyi_okrug",
-        "okrug_id": "velykomatsevytskyi",
-        "okrug_name": "Великомацевицький старостинський округ",
-        "settlement_id": "UA68040390340060015",
-        "settlement": "с. Круча"
-      },
-      "addresses": [
-        {
-          "street": "вул. Зарічна",
-          "houses": [
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "6",
-            "7",
-            "9",
-            "11",
-            "12"
-          ],
-          "houses_display": "1, 2, 3, 4, 5, 6, 7, 9, 11, 12",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "вул. Лісова",
-          "houses": [
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "7",
-            "8",
-            "9",
-            "10",
-            "11",
-            "12"
-          ],
-          "houses_display": "1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "вул. П'ятихатки",
-          "houses": [
-            "1"
-          ],
-          "houses_display": "1",
-          "address_status": "verified",
-          "raw_street": "вул. П’ятихатки",
-          "transformations": []
-        },
-        {
-          "street": "вул. Садова",
-          "houses": [
-            "1",
-            "1/1",
-            "2",
-            "4",
-            "5",
-            "8",
-            "9",
-            "10",
-            "11",
-            "12",
-            "15",
-            "18"
-          ],
-          "houses_display": "1, 1/1, 2, 4, 5, 8, 9, 10, 11, 12, 15, 18",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "вул. Центральна",
-          "houses": [
-            "1",
-            "2",
-            "2А",
-            "3",
-            "5",
-            "6",
-            "7",
-            "8",
-            "9",
-            "10",
-            "11",
-            "12",
-            "13",
-            "14",
-            "15",
-            "16",
-            "18",
-            "22",
-            "23"
-          ],
-          "houses_display": "1, 2, 2А, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 22, 23",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        }
-      ],
-      "changes": [
-        {
-          "at": "2026-12-27T23:32:48+02:00",
-          "type": "added"
-        },
-        {
-          "at": "2026-12-28T01:02:34+02:00",
-          "type": "rescheduled",
-          "note": "2026-12-27T21:07:00+02:00 -> 2026-12-27T21:05:00+02:00"
-        },
-        {
-          "at": "2026-12-28T01:02:34+02:00",
-          "type": "time_changed",
-          "previous_ends_at": "2026-12-28T03:07:00+02:00",
-          "new_ends_at": "2026-12-28T02:59:00+02:00"
-        }
-      ],
-      "work_type_label": "Аварійні"
-    },
-    {
-      "event_id": "em-UA68040390340060015-20261227T2107-c8316a",
-      "event_uid": "em-UA68040390340060015-20261227T2107-c8316a",
-      "previous_ids": [],
-      "kind": "emergency",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "27.12.2026",
       "starts_at": "2026-12-27T21:07:00+02:00",
       "ends_at": "2026-12-28T03:07:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-28T04:02:29+02:00",
       "first_seen_at": "2026-12-28T01:02:34+02:00",
       "last_seen_at": "2026-12-28T01:02:34+02:00",
       "territory": {
@@ -2691,6 +2190,11 @@
         {
           "at": "2026-12-28T01:02:34+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-28T04:02:29+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Аварійні"
@@ -2700,166 +2204,12 @@
       "event_uid": "em-UA68040390410025607-20261227T2107-f0072a",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
-      "is_overdue": false,
-      "created_at_source": "27.12.2026",
-      "starts_at": "2026-12-27T21:05:00+02:00",
-      "ends_at": "2026-12-28T02:59:00+02:00",
-      "resolved_at": null,
-      "first_seen_at": "2026-12-27T23:32:48+02:00",
-      "last_seen_at": "2026-12-28T01:02:34+02:00",
-      "territory": {
-        "community_id": "UA68040390000011141",
-        "unit_type": "starostynskyi_okrug",
-        "okrug_id": "velykomatsevytskyi",
-        "okrug_name": "Великомацевицький старостинський округ",
-        "settlement_id": "UA68040390410025607",
-        "settlement": "с. Малі Мацевичі"
-      },
-      "addresses": [
-        {
-          "street": "вул. Березівського",
-          "houses": [
-            "4",
-            "6",
-            "10",
-            "12",
-            "14",
-            "15",
-            "16",
-            "17",
-            "18",
-            "19",
-            "20",
-            "21"
-          ],
-          "houses_display": "4, 6, 10, 12, 14, 15, 16, 17, 18, 19, 20, 21",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "вул. Зарічна",
-          "houses": [
-            "1",
-            "3",
-            "4",
-            "5"
-          ],
-          "houses_display": "1, 3, 4, 5",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "вул. Кущова",
-          "houses": [
-            "1",
-            "2",
-            "4",
-            "5",
-            "6",
-            "7"
-          ],
-          "houses_display": "1, 2, 4, 5, 6, 7",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "вул. Лісова",
-          "houses": [
-            "3",
-            "4",
-            "5",
-            "6",
-            "8",
-            "10",
-            "11",
-            "14",
-            "15"
-          ],
-          "houses_display": "3, 4, 5, 6, 8, 10, 11, 14, 15",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "вул. Молодіжна",
-          "houses": [
-            "1",
-            "2",
-            "6",
-            "8",
-            "9"
-          ],
-          "houses_display": "1, 2, 6, 8, 9",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "вул. Набережна",
-          "houses": [
-            "3",
-            "8",
-            "10",
-            "11",
-            "13"
-          ],
-          "houses_display": "3, 8, 10, 11, 13",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        },
-        {
-          "street": "вул. Садова",
-          "houses": [
-            "1",
-            "2",
-            "3",
-            "5",
-            "6",
-            "8",
-            "9",
-            "11"
-          ],
-          "houses_display": "1, 2, 3, 5, 6, 8, 9, 11",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        }
-      ],
-      "changes": [
-        {
-          "at": "2026-12-27T23:32:48+02:00",
-          "type": "added"
-        },
-        {
-          "at": "2026-12-28T01:02:34+02:00",
-          "type": "rescheduled",
-          "note": "2026-12-27T21:07:00+02:00 -> 2026-12-27T21:05:00+02:00"
-        },
-        {
-          "at": "2026-12-28T01:02:34+02:00",
-          "type": "time_changed",
-          "previous_ends_at": "2026-12-28T03:07:00+02:00",
-          "new_ends_at": "2026-12-28T02:59:00+02:00"
-        }
-      ],
-      "work_type_label": "Аварійні"
-    },
-    {
-      "event_id": "em-UA68040390410025607-20261227T2107-f0072a",
-      "event_uid": "em-UA68040390410025607-20261227T2107-f0072a",
-      "previous_ids": [],
-      "kind": "emergency",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "27.12.2026",
       "starts_at": "2026-12-27T21:07:00+02:00",
       "ends_at": "2026-12-28T03:07:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-28T04:02:29+02:00",
       "first_seen_at": "2026-12-28T01:02:34+02:00",
       "last_seen_at": "2026-12-28T01:02:34+02:00",
       "territory": {
@@ -2988,6 +2338,11 @@
         {
           "at": "2026-12-28T01:02:34+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-28T04:02:29+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Аварійні"
@@ -2997,64 +2352,12 @@
       "event_uid": "em-UA68040390480061964-20261227T2107-baee98",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
-      "is_overdue": false,
-      "created_at_source": "27.12.2026",
-      "starts_at": "2026-12-27T21:05:00+02:00",
-      "ends_at": "2026-12-28T02:59:00+02:00",
-      "resolved_at": null,
-      "first_seen_at": "2026-12-27T23:32:48+02:00",
-      "last_seen_at": "2026-12-28T01:02:34+02:00",
-      "territory": {
-        "community_id": "UA68040390000011141",
-        "unit_type": "starostynskyi_okrug",
-        "okrug_id": "pashkovetskyi",
-        "okrug_name": "Пашковецький старостинський округ",
-        "settlement_id": "UA68040390480061964",
-        "settlement": "с. Пашківці"
-      },
-      "addresses": [
-        {
-          "street": "вул. Молодіжна",
-          "houses": [
-            "3"
-          ],
-          "houses_display": "3",
-          "address_status": "verified",
-          "raw_street": null,
-          "transformations": []
-        }
-      ],
-      "changes": [
-        {
-          "at": "2026-12-27T23:32:48+02:00",
-          "type": "added"
-        },
-        {
-          "at": "2026-12-28T01:02:34+02:00",
-          "type": "rescheduled",
-          "note": "2026-12-27T21:07:00+02:00 -> 2026-12-27T21:05:00+02:00"
-        },
-        {
-          "at": "2026-12-28T01:02:34+02:00",
-          "type": "time_changed",
-          "previous_ends_at": "2026-12-28T03:07:00+02:00",
-          "new_ends_at": "2026-12-28T02:59:00+02:00"
-        }
-      ],
-      "work_type_label": "Аварійні"
-    },
-    {
-      "event_id": "em-UA68040390480061964-20261227T2107-baee98",
-      "event_uid": "em-UA68040390480061964-20261227T2107-baee98",
-      "previous_ids": [],
-      "kind": "emergency",
-      "state": "active",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "27.12.2026",
       "starts_at": "2026-12-27T21:07:00+02:00",
       "ends_at": "2026-12-28T03:07:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-28T04:02:29+02:00",
       "first_seen_at": "2026-12-28T01:02:34+02:00",
       "last_seen_at": "2026-12-28T01:02:34+02:00",
       "territory": {
@@ -3081,6 +2384,11 @@
         {
           "at": "2026-12-28T01:02:34+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-28T04:02:29+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "Аварійні"
@@ -3268,12 +2576,12 @@
       "event_uid": "em-UA68040390580063555-20261227T2359-b530bf",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "restored",
       "is_overdue": false,
       "created_at_source": "27.12.2026",
       "starts_at": "2026-12-27T23:59:00+02:00",
       "ends_at": "2026-12-28T05:59:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-28T04:02:29+02:00",
       "first_seen_at": "2026-12-28T01:02:34+02:00",
       "last_seen_at": "2026-12-28T01:02:34+02:00",
       "territory": {
@@ -3433,6 +2741,10 @@
         {
           "at": "2026-12-28T01:02:34+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-28T04:02:29+02:00",
+          "type": "restored"
         }
       ],
       "work_type_label": "Аварійні"
@@ -3675,12 +2987,12 @@
       "event_uid": "em-UA68040390300062873-20261227T2359-bfabe2",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "active",
+      "state": "restored",
       "is_overdue": false,
       "created_at_source": "27.12.2026",
       "starts_at": "2026-12-27T23:59:00+02:00",
       "ends_at": "2026-12-28T05:59:00+02:00",
-      "resolved_at": null,
+      "resolved_at": "2026-12-28T04:02:29+02:00",
       "first_seen_at": "2026-12-28T01:02:34+02:00",
       "last_seen_at": "2026-12-28T01:02:34+02:00",
       "territory": {
@@ -3895,14 +3207,18 @@
         {
           "at": "2026-12-28T01:02:34+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-28T04:02:29+02:00",
+          "type": "restored"
         }
       ],
       "work_type_label": "Аварійні"
     }
   ],
   "summary": {
-    "total_events": 22,
-    "active_or_upcoming": 16,
+    "total_events": 18,
+    "active_or_upcoming": 0,
     "affected_settlements": 10
   }
 }
