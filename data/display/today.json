@@ -3,21 +3,21 @@
   "dataset": "display",
   "slice": "today",
   "date": "2026-12-29",
-  "generated_at": "2026-12-29T14:53:54+02:00",
-  "last_change_at": "2026-12-29T14:53:54+02:00",
+  "generated_at": "2026-12-29T15:02:35+02:00",
+  "last_change_at": "2026-12-29T15:02:35+02:00",
   "sources_checked_at": {
-    "emergency": "2026-12-29T12:33:27+02:00",
+    "emergency": "2026-12-29T15:02:35+02:00",
     "planned": "2026-12-29T14:53:54+02:00"
   },
   "status": "ok",
   "counts": {
-    "total_events": 4,
-    "emergency_active": 0,
+    "total_events": 5,
+    "emergency_active": 1,
     "planned_active": 1,
     "upcoming": 0,
     "completed": 3,
-    "settlements": 3,
-    "houses": 277
+    "settlements": 4,
+    "houses": 278
   },
   "sections": [
     {
@@ -96,6 +96,36 @@
                 {
                   "name": "вул. Залізнична",
                   "houses_count": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unit_type": "starostynskyi_okrug",
+      "okrug_id": "velykomatsevytskyi",
+      "name": "Великомацевицький старостинський округ",
+      "settlements": [
+        {
+          "settlement_id": "UA68040390080057321",
+          "name": "с. Великі Мацевичі",
+          "events": [
+            {
+              "id": "em-UA68040390080057321-20261229T1452-b19f81",
+              "kind": "emergency",
+              "state": "active",
+              "is_overdue": false,
+              "starts_at": "2026-12-29T14:52:00+02:00",
+              "ends_at": "2026-12-29T20:52:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-29T15:02:35+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Цвіточна",
+                  "houses_count": 1
                 }
               ]
             }
