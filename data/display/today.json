@@ -3,19 +3,19 @@
   "dataset": "display",
   "slice": "today",
   "date": "2026-12-29",
-  "generated_at": "2026-12-29T10:02:32+02:00",
-  "last_change_at": "2026-12-29T08:32:35+02:00",
+  "generated_at": "2026-12-29T10:32:33+02:00",
+  "last_change_at": "2026-12-29T10:32:33+02:00",
   "sources_checked_at": {
-    "emergency": "2026-12-29T10:02:32+02:00",
+    "emergency": "2026-12-29T10:32:33+02:00",
     "planned": "2026-12-29T06:20:50+02:00"
   },
   "status": "ok",
   "counts": {
     "total_events": 4,
-    "emergency_active": 1,
+    "emergency_active": 0,
     "planned_active": 0,
     "upcoming": 3,
-    "completed": 0,
+    "completed": 1,
     "settlements": 3,
     "houses": 277
   },
@@ -29,39 +29,6 @@
           "settlement_id": "UA68040390010084208",
           "name": "м. Старокостянтинів",
           "events": [
-            {
-              "id": "em-UA68040390010084208-20261229T0807-e23042",
-              "kind": "emergency",
-              "state": "active",
-              "is_overdue": false,
-              "starts_at": "2026-12-29T08:07:00+02:00",
-              "ends_at": "2026-12-29T14:07:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-29T08:32:35+02:00",
-              "last_change_type": "added",
-              "streets": [
-                {
-                  "name": "вул. Чернятинська",
-                  "houses_count": 27
-                },
-                {
-                  "name": "вул. Авіаторів",
-                  "houses_count": 21
-                },
-                {
-                  "name": "вул. Софійська",
-                  "houses_count": 6
-                },
-                {
-                  "name": "вул. Кривоноса",
-                  "houses_count": 4
-                },
-                {
-                  "name": "вул. Залізнична",
-                  "houses_count": 3
-                }
-              ]
-            },
             {
               "id": "pl-UA68040390010084208-20261229T0900-f1b002",
               "kind": "planned",
@@ -96,6 +63,39 @@
                 {
                   "name": "пров. Багряного",
                   "houses_count": 1
+                }
+              ]
+            },
+            {
+              "id": "em-UA68040390010084208-20261229T0807-e23042",
+              "kind": "emergency",
+              "state": "restored",
+              "is_overdue": false,
+              "starts_at": "2026-12-29T08:07:00+02:00",
+              "ends_at": "2026-12-29T14:07:00+02:00",
+              "resolved_at": "2026-12-29T10:32:33+02:00",
+              "changed_at": "2026-12-29T10:32:33+02:00",
+              "last_change_type": "restored",
+              "streets": [
+                {
+                  "name": "вул. Чернятинська",
+                  "houses_count": 27
+                },
+                {
+                  "name": "вул. Авіаторів",
+                  "houses_count": 21
+                },
+                {
+                  "name": "вул. Софійська",
+                  "houses_count": 6
+                },
+                {
+                  "name": "вул. Кривоноса",
+                  "houses_count": 4
+                },
+                {
+                  "name": "вул. Залізнична",
+                  "houses_count": 3
                 }
               ]
             }
