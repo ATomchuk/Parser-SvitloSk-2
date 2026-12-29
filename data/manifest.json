@@ -4,13 +4,13 @@
     "major": 1,
     "minor": 4
   },
-  "generated_at": "2026-12-29T21:20:50+02:00",
+  "generated_at": "2026-12-29T22:08:32+02:00",
   "datasets": {
     "display/summary": {
       "path": "data/display/summary.json",
       "schema_version": "1.0",
-      "sha256": "ec112853b100cfc226e79cd8ea76a93993e60e5e390e43f63c328b832c4be57c",
-      "generated_at": "2026-12-29T21:20:50+02:00",
+      "sha256": "05210041093d1a53e7b00901678fa7df81905c807cd0c4ef5952e4b4dbf1fd87",
+      "generated_at": "2026-12-29T22:08:32+02:00",
       "date": "2026-12-29",
       "status": "ok"
     },
@@ -57,10 +57,10 @@
     "gpv/tomorrow": {
       "path": "data/gpv/tomorrow.json",
       "schema_version": "1.0",
-      "sha256": "f6dd5ee2930bcb70451c412371e4ab2ee7235c2c1dc4cf982ff19b5a029fb821",
-      "generated_at": "2026-12-29T00:03:29+02:00",
+      "sha256": "7907cfd25cf0a268cd60f5e10ce8ea75ca26b0c29869dbd2a2bee5d0b999c29f",
+      "generated_at": "2026-12-29T22:08:32+02:00",
       "date": "2026-12-30",
-      "status": "waiting"
+      "status": "ok"
     },
     "planned/today": {
       "path": "data/planned/today.json",
