@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-22T14:48:33+02:00",
-  "reference_version": "2026-12-22",
+  "updated_at": "2026-12-29T22:30:02+02:00",
+  "reference_version": "2026-12-29",
   "counts": {
     "total": 1,
     "by_reason": {
@@ -18,7 +18,7 @@
         "47 (1)"
       ],
       "source_rows": [
-        2176
+        2173
       ],
       "fix_template": {
         "type": "house_rule_or_errata",
