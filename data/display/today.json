@@ -3,11 +3,11 @@
   "dataset": "display",
   "slice": "today",
   "date": "2026-12-29",
-  "generated_at": "2026-12-29T16:02:32+02:00",
+  "generated_at": "2026-12-29T16:21:02+02:00",
   "last_change_at": "2026-12-29T15:02:35+02:00",
   "sources_checked_at": {
     "emergency": "2026-12-29T16:02:32+02:00",
-    "planned": "2026-12-29T14:53:54+02:00"
+    "planned": "2026-12-29T16:21:02+02:00"
   },
   "status": "ok",
   "counts": {
