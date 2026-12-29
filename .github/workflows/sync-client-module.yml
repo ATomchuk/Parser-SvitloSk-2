@@ -1,0 +1,31 @@
+name: Sync Client Module
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code (main)
+        uses: actions/checkout@v4
+
+      - name: Checkout data branch
+        uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data_branch
+          fetch-depth: 1
+
+      - name: Sync GPV schedules to client module (SvitloSk-2)
+        env:
+          SVITLOSK2_INGEST_URL: ${{ secrets.SVITLOSK2_INGEST_URL }}
+          SVITLOSK2_INGEST_SECRET: ${{ secrets.SVITLOSK2_INGEST_SECRET }}
+        run: |
+          python3 scripts/notify_client_module.py \
+            --data-dir data_branch/data \
+            --keys gpv/today gpv/tomorrow \
+            --run-id "manual-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"

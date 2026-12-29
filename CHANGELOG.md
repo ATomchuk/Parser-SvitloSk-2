@@ -2,6 +2,16 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Інтеграція з модулем клієнтів SvitloSk-2 (`ingest-schedule`) — 2026-12-29
+
+### Додано
+- **Скрипт доставки ([`scripts/notify_client_module.py`](scripts/notify_client_module.py)):** компактний CLI-скрипт виключно на стандартній бібліотеці Python 3.12 (без нових залежностей), який формує payload `datasets_updated` для `gpv/today` і `gpv/tomorrow` із `manifest.json` та файлів зрізів (з перевіркою дозволених ключів, відсутності дублікатів, збігу `manifest.date == content.date` і ліміту 1 МБ), підтримує `--dry-run`, тихо пропускає запуск за відсутності `SVITLOSK2_INGEST_URL` або `SVITLOSK2_INGEST_SECRET`, маскує секрет у логах і виконує повтори на мережевих помилках, `429` (з урахуванням `Retry-After` до 90 с) та `5xx` (10 → 30 → 90 с) без повторів на `400`/`401`/`409`/`413`/`422`.
+- **Ручний workflow ([`.github/workflows/sync-client-module.yml`](.github/workflows/sync-client-module.yml)):** окремий `workflow_dispatch`-сценарій (без `schedule`) для ручного перенесення актуальних `gpv/today` і `gpv/tomorrow` у модуль клієнтів.
+- **Автотести ([`tests/test_notify_client_module.py`](tests/test_notify_client_module.py)):** unit-тести побудови payload, HTTP-контракту, `--dry-run`, валідації входів, пропуску без секретів, політики повторів, редагування секрету в логах і контрактів workflow-файлів.
+
+### Змінено
+- **GPV та rollover workflows ([`.github/workflows/gpv-today.yml`](.github/workflows/gpv-today.yml), [`.github/workflows/gpv-tomorrow.yml`](.github/workflows/gpv-tomorrow.yml), [`.github/workflows/daily-rollover.yml`](.github/workflows/daily-rollover.yml)):** після кроку `Notify publisher of data change` додано крок `Notify client module (SvitloSk-2)` із `continue-on-error: true` та умовою реального push у гілку `data` (для `daily-rollover.yml` — додатково `inputs.month == ''`). Інші workflows, `data_contract 1.4`, `pyproject.toml` і `uv.lock` не змінювалися.
+
 ## Оптимізації Фази 2: виділення `retention.py` і `subqueues/pipeline.py` — 2026-12-25
 
 ### Змінено

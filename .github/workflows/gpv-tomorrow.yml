@@ -130,3 +130,15 @@ jobs:
             https://api.github.com/repos/ATomchuk/Publisher-SvitloSk-2/actions/workflows/publisher.yml/dispatches \
             -d '{"ref":"main","inputs":{"mode":"auto"}}' \
             || echo "::warning::Publisher dispatch failed (data commit already pushed)."
+
+      - name: Notify client module (SvitloSk-2)
+        if: steps.commit-data.outputs.pushed == 'true'
+        continue-on-error: true
+        env:
+          SVITLOSK2_INGEST_URL: ${{ secrets.SVITLOSK2_INGEST_URL }}
+          SVITLOSK2_INGEST_SECRET: ${{ secrets.SVITLOSK2_INGEST_SECRET }}
+        run: |
+          python3 scripts/notify_client_module.py \
+            --data-dir data_branch/data \
+            --keys gpv/tomorrow \
+            --run-id "${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
