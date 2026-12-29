@@ -10,9 +10,9 @@
     "missing_days": [],
     "recompute_frozen": false
   },
-  "generated_at": "2026-12-25T00:03:29+02:00",
-  "finalized_at": "2026-12-25T00:03:29+02:00",
-  "revision": 2,
+  "generated_at": "2026-12-30T00:03:28+02:00",
+  "finalized_at": "2026-12-30T00:03:28+02:00",
+  "revision": 3,
   "emergency": {
     "data_available": true,
     "coverage": "complete",
@@ -492,8 +492,8 @@
       }
     ],
     "affected_houses_week": 14654,
-    "total_house_hours": 717013.5,
-    "avg_hours_per_affected_house": 48.9,
+    "total_house_hours": 720339.5,
+    "avg_hours_per_affected_house": 49.2,
     "registry_reference_version": "2026-12-03",
     "telemetry_issues_count": 0,
     "summary_text": "ГПВ за тиждень 30.11–06.12.2026: у середньому 6.9 капсуло-год/добу по громаді (7/7 діб)."
@@ -504,9 +504,9 @@
     "total_registry_houses": 14654,
     "affected_houses_week": 14654,
     "affected_addresses_pct": 100.0,
-    "total_house_hours": 734986.4,
-    "avg_hours_per_affected_house": 50.1,
-    "overlap_house_hours": 15244.1,
+    "total_house_hours": 738315.4,
+    "avg_hours_per_affected_house": 50.3,
+    "overlap_house_hours": 15241.1,
     "unmatched_event_houses": 423,
     "registry_reference_version": "2026-12-03",
     "by_okruh": [
@@ -516,8 +516,8 @@
         "total_houses": 6134,
         "affected_houses": 6134,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 311436.8,
-        "avg_hours_per_house": 50.8
+        "total_house_hours": 313690.8,
+        "avg_hours_per_house": 51.1
       },
       {
         "okruh_id": "pashkovetskyi",
@@ -525,8 +525,8 @@
         "total_houses": 847,
         "affected_houses": 847,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 42756.4,
-        "avg_hours_per_house": 50.5
+        "total_house_hours": 43182.4,
+        "avg_hours_per_house": 51.0
       },
       {
         "okruh_id": "samchykivskyi",
@@ -642,8 +642,8 @@
         "total_houses": 333,
         "affected_houses": 333,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 17079.0,
-        "avg_hours_per_house": 51.3
+        "total_house_hours": 17103.0,
+        "avg_hours_per_house": 51.4
       },
       {
         "okruh_id": "bereznenskyi",
@@ -669,8 +669,8 @@
         "total_houses": 257,
         "affected_houses": 257,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 12526.8,
-        "avg_hours_per_house": 48.7
+        "total_house_hours": 12543.8,
+        "avg_hours_per_house": 48.8
       },
       {
         "okruh_id": "stetskivskyi",
@@ -714,8 +714,8 @@
         "total_houses": 142,
         "affected_houses": 142,
         "affected_addresses_pct": 100.0,
-        "total_house_hours": 6355.0,
-        "avg_hours_per_house": 44.8
+        "total_house_hours": 6963.0,
+        "avg_hours_per_house": 49.0
       }
     ],
     "unmatched_by_street": [
@@ -1158,7 +1158,7 @@
         ]
       }
     ],
-    "summary_text": "Сукупно за тиждень 30.11–06.12.2026: 14 654 з 14 654 будинків (100.0%) зачеплено; 734986.4 будинко-год."
+    "summary_text": "Сукупно за тиждень 30.11–06.12.2026: 14 654 з 14 654 будинків (100.0%) зачеплено; 738315.4 будинко-год."
   },
   "status": "ok"
 }
