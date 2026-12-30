@@ -3,17 +3,17 @@
   "dataset": "display",
   "slice": "summary",
   "date": "2026-12-30",
-  "generated_at": "2026-12-30T06:20:50+02:00",
+  "generated_at": "2026-12-30T11:02:51+02:00",
   "status": "ok",
   "outages_today": {
     "emergency_active": 0,
     "planned_active": 0,
-    "upcoming": 8,
+    "upcoming": 13,
     "completed": 0,
-    "settlements": 8,
-    "houses": 503,
+    "settlements": 12,
+    "houses": 1304,
     "has_overdue": false,
-    "last_change_at": "2026-12-29T11:20:52+02:00"
+    "last_change_at": "2026-12-30T11:02:51+02:00"
   },
   "gpv": {
     "today": {
@@ -147,7 +147,7 @@
   },
   "health": {
     "state": "ok",
-    "checked_at": "2026-12-30T06:20:50+02:00",
+    "checked_at": "2026-12-30T11:02:51+02:00",
     "stale_contours": []
   }
 }
