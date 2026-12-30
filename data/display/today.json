@@ -3,19 +3,19 @@
   "dataset": "display",
   "slice": "today",
   "date": "2026-12-30",
-  "generated_at": "2026-12-30T11:02:51+02:00",
-  "last_change_at": "2026-12-30T11:02:51+02:00",
+  "generated_at": "2026-12-30T11:21:01+02:00",
+  "last_change_at": "2026-12-30T11:21:01+02:00",
   "sources_checked_at": {
     "emergency": "2026-12-30T11:02:51+02:00",
-    "planned": "2026-12-30T06:20:50+02:00"
+    "planned": "2026-12-30T11:21:01+02:00"
   },
   "status": "ok",
   "counts": {
-    "total_events": 13,
+    "total_events": 21,
     "emergency_active": 0,
     "planned_active": 0,
     "upcoming": 13,
-    "completed": 0,
+    "completed": 8,
     "settlements": 12,
     "houses": 1304
   },
@@ -60,15 +60,52 @@
           "name": "с. Губча",
           "events": [
             {
-              "id": "pl-UA68040390180015357-20261230T0900-3cc5f3",
+              "id": "pl-UA68040390180015357-20261230T1700-487da6",
               "kind": "planned",
               "state": "upcoming",
               "is_overdue": false,
+              "starts_at": "2026-12-30T17:00:00+02:00",
+              "ends_at": null,
+              "resolved_at": null,
+              "changed_at": "2026-12-30T11:21:01+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Люмирецька",
+                  "houses_count": 58
+                },
+                {
+                  "name": "вул. Садова",
+                  "houses_count": 40
+                },
+                {
+                  "name": "вул. Приймацька",
+                  "houses_count": 36
+                },
+                {
+                  "name": "вул. Річкова",
+                  "houses_count": 27
+                },
+                {
+                  "name": "вул. Центральна",
+                  "houses_count": 1
+                },
+                {
+                  "name": "вул. Лісова",
+                  "houses_count": 0
+                }
+              ]
+            },
+            {
+              "id": "pl-UA68040390180015357-20261230T0900-3cc5f3",
+              "kind": "planned",
+              "state": "completed",
+              "is_overdue": false,
               "starts_at": "2026-12-30T09:00:00+02:00",
               "ends_at": "2026-12-30T17:00:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-29T11:20:52+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-30T11:21:01+02:00",
+              "changed_at": "2026-12-30T11:21:01+02:00",
+              "last_change_type": "state_changed",
               "streets": [
                 {
                   "name": "вул. Люмирецька",
@@ -103,15 +140,36 @@
           "name": "с. Зеленці",
           "events": [
             {
-              "id": "pl-UA68040390260024774-20261230T0900-f4b658",
+              "id": "pl-UA68040390260024774-20261230T1700-f169d5",
               "kind": "planned",
               "state": "upcoming",
               "is_overdue": false,
+              "starts_at": "2026-12-30T17:00:00+02:00",
+              "ends_at": null,
+              "resolved_at": null,
+              "changed_at": "2026-12-30T11:21:01+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Зеленецька",
+                  "houses_count": 71
+                },
+                {
+                  "name": "вул. Лісова",
+                  "houses_count": 30
+                }
+              ]
+            },
+            {
+              "id": "pl-UA68040390260024774-20261230T0900-f4b658",
+              "kind": "planned",
+              "state": "completed",
+              "is_overdue": false,
               "starts_at": "2026-12-30T09:00:00+02:00",
               "ends_at": "2026-12-30T17:00:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-29T11:20:52+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-30T11:21:01+02:00",
+              "changed_at": "2026-12-30T11:21:01+02:00",
+              "last_change_type": "state_changed",
               "streets": [
                 {
                   "name": "вул. Зеленецька",
@@ -130,15 +188,36 @@
           "name": "с. Мальки",
           "events": [
             {
-              "id": "pl-UA68040390420060446-20261230T0900-d0721d",
+              "id": "pl-UA68040390420060446-20261230T1700-c38728",
               "kind": "planned",
               "state": "upcoming",
               "is_overdue": false,
+              "starts_at": "2026-12-30T17:00:00+02:00",
+              "ends_at": null,
+              "resolved_at": null,
+              "changed_at": "2026-12-30T11:21:01+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Пушкіна",
+                  "houses_count": 29
+                },
+                {
+                  "name": "вул. Молодіжна",
+                  "houses_count": 15
+                }
+              ]
+            },
+            {
+              "id": "pl-UA68040390420060446-20261230T0900-d0721d",
+              "kind": "planned",
+              "state": "completed",
+              "is_overdue": false,
               "starts_at": "2026-12-30T09:00:00+02:00",
               "ends_at": "2026-12-30T17:00:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-29T11:20:52+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-30T11:21:01+02:00",
+              "changed_at": "2026-12-30T11:21:01+02:00",
+              "last_change_type": "state_changed",
               "streets": [
                 {
                   "name": "вул. Пушкіна",
@@ -157,15 +236,36 @@
           "name": "с. Партинці",
           "events": [
             {
-              "id": "pl-UA68040390470071335-20261230T0900-d48874",
+              "id": "pl-UA68040390470071335-20261230T1700-fbf886",
               "kind": "planned",
               "state": "upcoming",
               "is_overdue": false,
+              "starts_at": "2026-12-30T17:00:00+02:00",
+              "ends_at": null,
+              "resolved_at": null,
+              "changed_at": "2026-12-30T11:21:01+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Садибна",
+                  "houses_count": 20
+                },
+                {
+                  "name": "вул. Корольова",
+                  "houses_count": 18
+                }
+              ]
+            },
+            {
+              "id": "pl-UA68040390470071335-20261230T0900-d48874",
+              "kind": "planned",
+              "state": "completed",
+              "is_overdue": false,
               "starts_at": "2026-12-30T09:00:00+02:00",
               "ends_at": "2026-12-30T17:00:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-29T11:20:52+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-30T11:21:01+02:00",
+              "changed_at": "2026-12-30T11:21:01+02:00",
+              "last_change_type": "state_changed",
               "streets": [
                 {
                   "name": "вул. Садибна",
@@ -249,15 +349,64 @@
           "name": "с. Немирівка",
           "events": [
             {
-              "id": "pl-UA68040390440017228-20261230T0900-be2dec",
+              "id": "pl-UA68040390440017228-20261230T1700-0ee3fb",
               "kind": "planned",
               "state": "upcoming",
               "is_overdue": false,
+              "starts_at": "2026-12-30T17:00:00+02:00",
+              "ends_at": null,
+              "resolved_at": null,
+              "changed_at": "2026-12-30T11:21:01+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Шевченка",
+                  "houses_count": 22
+                },
+                {
+                  "name": "вул. Підлісна",
+                  "houses_count": 12
+                },
+                {
+                  "name": "вул. Миру",
+                  "houses_count": 10
+                },
+                {
+                  "name": "вул. Лесі Украінки",
+                  "houses_count": 5
+                },
+                {
+                  "name": "вул. Центральна",
+                  "houses_count": 3
+                },
+                {
+                  "name": "вул. Комсомольська",
+                  "houses_count": 2
+                },
+                {
+                  "name": "вул. Лісова",
+                  "houses_count": 1
+                },
+                {
+                  "name": "пров. Миру",
+                  "houses_count": 1
+                },
+                {
+                  "name": "пров. Садовий",
+                  "houses_count": 1
+                }
+              ]
+            },
+            {
+              "id": "pl-UA68040390440017228-20261230T0900-be2dec",
+              "kind": "planned",
+              "state": "completed",
+              "is_overdue": false,
               "starts_at": "2026-12-30T09:00:00+02:00",
               "ends_at": "2026-12-30T17:00:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-29T11:20:52+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-30T11:21:01+02:00",
+              "changed_at": "2026-12-30T11:21:01+02:00",
+              "last_change_type": "state_changed",
               "streets": [
                 {
                   "name": "вул. Шевченка",
@@ -360,15 +509,32 @@
               ]
             },
             {
-              "id": "pl-UA68040390150091945-20261230T0900-afeff4",
+              "id": "pl-UA68040390150091945-20261230T1700-5396f7",
               "kind": "planned",
               "state": "upcoming",
               "is_overdue": false,
+              "starts_at": "2026-12-30T17:00:00+02:00",
+              "ends_at": null,
+              "resolved_at": null,
+              "changed_at": "2026-12-30T11:21:01+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Озерна",
+                  "houses_count": 2
+                }
+              ]
+            },
+            {
+              "id": "pl-UA68040390150091945-20261230T0900-afeff4",
+              "kind": "planned",
+              "state": "completed",
+              "is_overdue": false,
               "starts_at": "2026-12-30T09:00:00+02:00",
               "ends_at": "2026-12-30T17:00:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-29T11:20:52+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-30T11:21:01+02:00",
+              "changed_at": "2026-12-30T11:21:01+02:00",
+              "last_change_type": "state_changed",
               "streets": [
                 {
                   "name": "вул. Озерна",
@@ -516,15 +682,36 @@
           "name": "с. Криниця",
           "events": [
             {
-              "id": "pl-UA68040390330040669-20261230T0900-b8a9d5",
+              "id": "pl-UA68040390330040669-20261230T1700-bba7ed",
               "kind": "planned",
               "state": "upcoming",
               "is_overdue": false,
+              "starts_at": "2026-12-30T17:00:00+02:00",
+              "ends_at": null,
+              "resolved_at": null,
+              "changed_at": "2026-12-30T11:21:01+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Центральна",
+                  "houses_count": 35
+                },
+                {
+                  "name": "вул. Базарна",
+                  "houses_count": 15
+                }
+              ]
+            },
+            {
+              "id": "pl-UA68040390330040669-20261230T0900-b8a9d5",
+              "kind": "planned",
+              "state": "completed",
+              "is_overdue": false,
               "starts_at": "2026-12-30T09:00:00+02:00",
               "ends_at": "2026-12-30T17:00:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-29T11:20:52+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-30T11:21:01+02:00",
+              "changed_at": "2026-12-30T11:21:01+02:00",
+              "last_change_type": "state_changed",
               "streets": [
                 {
                   "name": "вул. Центральна",
@@ -550,15 +737,36 @@
           "name": "с. Кучівка",
           "events": [
             {
-              "id": "pl-UA68040390350044106-20261230T0900-c7552e",
+              "id": "pl-UA68040390350044106-20261230T1700-2b4ae8",
               "kind": "planned",
               "state": "upcoming",
               "is_overdue": false,
+              "starts_at": "2026-12-30T17:00:00+02:00",
+              "ends_at": null,
+              "resolved_at": null,
+              "changed_at": "2026-12-30T11:21:01+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Центральна",
+                  "houses_count": 29
+                },
+                {
+                  "name": "вул. Зарічна",
+                  "houses_count": 20
+                }
+              ]
+            },
+            {
+              "id": "pl-UA68040390350044106-20261230T0900-c7552e",
+              "kind": "planned",
+              "state": "completed",
+              "is_overdue": false,
               "starts_at": "2026-12-30T09:00:00+02:00",
               "ends_at": "2026-12-30T17:00:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-29T11:20:52+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-30T11:21:01+02:00",
+              "changed_at": "2026-12-30T11:21:01+02:00",
+              "last_change_type": "state_changed",
               "streets": [
                 {
                   "name": "вул. Центральна",

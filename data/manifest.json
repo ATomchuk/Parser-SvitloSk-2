@@ -4,29 +4,29 @@
     "major": 1,
     "minor": 4
   },
-  "generated_at": "2026-12-30T11:02:51+02:00",
+  "generated_at": "2026-12-30T11:21:01+02:00",
   "datasets": {
     "display/summary": {
       "path": "data/display/summary.json",
       "schema_version": "1.0",
-      "sha256": "23abc5854545cd2bb3622eb9eb2cbd7b6ebdc13bea95ca53c492735df8066676",
-      "generated_at": "2026-12-30T11:02:51+02:00",
+      "sha256": "afb5fc84234fbdd9eacfd0592bc733e98e9a10f4d2b89b628754a40f876068b8",
+      "generated_at": "2026-12-30T11:21:01+02:00",
       "date": "2026-12-30",
       "status": "ok"
     },
     "display/today": {
       "path": "data/display/today.json",
       "schema_version": "1.0",
-      "sha256": "ec79b9ea4f737d46632ba5980dc5bde32fdbee2eb1571ef132719c9c86e4799e",
-      "generated_at": "2026-12-30T11:02:51+02:00",
+      "sha256": "32b165be5a1be87f9dbfb1bf6402bc60b246596e77e9e2352ee427df016c1392",
+      "generated_at": "2026-12-30T11:21:01+02:00",
       "date": "2026-12-30",
       "status": "ok"
     },
     "display/tomorrow": {
       "path": "data/display/tomorrow.json",
       "schema_version": "1.0",
-      "sha256": "ef892c4225e19f4451b8b3d674edaabd4439ca62a014e9c21f696e0ff93b859e",
-      "generated_at": "2026-12-30T11:02:51+02:00",
+      "sha256": "c028636af2a4f45419988315d67e4c8b78250138d3cf604cb7c50395db35bf00",
+      "generated_at": "2026-12-30T11:21:01+02:00",
       "date": "2026-12-31",
       "status": "ok"
     },
@@ -65,24 +65,24 @@
     "planned/today": {
       "path": "data/planned/today.json",
       "schema_version": "1.0",
-      "sha256": "fca7291e1eb9bb5bdaf7e4cfcc373e1ce8cada8955bb1ddd48991be2556b09db",
-      "generated_at": "2026-12-30T06:20:50+02:00",
+      "sha256": "1fbf5e517d984317dd61134832c1fd6bab7ff256003e2d778a898ffff899e669",
+      "generated_at": "2026-12-30T11:21:01+02:00",
       "date": "2026-12-30",
       "status": "ok"
     },
     "planned/tomorrow": {
       "path": "data/planned/tomorrow.json",
       "schema_version": "1.0",
-      "sha256": "6620c7fc2c814adbd3630c4fd1ef57acad12122595ac6d89645c4ed4a8dc9936",
-      "generated_at": "2026-12-30T06:20:50+02:00",
+      "sha256": "1810806c0561dda2ac4386c058994f10b6bf090b15c3a91776f2ea860ab5434b",
+      "generated_at": "2026-12-30T11:21:01+02:00",
       "date": "2026-12-31",
       "status": "ok"
     },
     "planned/upcoming": {
       "path": "data/planned/upcoming.json",
       "schema_version": "1.0",
-      "sha256": "8535c84caa6261a57ed7146b0de1722a0e353cf7bc0fa95f06f081a0531da793",
-      "generated_at": "2026-12-30T06:20:50+02:00",
+      "sha256": "7ce923270adc81dbcdc7dedfd7a83052313f7f526ffbfa2b20ffeb307e89f220",
+      "generated_at": "2026-12-30T11:21:01+02:00",
       "date": null,
       "status": "ok"
     },
