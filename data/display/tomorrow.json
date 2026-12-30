@@ -3,19 +3,19 @@
   "dataset": "display",
   "slice": "tomorrow",
   "date": "2026-12-31",
-  "generated_at": "2026-12-30T16:02:32+02:00",
-  "last_change_at": "2026-12-30T11:21:01+02:00",
+  "generated_at": "2026-12-30T16:20:51+02:00",
+  "last_change_at": "2026-12-30T16:20:51+02:00",
   "sources_checked_at": {
     "emergency": "2026-12-30T16:02:32+02:00",
-    "planned": "2026-12-30T14:04:41+02:00"
+    "planned": "2026-12-30T16:20:51+02:00"
   },
   "status": "ok",
   "counts": {
     "total_events": 17,
     "emergency_active": 0,
     "planned_active": 0,
-    "upcoming": 15,
-    "completed": 2,
+    "upcoming": 8,
+    "completed": 9,
     "settlements": 13,
     "houses": 1399
   },
@@ -165,13 +165,13 @@
             {
               "id": "pl-UA68040390180015357-20261230T1700-487da6",
               "kind": "planned",
-              "state": "upcoming",
+              "state": "canceled",
               "is_overdue": false,
               "starts_at": "2026-12-30T17:00:00+02:00",
               "ends_at": null,
-              "resolved_at": null,
-              "changed_at": "2026-12-30T11:21:01+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-30T16:20:51+02:00",
+              "changed_at": "2026-12-30T16:20:51+02:00",
+              "last_change_type": "canceled",
               "streets": [
                 {
                   "name": "вул. Люмирецька",
@@ -208,13 +208,13 @@
             {
               "id": "pl-UA68040390260024774-20261230T1700-f169d5",
               "kind": "planned",
-              "state": "upcoming",
+              "state": "canceled",
               "is_overdue": false,
               "starts_at": "2026-12-30T17:00:00+02:00",
               "ends_at": null,
-              "resolved_at": null,
-              "changed_at": "2026-12-30T11:21:01+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-30T16:20:51+02:00",
+              "changed_at": "2026-12-30T16:20:51+02:00",
+              "last_change_type": "canceled",
               "streets": [
                 {
                   "name": "вул. Зеленецька",
@@ -235,13 +235,13 @@
             {
               "id": "pl-UA68040390420060446-20261230T1700-c38728",
               "kind": "planned",
-              "state": "upcoming",
+              "state": "canceled",
               "is_overdue": false,
               "starts_at": "2026-12-30T17:00:00+02:00",
               "ends_at": null,
-              "resolved_at": null,
-              "changed_at": "2026-12-30T11:21:01+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-30T16:20:51+02:00",
+              "changed_at": "2026-12-30T16:20:51+02:00",
+              "last_change_type": "canceled",
               "streets": [
                 {
                   "name": "вул. Пушкіна",
@@ -262,13 +262,13 @@
             {
               "id": "pl-UA68040390470071335-20261230T1700-fbf886",
               "kind": "planned",
-              "state": "upcoming",
+              "state": "canceled",
               "is_overdue": false,
               "starts_at": "2026-12-30T17:00:00+02:00",
               "ends_at": null,
-              "resolved_at": null,
-              "changed_at": "2026-12-30T11:21:01+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-30T16:20:51+02:00",
+              "changed_at": "2026-12-30T16:20:51+02:00",
+              "last_change_type": "canceled",
               "streets": [
                 {
                   "name": "вул. Садибна",
@@ -352,11 +352,11 @@
           "name": "с. Немирівка",
           "events": [
             {
-              "id": "pl-UA68040390440017228-20261230T1700-0ee3fb",
+              "id": "pl-UA68040390440017228-20261231T1700-7367f0",
               "kind": "planned",
               "state": "upcoming",
               "is_overdue": false,
-              "starts_at": "2026-12-30T17:00:00+02:00",
+              "starts_at": "2026-12-31T17:00:00+02:00",
               "ends_at": null,
               "resolved_at": null,
               "changed_at": "2026-12-30T11:21:01+02:00",
@@ -401,15 +401,15 @@
               ]
             },
             {
-              "id": "pl-UA68040390440017228-20261231T1700-7367f0",
+              "id": "pl-UA68040390440017228-20261230T1700-0ee3fb",
               "kind": "planned",
-              "state": "upcoming",
+              "state": "canceled",
               "is_overdue": false,
-              "starts_at": "2026-12-31T17:00:00+02:00",
+              "starts_at": "2026-12-30T17:00:00+02:00",
               "ends_at": null,
-              "resolved_at": null,
-              "changed_at": "2026-12-30T11:21:01+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-30T16:20:51+02:00",
+              "changed_at": "2026-12-30T16:20:51+02:00",
+              "last_change_type": "canceled",
               "streets": [
                 {
                   "name": "вул. Шевченка",
@@ -719,13 +719,13 @@
             {
               "id": "pl-UA68040390330040669-20261230T1700-bba7ed",
               "kind": "planned",
-              "state": "upcoming",
+              "state": "canceled",
               "is_overdue": false,
               "starts_at": "2026-12-30T17:00:00+02:00",
               "ends_at": null,
-              "resolved_at": null,
-              "changed_at": "2026-12-30T11:21:01+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-30T16:20:51+02:00",
+              "changed_at": "2026-12-30T16:20:51+02:00",
+              "last_change_type": "canceled",
               "streets": [
                 {
                   "name": "вул. Центральна",
@@ -753,13 +753,13 @@
             {
               "id": "pl-UA68040390350044106-20261230T1700-2b4ae8",
               "kind": "planned",
-              "state": "upcoming",
+              "state": "canceled",
               "is_overdue": false,
               "starts_at": "2026-12-30T17:00:00+02:00",
               "ends_at": null,
-              "resolved_at": null,
-              "changed_at": "2026-12-30T11:21:01+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-30T16:20:51+02:00",
+              "changed_at": "2026-12-30T16:20:51+02:00",
+              "last_change_type": "canceled",
               "streets": [
                 {
                   "name": "вул. Центральна",

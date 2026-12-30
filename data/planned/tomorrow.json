@@ -3,7 +3,7 @@
   "dataset": "planned",
   "slice": "tomorrow",
   "date": "2026-12-31",
-  "generated_at": "2026-12-30T14:04:41+02:00",
+  "generated_at": "2026-12-30T16:20:51+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
   "status": "ok",
   "events": [
@@ -221,7 +221,7 @@
       "ends_at": null,
       "resolved_at": null,
       "first_seen_at": "2026-12-30T11:21:01+02:00",
-      "last_seen_at": "2026-12-30T14:04:41+02:00",
+      "last_seen_at": "2026-12-30T16:20:51+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -412,12 +412,12 @@
       "event_uid": "pl-UA68040390180015357-20261230T1700-487da6",
       "previous_ids": [],
       "kind": "planned",
-      "state": "upcoming",
+      "state": "canceled",
       "is_overdue": false,
       "created_at_source": "30.12.2026 09:00",
       "starts_at": "2026-12-30T17:00:00+02:00",
       "ends_at": null,
-      "resolved_at": null,
+      "resolved_at": "2026-12-30T16:20:51+02:00",
       "first_seen_at": "2026-12-30T11:21:01+02:00",
       "last_seen_at": "2026-12-30T14:04:41+02:00",
       "territory": {
@@ -649,6 +649,10 @@
         {
           "at": "2026-12-30T11:21:01+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-30T16:20:51+02:00",
+          "type": "canceled"
         }
       ],
       "work_type_label": "01.12.2026"
@@ -658,12 +662,12 @@
       "event_uid": "pl-UA68040390260024774-20261230T1700-f169d5",
       "previous_ids": [],
       "kind": "planned",
-      "state": "upcoming",
+      "state": "canceled",
       "is_overdue": false,
       "created_at_source": "30.12.2026 09:00",
       "starts_at": "2026-12-30T17:00:00+02:00",
       "ends_at": null,
-      "resolved_at": null,
+      "resolved_at": "2026-12-30T16:20:51+02:00",
       "first_seen_at": "2026-12-30T11:21:01+02:00",
       "last_seen_at": "2026-12-30T14:04:41+02:00",
       "territory": {
@@ -799,6 +803,10 @@
         {
           "at": "2026-12-30T11:21:01+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-30T16:20:51+02:00",
+          "type": "canceled"
         }
       ],
       "work_type_label": "01.12.2026"
@@ -808,12 +816,12 @@
       "event_uid": "pl-UA68040390420060446-20261230T1700-c38728",
       "previous_ids": [],
       "kind": "planned",
-      "state": "upcoming",
+      "state": "canceled",
       "is_overdue": false,
       "created_at_source": "30.12.2026 09:00",
       "starts_at": "2026-12-30T17:00:00+02:00",
       "ends_at": null,
-      "resolved_at": null,
+      "resolved_at": "2026-12-30T16:20:51+02:00",
       "first_seen_at": "2026-12-30T11:21:01+02:00",
       "last_seen_at": "2026-12-30T14:04:41+02:00",
       "territory": {
@@ -892,6 +900,10 @@
         {
           "at": "2026-12-30T11:21:01+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-30T16:20:51+02:00",
+          "type": "canceled"
         }
       ],
       "work_type_label": "01.12.2026"
@@ -901,12 +913,12 @@
       "event_uid": "pl-UA68040390470071335-20261230T1700-fbf886",
       "previous_ids": [],
       "kind": "planned",
-      "state": "upcoming",
+      "state": "canceled",
       "is_overdue": false,
       "created_at_source": "30.12.2026 09:00",
       "starts_at": "2026-12-30T17:00:00+02:00",
       "ends_at": null,
-      "resolved_at": null,
+      "resolved_at": "2026-12-30T16:20:51+02:00",
       "first_seen_at": "2026-12-30T11:21:01+02:00",
       "last_seen_at": "2026-12-30T14:04:41+02:00",
       "territory": {
@@ -979,6 +991,10 @@
         {
           "at": "2026-12-30T11:21:01+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-30T16:20:51+02:00",
+          "type": "canceled"
         }
       ],
       "work_type_label": "01.12.2026"
@@ -988,12 +1004,12 @@
       "event_uid": "pl-UA68040390440017228-20261230T1700-0ee3fb",
       "previous_ids": [],
       "kind": "planned",
-      "state": "upcoming",
+      "state": "canceled",
       "is_overdue": false,
       "created_at_source": "30.12.2026 09:00",
       "starts_at": "2026-12-30T17:00:00+02:00",
       "ends_at": null,
-      "resolved_at": null,
+      "resolved_at": "2026-12-30T16:20:51+02:00",
       "first_seen_at": "2026-12-30T11:21:01+02:00",
       "last_seen_at": "2026-12-30T14:04:41+02:00",
       "territory": {
@@ -1148,6 +1164,10 @@
         {
           "at": "2026-12-30T11:21:01+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-30T16:20:51+02:00",
+          "type": "canceled"
         }
       ],
       "work_type_label": "24.12.2026"
@@ -1337,7 +1357,7 @@
       "ends_at": null,
       "resolved_at": null,
       "first_seen_at": "2026-12-30T11:21:01+02:00",
-      "last_seen_at": "2026-12-30T14:04:41+02:00",
+      "last_seen_at": "2026-12-30T16:20:51+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -1506,7 +1526,7 @@
       "ends_at": null,
       "resolved_at": null,
       "first_seen_at": "2026-12-30T11:21:01+02:00",
-      "last_seen_at": "2026-12-30T14:04:41+02:00",
+      "last_seen_at": "2026-12-30T16:20:51+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -1541,12 +1561,12 @@
       "event_uid": "pl-UA68040390330040669-20261230T1700-bba7ed",
       "previous_ids": [],
       "kind": "planned",
-      "state": "upcoming",
+      "state": "canceled",
       "is_overdue": false,
       "created_at_source": "30.12.2026 09:00",
       "starts_at": "2026-12-30T17:00:00+02:00",
       "ends_at": null,
-      "resolved_at": null,
+      "resolved_at": "2026-12-30T16:20:51+02:00",
       "first_seen_at": "2026-12-30T11:21:01+02:00",
       "last_seen_at": "2026-12-30T14:04:41+02:00",
       "territory": {
@@ -1631,6 +1651,10 @@
         {
           "at": "2026-12-30T11:21:01+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-30T16:20:51+02:00",
+          "type": "canceled"
         }
       ],
       "work_type_label": "01.12.2026"
@@ -1640,12 +1664,12 @@
       "event_uid": "pl-UA68040390350044106-20261230T1700-2b4ae8",
       "previous_ids": [],
       "kind": "planned",
-      "state": "upcoming",
+      "state": "canceled",
       "is_overdue": false,
       "created_at_source": "30.12.2026 09:00",
       "starts_at": "2026-12-30T17:00:00+02:00",
       "ends_at": null,
-      "resolved_at": null,
+      "resolved_at": "2026-12-30T16:20:51+02:00",
       "first_seen_at": "2026-12-30T11:21:01+02:00",
       "last_seen_at": "2026-12-30T14:04:41+02:00",
       "territory": {
@@ -1729,6 +1753,10 @@
         {
           "at": "2026-12-30T11:21:01+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-30T16:20:51+02:00",
+          "type": "canceled"
         }
       ],
       "work_type_label": "01.12.2026"
@@ -1736,7 +1764,7 @@
   ],
   "summary": {
     "total_events": 12,
-    "active_or_upcoming": 10,
+    "active_or_upcoming": 3,
     "affected_settlements": 9
   }
 }
