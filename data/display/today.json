@@ -3,10 +3,10 @@
   "dataset": "display",
   "slice": "today",
   "date": "2026-12-30",
-  "generated_at": "2026-12-30T16:20:51+02:00",
-  "last_change_at": "2026-12-30T16:20:51+02:00",
+  "generated_at": "2026-12-30T16:32:35+02:00",
+  "last_change_at": "2026-12-30T16:32:35+02:00",
   "sources_checked_at": {
-    "emergency": "2026-12-30T16:02:32+02:00",
+    "emergency": "2026-12-30T16:32:35+02:00",
     "planned": "2026-12-30T16:20:51+02:00"
   },
   "status": "ok",
@@ -14,8 +14,8 @@
     "total_events": 21,
     "emergency_active": 0,
     "planned_active": 0,
-    "upcoming": 6,
-    "completed": 15,
+    "upcoming": 1,
+    "completed": 20,
     "settlements": 12,
     "houses": 1304
   },
@@ -32,13 +32,13 @@
             {
               "id": "em-UA68040390010084208-20261230T1657-cd9fe8",
               "kind": "emergency",
-              "state": "upcoming",
+              "state": "canceled",
               "is_overdue": false,
               "starts_at": "2026-12-30T16:57:00+02:00",
               "ends_at": null,
-              "resolved_at": null,
-              "changed_at": "2026-12-30T11:02:51+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-30T16:32:35+02:00",
+              "changed_at": "2026-12-30T16:32:35+02:00",
+              "last_change_type": "canceled",
               "streets": [
                 {
                   "name": "вул. Миру",
@@ -293,13 +293,13 @@
             {
               "id": "em-UA68040390280064590-20261230T1657-75eb9b",
               "kind": "emergency",
-              "state": "upcoming",
+              "state": "canceled",
               "is_overdue": false,
               "starts_at": "2026-12-30T16:57:00+02:00",
               "ends_at": null,
-              "resolved_at": null,
-              "changed_at": "2026-12-30T11:02:51+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-30T16:32:35+02:00",
+              "changed_at": "2026-12-30T16:32:35+02:00",
+              "last_change_type": "canceled",
               "streets": [
                 {
                   "name": "вул. Центральна",
@@ -460,15 +460,49 @@
           "name": "с. Грибенинка",
           "events": [
             {
+              "id": "pl-UA68040390150091945-20261230T1700-5396f7",
+              "kind": "planned",
+              "state": "upcoming",
+              "is_overdue": false,
+              "starts_at": "2026-12-30T17:00:00+02:00",
+              "ends_at": null,
+              "resolved_at": null,
+              "changed_at": "2026-12-30T11:21:01+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Озерна",
+                  "houses_count": 2
+                }
+              ]
+            },
+            {
+              "id": "pl-UA68040390150091945-20261230T0900-afeff4",
+              "kind": "planned",
+              "state": "completed",
+              "is_overdue": false,
+              "starts_at": "2026-12-30T09:00:00+02:00",
+              "ends_at": "2026-12-30T17:00:00+02:00",
+              "resolved_at": "2026-12-30T11:21:01+02:00",
+              "changed_at": "2026-12-30T11:21:01+02:00",
+              "last_change_type": "state_changed",
+              "streets": [
+                {
+                  "name": "вул. Озерна",
+                  "houses_count": 2
+                }
+              ]
+            },
+            {
               "id": "em-UA68040390150091945-20261230T1657-cdeaa2",
               "kind": "emergency",
-              "state": "upcoming",
+              "state": "canceled",
               "is_overdue": false,
               "starts_at": "2026-12-30T16:57:00+02:00",
               "ends_at": null,
-              "resolved_at": null,
-              "changed_at": "2026-12-30T11:02:51+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-30T16:32:35+02:00",
+              "changed_at": "2026-12-30T16:32:35+02:00",
+              "last_change_type": "canceled",
               "streets": [
                 {
                   "name": "вул. Шевченка",
@@ -507,40 +541,6 @@
                   "houses_count": 1
                 }
               ]
-            },
-            {
-              "id": "pl-UA68040390150091945-20261230T1700-5396f7",
-              "kind": "planned",
-              "state": "upcoming",
-              "is_overdue": false,
-              "starts_at": "2026-12-30T17:00:00+02:00",
-              "ends_at": null,
-              "resolved_at": null,
-              "changed_at": "2026-12-30T11:21:01+02:00",
-              "last_change_type": "added",
-              "streets": [
-                {
-                  "name": "вул. Озерна",
-                  "houses_count": 2
-                }
-              ]
-            },
-            {
-              "id": "pl-UA68040390150091945-20261230T0900-afeff4",
-              "kind": "planned",
-              "state": "completed",
-              "is_overdue": false,
-              "starts_at": "2026-12-30T09:00:00+02:00",
-              "ends_at": "2026-12-30T17:00:00+02:00",
-              "resolved_at": "2026-12-30T11:21:01+02:00",
-              "changed_at": "2026-12-30T11:21:01+02:00",
-              "last_change_type": "state_changed",
-              "streets": [
-                {
-                  "name": "вул. Озерна",
-                  "houses_count": 2
-                }
-              ]
             }
           ]
         },
@@ -551,13 +551,13 @@
             {
               "id": "em-UA68040390480061964-20261230T1657-302c90",
               "kind": "emergency",
-              "state": "upcoming",
+              "state": "canceled",
               "is_overdue": false,
               "starts_at": "2026-12-30T16:57:00+02:00",
               "ends_at": null,
-              "resolved_at": null,
-              "changed_at": "2026-12-30T11:02:51+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-30T16:32:35+02:00",
+              "changed_at": "2026-12-30T16:32:35+02:00",
+              "last_change_type": "canceled",
               "streets": [
                 {
                   "name": "вул. Миру",
@@ -622,13 +622,13 @@
             {
               "id": "em-UA68040390540018842-20261230T1657-de04ab",
               "kind": "emergency",
-              "state": "upcoming",
+              "state": "canceled",
               "is_overdue": false,
               "starts_at": "2026-12-30T16:57:00+02:00",
               "ends_at": null,
-              "resolved_at": null,
-              "changed_at": "2026-12-30T11:02:51+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-30T16:32:35+02:00",
+              "changed_at": "2026-12-30T16:32:35+02:00",
+              "last_change_type": "canceled",
               "streets": [
                 {
                   "name": "вул. Центральна",

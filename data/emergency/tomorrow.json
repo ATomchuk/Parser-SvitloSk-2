@@ -3,7 +3,7 @@
   "dataset": "emergency",
   "slice": "tomorrow",
   "date": "2026-12-31",
-  "generated_at": "2026-12-30T16:02:32+02:00",
+  "generated_at": "2026-12-30T16:32:35+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
   "status": "ok",
   "events": [
@@ -12,12 +12,12 @@
       "event_uid": "em-UA68040390010084208-20261230T1657-cd9fe8",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "upcoming",
+      "state": "canceled",
       "is_overdue": false,
       "created_at_source": "30.12.2026 10:57",
       "starts_at": "2026-12-30T16:57:00+02:00",
       "ends_at": null,
-      "resolved_at": null,
+      "resolved_at": "2026-12-30T16:32:35+02:00",
       "first_seen_at": "2026-12-30T11:02:51+02:00",
       "last_seen_at": "2026-12-30T16:02:32+02:00",
       "territory": {
@@ -44,6 +44,10 @@
         {
           "at": "2026-12-30T11:02:51+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-30T16:32:35+02:00",
+          "type": "canceled"
         }
       ],
       "work_type_label": "30.12.2026"
@@ -53,12 +57,12 @@
       "event_uid": "em-UA68040390280064590-20261230T1657-75eb9b",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "upcoming",
+      "state": "canceled",
       "is_overdue": false,
       "created_at_source": "30.12.2026 10:57",
       "starts_at": "2026-12-30T16:57:00+02:00",
       "ends_at": null,
-      "resolved_at": null,
+      "resolved_at": "2026-12-30T16:32:35+02:00",
       "first_seen_at": "2026-12-30T11:02:51+02:00",
       "last_seen_at": "2026-12-30T16:02:32+02:00",
       "territory": {
@@ -247,6 +251,10 @@
         {
           "at": "2026-12-30T11:02:51+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-30T16:32:35+02:00",
+          "type": "canceled"
         }
       ],
       "work_type_label": "30.12.2026"
@@ -256,12 +264,12 @@
       "event_uid": "em-UA68040390150091945-20261230T1657-cdeaa2",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "upcoming",
+      "state": "canceled",
       "is_overdue": false,
       "created_at_source": "30.12.2026 10:57",
       "starts_at": "2026-12-30T16:57:00+02:00",
       "ends_at": null,
-      "resolved_at": null,
+      "resolved_at": "2026-12-30T16:32:35+02:00",
       "first_seen_at": "2026-12-30T11:02:51+02:00",
       "last_seen_at": "2026-12-30T16:02:32+02:00",
       "territory": {
@@ -495,6 +503,10 @@
         {
           "at": "2026-12-30T11:02:51+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-30T16:32:35+02:00",
+          "type": "canceled"
         }
       ],
       "work_type_label": "30.12.2026"
@@ -504,12 +516,12 @@
       "event_uid": "em-UA68040390480061964-20261230T1657-302c90",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "upcoming",
+      "state": "canceled",
       "is_overdue": false,
       "created_at_source": "30.12.2026 10:57",
       "starts_at": "2026-12-30T16:57:00+02:00",
       "ends_at": null,
-      "resolved_at": null,
+      "resolved_at": "2026-12-30T16:32:35+02:00",
       "first_seen_at": "2026-12-30T11:02:51+02:00",
       "last_seen_at": "2026-12-30T16:02:32+02:00",
       "territory": {
@@ -1017,6 +1029,10 @@
         {
           "at": "2026-12-30T11:02:51+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-30T16:32:35+02:00",
+          "type": "canceled"
         }
       ],
       "work_type_label": "30.12.2026"
@@ -1026,12 +1042,12 @@
       "event_uid": "em-UA68040390540018842-20261230T1657-de04ab",
       "previous_ids": [],
       "kind": "emergency",
-      "state": "upcoming",
+      "state": "canceled",
       "is_overdue": false,
       "created_at_source": "30.12.2026 10:57",
       "starts_at": "2026-12-30T16:57:00+02:00",
       "ends_at": null,
-      "resolved_at": null,
+      "resolved_at": "2026-12-30T16:32:35+02:00",
       "first_seen_at": "2026-12-30T11:02:51+02:00",
       "last_seen_at": "2026-12-30T16:02:32+02:00",
       "territory": {
@@ -1321,6 +1337,10 @@
         {
           "at": "2026-12-30T11:02:51+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-30T16:32:35+02:00",
+          "type": "canceled"
         }
       ],
       "work_type_label": "30.12.2026"
@@ -1328,7 +1348,7 @@
   ],
   "summary": {
     "total_events": 5,
-    "active_or_upcoming": 5,
+    "active_or_upcoming": 0,
     "affected_settlements": 5
   }
 }
