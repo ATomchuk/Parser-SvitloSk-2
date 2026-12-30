@@ -3,53 +3,23 @@
   "dataset": "display",
   "slice": "tomorrow",
   "date": "2026-12-31",
-  "generated_at": "2026-12-30T16:32:35+02:00",
-  "last_change_at": "2026-12-30T16:32:35+02:00",
+  "generated_at": "2026-12-30T21:02:32+02:00",
+  "last_change_at": "2026-12-30T16:20:51+02:00",
   "sources_checked_at": {
-    "emergency": "2026-12-30T16:32:35+02:00",
+    "emergency": "2026-12-30T21:02:32+02:00",
     "planned": "2026-12-30T16:20:51+02:00"
   },
   "status": "ok",
   "counts": {
-    "total_events": 17,
+    "total_events": 12,
     "emergency_active": 0,
     "planned_active": 0,
     "upcoming": 3,
-    "completed": 14,
-    "settlements": 13,
-    "houses": 1399
+    "completed": 9,
+    "settlements": 9,
+    "houses": 598
   },
   "sections": [
-    {
-      "unit_type": "administrative_center",
-      "okrug_id": null,
-      "name": "м. Старокостянтинів",
-      "settlements": [
-        {
-          "settlement_id": "UA68040390010084208",
-          "name": "м. Старокостянтинів",
-          "events": [
-            {
-              "id": "em-UA68040390010084208-20261230T1657-cd9fe8",
-              "kind": "emergency",
-              "state": "canceled",
-              "is_overdue": false,
-              "starts_at": "2026-12-30T16:57:00+02:00",
-              "ends_at": null,
-              "resolved_at": "2026-12-30T16:32:35+02:00",
-              "changed_at": "2026-12-30T16:32:35+02:00",
-              "last_change_type": "canceled",
-              "streets": [
-                {
-                  "name": "вул. Миру",
-                  "houses_count": 1
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
     {
       "unit_type": "starostynskyi_okrug",
       "okrug_id": "velykocherniatynskyi",
@@ -286,64 +256,6 @@
     },
     {
       "unit_type": "starostynskyi_okrug",
-      "okrug_id": "kapustynskyi",
-      "name": "Капустинський старостинський округ",
-      "settlements": [
-        {
-          "settlement_id": "UA68040390280064590",
-          "name": "с. Капустин",
-          "events": [
-            {
-              "id": "em-UA68040390280064590-20261230T1657-75eb9b",
-              "kind": "emergency",
-              "state": "canceled",
-              "is_overdue": false,
-              "starts_at": "2026-12-30T16:57:00+02:00",
-              "ends_at": null,
-              "resolved_at": "2026-12-30T16:32:35+02:00",
-              "changed_at": "2026-12-30T16:32:35+02:00",
-              "last_change_type": "canceled",
-              "streets": [
-                {
-                  "name": "вул. Центральна",
-                  "houses_count": 27
-                },
-                {
-                  "name": "вул. Дружби",
-                  "houses_count": 17
-                },
-                {
-                  "name": "вул. Зарічна",
-                  "houses_count": 16
-                },
-                {
-                  "name": "вул. Садова",
-                  "houses_count": 13
-                },
-                {
-                  "name": "вул. Світанкова",
-                  "houses_count": 12
-                },
-                {
-                  "name": "вул. Підлісна",
-                  "houses_count": 7
-                },
-                {
-                  "name": "пров. Садовий",
-                  "houses_count": 6
-                },
-                {
-                  "name": "вул. Кругова",
-                  "houses_count": 2
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "unit_type": "starostynskyi_okrug",
       "okrug_id": "krasnosilskyi",
       "name": "Красносільський старостинський округ",
       "settlements": [
@@ -524,181 +436,6 @@
               "streets": [
                 {
                   "name": "вул. Озерна",
-                  "houses_count": 2
-                }
-              ]
-            },
-            {
-              "id": "em-UA68040390150091945-20261230T1657-cdeaa2",
-              "kind": "emergency",
-              "state": "canceled",
-              "is_overdue": false,
-              "starts_at": "2026-12-30T16:57:00+02:00",
-              "ends_at": null,
-              "resolved_at": "2026-12-30T16:32:35+02:00",
-              "changed_at": "2026-12-30T16:32:35+02:00",
-              "last_change_type": "canceled",
-              "streets": [
-                {
-                  "name": "вул. Шевченка",
-                  "houses_count": 47
-                },
-                {
-                  "name": "вул. Коцюбинського",
-                  "houses_count": 30
-                },
-                {
-                  "name": "вул. Островського",
-                  "houses_count": 22
-                },
-                {
-                  "name": "вул. Перемоги",
-                  "houses_count": 19
-                },
-                {
-                  "name": "вул. Миру",
-                  "houses_count": 11
-                },
-                {
-                  "name": "вул. Центральна",
-                  "houses_count": 3
-                },
-                {
-                  "name": "вул. Озерна",
-                  "houses_count": 2
-                },
-                {
-                  "name": "вул. Польова",
-                  "houses_count": 1
-                },
-                {
-                  "name": "вул. Франка",
-                  "houses_count": 1
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "settlement_id": "UA68040390480061964",
-          "name": "с. Пашківці",
-          "events": [
-            {
-              "id": "em-UA68040390480061964-20261230T1657-302c90",
-              "kind": "emergency",
-              "state": "canceled",
-              "is_overdue": false,
-              "starts_at": "2026-12-30T16:57:00+02:00",
-              "ends_at": null,
-              "resolved_at": "2026-12-30T16:32:35+02:00",
-              "changed_at": "2026-12-30T16:32:35+02:00",
-              "last_change_type": "canceled",
-              "streets": [
-                {
-                  "name": "вул. Миру",
-                  "houses_count": 97
-                },
-                {
-                  "name": "вул. Зарічна",
-                  "houses_count": 52
-                },
-                {
-                  "name": "вул. Центральна",
-                  "houses_count": 48
-                },
-                {
-                  "name": "вул. Корольова",
-                  "houses_count": 40
-                },
-                {
-                  "name": "вул. Берегова",
-                  "houses_count": 33
-                },
-                {
-                  "name": "вул. Травнева",
-                  "houses_count": 29
-                },
-                {
-                  "name": "вул. Ясенова",
-                  "houses_count": 20
-                },
-                {
-                  "name": "вул. Шевченка",
-                  "houses_count": 18
-                },
-                {
-                  "name": "пров. Вишневий",
-                  "houses_count": 13
-                },
-                {
-                  "name": "вул. Хмельницького",
-                  "houses_count": 9
-                },
-                {
-                  "name": "вул. Молодіжна",
-                  "houses_count": 8
-                },
-                {
-                  "name": "вул. Подільська",
-                  "houses_count": 5
-                },
-                {
-                  "name": "вул. Вишнева",
-                  "houses_count": 2
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "settlement_id": "UA68040390540018842",
-          "name": "с. Попівці",
-          "events": [
-            {
-              "id": "em-UA68040390540018842-20261230T1657-de04ab",
-              "kind": "emergency",
-              "state": "canceled",
-              "is_overdue": false,
-              "starts_at": "2026-12-30T16:57:00+02:00",
-              "ends_at": null,
-              "resolved_at": "2026-12-30T16:32:35+02:00",
-              "changed_at": "2026-12-30T16:32:35+02:00",
-              "last_change_type": "canceled",
-              "streets": [
-                {
-                  "name": "вул. Центральна",
-                  "houses_count": 47
-                },
-                {
-                  "name": "вул. Лесі Українки",
-                  "houses_count": 32
-                },
-                {
-                  "name": "вул. Перемоги",
-                  "houses_count": 29
-                },
-                {
-                  "name": "вул. Шевченка",
-                  "houses_count": 28
-                },
-                {
-                  "name": "вул. Острозького",
-                  "houses_count": 27
-                },
-                {
-                  "name": "вул. Миру",
-                  "houses_count": 13
-                },
-                {
-                  "name": "вул. Заводська",
-                  "houses_count": 7
-                },
-                {
-                  "name": "вул. Зарічна",
-                  "houses_count": 7
-                },
-                {
-                  "name": "вул. Молодіжна",
                   "houses_count": 2
                 }
               ]
