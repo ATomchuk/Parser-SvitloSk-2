@@ -3,7 +3,7 @@
   "dataset": "planned",
   "slice": "today",
   "date": "2026-12-30",
-  "generated_at": "2026-12-30T16:20:51+02:00",
+  "generated_at": "2026-12-30T21:20:51+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
   "status": "ok",
   "events": [
@@ -1590,16 +1590,58 @@
       "work_type_label": "Проведення ремонтних робіт"
     },
     {
+      "event_id": "pl-UA68040390150091945-20261230T0900-afeff4",
+      "event_uid": "pl-UA68040390150091945-20261230T0900-afeff4",
+      "previous_ids": [],
+      "kind": "planned",
+      "state": "active",
+      "is_overdue": true,
+      "created_at_source": "23.12.2026",
+      "starts_at": "2026-12-30T09:00:00+02:00",
+      "ends_at": "2026-12-30T17:00:00+02:00",
+      "resolved_at": null,
+      "first_seen_at": "2026-12-30T21:20:51+02:00",
+      "last_seen_at": "2026-12-30T21:20:51+02:00",
+      "territory": {
+        "community_id": "UA68040390000011141",
+        "unit_type": "starostynskyi_okrug",
+        "okrug_id": "pashkovetskyi",
+        "okrug_name": "Пашковецький старостинський округ",
+        "settlement_id": "UA68040390150091945",
+        "settlement": "с. Грибенинка"
+      },
+      "addresses": [
+        {
+          "street": "вул. Озерна",
+          "houses": [
+            "1",
+            "1/1"
+          ],
+          "houses_display": "1, 1/1",
+          "address_status": "verified",
+          "raw_street": null,
+          "transformations": []
+        }
+      ],
+      "changes": [
+        {
+          "at": "2026-12-30T21:20:51+02:00",
+          "type": "added"
+        }
+      ],
+      "work_type_label": "Проведення ремонтних робіт"
+    },
+    {
       "event_id": "pl-UA68040390150091945-20261230T1700-5396f7",
       "event_uid": "pl-UA68040390150091945-20261230T1700-5396f7",
       "previous_ids": [],
       "kind": "planned",
-      "state": "upcoming",
+      "state": "completed",
       "is_overdue": false,
       "created_at_source": "30.12.2026 09:00",
       "starts_at": "2026-12-30T17:00:00+02:00",
       "ends_at": null,
-      "resolved_at": null,
+      "resolved_at": "2026-12-30T21:20:51+02:00",
       "first_seen_at": "2026-12-30T11:21:01+02:00",
       "last_seen_at": "2026-12-30T16:20:51+02:00",
       "territory": {
@@ -1627,6 +1669,11 @@
         {
           "at": "2026-12-30T11:21:01+02:00",
           "type": "added"
+        },
+        {
+          "at": "2026-12-30T21:20:51+02:00",
+          "type": "state_changed",
+          "note": "completed"
         }
       ],
       "work_type_label": "23.12.2026"
@@ -2045,7 +2092,7 @@
     }
   ],
   "summary": {
-    "total_events": 16,
+    "total_events": 17,
     "active_or_upcoming": 1,
     "affected_settlements": 8
   }

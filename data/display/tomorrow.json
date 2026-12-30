@@ -3,21 +3,21 @@
   "dataset": "display",
   "slice": "tomorrow",
   "date": "2026-12-31",
-  "generated_at": "2026-12-30T21:02:32+02:00",
-  "last_change_at": "2026-12-30T16:20:51+02:00",
+  "generated_at": "2026-12-30T21:20:51+02:00",
+  "last_change_at": "2026-12-30T21:20:51+02:00",
   "sources_checked_at": {
     "emergency": "2026-12-30T21:02:32+02:00",
-    "planned": "2026-12-30T16:20:51+02:00"
+    "planned": "2026-12-30T21:20:51+02:00"
   },
   "status": "ok",
   "counts": {
-    "total_events": 12,
+    "total_events": 6,
     "emergency_active": 0,
     "planned_active": 0,
-    "upcoming": 3,
-    "completed": 9,
-    "settlements": 9,
-    "houses": 598
+    "upcoming": 2,
+    "completed": 4,
+    "settlements": 2,
+    "houses": 152
   },
   "sections": [
     {
@@ -30,14 +30,14 @@
           "name": "с. Малий Чернятин",
           "events": [
             {
-              "id": "pl-UA68040390390071245-20261231T1700-f3c220",
+              "id": "pl-UA68040390390071245-20261231T0900-556778",
               "kind": "planned",
               "state": "upcoming",
               "is_overdue": false,
-              "starts_at": "2026-12-31T17:00:00+02:00",
-              "ends_at": null,
+              "starts_at": "2026-12-31T09:00:00+02:00",
+              "ends_at": "2026-12-31T17:00:00+02:00",
               "resolved_at": null,
-              "changed_at": "2026-12-30T11:21:01+02:00",
+              "changed_at": "2026-12-30T21:20:51+02:00",
               "last_change_type": "added",
               "streets": [
                 {
@@ -118,135 +118,49 @@
                   "houses_count": 1
                 }
               ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "unit_type": "starostynskyi_okrug",
-      "okrug_id": "hubchanskyi",
-      "name": "Губчанський старостинський округ",
-      "settlements": [
-        {
-          "settlement_id": "UA68040390180015357",
-          "name": "с. Губча",
-          "events": [
+            },
             {
-              "id": "pl-UA68040390180015357-20261230T1700-487da6",
+              "id": "pl-UA68040390390071245-20261231T1700-f3c220",
               "kind": "planned",
               "state": "canceled",
               "is_overdue": false,
-              "starts_at": "2026-12-30T17:00:00+02:00",
+              "starts_at": "2026-12-31T17:00:00+02:00",
               "ends_at": null,
-              "resolved_at": "2026-12-30T16:20:51+02:00",
-              "changed_at": "2026-12-30T16:20:51+02:00",
+              "resolved_at": "2026-12-30T21:20:51+02:00",
+              "changed_at": "2026-12-30T21:20:51+02:00",
               "last_change_type": "canceled",
               "streets": [
-                {
-                  "name": "вул. Люмирецька",
-                  "houses_count": 58
-                },
-                {
-                  "name": "вул. Садова",
-                  "houses_count": 40
-                },
-                {
-                  "name": "вул. Приймацька",
-                  "houses_count": 36
-                },
-                {
-                  "name": "вул. Річкова",
-                  "houses_count": 27
-                },
-                {
-                  "name": "вул. Центральна",
-                  "houses_count": 1
-                },
                 {
                   "name": "вул. Лісова",
-                  "houses_count": 0
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "settlement_id": "UA68040390260024774",
-          "name": "с. Зеленці",
-          "events": [
-            {
-              "id": "pl-UA68040390260024774-20261230T1700-f169d5",
-              "kind": "planned",
-              "state": "canceled",
-              "is_overdue": false,
-              "starts_at": "2026-12-30T17:00:00+02:00",
-              "ends_at": null,
-              "resolved_at": "2026-12-30T16:20:51+02:00",
-              "changed_at": "2026-12-30T16:20:51+02:00",
-              "last_change_type": "canceled",
-              "streets": [
-                {
-                  "name": "вул. Зеленецька",
-                  "houses_count": 71
-                },
-                {
-                  "name": "вул. Лісова",
-                  "houses_count": 30
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "settlement_id": "UA68040390420060446",
-          "name": "с. Мальки",
-          "events": [
-            {
-              "id": "pl-UA68040390420060446-20261230T1700-c38728",
-              "kind": "planned",
-              "state": "canceled",
-              "is_overdue": false,
-              "starts_at": "2026-12-30T17:00:00+02:00",
-              "ends_at": null,
-              "resolved_at": "2026-12-30T16:20:51+02:00",
-              "changed_at": "2026-12-30T16:20:51+02:00",
-              "last_change_type": "canceled",
-              "streets": [
-                {
-                  "name": "вул. Пушкіна",
-                  "houses_count": 29
+                  "houses_count": 24
                 },
                 {
                   "name": "вул. Молодіжна",
-                  "houses_count": 15
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "settlement_id": "UA68040390470071335",
-          "name": "с. Партинці",
-          "events": [
-            {
-              "id": "pl-UA68040390470071335-20261230T1700-fbf886",
-              "kind": "planned",
-              "state": "canceled",
-              "is_overdue": false,
-              "starts_at": "2026-12-30T17:00:00+02:00",
-              "ends_at": null,
-              "resolved_at": "2026-12-30T16:20:51+02:00",
-              "changed_at": "2026-12-30T16:20:51+02:00",
-              "last_change_type": "canceled",
-              "streets": [
-                {
-                  "name": "вул. Садибна",
-                  "houses_count": 20
+                  "houses_count": 23
                 },
                 {
-                  "name": "вул. Корольова",
-                  "houses_count": 18
+                  "name": "вул. Перемоги",
+                  "houses_count": 21
+                },
+                {
+                  "name": "вул. Діброва",
+                  "houses_count": 10
+                },
+                {
+                  "name": "вул. Кооперативна",
+                  "houses_count": 7
+                },
+                {
+                  "name": "вул. Ясельна",
+                  "houses_count": 6
+                },
+                {
+                  "name": "пров. Свободи",
+                  "houses_count": 3
+                },
+                {
+                  "name": "вул. Сковороди",
+                  "houses_count": 1
                 }
               ]
             }
@@ -264,64 +178,15 @@
           "name": "с. Немирівка",
           "events": [
             {
-              "id": "pl-UA68040390440017228-20261231T1700-7367f0",
+              "id": "pl-UA68040390440017228-20261231T0900-be2dec",
               "kind": "planned",
               "state": "upcoming",
               "is_overdue": false,
-              "starts_at": "2026-12-31T17:00:00+02:00",
-              "ends_at": null,
+              "starts_at": "2026-12-31T09:00:00+02:00",
+              "ends_at": "2026-12-31T17:00:00+02:00",
               "resolved_at": null,
-              "changed_at": "2026-12-30T11:21:01+02:00",
+              "changed_at": "2026-12-30T21:20:51+02:00",
               "last_change_type": "added",
-              "streets": [
-                {
-                  "name": "вул. Шевченка",
-                  "houses_count": 22
-                },
-                {
-                  "name": "вул. Підлісна",
-                  "houses_count": 12
-                },
-                {
-                  "name": "вул. Миру",
-                  "houses_count": 10
-                },
-                {
-                  "name": "вул. Лесі Украінки",
-                  "houses_count": 5
-                },
-                {
-                  "name": "вул. Центральна",
-                  "houses_count": 3
-                },
-                {
-                  "name": "вул. Комсомольська",
-                  "houses_count": 2
-                },
-                {
-                  "name": "вул. Лісова",
-                  "houses_count": 1
-                },
-                {
-                  "name": "пров. Миру",
-                  "houses_count": 1
-                },
-                {
-                  "name": "пров. Садовий",
-                  "houses_count": 1
-                }
-              ]
-            },
-            {
-              "id": "pl-UA68040390440017228-20261230T1700-0ee3fb",
-              "kind": "planned",
-              "state": "canceled",
-              "is_overdue": false,
-              "starts_at": "2026-12-30T17:00:00+02:00",
-              "ends_at": null,
-              "resolved_at": "2026-12-30T16:20:51+02:00",
-              "changed_at": "2026-12-30T16:20:51+02:00",
-              "last_change_type": "canceled",
               "streets": [
                 {
                   "name": "вул. Шевченка",
@@ -409,102 +274,53 @@
                   "houses_count": 1
                 }
               ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "unit_type": "starostynskyi_okrug",
-      "okrug_id": "pashkovetskyi",
-      "name": "Пашковецький старостинський округ",
-      "settlements": [
-        {
-          "settlement_id": "UA68040390150091945",
-          "name": "с. Грибенинка",
-          "events": [
+            },
             {
-              "id": "pl-UA68040390150091945-20261230T1700-5396f7",
+              "id": "pl-UA68040390440017228-20261231T1700-7367f0",
               "kind": "planned",
-              "state": "upcoming",
+              "state": "canceled",
               "is_overdue": false,
-              "starts_at": "2026-12-30T17:00:00+02:00",
+              "starts_at": "2026-12-31T17:00:00+02:00",
               "ends_at": null,
-              "resolved_at": null,
-              "changed_at": "2026-12-30T11:21:01+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-30T21:20:51+02:00",
+              "changed_at": "2026-12-30T21:20:51+02:00",
+              "last_change_type": "canceled",
               "streets": [
                 {
-                  "name": "вул. Озерна",
+                  "name": "вул. Шевченка",
+                  "houses_count": 22
+                },
+                {
+                  "name": "вул. Підлісна",
+                  "houses_count": 12
+                },
+                {
+                  "name": "вул. Миру",
+                  "houses_count": 10
+                },
+                {
+                  "name": "вул. Лесі Украінки",
+                  "houses_count": 5
+                },
+                {
+                  "name": "вул. Центральна",
+                  "houses_count": 3
+                },
+                {
+                  "name": "вул. Комсомольська",
                   "houses_count": 2
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "unit_type": "starostynskyi_okrug",
-      "okrug_id": "penkivskyi",
-      "name": "Пеньківський старостинський округ",
-      "settlements": [
-        {
-          "settlement_id": "UA68040390330040669",
-          "name": "с. Криниця",
-          "events": [
-            {
-              "id": "pl-UA68040390330040669-20261230T1700-bba7ed",
-              "kind": "planned",
-              "state": "canceled",
-              "is_overdue": false,
-              "starts_at": "2026-12-30T17:00:00+02:00",
-              "ends_at": null,
-              "resolved_at": "2026-12-30T16:20:51+02:00",
-              "changed_at": "2026-12-30T16:20:51+02:00",
-              "last_change_type": "canceled",
-              "streets": [
-                {
-                  "name": "вул. Центральна",
-                  "houses_count": 35
                 },
                 {
-                  "name": "вул. Базарна",
-                  "houses_count": 15
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "unit_type": "starostynskyi_okrug",
-      "okrug_id": "stetskivskyi",
-      "name": "Стецьківський старостинський округ",
-      "settlements": [
-        {
-          "settlement_id": "UA68040390350044106",
-          "name": "с. Кучівка",
-          "events": [
-            {
-              "id": "pl-UA68040390350044106-20261230T1700-2b4ae8",
-              "kind": "planned",
-              "state": "canceled",
-              "is_overdue": false,
-              "starts_at": "2026-12-30T17:00:00+02:00",
-              "ends_at": null,
-              "resolved_at": "2026-12-30T16:20:51+02:00",
-              "changed_at": "2026-12-30T16:20:51+02:00",
-              "last_change_type": "canceled",
-              "streets": [
-                {
-                  "name": "вул. Центральна",
-                  "houses_count": 29
+                  "name": "вул. Лісова",
+                  "houses_count": 1
                 },
                 {
-                  "name": "вул. Зарічна",
-                  "houses_count": 20
+                  "name": "пров. Миру",
+                  "houses_count": 1
+                },
+                {
+                  "name": "пров. Садовий",
+                  "houses_count": 1
                 }
               ]
             }
@@ -514,8 +330,8 @@
     }
   ],
   "upcoming_preview": {
-    "events_count": 10,
-    "next_date": "2026-12-30",
+    "events_count": 1,
+    "next_date": "2027-01-04",
     "horizon_to": "2027-01-06"
   }
 }
