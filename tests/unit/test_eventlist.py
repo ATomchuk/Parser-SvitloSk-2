@@ -441,3 +441,285 @@ def test_outages_quiet_noop_heartbeat_refreshes_status_after_interval(tmp_path: 
     assert st2["last_checked_at"] == "2026-12-04T12:05:00+02:00"
     assert st2["last_success_at"] == "2026-12-04T12:05:00+02:00"
     assert len(list(raw_dir.glob("*.html.gz"))) == 1
+
+
+def test_parse_new_column_order_transition_and_shift_guard(tmp_path: Path) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    idx, norm = _load_normalizer()
+
+    old_html = """
+    <div class="events-wrapper">
+      <table class="table-post-list table-shutdowns">
+        <thead>
+          <tr>
+            <th>Адреса</th>
+            <th>Вид робіт</th>
+            <th>Дата створення запису про відключення</th>
+            <th>Орієнтований час початку відключення</th>
+            <th>Орієнтований час відновлення розподілу ел.ен.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><p class="city">с. Грибенинка (Старокостянтинівська громада)</p></td>
+            <td>Проведення ремонтних робіт</td>
+            <td>23.12.2026</td>
+            <td><div class="stime">30.12.2026 <strong>09:00</strong></div></td>
+            <td><div class="stime">30.12.2026 <strong>17:00</strong></div></td>
+          </tr>
+          <tr class="street">
+            <td colspan="6">
+              <p><strong>вул. Центральна</strong><span class="house">1, 2</span></p>
+            </td>
+          </tr>
+          <tr>
+            <td><p class="city">с. Немирівка (Старокостянтинівська громада)</p></td>
+            <td>Проведення ремонтних робіт</td>
+            <td>24.12.2026</td>
+            <td><div class="stime">31.12.2026 <strong>09:00</strong></div></td>
+            <td><div class="stime">31.12.2026 <strong>17:00</strong></div></td>
+          </tr>
+          <tr class="street">
+            <td colspan="6"><p><strong>вул. Миру</strong><span class="house">3</span></p></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    """
+    new_html = """
+    <div class="events-wrapper">
+      <table class="table-post-list table-shutdowns">
+        <thead>
+          <tr>
+            <th>Адреса</th>
+            <th>Дата створення запису про відключення</th>
+            <th>Орієнтований час початку відключення</th>
+            <th>Орієнтований час відновлення розподілу ел.ен.</th>
+            <th>Вид робіт</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><p class="city">с. Грибенинка (Старокостянтинівська громада)</p></td>
+            <td><div class="stime">23.12.2026</div></td>
+            <td><div class="stime">30.12.2026 <strong>09:00</strong></div></td>
+            <td><div class="stime">30.12.2026 <strong>17:00</strong></div></td>
+            <td>Проведення ремонтних робіт</td>
+          </tr>
+          <tr class="street">
+            <td colspan="6">
+              <p><strong>вул. Центральна</strong><span class="house">1, 2</span></p>
+            </td>
+          </tr>
+          <tr>
+            <td><p class="city">с. Немирівка (Старокостянтинівська громада)</p></td>
+            <td><div class="stime">24.12.2026</div></td>
+            <td><div class="stime">31.12.2026 <strong>09:00</strong></div></td>
+            <td><div class="stime">31.12.2026 <strong>17:00</strong></div></td>
+            <td>Проведення ремонтних робіт</td>
+          </tr>
+          <tr class="street">
+            <td colspan="6"><p><strong>вул. Миру</strong><span class="house">3</span></p></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    """
+    new_emergency_html = """
+    <div class="events-wrapper">
+      <table class="table-post-list table-shutdowns">
+        <thead>
+          <tr>
+            <th>Адреса</th>
+            <th>Дата створення запису про відключення</th>
+            <th>Орієнтований час початку відключення</th>
+            <th>Орієнтований час відновлення розподілу ел.ен.</th>
+            <th>Вид робіт</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><p class="city">с. Грибенинка (Старокостянтинівська громада)</p></td>
+            <td><div class="stime">30.12.2026</div></td>
+            <td><div class="stime">30.12.2026 <strong>10:57</strong></div></td>
+            <td><div class="stime">30.12.2026 <strong>16:57</strong></div></td>
+            <td>Аварійні</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    """
+
+    parsed_planned = parse_eventlist_table(new_html, cfg.selectors.eventlist)
+    assert len(parsed_planned) == 2
+    assert parsed_planned[0].work_type_label == "Проведення ремонтних робіт"
+    assert parsed_planned[0].created_raw == "23.12.2026"
+    assert parsed_planned[0].starts_at == datetime(2026, 12, 30, 9, 0, tzinfo=KYIV_TZ)
+    assert parsed_planned[0].ends_at == datetime(2026, 12, 30, 17, 0, tzinfo=KYIV_TZ)
+
+    parsed_em = parse_eventlist_table(new_emergency_html, cfg.selectors.eventlist)
+    assert len(parsed_em) == 1
+    assert parsed_em[0].work_type_label == "Аварійні"
+    assert parsed_em[0].created_raw == "30.12.2026"
+    assert parsed_em[0].starts_at == datetime(2026, 12, 30, 10, 57, tzinfo=KYIV_TZ)
+    assert parsed_em[0].ends_at == datetime(2026, 12, 30, 16, 57, tzinfo=KYIV_TZ)
+
+    # Run 1 with old column order at 06:20
+    t0 = datetime(2026, 12, 30, 6, 20, tzinfo=KYIV_TZ)
+    res1 = run_outages_contour(
+        tmp_path,
+        cfg,
+        kind="planned",
+        community_index=idx,
+        normalizer=norm,
+        http_client=HttpClient(
+            cfg.http,
+            transport=ScriptedTransport(
+                [HttpResponse(200, old_html, {}, cfg.sources.eventlist_endpoint)]
+            ),
+            clock=FixedClock(t0),
+            sleep_fn=lambda _: None,
+        ),
+        clock=FixedClock(t0),
+        save_raw=False,
+    )
+    assert res1.source_state == "ok"
+    today_before = read_json(tmp_path / "planned" / "today.json")
+    tm_before = read_json(tmp_path / "planned" / "tomorrow.json")
+    assert today_before is not None and tm_before is not None
+    orig_today_id = today_before["events"][0]["event_id"]
+    orig_tm_id = tm_before["events"][0]["event_id"]
+
+    # Run 2 with new 2026-12-30 column order at 11:21: zero false transitions or null ends_at.
+    t1 = datetime(2026, 12, 30, 11, 21, tzinfo=KYIV_TZ)
+    res2 = run_outages_contour(
+        tmp_path,
+        cfg,
+        kind="planned",
+        community_index=idx,
+        normalizer=norm,
+        http_client=HttpClient(
+            cfg.http,
+            transport=ScriptedTransport(
+                [HttpResponse(200, new_html, {}, cfg.sources.eventlist_endpoint)]
+            ),
+            clock=FixedClock(t1),
+            sleep_fn=lambda _: None,
+        ),
+        clock=FixedClock(t1),
+        save_raw=False,
+    )
+    assert res2.source_state == "ok"
+    today_after = read_json(tmp_path / "planned" / "today.json")
+    tm_after = read_json(tmp_path / "planned" / "tomorrow.json")
+    assert today_after is not None and tm_after is not None
+    assert len(today_after["events"]) == 1
+    assert today_after["events"][0]["event_id"] == orig_today_id
+    assert today_after["events"][0]["state"] == "active"
+    assert today_after["events"][0]["ends_at"] == "2026-12-30T17:00:00+02:00"
+    assert today_after["events"][0]["work_type_label"] == "Проведення ремонтних робіт"
+    assert today_after["events"][0]["created_at_source"] == "23.12.2026"
+    assert len(tm_after["events"]) == 1
+    assert tm_after["events"][0]["event_id"] == orig_tm_id
+    assert tm_after["events"][0]["state"] == "upcoming"
+    assert tm_after["events"][0]["ends_at"] == "2026-12-31T17:00:00+02:00"
+
+    # Run 3 with shifted body under stale <thead> -> layout_changed, showcase untouched
+    today_bytes = (tmp_path / "planned" / "today.json").read_bytes()
+    tm_bytes = (tmp_path / "planned" / "tomorrow.json").read_bytes()
+    disp_tm_bytes = (tmp_path / "display" / "tomorrow.json").read_bytes()
+
+    shifted_html = old_html.replace(
+        """<td>Проведення ремонтних робіт</td>
+            <td>23.12.2026</td>
+            <td><div class="stime">30.12.2026 <strong>09:00</strong></div></td>
+            <td><div class="stime">30.12.2026 <strong>17:00</strong></div></td>""",
+        """<td>23.12.2026</td>
+            <td><div class="stime">30.12.2026 <strong>09:00</strong></div></td>
+            <td><div class="stime">30.12.2026 <strong>17:00</strong></div></td>
+            <td>Проведення ремонтних робіт</td>""",
+    )
+    t2 = datetime(2026, 12, 30, 12, 0, tzinfo=KYIV_TZ)
+    res3 = run_outages_contour(
+        tmp_path,
+        cfg,
+        kind="planned",
+        community_index=idx,
+        normalizer=norm,
+        http_client=HttpClient(
+            cfg.http,
+            transport=ScriptedTransport(
+                [HttpResponse(200, shifted_html, {}, cfg.sources.eventlist_endpoint)]
+            ),
+            clock=FixedClock(t2),
+            sleep_fn=lambda _: None,
+        ),
+        clock=FixedClock(t2),
+        save_raw=False,
+    )
+    assert res3.source_state == "layout_changed"
+    assert (tmp_path / "planned" / "today.json").read_bytes() == today_bytes
+    assert (tmp_path / "planned" / "tomorrow.json").read_bytes() == tm_bytes
+    assert (tmp_path / "display" / "tomorrow.json").read_bytes() == disp_tm_bytes
+
+
+def test_open_ended_event_does_not_leak_to_tomorrow_or_upcoming(tmp_path: Path) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    idx, norm = _load_normalizer()
+
+    open_ended_html = """
+    <div class="events-wrapper">
+      <table class="table-post-list table-shutdowns">
+        <thead>
+          <tr>
+            <th>Адреса</th>
+            <th>Дата створення запису про відключення</th>
+            <th>Орієнтований час початку відключення</th>
+            <th>Орієнтований час відновлення розподілу ел.ен.</th>
+            <th>Вид робіт</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><p class="city">с. Грибенинка (Старокостянтинівська громада)</p></td>
+            <td>30.12.2026</td>
+            <td><div class="stime">30.12.2026 <strong>17:00</strong></div></td>
+            <td></td>
+            <td>Планові</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    """
+    t0 = datetime(2026, 12, 30, 11, 21, tzinfo=KYIV_TZ)
+    res = run_outages_contour(
+        tmp_path,
+        cfg,
+        kind="planned",
+        community_index=idx,
+        normalizer=norm,
+        http_client=HttpClient(
+            cfg.http,
+            transport=ScriptedTransport(
+                [HttpResponse(200, open_ended_html, {}, cfg.sources.eventlist_endpoint)]
+            ),
+            clock=FixedClock(t0),
+            sleep_fn=lambda _: None,
+        ),
+        clock=FixedClock(t0),
+        save_raw=False,
+    )
+    assert res.source_state == "ok"
+
+    pl_today = read_json(tmp_path / "planned" / "today.json")
+    pl_tm = read_json(tmp_path / "planned" / "tomorrow.json")
+    pl_up = read_json(tmp_path / "planned" / "upcoming.json")
+    disp_tm = read_json(tmp_path / "display" / "tomorrow.json")
+
+    assert pl_today is not None and len(pl_today["events"]) == 1
+    assert pl_today["events"][0]["ends_at"] is None
+    assert pl_tm is not None and pl_tm["events"] == []
+    assert pl_up is not None and pl_up["events"] == []
+    assert disp_tm is not None
+    assert disp_tm["counts"]["total_events"] == 0
+    assert disp_tm["upcoming_preview"]["events_count"] == 0

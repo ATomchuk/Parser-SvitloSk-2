@@ -20,6 +20,8 @@ from src.core.rollover import (
     build_empty_address_slice,
     build_empty_gpv_slice,
     ensure_rollover,
+    filter_events_for_day,
+    filter_events_for_horizon,
     run_rollover,
 )
 from src.core.storage import atomic_write_json, read_json
@@ -569,3 +571,145 @@ def test_overnight_event_preserved_across_two_days(tmp_path: Path) -> None:
         assert ev_day2[0]["starts_at"] == "2026-12-18T22:00:00+02:00"
         assert ev_day1[0]["ends_at"] == "2026-12-19T06:00:00+02:00"
         assert ev_day2[0]["ends_at"] == "2026-12-19T06:00:00+02:00"
+
+
+def test_open_ended_and_terminal_events_window_filtering_and_rollover(tmp_path: Path) -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    d0 = date(2026, 12, 30)
+    d1 = date(2026, 12, 31)
+    d2 = date(2027, 1, 1)
+
+    def _ev(
+        event_id: str,
+        kind: str,
+        state: str,
+        starts_at: str,
+        ends_at: str | None = None,
+        resolved_at: str | None = None,
+    ) -> dict[str, Any]:
+        ev = _sample_event(event_id, kind, starts_at, ends_at or starts_at)
+        ev["state"] = state
+        ev["ends_at"] = ends_at
+        ev["resolved_at"] = resolved_at
+        return ev
+
+    ev_upcoming_open = _ev("pl-up-open", "planned", "upcoming", "2026-12-30T17:00:00+02:00")
+    ev_canceled_open = _ev(
+        "pl-canc-open",
+        "planned",
+        "canceled",
+        "2026-12-30T17:00:00+02:00",
+        resolved_at="2026-12-30T16:20:51+02:00",
+    )
+    ev_active_open = _ev("em-act-open", "emergency", "active", "2026-12-30T22:00:00+02:00")
+    ev_restored_same_day = _ev(
+        "em-rest-same",
+        "emergency",
+        "restored",
+        "2026-12-30T10:00:00+02:00",
+        resolved_at="2026-12-30T14:00:00+02:00",
+    )
+    events = [ev_upcoming_open, ev_canceled_open, ev_active_open, ev_restored_same_day]
+
+    # Day D contains all 4 events.
+    assert [e["event_id"] for e in filter_events_for_day(events, d0, KYIV_TZ)] == [
+        "pl-up-open",
+        "pl-canc-open",
+        "em-act-open",
+        "em-rest-same",
+    ]
+    # Tomorrow (include_open_ended_carryover=False) and upcoming horizon contain NONE.
+    assert filter_events_for_day(events, d1, KYIV_TZ, include_open_ended_carryover=False) == []
+    assert filter_events_for_horizon(events, d2, d0 + timedelta(days=7), KYIV_TZ) == []
+
+    # Rollover carry-over keeps ONLY the active open-ended event.
+    assert [
+        e["event_id"]
+        for e in filter_events_for_day(events, d1, KYIV_TZ, include_open_ended_carryover=True)
+    ] == ["em-act-open"]
+
+    # Full multi-day rollover check:
+    t_d0 = datetime(2026, 12, 30, 23, 0, tzinfo=KYIV_TZ)
+    em_today = build_empty_address_slice(
+        "emergency",
+        "today",
+        target_date=d0,
+        horizon=None,
+        generated_at=t_d0,
+        source_url=cfg.sources.shutdown_page,
+        status="ok",
+    )
+    em_today["events"] = [ev_active_open, ev_restored_same_day]
+    atomic_write_json(tmp_path / "emergency" / "today.json", em_today)
+    atomic_write_json(
+        tmp_path / "emergency" / "tomorrow.json",
+        build_empty_address_slice(
+            "emergency",
+            "tomorrow",
+            target_date=d1,
+            horizon=None,
+            generated_at=t_d0,
+            source_url=cfg.sources.shutdown_page,
+            status="ok",
+        ),
+    )
+
+    pl_today = build_empty_address_slice(
+        "planned",
+        "today",
+        target_date=d0,
+        horizon=None,
+        generated_at=t_d0,
+        source_url=cfg.sources.shutdown_page,
+        status="ok",
+    )
+    pl_today["events"] = [ev_upcoming_open, ev_canceled_open]
+    atomic_write_json(tmp_path / "planned" / "today.json", pl_today)
+    atomic_write_json(
+        tmp_path / "planned" / "tomorrow.json",
+        build_empty_address_slice(
+            "planned",
+            "tomorrow",
+            target_date=d1,
+            horizon=None,
+            generated_at=t_d0,
+            source_url=cfg.sources.shutdown_page,
+            status="waiting",
+        ),
+    )
+    atomic_write_json(
+        tmp_path / "planned" / "upcoming.json",
+        build_empty_address_slice(
+            "planned",
+            "upcoming",
+            target_date=None,
+            horizon=(d2, d0 + timedelta(days=7)),
+            generated_at=t_d0,
+            source_url=cfg.sources.shutdown_page,
+            status="waiting",
+        ),
+    )
+
+    # Midnight rollover D0 -> D1: active open emergency carries over into today;
+    # upcoming/canceled planned open events do NOT carry over.
+    run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2026, 12, 31, 0, 3, tzinfo=KYIV_TZ)))
+    em_d1 = read_json(tmp_path / "emergency" / "today.json")
+    em_d1_tm = read_json(tmp_path / "emergency" / "tomorrow.json")
+    pl_d1 = read_json(tmp_path / "planned" / "today.json")
+    pl_d1_tm = read_json(tmp_path / "planned" / "tomorrow.json")
+    pl_d1_up = read_json(tmp_path / "planned" / "upcoming.json")
+
+    assert em_d1 is not None and [e["event_id"] for e in em_d1["events"]] == ["em-act-open"]
+    assert em_d1_tm is not None and em_d1_tm["events"] == []
+    assert pl_d1 is not None and pl_d1["events"] == []
+    assert pl_d1_tm is not None and pl_d1_tm["events"] == []
+    assert pl_d1_up is not None and pl_d1_up["events"] == []
+
+    # Mark the emergency restored on D1 at 08:00 -> rollover D1 -> D2 stops carrying it over.
+    em_d1["events"][0]["state"] = "restored"
+    em_d1["events"][0]["resolved_at"] = "2026-12-31T08:00:00+02:00"
+    atomic_write_json(tmp_path / "emergency" / "today.json", em_d1)
+
+    run_rollover(tmp_path, cfg, clock=FixedClock(datetime(2027, 1, 1, 0, 3, tzinfo=KYIV_TZ)))
+    em_d2 = read_json(tmp_path / "emergency" / "today.json")
+    assert em_d2 is not None and em_d2["events"] == []

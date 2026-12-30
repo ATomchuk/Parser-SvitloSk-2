@@ -162,17 +162,29 @@ def compute_address_summary(events: Sequence[Mapping[str, Any]]) -> dict[str, in
     }
 
 
+_TERMINAL_EVENT_STATES = frozenset({"completed", "restored", "canceled"})
+
+
+def _parse_optional_dt(value: Any, tz: ZoneInfo) -> datetime | None:
+    if not isinstance(value, str) or not value.strip():
+        return None
+    raw = value.strip()
+    if raw.endswith("Z"):
+        raw = raw[:-1] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(raw)
+    except ValueError:
+        return None
+    return ensure_aware(dt, tz)
+
+
 def _event_bounds(
     event: Mapping[str, Any], tz: ZoneInfo
 ) -> tuple[datetime, datetime | None] | None:
-    raw_start = event.get("starts_at")
-    if not isinstance(raw_start, str) or not raw_start:
+    starts_at = _parse_optional_dt(event.get("starts_at"), tz)
+    if starts_at is None:
         return None
-    starts_at = ensure_aware(datetime.fromisoformat(raw_start), tz)
-    raw_end = event.get("ends_at")
-    ends_at: datetime | None = None
-    if isinstance(raw_end, str) and raw_end:
-        ends_at = ensure_aware(datetime.fromisoformat(raw_end), tz)
+    ends_at = _parse_optional_dt(event.get("ends_at"), tz)
     return starts_at, ends_at
 
 
@@ -181,13 +193,23 @@ def _event_intersects_window(
     window_start: datetime,
     window_end: datetime,
     tz: ZoneInfo,
+    *,
+    include_open_ended_carryover: bool = True,
 ) -> bool:
     bounds = _event_bounds(event, tz)
     if bounds is None:
         return False
     starts_at, ends_at = bounds
     if ends_at is None:
-        return starts_at < window_end
+        state = event.get("state")
+        if state in _TERMINAL_EVENT_STATES:
+            resolved_at = _parse_optional_dt(event.get("resolved_at"), tz)
+            if resolved_at is not None and resolved_at > starts_at:
+                return starts_at < window_end and resolved_at > window_start
+            return window_start <= starts_at < window_end
+        if state == "active" and include_open_ended_carryover:
+            return starts_at < window_end
+        return window_start <= starts_at < window_end
     if ends_at <= starts_at:
         return window_start <= starts_at < window_end
     return starts_at < window_end and ends_at > window_start
@@ -197,13 +219,21 @@ def filter_events_for_day(
     events: Sequence[Mapping[str, Any]],
     target_date: date,
     tz: ZoneInfo = KYIV_TZ,
+    *,
+    include_open_ended_carryover: bool = True,
 ) -> list[dict[str, Any]]:
     """Return deep copies of events whose interval intersects target_date in tz."""
     day_start, day_end = day_bounds(target_date, tz)
     return [
         copy.deepcopy(dict(ev))
         for ev in events
-        if _event_intersects_window(ev, day_start, day_end, tz)
+        if _event_intersects_window(
+            ev,
+            day_start,
+            day_end,
+            tz,
+            include_open_ended_carryover=include_open_ended_carryover,
+        )
     ]
 
 
@@ -221,7 +251,13 @@ def filter_events_for_horizon(
     return [
         copy.deepcopy(dict(ev))
         for ev in events
-        if _event_intersects_window(ev, win_start, win_end, tz)
+        if _event_intersects_window(
+            ev,
+            win_start,
+            win_end,
+            tz,
+            include_open_ended_carryover=False,
+        )
     ]
 
 
@@ -334,7 +370,9 @@ def _advance_address_dataset(
     if isinstance(old_upcoming, Mapping):
         up_events = old_upcoming.get("events", [])
         if isinstance(up_events, list):
-            tomorrow_candidates.extend(filter_events_for_day(up_events, next_day, tz))
+            tomorrow_candidates.extend(
+                filter_events_for_day(up_events, next_day, tz, include_open_ended_carryover=False)
+            )
         if isinstance(old_upcoming.get("status"), str) and tomorrow_candidates:
             tomorrow_status = str(old_upcoming["status"])
         if isinstance(old_upcoming.get("source_url"), str):
@@ -344,7 +382,9 @@ def _advance_address_dataset(
         # Already matches next_day (should not happen in normal step, kept defensive).
         raw_tm = old_tomorrow.get("events", [])
         if isinstance(raw_tm, list):
-            tomorrow_candidates.extend(filter_events_for_day(raw_tm, next_day, tz))
+            tomorrow_candidates.extend(
+                filter_events_for_day(raw_tm, next_day, tz, include_open_ended_carryover=False)
+            )
 
     new_tomorrow_events = _dedupe_events(tomorrow_candidates)
     new_tomorrow = build_empty_address_slice(

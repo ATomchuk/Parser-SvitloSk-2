@@ -10,13 +10,16 @@ from typing import Any
 
 from src.core.clock import KYIV_TZ, FixedClock
 from src.core.config import HttpConfig, load_config
+from src.core.html import parse_html, select_elements
 from src.core.http import (
+    DEFAULT_EVENTLIST_COLUMNS,
     HttpClient,
     HttpResponse,
     TransportError,
     classify_eventlist_html,
     detect_block_reason,
     parse_retry_after,
+    resolve_eventlist_columns,
 )
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -206,3 +209,204 @@ def test_classify_eventlist_html_distinguishes_not_selected_empty_and_valid() ->
 
     assert classify_eventlist_html("<div>unexpected markup</div>", selectors) == "layout_changed"
     assert classify_eventlist_html("   ", selectors) == "layout_changed"
+
+
+def test_resolve_eventlist_columns_and_shift_detection() -> None:
+    cfg = load_config(ROOT / "config.yaml")
+    selectors = cfg.selectors.eventlist
+
+    old_order_html = """
+    <div class="events-wrapper">
+      <table class="table-post-list table-shutdowns">
+        <thead>
+          <tr>
+            <th>Адреса</th>
+            <th>Вид робіт</th>
+            <th>Дата створення запису про відключення</th>
+            <th>Орієнтований час початку відключення</th>
+            <th>Орієнтований час відновлення розподілу ел.ен.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><p class="city">с. Грибенинка (Старокостянтинівська громада)</p></td>
+            <td>Проведення ремонтних робіт</td>
+            <td>23.12.2026</td>
+            <td>30.12.2026 09:00</td>
+            <td>30.12.2026 17:00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    """
+    new_order_html = """
+    <div class="events-wrapper">
+      <table class="table-post-list table-shutdowns">
+        <thead>
+          <tr>
+            <th>Адреса</th>
+            <th>Дата створення запису про відключення</th>
+            <th>Орієнтований час початку відключення</th>
+            <th>Орієнтований час відновлення розподілу ел.ен.</th>
+            <th>Вид робіт</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><p class="city">с. Грибенинка (Старокостянтинівська громада)</p></td>
+            <td>23.12.2026</td>
+            <td>30.12.2026 09:00</td>
+            <td>30.12.2026 17:00</td>
+            <td>Проведення ремонтних робіт</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    """
+    headless_html = """
+    <div class="events-wrapper">
+      <table class="table-post-list table-shutdowns">
+        <tbody>
+          <tr>
+            <td><p class="city">с. Грибенинка</p></td>
+            <td>Планові</td>
+            <td>23.12.2026</td>
+            <td>30.12.2026 09:00</td>
+            <td>30.12.2026 17:00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    """
+    invalid_header_html = """
+    <div class="events-wrapper">
+      <table class="table-post-list table-shutdowns">
+        <thead>
+          <tr>
+            <th>Локація</th>
+            <th>Примітка</th>
+            <th>Дата</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    """
+    duplicate_header_html = """
+    <div class="events-wrapper">
+      <table class="table-post-list table-shutdowns">
+        <thead>
+          <tr>
+            <th>Адреса</th>
+            <th>Орієнтований час початку відключення</th>
+            <th>Час початку</th>
+            <th>Орієнтований час відновлення розподілу ел.ен.</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    """
+    shifted_body_under_old_thead = """
+    <div class="events-wrapper">
+      <table class="table-post-list table-shutdowns">
+        <thead>
+          <tr>
+            <th>Адреса</th>
+            <th>Вид робіт</th>
+            <th>Дата створення запису про відключення</th>
+            <th>Орієнтований час початку відключення</th>
+            <th>Орієнтований час відновлення розподілу ел.ен.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><p class="city">с. Грибенинка (Старокостянтинівська громада)</p></td>
+            <td>23.12.2026</td>
+            <td>30.12.2026 09:00</td>
+            <td>30.12.2026 17:00</td>
+            <td>Проведення ремонтних робіт</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    """
+
+    old_map = resolve_eventlist_columns(
+        select_elements(parse_html(old_order_html), selectors.table)[0]
+    )
+    assert old_map is not None
+    assert (old_map.city, old_map.work_type, old_map.created, old_map.starts, old_map.ends) == (
+        0,
+        1,
+        2,
+        3,
+        4,
+    )
+    assert old_map.from_header is True
+
+    new_map = resolve_eventlist_columns(
+        select_elements(parse_html(new_order_html), selectors.table)[0]
+    )
+    assert new_map is not None
+    assert (new_map.city, new_map.created, new_map.starts, new_map.ends, new_map.work_type) == (
+        0,
+        1,
+        2,
+        3,
+        4,
+    )
+    assert new_map.from_header is True
+
+    headless_map = resolve_eventlist_columns(
+        select_elements(parse_html(headless_html), selectors.table)[0]
+    )
+    assert headless_map == DEFAULT_EVENTLIST_COLUMNS
+    assert headless_map is not None and headless_map.from_header is False
+
+    assert (
+        resolve_eventlist_columns(
+            select_elements(parse_html(invalid_header_html), selectors.table)[0]
+        )
+        is None
+    )
+    assert (
+        resolve_eventlist_columns(
+            select_elements(parse_html(duplicate_header_html), selectors.table)[0]
+        )
+        is None
+    )
+
+    assert classify_eventlist_html(old_order_html, selectors) == "ok"
+    assert classify_eventlist_html(new_order_html, selectors) == "ok"
+    assert classify_eventlist_html(headless_html, selectors) == "ok"
+    assert classify_eventlist_html(invalid_header_html, selectors) == "layout_changed"
+    assert classify_eventlist_html(duplicate_header_html, selectors) == "layout_changed"
+    assert classify_eventlist_html(shifted_body_under_old_thead, selectors) == "layout_changed"
+
+    # Legitimate unknown-ETA end value must NOT trigger layout_changed.
+    legit_empty_end_html = """
+    <div class="events-wrapper">
+      <table class="table-post-list table-shutdowns">
+        <thead>
+          <tr>
+            <th>Адреса</th>
+            <th>Дата створення запису про відключення</th>
+            <th>Орієнтований час початку відключення</th>
+            <th>Орієнтований час відновлення розподілу ел.ен.</th>
+            <th>Вид робіт</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><p class="city">с. Грибенинка (Старокостянтинівська громада)</p></td>
+            <td>30.12.2026</td>
+            <td>30.12.2026 10:57</td>
+            <td>уточнюється</td>
+            <td>Аварійні</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    """
+    assert classify_eventlist_html(legit_empty_end_html, selectors) == "ok"

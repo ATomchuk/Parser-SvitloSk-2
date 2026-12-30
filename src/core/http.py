@@ -3,19 +3,28 @@
 from __future__ import annotations
 
 import random
+import re
 import time
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
-from typing import Any, Literal, Protocol
+from typing import TYPE_CHECKING, Any, Literal, Protocol
 from urllib.parse import urlsplit
 
 import requests
 
 from src.core.clock import Clock, SystemClock
 from src.core.config import EventlistSelectorsConfig, HttpConfig
-from src.core.html import extract_clean_text_lines, parse_html, select_elements
+from src.core.html import (
+    element_has_classes,
+    extract_clean_text_lines,
+    parse_html,
+    select_elements,
+)
+
+if TYPE_CHECKING:
+    from lxml.html import HtmlElement
 
 SourceState = Literal["ok", "empty", "blocked", "layout_changed", "http_error", "maintenance"]
 
@@ -444,6 +453,130 @@ class HttpClient:
         return self.fetch("POST", url, headers=headers, data=data)
 
 
+_EVENTLIST_DATETIME_RE = re.compile(r"\b\d{2}\.\d{2}\.\d{4}\s+\d{2}:\d{2}\b")
+_EVENTLIST_DATE_ONLY_RE = re.compile(r"^\d{2}\.\d{2}\.\d{4}$")
+_BENIGN_EMPTY_END_VALUES = frozenset({"", "-", "–", "—", "н/д", "невідомо", "уточнюється"})
+
+
+@dataclass(frozen=True, slots=True)
+class EventlistColumnMap:
+    """Column indices for eventlist outage table rows."""
+
+    city: int
+    work_type: int | None
+    created: int | None
+    starts: int
+    ends: int
+    from_header: bool
+
+
+DEFAULT_EVENTLIST_COLUMNS = EventlistColumnMap(
+    city=0,
+    work_type=1,
+    created=2,
+    starts=3,
+    ends=4,
+    from_header=False,
+)
+
+
+def resolve_eventlist_columns(table: HtmlElement) -> EventlistColumnMap | None:
+    """Resolve column indices from <thead> headers, with default fallback when headless."""
+    thead_rows = table.xpath("./thead/tr")
+    if not isinstance(thead_rows, list) or not thead_rows:
+        thead_rows = table.xpath(".//thead/tr")
+    if not isinstance(thead_rows, list) or not thead_rows:
+        return DEFAULT_EVENTLIST_COLUMNS
+
+    header_row = thead_rows[0]
+    cells = [
+        cell
+        for cell in header_row
+        if isinstance(cell.tag, str) and cell.tag.lower() in {"th", "td"}
+    ]
+    if not cells:
+        return DEFAULT_EVENTLIST_COLUMNS
+
+    mapping: dict[str, int] = {}
+    for idx, cell in enumerate(cells):
+        text = " ".join(extract_clean_text_lines(cell)).lower()
+        role: str | None = None
+        if "початку" in text or "початок" in text:
+            role = "starts"
+        elif "відновлення" in text or "завершення" in text or "закінчення" in text:
+            role = "ends"
+        elif "створення" in text or "дата запису" in text:
+            role = "created"
+        elif "вид робіт" in text or "тип робіт" in text or "тип відключ" in text:
+            role = "work_type"
+        elif "адреса" in text or "населен" in text:
+            role = "city"
+
+        if role is None:
+            continue
+        if role in mapping:
+            return None
+        mapping[role] = idx
+
+    if not {"city", "starts", "ends"} <= mapping.keys():
+        return None
+
+    return EventlistColumnMap(
+        city=mapping["city"],
+        work_type=mapping.get("work_type"),
+        created=mapping.get("created"),
+        starts=mapping["starts"],
+        ends=mapping["ends"],
+        from_header=True,
+    )
+
+
+def _has_eventlist_row_layout_anomaly(
+    doc: HtmlElement,
+    selectors: EventlistSelectorsConfig,
+    col_map: EventlistColumnMap,
+) -> bool:
+    """Detect column-shifted or non-datetime outage rows relative to resolved column map."""
+    min_cols = max(col_map.city, col_map.starts, col_map.ends) + 1
+    data_rows = 0
+    valid_starts_rows = 0
+
+    for row in select_elements(doc, selectors.tbody_rows):
+        if element_has_classes(row, selectors.street_row_class):
+            continue
+        tds = [child for child in row if isinstance(child.tag, str) and child.tag.lower() == "td"]
+        if len(tds) < min_cols:
+            continue
+
+        data_rows += 1
+        starts_raw = " ".join(extract_clean_text_lines(tds[col_map.starts]))
+        ends_raw = " ".join(extract_clean_text_lines(tds[col_map.ends]))
+        created_raw = (
+            " ".join(extract_clean_text_lines(tds[col_map.created]))
+            if col_map.created is not None and col_map.created < len(tds)
+            else ""
+        )
+        work_type_raw = (
+            " ".join(extract_clean_text_lines(tds[col_map.work_type]))
+            if col_map.work_type is not None and col_map.work_type < len(tds)
+            else ""
+        )
+
+        if _EVENTLIST_DATETIME_RE.search(starts_raw):
+            valid_starts_rows += 1
+
+        if _EVENTLIST_DATETIME_RE.search(created_raw) is not None and (
+            _EVENTLIST_DATE_ONLY_RE.match(work_type_raw.strip()) is not None
+            or (
+                ends_raw.strip().lower() not in _BENIGN_EMPTY_END_VALUES
+                and _EVENTLIST_DATETIME_RE.search(ends_raw) is None
+            )
+        ):
+            return True
+
+    return data_rows > 0 and valid_starts_rows == 0
+
+
 def classify_eventlist_html(html_text: str, selectors: EventlistSelectorsConfig) -> SourceState:
     """Classify HTML returned by POST /shutdown/eventlist.
 
@@ -451,7 +584,7 @@ def classify_eventlist_html(html_text: str, selectors: EventlistSelectorsConfig)
     - not_selected_marker ("виберіть потрібний РЕМ") -> layout_changed
     - no_events_marker ("Відключень не знайдено") -> empty
     - expected shutdown table / rows -> ok
-    - missing table/markers -> layout_changed
+    - missing table/markers or shifted/invalid column layout -> layout_changed
     """
     if not html_text or not html_text.strip():
         return "layout_changed"
@@ -469,5 +602,8 @@ def classify_eventlist_html(html_text: str, selectors: EventlistSelectorsConfig)
 
     tables = select_elements(doc, selectors.table)
     if tables:
+        col_map = resolve_eventlist_columns(tables[0])
+        if col_map is None or _has_eventlist_row_layout_anomaly(doc, selectors, col_map):
+            return "layout_changed"
         return "ok"
     return "layout_changed"

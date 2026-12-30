@@ -2,6 +2,15 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Мапінг колонок `eventlist` за заголовками та фільтрація `ends_at: null` — 2026-12-30
+
+### Виправлено
+- **Парсинг `/shutdown/eventlist` ([`src/core/http.py`](src/core/http.py), [`src/core/eventlist.py`](src/core/eventlist.py)):** додано `EventlistColumnMap`, `DEFAULT_EVENTLIST_COLUMNS` і `resolve_eventlist_columns()` для визначення індексів колонок із `<thead>` (підтримка як старого порядку, так і нового порядку `hoe.com.ua` від `2026-12-30`, де «Вид робіт» перенесено в останню колонку) із fallback лише для фрагментів без `<thead>`. Додано перевірку `_has_eventlist_row_layout_anomaly()`, яка повертає `source_state = "layout_changed"` при невідомих заголовках або зсуві колонок у тілі таблиці, запобігаючи псуванню валідних зрізів вітрини.
+- **Фільтрація подій без `ends_at` і термінальних подій ([`src/core/rollover.py`](src/core/rollover.py), [`src/core/eventlist.py`](src/core/eventlist.py)):** виправлено `_event_intersects_window()` та передано `include_open_ended_carryover=False` для `tomorrow` і `upcoming` (та для термінальних/`upcoming` подій без `ends_at`), щоб події з `ends_at: null` не потрапляли в майбутні зрізи (`tomorrow.json`, `upcoming.json`, `display/tomorrow.json`) і не ставали «вічними» після опівнічного rollover. Активні аварії без `ends_at` і надалі переносяться в `today.json` при переході через північ до моменту `restored`/`canceled`.
+
+### Тести
+- Додано регресійні юніт-тести у [`tests/unit/test_http.py`](tests/unit/test_http.py), [`tests/unit/test_eventlist.py`](tests/unit/test_eventlist.py) та [`tests/unit/test_rollover.py`](tests/unit/test_rollover.py) на старий/новий порядок колонок, захист `layout_changed` при зсуві та коректну фільтрацію `ends_at: null` у вікнах і під час rollover.
+
 ## Інтеграція з модулем клієнтів SvitloSk-2 (`ingest-schedule`) — 2026-12-29
 
 ### Додано

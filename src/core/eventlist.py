@@ -23,10 +23,12 @@ from src.core.html import (
     select_elements,
 )
 from src.core.http import (
+    DEFAULT_EVENTLIST_COLUMNS,
     HttpClient,
     SourceState,
     classify_eventlist_html,
     extract_maintenance_message,
+    resolve_eventlist_columns,
 )
 from src.core.identity import (
     ObservedEvent,
@@ -133,6 +135,14 @@ def parse_eventlist_table(
 ) -> list[RawOutageRow]:
     """Parse paired <tr> + <tr class='street'> outage rows from eventlist HTML."""
     doc = parse_html(html_text)
+    tables = select_elements(doc, selectors.table)
+    if tables:
+        col_map = resolve_eventlist_columns(tables[0])
+        if col_map is None:
+            return []
+    else:
+        col_map = DEFAULT_EVENTLIST_COLUMNS
+    min_cols = max(col_map.city, col_map.starts, col_map.ends) + 1
     rows = select_elements(doc, selectors.tbody_rows)
     parsed: list[RawOutageRow] = []
 
@@ -148,7 +158,7 @@ def parse_eventlist_table(
             for child in header_row
             if isinstance(child.tag, str) and child.tag.lower() == "td"
         ]
-        if len(tds) < 5:
+        if len(tds) < min_cols:
             idx += 1
             continue
 
@@ -164,12 +174,20 @@ def parse_eventlist_table(
         raw_city = (
             " ".join(extract_clean_text_lines(city_nodes[0]))
             if city_nodes
-            else " ".join(extract_clean_text_lines(tds[0]))
+            else " ".join(extract_clean_text_lines(tds[col_map.city]))
         )
-        work_type_label = " ".join(extract_clean_text_lines(tds[1]))
-        created_raw = " ".join(extract_clean_text_lines(tds[2])) or None
-        starts_raw = " ".join(extract_clean_text_lines(tds[3]))
-        ends_raw = " ".join(extract_clean_text_lines(tds[4]))
+        work_type_label = (
+            " ".join(extract_clean_text_lines(tds[col_map.work_type]))
+            if col_map.work_type is not None and col_map.work_type < len(tds)
+            else ""
+        )
+        created_raw = (
+            (" ".join(extract_clean_text_lines(tds[col_map.created])) or None)
+            if col_map.created is not None and col_map.created < len(tds)
+            else None
+        )
+        starts_raw = " ".join(extract_clean_text_lines(tds[col_map.starts]))
+        ends_raw = " ".join(extract_clean_text_lines(tds[col_map.ends]))
 
         starts_at = parse_hoe_datetime(starts_raw, tz=tz)
         if starts_at is None:
@@ -546,8 +564,10 @@ def run_outages_contour(
     source_url = config.sources.shutdown_page
     schema_version = config.project.schema_version
 
-    today_events = filter_events_for_day(reconciled, today, tz)
-    tomorrow_events = filter_events_for_day(reconciled, tomorrow, tz)
+    today_events = filter_events_for_day(reconciled, today, tz, include_open_ended_carryover=True)
+    tomorrow_events = filter_events_for_day(
+        reconciled, tomorrow, tz, include_open_ended_carryover=False
+    )
 
     changed = False
     today_payload = build_address_slice(
