@@ -3,13 +3,13 @@
   "dataset": "display",
   "slice": "summary",
   "date": "2026-12-30",
-  "generated_at": "2026-12-30T21:20:51+02:00",
+  "generated_at": "2026-12-30T22:50:01+02:00",
   "status": "ok",
   "outages_today": {
     "emergency_active": 0,
     "planned_active": 1,
     "upcoming": 0,
-    "completed": 21,
+    "completed": 20,
     "settlements": 12,
     "houses": 1304,
     "has_overdue": true,
@@ -147,7 +147,7 @@
   },
   "health": {
     "state": "ok",
-    "checked_at": "2026-12-30T21:20:51+02:00",
+    "checked_at": "2026-12-30T22:50:01+02:00",
     "stale_contours": []
   }
 }
