@@ -2,25 +2,25 @@
   "schema_version": "1.0",
   "dataset": "display",
   "slice": "summary",
-  "date": "2026-12-31",
-  "generated_at": "2026-12-31T23:32:28+02:00",
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T00:03:25+02:00",
   "status": "ok",
   "outages_today": {
     "emergency_active": 4,
     "planned_active": 0,
     "upcoming": 0,
-    "completed": 16,
-    "settlements": 18,
-    "houses": 1601,
+    "completed": 0,
+    "settlements": 4,
+    "houses": 307,
     "has_overdue": false,
-    "last_change_at": "2026-12-31T22:15:02+02:00"
+    "last_change_at": "2026-12-31T22:02:30+02:00"
   },
   "gpv": {
     "today": {
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "status": "waiting",
       "revision": 0,
-      "updated_at": "2026-12-31T00:03:28+02:00",
+      "updated_at": "2027-01-01T00:03:25+02:00",
       "has_outages": false,
       "intervals": {
         "1.1": [],
@@ -52,28 +52,28 @@
       }
     },
     "tomorrow": {
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "status": "waiting",
       "revision": 0,
-      "updated_at": "2026-12-31T00:03:28+02:00",
+      "updated_at": "2027-01-01T00:03:25+02:00",
       "has_outages": false,
       "max_hours": 0.0
     }
   },
   "yesterday": {
-    "date": "2026-12-30",
-    "emergency_events": 0,
-    "planned_events": 9,
-    "affected_houses": 14899,
-    "affected_pct": 100.0,
-    "gpv_avg_hours": 3.0,
-    "combined_avg_hours": 3.2,
-    "max_outage_hours": 12.3,
+    "date": "2026-12-31",
+    "emergency_events": 16,
+    "planned_events": 2,
+    "affected_houses": 1477,
+    "affected_pct": 9.9,
+    "gpv_avg_hours": null,
+    "combined_avg_hours": 1.6,
+    "max_outage_hours": 3.5,
     "top_settlement": {
-      "name": "с. Губча",
+      "name": "с. Великі Мацевичі",
       "events": 1,
-      "houses": 162,
-      "max_hours": 2.4
+      "houses": 204,
+      "max_hours": 3.5
     }
   },
   "subqueues": {
@@ -83,7 +83,7 @@
   },
   "health": {
     "state": "ok",
-    "checked_at": "2026-12-31T23:32:28+02:00",
+    "checked_at": "2027-01-01T00:03:25+02:00",
     "stale_contours": []
   }
 }
