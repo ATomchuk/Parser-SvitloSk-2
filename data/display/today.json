@@ -3,19 +3,19 @@
   "dataset": "display",
   "slice": "today",
   "date": "2026-12-31",
-  "generated_at": "2026-12-31T22:02:30+02:00",
-  "last_change_at": "2026-12-31T22:02:30+02:00",
+  "generated_at": "2026-12-31T22:15:02+02:00",
+  "last_change_at": "2026-12-31T22:15:02+02:00",
   "sources_checked_at": {
-    "emergency": "2026-12-31T22:02:30+02:00",
+    "emergency": "2026-12-31T22:15:02+02:00",
     "planned": "2026-12-31T21:20:49+02:00"
   },
   "status": "ok",
   "counts": {
     "total_events": 20,
-    "emergency_active": 10,
+    "emergency_active": 4,
     "planned_active": 0,
     "upcoming": 0,
-    "completed": 10,
+    "completed": 16,
     "settlements": 18,
     "houses": 1601
   },
@@ -32,13 +32,13 @@
             {
               "id": "em-UA68040390010084208-20261231T2045-f04cca",
               "kind": "emergency",
-              "state": "active",
+              "state": "restored",
               "is_overdue": false,
               "starts_at": "2026-12-31T20:45:00+02:00",
               "ends_at": "2026-12-31T23:45:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-31T21:02:27+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-31T22:15:02+02:00",
+              "changed_at": "2026-12-31T22:15:02+02:00",
+              "last_change_type": "restored",
               "streets": [
                 {
                   "name": "вул. Житомирська",
@@ -341,13 +341,13 @@
             {
               "id": "em-UA68040390110078230-20261231T2045-4f39f3",
               "kind": "emergency",
-              "state": "active",
+              "state": "restored",
               "is_overdue": false,
               "starts_at": "2026-12-31T20:45:00+02:00",
               "ends_at": "2026-12-31T23:45:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-31T21:02:27+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-31T22:15:02+02:00",
+              "changed_at": "2026-12-31T22:15:02+02:00",
+              "last_change_type": "restored",
               "streets": [
                 {
                   "name": "вул. Шкільна",
@@ -400,13 +400,13 @@
             {
               "id": "em-UA68040390290019433-20261231T2045-285a7c",
               "kind": "emergency",
-              "state": "active",
+              "state": "restored",
               "is_overdue": false,
               "starts_at": "2026-12-31T20:45:00+02:00",
               "ends_at": "2026-12-31T23:45:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-31T21:02:27+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-31T22:15:02+02:00",
+              "changed_at": "2026-12-31T22:15:02+02:00",
+              "last_change_type": "restored",
               "streets": [
                 {
                   "name": "вул. Центральна",
@@ -431,13 +431,13 @@
             {
               "id": "em-UA68040390370046600-20261231T2045-c4e4ae",
               "kind": "emergency",
-              "state": "active",
+              "state": "restored",
               "is_overdue": false,
               "starts_at": "2026-12-31T20:45:00+02:00",
               "ends_at": "2026-12-31T23:45:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-31T21:02:27+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-31T22:15:02+02:00",
+              "changed_at": "2026-12-31T22:15:02+02:00",
+              "last_change_type": "restored",
               "streets": [
                 {
                   "name": "вул. Залізнична",
@@ -600,13 +600,13 @@
             {
               "id": "em-UA68040390320027104-20261231T2045-6a43d1",
               "kind": "emergency",
-              "state": "active",
+              "state": "restored",
               "is_overdue": false,
               "starts_at": "2026-12-31T20:45:00+02:00",
               "ends_at": "2026-12-31T23:45:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-31T21:02:27+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-31T22:15:02+02:00",
+              "changed_at": "2026-12-31T22:15:02+02:00",
+              "last_change_type": "restored",
               "streets": [
                 {
                   "name": "вул. Центральна",
@@ -838,13 +838,13 @@
             {
               "id": "em-UA68040390610077858-20261231T2045-1fe5d6",
               "kind": "emergency",
-              "state": "active",
+              "state": "restored",
               "is_overdue": false,
               "starts_at": "2026-12-31T20:45:00+02:00",
               "ends_at": "2026-12-31T23:45:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-31T21:02:27+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-31T22:15:02+02:00",
+              "changed_at": "2026-12-31T22:15:02+02:00",
+              "last_change_type": "restored",
               "streets": [
                 {
                   "name": "вул. Центральна",
