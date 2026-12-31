@@ -3,23 +3,53 @@
   "dataset": "display",
   "slice": "today",
   "date": "2026-12-31",
-  "generated_at": "2026-12-31T20:32:49+02:00",
-  "last_change_at": "2026-12-31T20:32:49+02:00",
+  "generated_at": "2026-12-31T21:02:27+02:00",
+  "last_change_at": "2026-12-31T21:02:27+02:00",
   "sources_checked_at": {
-    "emergency": "2026-12-31T20:32:49+02:00",
+    "emergency": "2026-12-31T21:02:27+02:00",
     "planned": "2026-12-31T16:20:51+02:00"
   },
   "status": "ok",
   "counts": {
-    "total_events": 14,
-    "emergency_active": 4,
+    "total_events": 20,
+    "emergency_active": 10,
     "planned_active": 0,
     "upcoming": 0,
     "completed": 10,
-    "settlements": 12,
-    "houses": 903
+    "settlements": 18,
+    "houses": 1601
   },
   "sections": [
+    {
+      "unit_type": "administrative_center",
+      "okrug_id": null,
+      "name": "м. Старокостянтинів",
+      "settlements": [
+        {
+          "settlement_id": "UA68040390010084208",
+          "name": "м. Старокостянтинів",
+          "events": [
+            {
+              "id": "em-UA68040390010084208-20261231T2045-f04cca",
+              "kind": "emergency",
+              "state": "active",
+              "is_overdue": false,
+              "starts_at": "2026-12-31T20:45:00+02:00",
+              "ends_at": "2026-12-31T23:45:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-31T21:02:27+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Житомирська",
+                  "houses_count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "unit_type": "starostynskyi_okrug",
       "okrug_id": "velykomatsevytskyi",
@@ -301,6 +331,134 @@
     },
     {
       "unit_type": "starostynskyi_okrug",
+      "okrug_id": "vesnianskyi",
+      "name": "Веснянський старостинський округ",
+      "settlements": [
+        {
+          "settlement_id": "UA68040390110078230",
+          "name": "с. Веснянка",
+          "events": [
+            {
+              "id": "em-UA68040390110078230-20261231T2045-4f39f3",
+              "kind": "emergency",
+              "state": "active",
+              "is_overdue": false,
+              "starts_at": "2026-12-31T20:45:00+02:00",
+              "ends_at": "2026-12-31T23:45:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-31T21:02:27+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Шкільна",
+                  "houses_count": 96
+                },
+                {
+                  "name": "вул. Газопровідна",
+                  "houses_count": 52
+                },
+                {
+                  "name": "вул. Набережна",
+                  "houses_count": 47
+                },
+                {
+                  "name": "вул. Зарічна",
+                  "houses_count": 35
+                },
+                {
+                  "name": "вул. Польова",
+                  "houses_count": 30
+                },
+                {
+                  "name": "вул. Січових Стрільців",
+                  "houses_count": 23
+                },
+                {
+                  "name": "вул. Василишина",
+                  "houses_count": 22
+                },
+                {
+                  "name": "вул. Весела",
+                  "houses_count": 16
+                },
+                {
+                  "name": "вул. Василишина імені",
+                  "houses_count": 1
+                },
+                {
+                  "name": "вул. Центральна",
+                  "houses_count": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "settlement_id": "UA68040390290019433",
+          "name": "с. Караїмівка",
+          "events": [
+            {
+              "id": "em-UA68040390290019433-20261231T2045-285a7c",
+              "kind": "emergency",
+              "state": "active",
+              "is_overdue": false,
+              "starts_at": "2026-12-31T20:45:00+02:00",
+              "ends_at": "2026-12-31T23:45:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-31T21:02:27+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Центральна",
+                  "houses_count": 12
+                },
+                {
+                  "name": "вул. Лісова",
+                  "houses_count": 2
+                },
+                {
+                  "name": "вул. Караїмівка",
+                  "houses_count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "settlement_id": "UA68040390370046600",
+          "name": "с. Ланок",
+          "events": [
+            {
+              "id": "em-UA68040390370046600-20261231T2045-c4e4ae",
+              "kind": "emergency",
+              "state": "active",
+              "is_overdue": false,
+              "starts_at": "2026-12-31T20:45:00+02:00",
+              "ends_at": "2026-12-31T23:45:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-31T21:02:27+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Залізнична",
+                  "houses_count": 30
+                },
+                {
+                  "name": "вул. Карєрна",
+                  "houses_count": 13
+                },
+                {
+                  "name": "вул. Дорожна",
+                  "houses_count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unit_type": "starostynskyi_okrug",
       "okrug_id": "hubchanskyi",
       "name": "Губчанський старостинський округ",
       "settlements": [
@@ -435,6 +593,69 @@
       "okrug_id": "krasnosilskyi",
       "name": "Красносільський старостинський округ",
       "settlements": [
+        {
+          "settlement_id": "UA68040390320027104",
+          "name": "с. Красносілка",
+          "events": [
+            {
+              "id": "em-UA68040390320027104-20261231T2045-6a43d1",
+              "kind": "emergency",
+              "state": "active",
+              "is_overdue": false,
+              "starts_at": "2026-12-31T20:45:00+02:00",
+              "ends_at": "2026-12-31T23:45:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-31T21:02:27+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Центральна",
+                  "houses_count": 66
+                },
+                {
+                  "name": "вул. Лесі Українки",
+                  "houses_count": 61
+                },
+                {
+                  "name": "вул. Зарічна",
+                  "houses_count": 41
+                },
+                {
+                  "name": "вул. Миру",
+                  "houses_count": 39
+                },
+                {
+                  "name": "вул. Шевченка",
+                  "houses_count": 39
+                },
+                {
+                  "name": "вул. Молодіжна",
+                  "houses_count": 26
+                },
+                {
+                  "name": "вул. Кар'єрна",
+                  "houses_count": 16
+                },
+                {
+                  "name": "вул. Незалежності",
+                  "houses_count": 9
+                },
+                {
+                  "name": "вул. Юрія Клена",
+                  "houses_count": 8
+                },
+                {
+                  "name": "пров. Миру",
+                  "houses_count": 7
+                },
+                {
+                  "name": "вул. Набережна",
+                  "houses_count": 2
+                }
+              ]
+            }
+          ]
+        },
         {
           "settlement_id": "UA68040390440017228",
           "name": "с. Немирівка",
@@ -598,6 +819,36 @@
                 {
                   "name": "вул. Базарна",
                   "houses_count": 15
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unit_type": "starostynskyi_okrug",
+      "okrug_id": "sakhnovetskyi",
+      "name": "Сахновецький старостинський округ",
+      "settlements": [
+        {
+          "settlement_id": "UA68040390610077858",
+          "name": "с. Сахнівці",
+          "events": [
+            {
+              "id": "em-UA68040390610077858-20261231T2045-1fe5d6",
+              "kind": "emergency",
+              "state": "active",
+              "is_overdue": false,
+              "starts_at": "2026-12-31T20:45:00+02:00",
+              "ends_at": "2026-12-31T23:45:00+02:00",
+              "resolved_at": null,
+              "changed_at": "2026-12-31T21:02:27+02:00",
+              "last_change_type": "added",
+              "streets": [
+                {
+                  "name": "вул. Центральна",
+                  "houses_count": 2
                 }
               ]
             }
