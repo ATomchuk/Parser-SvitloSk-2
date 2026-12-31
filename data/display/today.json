@@ -3,10 +3,10 @@
   "dataset": "display",
   "slice": "today",
   "date": "2026-12-31",
-  "generated_at": "2026-12-31T21:32:32+02:00",
-  "last_change_at": "2026-12-31T21:02:27+02:00",
+  "generated_at": "2026-12-31T22:02:30+02:00",
+  "last_change_at": "2026-12-31T22:02:30+02:00",
   "sources_checked_at": {
-    "emergency": "2026-12-31T21:32:32+02:00",
+    "emergency": "2026-12-31T22:02:30+02:00",
     "planned": "2026-12-31T21:20:49+02:00"
   },
   "status": "ok",
@@ -65,10 +65,10 @@
               "state": "active",
               "is_overdue": false,
               "starts_at": "2026-12-31T20:28:00+02:00",
-              "ends_at": "2027-01-01T02:28:00+02:00",
+              "ends_at": "2027-01-01T01:28:00+02:00",
               "resolved_at": null,
-              "changed_at": "2026-12-31T20:32:49+02:00",
-              "last_change_type": "added",
+              "changed_at": "2026-12-31T22:02:30+02:00",
+              "last_change_type": "time_changed",
               "streets": [
                 {
                   "name": "вул. Набережна",
@@ -148,10 +148,10 @@
               "state": "active",
               "is_overdue": false,
               "starts_at": "2026-12-31T20:28:00+02:00",
-              "ends_at": "2027-01-01T02:28:00+02:00",
+              "ends_at": "2027-01-01T01:28:00+02:00",
               "resolved_at": null,
-              "changed_at": "2026-12-31T20:32:49+02:00",
-              "last_change_type": "added",
+              "changed_at": "2026-12-31T22:02:30+02:00",
+              "last_change_type": "time_changed",
               "streets": [
                 {
                   "name": "вул. Центральна",
@@ -187,10 +187,10 @@
               "state": "active",
               "is_overdue": false,
               "starts_at": "2026-12-31T20:28:00+02:00",
-              "ends_at": "2027-01-01T02:28:00+02:00",
+              "ends_at": "2027-01-01T01:28:00+02:00",
               "resolved_at": null,
-              "changed_at": "2026-12-31T20:32:49+02:00",
-              "last_change_type": "added",
+              "changed_at": "2026-12-31T22:02:30+02:00",
+              "last_change_type": "time_changed",
               "streets": [
                 {
                   "name": "вул. Березівського",
@@ -777,10 +777,10 @@
               "state": "active",
               "is_overdue": false,
               "starts_at": "2026-12-31T20:28:00+02:00",
-              "ends_at": "2027-01-01T02:28:00+02:00",
+              "ends_at": "2027-01-01T01:28:00+02:00",
               "resolved_at": null,
-              "changed_at": "2026-12-31T20:32:49+02:00",
-              "last_change_type": "added",
+              "changed_at": "2026-12-31T22:02:30+02:00",
+              "last_change_type": "time_changed",
               "streets": [
                 {
                   "name": "вул. Молодіжна",
