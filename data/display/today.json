@@ -3,19 +3,19 @@
   "dataset": "display",
   "slice": "today",
   "date": "2026-12-31",
-  "generated_at": "2026-12-31T10:32:29+02:00",
-  "last_change_at": "2026-12-31T10:32:29+02:00",
+  "generated_at": "2026-12-31T11:02:29+02:00",
+  "last_change_at": "2026-12-31T11:02:29+02:00",
   "sources_checked_at": {
-    "emergency": "2026-12-31T10:32:29+02:00",
+    "emergency": "2026-12-31T11:02:29+02:00",
     "planned": "2026-12-31T06:20:58+02:00"
   },
   "status": "ok",
   "counts": {
     "total_events": 10,
-    "emergency_active": 6,
+    "emergency_active": 0,
     "planned_active": 0,
     "upcoming": 2,
-    "completed": 2,
+    "completed": 8,
     "settlements": 8,
     "houses": 596
   },
@@ -135,13 +135,13 @@
             {
               "id": "em-UA68040390180015357-20261231T1015-d08463",
               "kind": "emergency",
-              "state": "active",
+              "state": "restored",
               "is_overdue": false,
               "starts_at": "2026-12-31T10:15:00+02:00",
               "ends_at": "2026-12-31T16:15:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-31T10:32:29+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-31T11:02:29+02:00",
+              "changed_at": "2026-12-31T11:02:29+02:00",
+              "last_change_type": "restored",
               "streets": [
                 {
                   "name": "вул. Люмирецька",
@@ -178,13 +178,13 @@
             {
               "id": "em-UA68040390260024774-20261231T1015-634a82",
               "kind": "emergency",
-              "state": "active",
+              "state": "restored",
               "is_overdue": false,
               "starts_at": "2026-12-31T10:15:00+02:00",
               "ends_at": "2026-12-31T16:15:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-31T10:32:29+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-31T11:02:29+02:00",
+              "changed_at": "2026-12-31T11:02:29+02:00",
+              "last_change_type": "restored",
               "streets": [
                 {
                   "name": "вул. Зеленецька",
@@ -205,13 +205,13 @@
             {
               "id": "em-UA68040390420060446-20261231T1015-7388c1",
               "kind": "emergency",
-              "state": "active",
+              "state": "restored",
               "is_overdue": false,
               "starts_at": "2026-12-31T10:15:00+02:00",
               "ends_at": "2026-12-31T16:15:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-31T10:32:29+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-31T11:02:29+02:00",
+              "changed_at": "2026-12-31T11:02:29+02:00",
+              "last_change_type": "restored",
               "streets": [
                 {
                   "name": "вул. Пушкіна",
@@ -232,13 +232,13 @@
             {
               "id": "em-UA68040390470071335-20261231T1015-5369d0",
               "kind": "emergency",
-              "state": "active",
+              "state": "restored",
               "is_overdue": false,
               "starts_at": "2026-12-31T10:15:00+02:00",
               "ends_at": "2026-12-31T16:15:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-31T10:32:29+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-31T11:02:29+02:00",
+              "changed_at": "2026-12-31T11:02:29+02:00",
+              "last_change_type": "restored",
               "streets": [
                 {
                   "name": "вул. Садибна",
@@ -377,13 +377,13 @@
             {
               "id": "em-UA68040390330040669-20261231T1015-fa817f",
               "kind": "emergency",
-              "state": "active",
+              "state": "restored",
               "is_overdue": false,
               "starts_at": "2026-12-31T10:15:00+02:00",
               "ends_at": "2026-12-31T16:15:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-31T10:32:29+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-31T11:02:29+02:00",
+              "changed_at": "2026-12-31T11:02:29+02:00",
+              "last_change_type": "restored",
               "streets": [
                 {
                   "name": "вул. Центральна",
@@ -411,13 +411,13 @@
             {
               "id": "em-UA68040390350044106-20261231T1015-9bad29",
               "kind": "emergency",
-              "state": "active",
+              "state": "restored",
               "is_overdue": false,
               "starts_at": "2026-12-31T10:15:00+02:00",
               "ends_at": "2026-12-31T16:15:00+02:00",
-              "resolved_at": null,
-              "changed_at": "2026-12-31T10:32:29+02:00",
-              "last_change_type": "added",
+              "resolved_at": "2026-12-31T11:02:29+02:00",
+              "changed_at": "2026-12-31T11:02:29+02:00",
+              "last_change_type": "restored",
               "streets": [
                 {
                   "name": "вул. Центральна",
