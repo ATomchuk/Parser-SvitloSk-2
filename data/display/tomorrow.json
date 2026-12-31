@@ -3,10 +3,10 @@
   "dataset": "display",
   "slice": "tomorrow",
   "date": "2027-01-01",
-  "generated_at": "2026-12-31T21:20:49+02:00",
+  "generated_at": "2026-12-31T21:32:32+02:00",
   "last_change_at": "2026-12-31T20:32:49+02:00",
   "sources_checked_at": {
-    "emergency": "2026-12-31T21:02:27+02:00",
+    "emergency": "2026-12-31T21:32:32+02:00",
     "planned": "2026-12-31T21:20:49+02:00"
   },
   "status": "ok",
