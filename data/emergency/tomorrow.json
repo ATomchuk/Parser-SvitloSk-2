@@ -3,7 +3,7 @@
   "dataset": "emergency",
   "slice": "tomorrow",
   "date": "2027-01-01",
-  "generated_at": "2026-12-31T22:32:30+02:00",
+  "generated_at": "2026-12-31T23:02:30+02:00",
   "source_url": "https://hoe.com.ua/shutdown/all",
   "status": "ok",
   "events": [
@@ -19,7 +19,7 @@
       "ends_at": "2027-01-01T01:28:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-31T20:32:49+02:00",
-      "last_seen_at": "2026-12-31T22:32:30+02:00",
+      "last_seen_at": "2026-12-31T23:02:30+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -404,7 +404,7 @@
       "ends_at": "2027-01-01T01:28:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-31T20:32:49+02:00",
-      "last_seen_at": "2026-12-31T22:32:30+02:00",
+      "last_seen_at": "2026-12-31T23:02:30+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -539,7 +539,7 @@
       "ends_at": "2027-01-01T01:28:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-31T20:32:49+02:00",
-      "last_seen_at": "2026-12-31T22:32:30+02:00",
+      "last_seen_at": "2026-12-31T23:02:30+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
@@ -688,7 +688,7 @@
       "ends_at": "2027-01-01T01:28:00+02:00",
       "resolved_at": null,
       "first_seen_at": "2026-12-31T20:32:49+02:00",
-      "last_seen_at": "2026-12-31T22:32:30+02:00",
+      "last_seen_at": "2026-12-31T23:02:30+02:00",
       "territory": {
         "community_id": "UA68040390000011141",
         "unit_type": "starostynskyi_okrug",
