@@ -120,6 +120,32 @@ def test_subqueues_sync_workflow_contract() -> None:
     assert 'if [ "${RC}" = "0" ] || [ "${RC}" = "10" ] || [ "${RC}" = "11" ]; then' in raw_text
     assert "subqueues_rules" not in raw_text
 
+    steps = wf["jobs"]["subqueues-sync"]["steps"]
+    step_names = [s.get("name") for s in steps]
+    commit_idx = step_names.index("Commit and push data and status changes")
+    notify_idx = step_names.index("Notify publisher of subqueues change")
+    eval_idx = step_names.index("Evaluate sync exit code")
+    assert notify_idx == commit_idx + 1
+    assert eval_idx == notify_idx + 1
+
+    commit_step = steps[commit_idx]
+    assert commit_step["id"] == "commit-data"
+    assert "git diff --cached --quiet -- data/subqueues/changes.json" in commit_step["run"]
+    assert 'echo "pushed=true" >> "$GITHUB_OUTPUT"' in commit_step["run"]
+    assert 'echo "changes_pushed=${CHANGES_UPDATED}" >> "$GITHUB_OUTPUT"' in commit_step["run"]
+
+    notify_step = steps[notify_idx]
+    assert notify_step["if"] == "steps.commit-data.outputs.changes_pushed == 'true'"
+    assert notify_step["continue-on-error"] is True
+    assert notify_step["env"]["DISPATCH_TOKEN"] == "${{ secrets.PUBLISHER_DISPATCH_TOKEN }}"
+    notify_run = notify_step["run"]
+    assert (
+        "https://api.github.com/repos/ATomchuk/Publisher-SvitloSk-2/"
+        "actions/workflows/subqueue-changes.yml/dispatches"
+    ) in notify_run
+    assert '-d \'{"ref":"main"}\'' in notify_run
+    assert '"mode"' not in notify_run
+
 
 def test_gpv_tomorrow_schedule_skips_outside_evening_kyiv_window() -> None:
     wf = _load_wf("gpv-tomorrow.yml")
