@@ -433,8 +433,19 @@ def test_build_display_summary_gpv_yesterday_subqueues_and_health() -> None:
         "last_checked_at": "2026-12-25T05:48:00+02:00",
         "details": {"reference_version": "2026-12-22", "addresses_total": 14887},
     }
+    sample_mass_change = {
+        "reference_version": "2026-12-22",
+        "detected_at": "2026-12-22T14:48:00+02:00",
+        "settlement_id": "UA68040390220012345",
+        "settlement": "с. Загірне",
+        "old_subqueues": ["2.1"],
+        "new_subqueues": ["3.1"],
+        "changed_count": 42,
+        "total_addresses": 42,
+    }
     subq_changes = {
         "latest_reference_version": "2026-12-22",
+        "summary": {"mass_changes": [sample_mass_change]},
         "items": [
             {"reference_version": "2026-12-22"},
             {"reference_version": "2026-12-22"},
@@ -486,7 +497,22 @@ def test_build_display_summary_gpv_yesterday_subqueues_and_health() -> None:
         "reference_version": "2026-12-22",
         "addresses_total": 14887,
         "last_batch_changes": 2,
+        "mass_changes": [sample_mass_change],
     }
+
+    # Older changes.json without summary.mass_changes yields empty list
+    summary_empty_mc = build_display_summary(
+        target_date=date(2026, 12, 25),
+        generated_at=now,
+        display_today=today_outages,
+        gpv_today=gpv_today,
+        gpv_tomorrow=gpv_tomorrow,
+        stats_daily=stats_daily,
+        subqueues_status=subq_status,
+        subqueues_changes={"latest_reference_version": "2026-12-22", "items": []},
+    )
+    _validator("display-summary.schema.json").validate(summary_empty_mc)
+    assert summary_empty_mc["subqueues"]["mass_changes"] == []
 
     # Degraded health and non-final yesterday
     degraded = build_display_summary(

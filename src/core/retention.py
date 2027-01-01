@@ -16,6 +16,7 @@ from src.core.stats_pipeline import (
     _read_archive_safe,
 )
 from src.core.storage import read_json, write_json_if_changed
+from src.core.subqueues.serialize import compute_mass_changes, extract_mass_change_totals
 
 _ISO_WEEK_STEM_RE = re.compile(r"^(\d{4})-W(\d{2})$")
 _ISO_MONTH_STEM_RE = re.compile(r"^(\d{4})-(0[1-9]|1[0-2])$")
@@ -202,19 +203,59 @@ def prune_retention(
     return pruned
 
 
+def _load_tree_settlement_totals(data_dir: Path) -> dict[str, int]:
+    """Read current house counts per settlement_id from subqueues/tree.json."""
+    totals: dict[str, int] = {}
+    tree = read_json(data_dir / "subqueues" / "tree.json")
+    if not isinstance(tree, Mapping):
+        return totals
+
+    def _accumulate(node: Any) -> None:
+        if not isinstance(node, Mapping):
+            return
+        sid = node.get("settlement_id")
+        streets = node.get("streets")
+        if not isinstance(sid, str) or not sid or not isinstance(streets, Mapping):
+            return
+        count = 0
+        for st_entry in streets.values():
+            if isinstance(st_entry, Mapping):
+                houses = st_entry.get("houses")
+                if isinstance(houses, Mapping):
+                    count += len(houses)
+        totals[sid] = count
+
+    _accumulate(tree.get("administrative_center"))
+    okruhy = tree.get("starostynski_okruhy")
+    if isinstance(okruhy, Sequence) and not isinstance(okruhy, (str, bytes)):
+        for ok in okruhy:
+            if not isinstance(ok, Mapping):
+                continue
+            settlements = ok.get("settlements")
+            if isinstance(settlements, Sequence) and not isinstance(settlements, (str, bytes)):
+                for s_node in settlements:
+                    _accumulate(s_node)
+    return totals
+
+
 def _recompute_subqueues_summary(
     items: Sequence[Mapping[str, Any]],
     prev_summary: Any,
+    *,
+    settlement_totals: Mapping[str, int] | None = None,
 ) -> dict[str, Any]:
     street_renamed = 0
-    mass_changes: list[Any] = []
+    prev_totals_fallback: dict[tuple[str, str, tuple[str, ...], tuple[str, ...]], int] = {}
     if isinstance(prev_summary, Mapping):
         raw_sr = prev_summary.get("street_renamed", 0)
         if isinstance(raw_sr, int):
             street_renamed = raw_sr
-        raw_mc = prev_summary.get("mass_changes", [])
-        if isinstance(raw_mc, list):
-            mass_changes = list(raw_mc)
+        prev_totals_fallback = extract_mass_change_totals(prev_summary)
+    mass_changes = compute_mass_changes(
+        items,
+        settlement_totals=settlement_totals,
+        prev_totals_fallback=prev_totals_fallback,
+    )
     return {
         "total_events": len(items),
         "subqueue_changed": sum(1 for it in items if it.get("change_type") == "subqueue_changed"),
@@ -272,8 +313,11 @@ def prune_subqueues_history(
             updated = copy.deepcopy(dict(changes_payload))
             updated["generated_at"] = format_iso(ensure_aware(now))
             updated["items"] = kept_items
+            settlement_totals = _load_tree_settlement_totals(data_dir)
             updated["summary"] = _recompute_subqueues_summary(
-                kept_items, changes_payload.get("summary")
+                kept_items,
+                changes_payload.get("summary"),
+                settlement_totals=settlement_totals,
             )
             changes_changed = write_json_if_changed(
                 changes_path, updated, ignore_keys=frozenset({"generated_at"})

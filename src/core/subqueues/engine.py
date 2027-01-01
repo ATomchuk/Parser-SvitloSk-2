@@ -18,6 +18,8 @@ from src.core.subqueues.serialize import (
     build_changes_payload,
     build_registry_payload,
     build_tree_payload,
+    compute_mass_changes,
+    extract_mass_change_totals,
 )
 from src.core.subqueues.xlsx import XlsxDocument
 
@@ -806,10 +808,23 @@ def build_subqueues_sync(
     )
 
     prev_street_renamed_total = 0
+    prev_totals_fallback: dict[tuple[str, str, tuple[str, ...], tuple[str, ...]], int] = {}
     if isinstance(prev_changes, Mapping) and isinstance(prev_changes.get("summary"), Mapping):
         raw_sr = prev_changes["summary"].get("street_renamed", 0)
         if isinstance(raw_sr, int):
             prev_street_renamed_total = raw_sr
+        prev_totals_fallback = extract_mass_change_totals(prev_changes["summary"])
+
+    settlement_totals: dict[str, int] = {}
+    for it in final_items:
+        sid = str(it["settlement_id"])
+        settlement_totals[sid] = settlement_totals.get(sid, 0) + 1
+
+    mass_changes = compute_mass_changes(
+        merged_changes,
+        settlement_totals=settlement_totals,
+        prev_totals_fallback=prev_totals_fallback,
+    )
 
     changes_payload = build_changes_payload(
         community_id=community_id,
@@ -818,7 +833,7 @@ def build_subqueues_sync(
         window_days=changes_window_days,
         items=merged_changes,
         street_renamed=prev_street_renamed_total + new_renames_count,
-        mass_changes=[],
+        mass_changes=mass_changes,
         schema_version=schema_version,
     )
 

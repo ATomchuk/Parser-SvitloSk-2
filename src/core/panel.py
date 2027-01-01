@@ -640,6 +640,28 @@ def _render_subqueues_section(data_dir: Path, *, data_prefix: str) -> str:
         else '<div class="meta">Зафіксованих змін підчерг за останні 30 днів немає.</div>'
     )
 
+    raw_mc = c_sum.get("mass_changes")
+    mc_parts: list[str] = []
+    if isinstance(raw_mc, Sequence) and not isinstance(raw_mc, (str, bytes)):
+        for m in raw_mc:
+            if not isinstance(m, Mapping):
+                continue
+            m_name = _esc(m.get("settlement", ""))
+            m_cnt = m.get("changed_count", 0)
+            m_tot = m.get("total_addresses")
+            m_ratio = _esc(f"{m_cnt}/{m_tot}" if m_tot else f"{m_cnt}")
+            m_old = _esc(",".join(str(x) for x in (m.get("old_subqueues") or ())))
+            m_new = _esc(",".join(str(x) for x in (m.get("new_subqueues") or ())))
+            m_ref = _esc(m.get("reference_version", ""))
+            mc_parts.append(
+                f'<span title="Хвиля {m_ref}"><b>{m_name}</b> ({m_ratio}: {m_old} → {m_new})</span>'
+            )
+    mass_html = (
+        f'<div class="meta mass-banner">Масові зміни (30 дн.): {" · ".join(mc_parts)}</div>'
+        if mc_parts
+        else ""
+    )
+
     changes_card = (
         '<article class="card">'
         '<div class="card-head"><strong>Останні зміни довідника</strong>'
@@ -647,6 +669,7 @@ def _render_subqueues_section(data_dir: Path, *, data_prefix: str) -> str:
         "</div>"
         f'<div class="meta">Зміна підчерги: <b>{c_sq}</b> · Додано: <b>{c_add}</b> · '
         f"Вилучено: <b>{c_rem}</b> · Перейменувань вулиць: <b>{c_ren}</b></div>"
+        f"{mass_html}"
         f"{recent_html}"
         f'<div class="meta"><a href="{_esc(data_prefix)}/subqueues/changes.json">'
         "<code>subqueues/changes.json</code></a></div>"
@@ -743,6 +766,11 @@ def render_panel_html(
       margin: 8px 0; padding: 8px 12px; border-left: 3px solid #38bdf8;
       background: rgba(15, 23, 42, 0.45); font-size: 0.92em; color: #bae6fd;
     }}
+    .mass-banner {{
+      margin: 8px 0; padding: 8px 10px; border-radius: 6px;
+      background: rgba(202, 138, 4, 0.14); border: 1px solid rgba(202, 138, 4, 0.45);
+      color: #fef08a; line-height: 1.5;
+    }}
     .table-wrap {{ overflow-x: auto; }}
     table {{
       width: 100%; border-collapse: collapse; background: var(--card);
@@ -821,7 +849,7 @@ def build_pages_site(
             shutil.copytree(src_path, site_data / subdir, dirs_exist_ok=True, ignore=ignore)
             if subdir == "subqueues":
                 # P1-9: minify large subqueues showcase files in the Pages artifact.
-                for large_name in ("registry.json", "tree.json"):
+                for large_name in ("registry.json", "tree.json", "changes.json"):
                     target_file = site_data / "subqueues" / large_name
                     if target_file.is_file():
                         parsed = read_json(target_file)

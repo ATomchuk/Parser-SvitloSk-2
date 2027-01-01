@@ -1,6 +1,6 @@
 # 10. Посібник споживача даних
 
-> Актуально · Оновлено: 2026-12-25 · Джерело істини: цей документ для інтеграції (SvitloSk) · Скоуп пошуку й дисплея: `ADR-009`, `ADR-010`
+> Актуально · Оновлено: 2027-01-01 · Джерело істини: цей документ для інтеграції (SvitloSk) · Скоуп пошуку й дисплея: `ADR-009`, `ADR-010`
 
 Цей документ — для розробників застосунку SvitloSk та інших сервісів, що читають дані проєкту.
 
@@ -18,7 +18,7 @@
 | Планові | `data/planned/today.json`, `tomorrow.json`, `upcoming.json` | Адреси планових робіт |
 | ГПВ | `data/gpv/today.json`, `tomorrow.json` | 12 підчерг × 48 капсул |
 | Канал дисплея | `data/display/today.json`, `tomorrow.json`, `summary.json` | Легкі структуровані зрізи для табло SvitloSk (ADR-010) |
-| Маніфест | `data/manifest.json` | Хеші, `generated_at`, `data_contract` (`1.4`), версії |
+| Маніфест | `data/manifest.json` | Хеші, `generated_at`, `data_contract` (`1.5`), версії |
 | Статуси | `data/status/*.json` | Свіжість і стан контурів |
 | Довідник підчерг | `data/subqueues/tree.json`, `registry.json`, `changes.json` | Житлова адреса → підчерги ГПВ |
 | Аналітика | `data/stats/daily.json`, `weekly.json`, `monthly.json`, `ops-weekly.json` | Добові/тижневі/місячні зведення та операційна статистика ([docs/21](21-stats-specification.md)) |
@@ -74,7 +74,7 @@
 ## 6. Сумісність формату даних
 
 - `schema_version` у кожному файлі — технічна позначка структури JSON (не версія самого парсера).
-- У маніфесті публікується `data_contract: {major, minor}` (поточна версія — `1.4`).
+- У маніфесті публікується `data_contract: {major, minor}` (поточна версія — `1.5`).
 - Несумісна зміна схеми (`MAJOR`) потребує адаптації споживача.
 - Сумісне доповнення (`MINOR`) дозволяє споживачу просто ігнорувати нові незнайомі поля.
 - Маніфест містить актуальний `schema_version` для кожного набору.
@@ -124,36 +124,7 @@
 
 Приклад результату (JSON-фрагмент для документації, не контракт файла):
 
-```
-
----
-
-## 10. Читання аналітики (`data/stats/daily.json`, `data/stats/weekly.json`)
-
-Детальна методика розрахунку — у [docs/21-stats-specification.md](21-stats-specification.md), контракти — у [`schemas/stats-daily.schema.json`](../schemas/stats-daily.schema.json) і [`schemas/stats-weekly.schema.json`](../schemas/stats-weekly.schema.json).
-
-1. **Перевіряйте `data_available` і `coverage`:**
-   - `data_available: false` означає «дані відсутні», а не `0` відключень.
-   - `coverage = "partial"` (замість `"complete"`) сигналізує, що в ту добу/тиждень були збої джерела за телеметрією (`telemetry_issues_count > 0`), неповний тиждень (`< 7` діб) або скасований ГПВ.
-   - Для `planned` штатне значення — `"state_at_rollover"` (зріз на момент ротації `00:03`).
-2. **Не додавайте `emergency + planned + gpv` вручну:** користуйтеся опційною секцією `combined`, яка вже об'єднала інтервали `GPV ∪ emergency ∪ planned` без подвійного підрахунку; різниця показана у `combined.overlap_house_hours`.
-3. **Ураховуйте `unmatched_event_houses`:** частка `combined.affected_addresses_pct` рахується відносно `total_registry_houses`, а реальні житлові адреси з подій, яких немає в XLSX-довіднику `subqueues`, винесені окремо в `unmatched_event_houses`.
-4. **Старостинські округи:** для мапи громади або рейтингів використовуйте `combined.by_okruh` (23 одиниці: `city_center` + 22 старостинські округи).
-
----
-
-## 11. Канал для табло дисплея (`data/display/`)
-
-Похідний zero-HTTP канал (`ADR-010`, контракти [`display-outages.schema.json`](../schemas/display-outages.schema.json) і [`display-summary.schema.json`](../schemas/display-summary.schema.json)), який оновлюється автоматично перед `refresh_manifest()` у тому самому коміті, що й первинні дані. Файли містять лише структуровані факти без готового UI-форматування:
-
-- **`data/display/today.json`** — аварійні й планові події сьогодні, згруповані за структурою громади (адмінцентр `м. Старокостянтинів` → старостинські округи за порядком профілю, порожні округи опущені). Усередині н.п. події відсортовані: `active → upcoming → restored → completed → canceled`, `emergency → planned`, далі за `starts_at`. Замість номерів будинків кожна подія містить компактний список **`streets: [{name, houses_count}]`** (відсортований за спаданням `houses_count`).
-- **`data/display/tomorrow.json`** — та сама структура на `D+1` плюс блок `upcoming_preview` (`events_count`, `next_date`, `horizon_to`) із `planned/upcoming.json`.
-- **`data/display/summary.json`** — оперативне зведення:
-  - `outages_today`: лічильники сьогодні (`emergency_active`, `planned_active`, `upcoming`, `completed`, `settlements`, `houses`, `has_overdue`, `last_change_at`);
-  - `gpv`: компактні `intervals` і `hours_by_subqueue` для 12 підчерг на сьогодні (дозволяє обчислювати поточний стан локально між 30-хвилинними оновленнями) та `status`/`has_outages`/`max_hours` на завтра;
-  - `yesterday`: підсумок лише за завершену вчорашню добу `D-1` (`emergency_events`, `planned_events`, `affected_houses`, `affected_pct`, `gpv_avg_hours`, `combined_avg_hours`, `max_outage_hours`, `top_settlement`), або `null`, якщо доба не фіналізована;
-  - `subqueues`: `reference_version`, `addresses_total`, `last_batch_changes`;
-  - `health`: `state` (`ok`/`degraded`), `checked_at`, `stale_contours[]`.json
+```json
 {
   "settlement_id": "UA68040390010084208",
   "street_id": "st-XXXXXXXX",
@@ -165,6 +136,12 @@
 }
 ```
 
+### 9.2. Пряма доставка для PWA (Варіант A через GitHub Pages)
+
+- Для сторінки пошуку «підчерга за адресою» у PWA (`SvitloSk-2`) використовуйте один актуальний мініфікований файл **`data/subqueues/tree.json`** напряму з GitHub Pages (без проміжного паблішера).
+- Потік оновлення: опитувати легкий `data/manifest.json` → звіряти `datasets["subqueues/tree"].sha256` (і за потреби `datasets["subqueues/changes"].sha256`) → завантажувати змінені файли (у `_site/data/subqueues/` файли `tree.json`, `registry.json` і `changes.json` віддаються мініфікованими) та кешувати їх у Service Worker / IndexedDB для миттєвого офлайн-пошуку.
+- Для сповіщень про зміну підчерги зіставляйте збережені адреси користувачів за ключем `(settlement_id, street_id, house)` у **`data/subqueues/changes.json`** (`change_type: "subqueue_changed"`), а для зведеного банера — читайте **`summary.mass_changes`** (групи ≥ 10 адрес або ≥ 50 % н.п. за останні 30 днів).
+
 ---
 
 ## 10. Читання аналітики (`data/stats/daily.json`, `data/stats/weekly.json`)
@@ -191,5 +168,5 @@
   - `outages_today`: лічильники сьогодні (`emergency_active`, `planned_active`, `upcoming`, `completed`, `settlements`, `houses`, `has_overdue`, `last_change_at`);
   - `gpv`: компактні `intervals` і `hours_by_subqueue` для 12 підчерг на сьогодні (дозволяє обчислювати поточний стан локально між 30-хвилинними оновленнями) та `status`/`has_outages`/`max_hours` на завтра;
   - `yesterday`: підсумок лише за завершену вчорашню добу `D-1` (`emergency_events`, `planned_events`, `affected_houses`, `affected_pct`, `gpv_avg_hours`, `combined_avg_hours`, `max_outage_hours`, `top_settlement`), або `null`, якщо доба не фіналізована;
-  - `subqueues`: `reference_version`, `addresses_total`, `last_batch_changes`;
+  - `subqueues`: `reference_version`, `addresses_total`, `last_batch_changes`, `mass_changes` (масові перепризначення підчерг за 30 днів із `subqueues/changes.json`, опціональне поле для зворотної сумісності зі старими зрізами);
   - `health`: `state` (`ok`/`degraded`), `checked_at`, `stale_contours[]`.

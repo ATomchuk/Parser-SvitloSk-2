@@ -1,6 +1,6 @@
 # 07. Контракти даних
 
-> Актуально · Оновлено: 2026-12-25 · Джерело істини: цей документ + `schemas/*.schema.json`
+> Актуально · Оновлено: 2027-01-01 · Джерело істини: цей документ + `schemas/*.schema.json`
 
 Власний формат даних `schema_version: "1.0"`. Без зворотної сумісності зі старим SvitloSk.
 
@@ -332,7 +332,7 @@ data/
   "schema_version": "1.0",
   "data_contract": {
     "major": 1,
-    "minor": 4
+    "minor": 5
   },
   "generated_at": "2026-11-28T06:35:15+02:00",
   "datasets": {
@@ -348,7 +348,7 @@ data/
 }
 ```
 
-> **Версіонування контракту:** `src/core/manifest.py` емітує `"data_contract": {"major": 1, "minor": 4}` (додано похідний канал для табло дисплея `display/{today,tomorrow,summary}`; раніше — `stats/monthly`, архівні ключі `stats/weekly/<YYYY-WNN>`, `stats/monthly/<YYYY-MM>` із канонічним `sha256` та опціональні nullable-поля `gpv.houses_by_subqueue` і `gpv.days[].hours_by_subqueue` у `stats/weekly` і `stats/monthly`). Поле `data_contract` у `schemas/manifest.schema.json` опціональне для зворотної сумісності. `major` збільшується лише за несумісних змін, `minor` — за сумісних доповнень.
+> **Версіонування контракту:** `src/core/manifest.py` емітує `"data_contract": {"major": 1, "minor": 5}` (формалізовано та заповнено `summary.mass_changes` у `subqueues/changes.json` і додано опціональне поле `subqueues.mass_changes` у `display/summary.json`; раніше — похідний канал `display/{today,tomorrow,summary}`, `stats/monthly`, архівні ключі `stats/weekly/<YYYY-WNN>`, `stats/monthly/<YYYY-MM>` із канонічним `sha256` та опціональні nullable-поля `gpv.houses_by_subqueue` і `gpv.days[].hours_by_subqueue` у `stats/weekly` і `stats/monthly`). Поле `data_contract` у `schemas/manifest.schema.json` опціональне для зворотної сумісності. `major` збільшується лише за несумісних змін, `minor` — за сумісних доповнень.
 
 ---
 
@@ -1002,7 +1002,18 @@ data/
     "added": 1,
     "removed": 0,
     "street_renamed": 0,
-    "mass_changes": []
+    "mass_changes": [
+      {
+        "reference_version": "2026-12-22",
+        "detected_at": "2026-12-22T14:48:05+02:00",
+        "settlement_id": "UA68040390220012345",
+        "settlement": "с. Загірне",
+        "old_subqueues": ["2.1"],
+        "new_subqueues": ["3.1"],
+        "changed_count": 42,
+        "total_addresses": 42
+      }
+    ]
   },
   "items": [
     {
@@ -1022,6 +1033,8 @@ data/
   ]
 }
 ```
+
+> **Правило агрегації `summary.mass_changes`:** події `change_type = "subqueue_changed"` у межах однієї хвилі `reference_version` групуються за `(settlement_id, old_subqueues, new_subqueues)`. Група потрапляє до `summary.mass_changes`, якщо змінено **`≥ 10` адрес** або **`≥ 50 %` адрес н.п.** (за умови `total_addresses ≥ 3`). Список перераховується під час кожного оновлення та при обрізанні історії в `run_daily_rollover`.
 
 ```json
 {
@@ -1245,7 +1258,19 @@ data/
   "subqueues": {
     "reference_version": "2026-12-22",
     "addresses_total": 14887,
-    "last_batch_changes": 42
+    "last_batch_changes": 42,
+    "mass_changes": [
+      {
+        "reference_version": "2026-12-22",
+        "detected_at": "2026-12-22T14:48:05+02:00",
+        "settlement_id": "UA68040390220012345",
+        "settlement": "с. Загірне",
+        "old_subqueues": ["2.1"],
+        "new_subqueues": ["3.1"],
+        "changed_count": 42,
+        "total_addresses": 42
+      }
+    ]
   },
   "health": {
     "state": "ok",

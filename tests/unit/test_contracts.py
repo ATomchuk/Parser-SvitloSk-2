@@ -180,3 +180,103 @@ def test_manifest_schema_accepts_optional_data_contract() -> None:
     assert not validator.is_valid(
         {**base, "data_contract": {"major": 1, "minor": 0, "extra": True}}
     )
+
+
+def test_subqueue_changes_and_display_summary_mass_changes_schema() -> None:
+    changes_validator = Draft202012Validator(
+        _load_json(ROOT / "schemas" / "subqueue-changes.schema.json"),
+        format_checker=FormatChecker(),
+    )
+    valid_mc = {
+        "reference_version": "2026-12-22",
+        "detected_at": "2026-12-22T14:48:00+02:00",
+        "settlement_id": "UA68040390220012345",
+        "settlement": "с. Загірне",
+        "old_subqueues": ["2.1"],
+        "new_subqueues": ["3.1"],
+        "changed_count": 42,
+        "total_addresses": 42,
+    }
+    base_changes = {
+        "schema_version": "1.0",
+        "status": "ok",
+        "community_id": "UA68040390000011141",
+        "generated_at": "2026-12-22T14:48:00+02:00",
+        "latest_reference_version": "2026-12-22",
+        "retention_policy": {"window_days": 30, "pinned_latest_batch_if_stale": True},
+        "summary": {
+            "total_events": 0,
+            "subqueue_changed": 0,
+            "added": 0,
+            "removed": 0,
+            "street_renamed": 0,
+            "mass_changes": [valid_mc],
+        },
+        "items": [],
+    }
+    changes_validator.validate(base_changes)
+
+    bad_sq_changes = json.loads(json.dumps(base_changes))
+    bad_sq_changes["summary"]["mass_changes"][0]["old_subqueues"] = ["9.9"]
+    assert not changes_validator.is_valid(bad_sq_changes)
+
+    bad_cnt_changes = json.loads(json.dumps(base_changes))
+    bad_cnt_changes["summary"]["mass_changes"][0]["changed_count"] = 0
+    assert not changes_validator.is_valid(bad_cnt_changes)
+
+    display_validator = Draft202012Validator(
+        _load_json(ROOT / "schemas" / "display-summary.schema.json"),
+        format_checker=FormatChecker(),
+    )
+    hours_zero = {f"{q}.{s}": 0.0 for q in range(1, 7) for s in (1, 2)}
+    intervals_empty = {f"{q}.{s}": [] for q in range(1, 7) for s in (1, 2)}
+    base_display = {
+        "schema_version": "1.0",
+        "dataset": "display",
+        "slice": "summary",
+        "date": "2026-12-25",
+        "generated_at": "2026-12-25T14:48:00+02:00",
+        "status": "ok",
+        "outages_today": {
+            "emergency_active": 0,
+            "planned_active": 0,
+            "upcoming": 0,
+            "completed": 0,
+            "settlements": 0,
+            "houses": 0,
+            "has_overdue": False,
+            "last_change_at": None,
+        },
+        "gpv": {
+            "today": {
+                "date": "2026-12-25",
+                "status": "waiting",
+                "revision": 0,
+                "updated_at": None,
+                "has_outages": False,
+                "intervals": intervals_empty,
+                "hours_by_subqueue": hours_zero,
+            },
+            "tomorrow": {
+                "date": "2026-12-26",
+                "status": "waiting",
+                "revision": 0,
+                "updated_at": None,
+                "has_outages": False,
+                "max_hours": None,
+            },
+        },
+        "yesterday": None,
+        "subqueues": {
+            "reference_version": "2026-12-22",
+            "addresses_total": 14887,
+            "last_batch_changes": 42,
+        },
+        "health": {"state": "ok", "checked_at": None, "stale_contours": []},
+    }
+    # Backwards-compatible without mass_changes
+    display_validator.validate(base_display)
+    # Valid with mass_changes
+    with_mc = json.loads(json.dumps(base_display))
+    with_mc["subqueues"]["mass_changes"] = [valid_mc]
+    display_validator.validate(with_mc)

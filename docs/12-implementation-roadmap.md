@@ -1,6 +1,6 @@
 # 12. План реалізації (Фаза B)
 
-> Актуально (реалізовано Етапи 0–7, Етапи 1–5 `docs/17`, P0/P1, Хвилі 1–3 `docs/20`, `street-verify`, `stats/monthly` і `data/display/`) · Оновлено: 2026-12-25 · Джерело істини: цей документ для порядку робіт і структури коду · Беклог: [`docs/20`](20-modernization-analysis-and-optimization.md)
+> Актуально (реалізовано Етапи 0–7, Етапи 1–5 `docs/17`, P0/P1, Хвилі 1–3 `docs/20`, `street-verify`, `stats/monthly`, `data/display/` і `mass_changes`) · Оновлено: 2027-01-01 · Джерело істини: цей документ для порядку робіт і структури коду · Беклог: [`docs/20`](20-modernization-analysis-and-optimization.md)
 
 Порядок виконання після затвердження документації. **Фаза A (docs + schemas), етап A.5 (термінологія) та всі Етапи 0–7 виконані.**
 
@@ -147,6 +147,7 @@ property-тести (`intervals ↔ grid_48`, `base + delta`, зацементо
 | 1.5 | 2026-12-03 | **Етап 0.8 завершено** (хвилі W0–W5 за `docs/19`): `ADR-009`/`ADR-010`, узгоджений скоуп, терміни/валідатор, операції/DoD, двомовний каркас (en-пілот) |
 | 1.6 | 2026-12-07 | **Етапи 1–5 (`subqueues`, `stats`), P0/P1 і Хвилі 1–2 виконано** у production: `src/core/analytics.py`, `src/core/stats_pipeline.py`, `subqueues-sync`, `combined` + `by_okruh`, специфікація [`docs/21`](21-stats-specification.md) |
 | 1.7 | 2026-12-25 | **Хвиля 3, `street-verify`, `stats/monthly` (`1.1–1.3`) і `data/display/` (`ADR-010`, `1.4`) виконано**: `ops-weekly.json`, `unmatched_by_street`, розведення `gpv-tomorrow`, [`tools/street_verifier/`](../tools/street_verifier/__main__.py), місячна аналітика з чернетками/бекфілом, `gpv.houses_by_subqueue`, `gpv.days[].hours_by_subqueue`, похідний канал `data/display/{today,tomorrow,summary}.json` (`streets: [{name, houses_count}]`, `yesterday.max_outage_hours`, `top_settlement`) |
+| 1.8 | 2027-01-01 | **`data_contract 1.5` (`mass_changes` і доставка в PWA через Pages) виконано**: формалізовано й автоматично заповнюється `summary.mass_changes` у `subqueues/changes.json` та опціональне `subqueues.mass_changes` у `display/summary.json`, перерахунок при `prune_subqueues_history()`, мініфікація `subqueues/changes.json` у Pages-артефакті, банер масових змін у панелі та `local-inspector` |
 
 ---
 

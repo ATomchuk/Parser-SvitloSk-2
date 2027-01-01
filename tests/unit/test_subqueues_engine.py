@@ -20,6 +20,7 @@ from src.core.subqueues import (
     StreetIdCollisionError,
     derive_street_id,
 )
+from src.core.subqueues.serialize import compute_mass_changes
 from src.runners.run_subqueues_sync import execute_subqueues_sync
 from tests.unit.test_subqueues_xlsx import (
     SyntheticCell,
@@ -567,3 +568,174 @@ def test_engine_merges_comma_house_block_without_false_missing_house_review(
     assert len(missing_items) == 1
     assert missing_items[0]["settlement_id"] == BAHLAI_ID
     assert missing_items[0]["sample_houses"] == ["бл 1"]
+
+
+def test_compute_mass_changes_thresholds_and_sorting() -> None:
+    def _mk_item(
+        idx: int,
+        ref: str,
+        sid: str,
+        settlement: str,
+        old_sq: list[str],
+        new_sq: list[str],
+    ) -> dict[str, Any]:
+        return {
+            "change_id": f"chg-{ref}-{sid}-{idx}",
+            "detected_at": f"{ref}T14:48:00+02:00",
+            "reference_version": ref,
+            "previous_reference_version": "2026-12-01",
+            "change_type": "subqueue_changed",
+            "settlement_id": sid,
+            "settlement": settlement,
+            "street_id": "st-a1b2c3d4",
+            "street": "вул. Миру",
+            "house": str(idx),
+            "old_subqueues": old_sq,
+            "new_subqueues": new_sq,
+        }
+
+    items: list[dict[str, Any]] = []
+    # Small village: 3/4 houses changed (75% >= 50%, total >= 3) -> MUST be included
+    for i in range(1, 4):
+        items.append(_mk_item(i, "2026-12-22", "UA_VILL", "с. Маленьке", ["2.1"], ["3.1"]))
+    # Large city: 10 houses changed (>= 10) -> MUST be included
+    for i in range(1, 11):
+        items.append(_mk_item(i, "2026-12-20", "UA_CITY", "м. Велике", ["6.2"], ["5.2"]))
+    # Large city: 2 houses changed (neither >= 10 nor >= 50%) -> MUST be excluded
+    for i in range(1, 3):
+        items.append(_mk_item(i, "2026-12-22", "UA_CITY", "м. Велике", ["1.1"], ["1.2"]))
+    # Tiny settlement: 2/2 houses changed (total < 3, count < 10) -> MUST be excluded
+    for i in range(1, 3):
+        items.append(_mk_item(i, "2026-12-22", "UA_TINY", "с. Крихітне", ["4.1"], ["4.2"]))
+
+    result = compute_mass_changes(
+        items,
+        settlement_totals={"UA_VILL": 4, "UA_CITY": 500, "UA_TINY": 2},
+    )
+    assert result == [
+        {
+            "reference_version": "2026-12-22",
+            "detected_at": "2026-12-22T14:48:00+02:00",
+            "settlement_id": "UA_VILL",
+            "settlement": "с. Маленьке",
+            "old_subqueues": ["2.1"],
+            "new_subqueues": ["3.1"],
+            "changed_count": 3,
+            "total_addresses": 4,
+        },
+        {
+            "reference_version": "2026-12-20",
+            "detected_at": "2026-12-20T14:48:00+02:00",
+            "settlement_id": "UA_CITY",
+            "settlement": "м. Велике",
+            "old_subqueues": ["6.2"],
+            "new_subqueues": ["5.2"],
+            "changed_count": 10,
+            "total_addresses": 500,
+        },
+    ]
+
+
+def test_engine_populates_and_prune_recomputes_mass_changes(tmp_path: Path) -> None:
+    data_dir = tmp_path / "data"
+    xlsx_v1 = tmp_path / "Черги_на_відключення_Старокостянтинівський_РЕМ_10122026.xlsx"
+    xlsx_v1.write_bytes(
+        _make_community_xlsx(
+            extra_rows=[
+                ("с. Баглаї", "вул. Центральна", "1, 2, 3, 4", "2.1. підчерга"),
+                ("м. Старокостянтинів", "вул. Миру", "1, 2, 3, 4, 5", "6.2. підчерга"),
+            ]
+        )
+    )
+    out1 = execute_subqueues_sync(
+        CONFIG_PATH,
+        data_dir,
+        reference_dir=REF_DIR,
+        local_xlsx_path=xlsx_v1,
+        clock=FixedClock(datetime(2026, 12, 10, 14, 48, tzinfo=KYIV_TZ)),
+    )
+    assert out1.exit_code == 0
+
+    # Wave 2: all 4 houses of с. Баглаї switch 2.1 -> 3.1 (100%), plus 1 house in city (20%)
+    xlsx_v2 = tmp_path / "Черги_на_відключення_Старокостянтинівський_РЕМ_22122026.xlsx"
+    xlsx_v2.write_bytes(
+        _make_community_xlsx(
+            extra_rows=[
+                ("с. Баглаї", "вул. Центральна", "1, 2, 3, 4", "3.1. підчерга"),
+                ("м. Старокостянтинів", "вул. Миру", "1", "5.2. підчерга"),
+                ("м. Старокостянтинів", "вул. Миру", "2, 3, 4, 5", "6.2. підчерга"),
+            ]
+        )
+    )
+    out2 = execute_subqueues_sync(
+        CONFIG_PATH,
+        data_dir,
+        reference_dir=REF_DIR,
+        local_xlsx_path=xlsx_v2,
+        clock=FixedClock(datetime(2026, 12, 22, 14, 48, tzinfo=KYIV_TZ)),
+    )
+    assert out2.exit_code == 0
+
+    changes_path = data_dir / "subqueues" / "changes.json"
+    changes = json.loads(changes_path.read_text(encoding="utf-8"))
+    validator = Draft202012Validator(
+        json.loads((ROOT / "schemas" / "subqueue-changes.schema.json").read_text(encoding="utf-8")),
+        format_checker=FormatChecker(),
+    )
+    validator.validate(changes)
+    assert len(changes["summary"]["mass_changes"]) == 1
+    mc = changes["summary"]["mass_changes"][0]
+    assert mc["settlement_id"] == BAHLAI_ID
+    assert mc["old_subqueues"] == ["2.1"]
+    assert mc["new_subqueues"] == ["3.1"]
+    assert mc["changed_count"] == 4
+    # _make_community_xlsx adds 4 baseline houses + 4 on вул. Центральна (4/8 = 50%).
+    assert mc["total_addresses"] == 8
+
+    # Inject an expired old mass change batch (> 30 days) and verify prune removes it
+    old_items = [
+        {
+            "change_id": f"chg-old-mass-{i}",
+            "detected_at": "2026-10-01T14:48:00+02:00",
+            "reference_version": "2026-10-01",
+            "previous_reference_version": None,
+            "change_type": "subqueue_changed",
+            "settlement_id": BAHLAI_ID,
+            "settlement": "с. Баглаї",
+            "street_id": "st-a1b2c3d4",
+            "street": "вул. Центральна",
+            "house": str(i),
+            "old_subqueues": ["3.1"],
+            "new_subqueues": ["2.1"],
+        }
+        for i in range(1, 5)
+    ]
+    changes["items"] = old_items + changes["items"]
+    changes["summary"]["mass_changes"].append(
+        {
+            "reference_version": "2026-10-01",
+            "detected_at": "2026-10-01T14:48:00+02:00",
+            "settlement_id": BAHLAI_ID,
+            "settlement": "с. Баглаї",
+            "old_subqueues": ["3.1"],
+            "new_subqueues": ["2.1"],
+            "changed_count": 4,
+            "total_addresses": 4,
+        }
+    )
+    changes_path.write_text(json.dumps(changes, ensure_ascii=False), encoding="utf-8")
+
+    now_prune = datetime(2026, 12, 30, 0, 3, tzinfo=KYIV_TZ)
+    changed, _ = prune_subqueues_history(
+        data_dir,
+        now_prune.date(),
+        changes_window_days=30,
+        archive_days=30,
+        now=now_prune,
+    )
+    assert changed is True
+    after_prune = json.loads(changes_path.read_text(encoding="utf-8"))
+    validator.validate(after_prune)
+    assert [m["reference_version"] for m in after_prune["summary"]["mass_changes"]] == [
+        "2026-12-22"
+    ]

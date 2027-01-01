@@ -2,6 +2,21 @@
 
 Хронологічний журнал змін робочого комплексу **Parser-SvitloSk 2** (без нумерації релізів — фіксуються дати та суть оновлень).
 
+## Масові зміни підчерг `mass_changes`, мініфікація `changes.json` для PWA та `data_contract 1.5` — 2027-01-01
+
+### Додано
+- **Схеми та контракт ([`schemas/subqueue-changes.schema.json`](schemas/subqueue-changes.schema.json), [`schemas/display-summary.schema.json`](schemas/display-summary.schema.json), [`src/core/manifest.py`](src/core/manifest.py)):** формалізовано `$defs.massChange` для `summary.mass_changes` у `subqueues/changes.json`, додано опціональне поле `subqueues.mass_changes` у `display/summary.json` (сумісне зі старими зрізами) та підвищено `DATA_CONTRACT_MINOR` до `5` (`data_contract: {major: 1, minor: 5}`).
+- **Автоматичне групування масових змін ([`src/core/subqueues/serialize.py`](src/core/subqueues/serialize.py), [`src/core/subqueues/engine.py`](src/core/subqueues/engine.py), [`src/core/retention.py`](src/core/retention.py)):** реалізовано чисті функції `compute_mass_changes()` і `extract_mass_change_totals()` (пороги `≥ 10` адрес або `≥ 50 %` адрес н.п. при `total_addresses ≥ 3` у межах однієї хвилі `reference_version`). У `engine.py` прибрано заглушку `mass_changes=[]`, а `prune_subqueues_history()` тепер перераховує `summary.mass_changes` після видалення старих подій.
+- **Канал дисплея й панель моніторингу ([`src/core/display.py`](src/core/display.py), [`src/core/panel.py`](src/core/panel.py)):** `_build_subqueues_summary()` передає валідований `mass_changes` у `data/display/summary.json`; статична панель виводить компактний блок «Масові зміни (30 дн.)» у секції `subqueues`.
+- **Локальний інспектор (`local-inspector/inspector/static/app.js`, `local-inspector/inspector/static/styles.css`):** додано банер масових змін `.mass-changes-banner` над таблицею змін `subqueues/changes.json` та розвернуто список змін (найновіші події зверху, до 100 рядків).
+
+### Змінено
+- **Мініфікація для PWA на GitHub Pages ([`src/core/panel.py`](src/core/panel.py)):** у `build_pages_site()` до `registry.json` і `tree.json` додано `changes.json` для компактної віддачі через `canonical_json_bytes()` без зміни `canonical_sha256` у `manifest.json`.
+- **Документація та термінологія ([`docs/07-data-contracts.md`](docs/07-data-contracts.md), [`docs/08-scheduling-and-operations.md`](docs/08-scheduling-and-operations.md), [`docs/10-consumer-guide.md`](docs/10-consumer-guide.md), [`docs/12-implementation-roadmap.md`](docs/12-implementation-roadmap.md), [`docs/14-terminology.md`](docs/14-terminology.md), [`docs/README.md`](docs/README.md), [`terminology/terms.yaml`](terminology/terms.yaml), [`README.md`](README.md), `local-inspector/README.md`):** додано термін `field.mass_changes` і перегенеровано `docs/14-terminology.md`, узгоджено `data_contract 1.5` у всіх прикладах і шапках, зафіксовано правило агрегації `summary.mass_changes`, пряму доставку для PWA (Варіант A через GitHub Pages) і мініфікацію вітрин у `panel.yml`, а також прибрано дубльований битий фрагмент у `docs/10-consumer-guide.md`.
+
+### Тести
+- Додано та оновлено перевірки в [`tests/unit/test_subqueues_engine.py`](tests/unit/test_subqueues_engine.py), [`tests/unit/test_display.py`](tests/unit/test_display.py), [`tests/unit/test_panel.py`](tests/unit/test_panel.py), [`tests/unit/test_contracts.py`](tests/unit/test_contracts.py), [`tests/unit/test_manifest.py`](tests/unit/test_manifest.py) та [`tests/unit/test_analytics_rollover.py`](tests/unit/test_analytics_rollover.py).
+
 ## Мапінг колонок `eventlist` за заголовками та фільтрація `ends_at: null` — 2026-12-30
 
 ### Виправлено

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date, datetime
 from pathlib import Path
@@ -138,6 +139,143 @@ def build_registry_payload(
         },
         "items": items,
     }
+
+
+MASS_CHANGE_MIN_COUNT = 10
+MASS_CHANGE_MIN_RATIO = 0.50
+MASS_CHANGE_MIN_SETTLEMENT_SIZE = 3
+
+
+def extract_mass_change_totals(
+    summary: Any,
+) -> dict[tuple[str, str, tuple[str, ...], tuple[str, ...]], int]:
+    """Extract previously recorded total_addresses values from summary.mass_changes."""
+    result: dict[tuple[str, str, tuple[str, ...], tuple[str, ...]], int] = {}
+    if not isinstance(summary, Mapping):
+        return result
+    raw_mc = summary.get("mass_changes")
+    if not isinstance(raw_mc, Sequence) or isinstance(raw_mc, (str, bytes)):
+        return result
+    for entry in raw_mc:
+        if not isinstance(entry, Mapping):
+            continue
+        ref_ver = entry.get("reference_version")
+        sid = entry.get("settlement_id")
+        old_raw = entry.get("old_subqueues")
+        new_raw = entry.get("new_subqueues")
+        total = entry.get("total_addresses")
+        if (
+            not isinstance(ref_ver, str)
+            or not ref_ver
+            or not isinstance(sid, str)
+            or not sid
+            or not isinstance(old_raw, Sequence)
+            or isinstance(old_raw, (str, bytes))
+            or not old_raw
+            or not isinstance(new_raw, Sequence)
+            or isinstance(new_raw, (str, bytes))
+            or not new_raw
+            or not isinstance(total, int)
+            or isinstance(total, bool)
+            or total < 1
+        ):
+            continue
+        key = (
+            ref_ver,
+            sid,
+            tuple(str(sq) for sq in old_raw),
+            tuple(str(sq) for sq in new_raw),
+        )
+        result[key] = total
+    return result
+
+
+def compute_mass_changes(
+    items: Sequence[Mapping[str, Any]],
+    *,
+    settlement_totals: Mapping[str, int] | None = None,
+    prev_totals_fallback: Mapping[tuple[str, str, tuple[str, ...], tuple[str, ...]], int]
+    | None = None,
+    min_count: int = MASS_CHANGE_MIN_COUNT,
+    min_ratio: float = MASS_CHANGE_MIN_RATIO,
+    min_settlement_size: int = MASS_CHANGE_MIN_SETTLEMENT_SIZE,
+) -> list[dict[str, Any]]:
+    """Aggregate subqueue_changed events into settlement-level mass-change entries."""
+    groups: dict[tuple[str, str, tuple[str, ...], tuple[str, ...]], list[Mapping[str, Any]]] = {}
+    for item in items:
+        if not isinstance(item, Mapping) or item.get("change_type") != "subqueue_changed":
+            continue
+        ref_ver = item.get("reference_version")
+        detected_at = item.get("detected_at")
+        sid = item.get("settlement_id")
+        settlement = item.get("settlement")
+        old_raw = item.get("old_subqueues")
+        new_raw = item.get("new_subqueues")
+        if (
+            not isinstance(ref_ver, str)
+            or not ref_ver
+            or not isinstance(detected_at, str)
+            or not detected_at
+            or not isinstance(sid, str)
+            or not sid
+            or not isinstance(settlement, str)
+            or not settlement
+            or not isinstance(old_raw, Sequence)
+            or isinstance(old_raw, (str, bytes))
+            or not old_raw
+            or not isinstance(new_raw, Sequence)
+            or isinstance(new_raw, (str, bytes))
+            or not new_raw
+        ):
+            continue
+        old_sqs = tuple(str(sq) for sq in old_raw)
+        new_sqs = tuple(str(sq) for sq in new_raw)
+        key = (ref_ver, sid, old_sqs, new_sqs)
+        groups.setdefault(key, []).append(item)
+
+    mass_entries: list[dict[str, Any]] = []
+    for key, group_items in groups.items():
+        ref_ver, sid, old_sqs, new_sqs = key
+        changed_count = len(group_items)
+        detected_at = max(str(it["detected_at"]) for it in group_items)
+        settlement = str(group_items[0]["settlement"])
+
+        total_addresses: int | None = None
+        if settlement_totals is not None:
+            raw_tot = settlement_totals.get(sid)
+            if isinstance(raw_tot, int) and not isinstance(raw_tot, bool) and raw_tot >= 1:
+                total_addresses = raw_tot
+        if total_addresses is None and prev_totals_fallback is not None:
+            fb_tot = prev_totals_fallback.get(key)
+            if isinstance(fb_tot, int) and not isinstance(fb_tot, bool) and fb_tot >= 1:
+                total_addresses = fb_tot
+        if total_addresses is not None and total_addresses < changed_count:
+            total_addresses = changed_count
+
+        is_mass = changed_count >= min_count or (
+            total_addresses is not None
+            and total_addresses >= min_settlement_size
+            and (changed_count / total_addresses) >= min_ratio
+        )
+        if not is_mass:
+            continue
+
+        mass_entries.append(
+            {
+                "reference_version": ref_ver,
+                "detected_at": detected_at,
+                "settlement_id": sid,
+                "settlement": settlement,
+                "old_subqueues": list(old_sqs),
+                "new_subqueues": list(new_sqs),
+                "changed_count": changed_count,
+                "total_addresses": total_addresses,
+            }
+        )
+
+    mass_entries.sort(key=lambda x: (x["settlement"], x["old_subqueues"], x["new_subqueues"]))
+    mass_entries.sort(key=lambda x: (x["reference_version"], x["changed_count"]), reverse=True)
+    return mass_entries
 
 
 def summarize_change_items(

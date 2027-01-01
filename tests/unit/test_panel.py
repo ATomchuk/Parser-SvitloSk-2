@@ -119,6 +119,18 @@ def test_render_panel_html_and_build_pages_site_with_xss_escaping(tmp_path: Path
                 "added": 0,
                 "removed": 0,
                 "street_renamed": 0,
+                "mass_changes": [
+                    {
+                        "reference_version": "2026-11-23",
+                        "detected_at": "2026-11-23T14:48:00+02:00",
+                        "settlement_id": "UA68040390220012345",
+                        "settlement": "с. <Загірне>",
+                        "old_subqueues": ["2.1"],
+                        "new_subqueues": ["3.1"],
+                        "changed_count": 42,
+                        "total_addresses": 42,
+                    }
+                ],
             },
             "items": [
                 {
@@ -205,6 +217,9 @@ def test_render_panel_html_and_build_pages_site_with_xss_escaping(tmp_path: Path
     assert "2026-11-23" in html_text
     assert "14512" in html_text
     assert "Мультипідчергових: <b>97</b>" in html_text
+    assert "Масові зміни (30 дн.):" in html_text
+    assert "с. &lt;Загірне&gt;" in html_text
+    assert "(42/42: 2.1 → 3.1)" in html_text
     assert "Будинки з живленням від 2+ ліній" in html_text
     assert "Стан ГПВ (12 × 48 капсул)" in html_text
     assert "<script>alert(1)</script>" not in html_text
@@ -230,6 +245,13 @@ def test_render_panel_html_and_build_pages_site_with_xss_escaping(tmp_path: Path
     assert len(site_reg_bytes) <= len(src_reg_bytes)
     assert json.loads(site_reg_bytes.decode("utf-8")) == json.loads(src_reg_bytes.decode("utf-8"))
     assert (site_dir / "data" / "subqueues" / "changes.json").is_file()
+    src_ch_bytes = (data_dir / "subqueues" / "changes.json").read_bytes()
+    site_ch_bytes = (site_dir / "data" / "subqueues" / "changes.json").read_bytes()
+    assert b"\n" not in site_ch_bytes
+    assert len(site_ch_bytes) <= len(src_ch_bytes)
+    assert canonical_sha256(json.loads(site_ch_bytes.decode("utf-8"))) == canonical_sha256(
+        json.loads(src_ch_bytes.decode("utf-8"))
+    )
     for disp_name in ("today.json", "tomorrow.json", "summary.json"):
         src_disp_bytes = (data_dir / "display" / disp_name).read_bytes()
         site_disp_bytes = (site_dir / "data" / "display" / disp_name).read_bytes()

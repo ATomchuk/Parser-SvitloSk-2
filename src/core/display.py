@@ -803,6 +803,7 @@ def _build_subqueues_summary(
         return None
 
     last_batch_changes = 0
+    mass_changes: list[dict[str, Any]] = []
     if isinstance(subqueues_changes, Mapping):
         latest_rv = subqueues_changes.get("latest_reference_version") or ref_version
         raw_items = subqueues_changes.get("items")
@@ -812,11 +813,62 @@ def _build_subqueues_summary(
                 for item in raw_items
                 if isinstance(item, Mapping) and item.get("reference_version") == latest_rv
             )
+        raw_summary = subqueues_changes.get("summary")
+        raw_mc = raw_summary.get("mass_changes") if isinstance(raw_summary, Mapping) else None
+        if isinstance(raw_mc, list):
+            valid_sqs = frozenset(SUBQUEUE_IDS)
+            for entry in raw_mc:
+                if not isinstance(entry, Mapping):
+                    continue
+                mc_ref = entry.get("reference_version")
+                mc_det = entry.get("detected_at")
+                mc_sid = entry.get("settlement_id")
+                mc_name = entry.get("settlement")
+                mc_old = entry.get("old_subqueues")
+                mc_new = entry.get("new_subqueues")
+                mc_cnt = entry.get("changed_count")
+                mc_tot = entry.get("total_addresses")
+                if (
+                    not isinstance(mc_ref, str)
+                    or _parse_iso_date(mc_ref) is None
+                    or not isinstance(mc_det, str)
+                    or not mc_det
+                    or not isinstance(mc_sid, str)
+                    or not mc_sid
+                    or not isinstance(mc_name, str)
+                    or not mc_name
+                    or not isinstance(mc_old, list)
+                    or not mc_old
+                    or not all(isinstance(sq, str) and sq in valid_sqs for sq in mc_old)
+                    or not isinstance(mc_new, list)
+                    or not mc_new
+                    or not all(isinstance(sq, str) and sq in valid_sqs for sq in mc_new)
+                    or not isinstance(mc_cnt, int)
+                    or isinstance(mc_cnt, bool)
+                    or mc_cnt < 1
+                ):
+                    continue
+                tot_val: int | None = None
+                if isinstance(mc_tot, int) and not isinstance(mc_tot, bool) and mc_tot >= 1:
+                    tot_val = mc_tot
+                mass_changes.append(
+                    {
+                        "reference_version": mc_ref,
+                        "detected_at": mc_det,
+                        "settlement_id": mc_sid,
+                        "settlement": mc_name,
+                        "old_subqueues": list(mc_old),
+                        "new_subqueues": list(mc_new),
+                        "changed_count": mc_cnt,
+                        "total_addresses": tot_val,
+                    }
+                )
 
     return {
         "reference_version": ref_version,
         "addresses_total": addresses_total,
         "last_batch_changes": last_batch_changes,
+        "mass_changes": mass_changes,
     }
 
 

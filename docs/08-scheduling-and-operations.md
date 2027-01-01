@@ -1,6 +1,6 @@
 # 08. Розклади, операції та супровід
 
-> Актуально · Оновлено: 2026-12-21 · Джерело істини: цей документ для операцій
+> Актуально · Оновлено: 2027-01-01 · Джерело істини: цей документ для операцій
 
 ---
 
@@ -83,6 +83,7 @@ Fallback при стійкому `403`/WAF — `workflow_dispatch` з `--local-x
 
 - Дані в гілці `data` — лише при реальній зміні або зміні статусу/помилки (`--quiet-noop` у поєднанні з `ensure_rollover()` fast-path прибирає «порожні» коміти на ту саму добу).
 - Панель контролю (`status/index.html`) — build-артефакт, не комітиться в git і деплоїться окремим workflow (`panel.yml`, `concurrency: pages`) на **GitHub Pages** після реального оновлення даних (`workflow_run` 6 data-контурів із перевіркою нового коміту в `data`, при ручному `workflow_dispatch` або прямому push у `data`).
+- У Pages-артефакті `panel.yml` файли `data/subqueues/{tree,registry,changes}.json` та `data/display/{today,tomorrow,summary}.json` мініфікуються без зміни `canonical_sha256` у `manifest.json` (зокрема для прямої доставки в PWA).
 - `manifest.json` оновлюється лише при зміні даних.
 
 > Це усуває суперечність «свіжа панель кожні 15 хв» vs «кілька комітів на день».
@@ -98,7 +99,7 @@ Fallback при стійкому `403`/WAF — `workflow_dispatch` з `--local-x
 - **Блок уваги редактора:** `unverified_street`, нестандартні діапазони будинків, текстові
   примітки джерела.
 - **Журнал останніх змін** із 10-денного вікна контролю.
-- **Картки `subqueues-sync` і `stats`:** `reference_version` XLSX, `age_days`, кількість адрес/вулиць, `guard_failed`, свіжість аналітики.
+- **Картки `subqueues-sync` і `stats`:** `reference_version` XLSX, `age_days`, кількість адрес/вулиць, `guard_failed`, блок «Масові зміни (30 дн.)» (`summary.mass_changes`), свіжість аналітики.
 
 ### 5.2. Оптимізація запитів
 
