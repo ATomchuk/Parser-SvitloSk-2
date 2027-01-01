@@ -77,6 +77,16 @@ GitHub Actions вважає ненульовий код провалом кро�
 Правило: **статус комітиться завжди**, навіть при `1`/`2`; лише після коміту job завершується з помилкою.
 Fallback при стійкому `403`/WAF — `workflow_dispatch` з `--local-xlsx` (0 мережевих запитів).
 
+### 4.2. Вихідні інтеграції (паблішер і клієнтський модуль)
+
+Усі вихідні сповіщення виконуються з `continue-on-error: true` після успішного `push` у гілку `data` (збій доставки ніколи не ламає оновлення вітрин парсера):
+
+- **`Publisher-SvitloSk-2` (`secrets.PUBLISHER_DISPATCH_TOKEN`):**
+  - `daily-rollover.yml`, `emergency.yml`, `planned.yml`, `gpv-today.yml`, `gpv-tomorrow.yml` → `workflow_dispatch` на `publisher.yml` (`{"ref":"main","inputs":{"mode":"auto"}}`);
+  - `subqueues-sync.yml` → `workflow_dispatch` на `subqueue-changes.yml` (`{"ref":"main"}`, без `mode`), **лише** коли в коміті реально змінився `data/subqueues/changes.json` (`steps.commit-data.outputs.changes_pushed == 'true'`).
+- **Клієнтський модуль `SvitloSk-2` (`scripts/notify_client_module.py`, `secrets.SVITLOSK2_INGEST_URL` і `secrets.SVITLOSK2_INGEST_SECRET`):**
+  - `gpv-today.yml` (`gpv/today`), `gpv-tomorrow.yml` (`gpv/tomorrow`), `daily-rollover.yml` (`gpv/today`, `gpv/tomorrow`, коли `inputs.month == ''`), плюс ручний `.github/workflows/sync-client-module.yml` (`workflow_dispatch`).
+
 ---
 
 ## 5. Свіжість панелі без шуму комітів
@@ -125,7 +135,7 @@ for step_date in (last_rollover_date+1 .. today):
     advance(step_date)      # tomorrow → today; rebuild tomorrow(step_date+1) from upcoming
                             # keep upcoming (step_date+2..step_date+7); gpv/tomorrow = waiting;
                             # emergency/tomorrow = status:"ok", events:[] (окрім перехідних)
-prune(operational, 10); prune(archive, 30)
+prune(operational, 10); prune(archive, 35)
 write rollover status (last_rollover_date = today)
 ```
 
@@ -161,11 +171,11 @@ write rollover status (last_rollover_date = today)
 
 | Рівень | Шлях | Строк |
 |---|---|---|
-| Вітрина | `emergency/`, `planned/`, `gpv/`, `status/` | постійно |
-| Контроль | `operational/` | 10 календарних днів |
-| Архів | `archive/` | 30 календарних днів |
-| Архів `subqueues` | `archive/subqueues/` | 30 днів (мін. 2 останні версії) |
-| Архів `stats` | `archive/stats/`, `archive/stats/weekly/`, `archive/stats/ops/` | 30 днів / 12 тижнів |
+| Вітрина | `emergency/`, `planned/`, `gpv/`, `display/`, `subqueues/`, `stats/`, `status/` | постійно (`subqueues/changes.json` — 30 днів із pinning останньої хвилі) |
+| Контроль | `operational/` | 10 календарних днів (`operational/telemetry/` — 35 днів із захистом попереднього місяця) |
+| Архів | `archive/{emergency,planned,gpv}/` | 35 календарних днів (+ захист попереднього незамороженого місяця) |
+| Архів `subqueues` | `archive/subqueues/` | 35 днів (мін. 2 останні версії + захист попереднього місяця) |
+| Архів `stats` | `archive/stats/`, `archive/stats/weekly/`, `archive/stats/ops/`, `archive/stats/monthly/` | 35 днів / 12 тижнів / 14 місяців (`monthly_completion_grace_days: 7`) |
 | Довідники | `reference/` | безстроково |
 
 **Залізне правило:** видалення лише після успішного збору й перевірки цілісності; ніколи під час помилки.
@@ -185,10 +195,10 @@ write rollover status (last_rollover_date = today)
 | Rollover не виконався | Будь-який runner самодоганяє; перевірити `rollover.json` |
 | Watchdog Issue | Перевірити PAT, зовнішній крон, статуси контурів |
 | Нова невідома вулиця | Додати в профіль/`address-rules`/`exclusions` |
-| `subqueues-sync` `layout_changed` *(план)* | Перевірити OOXML-структуру XLSX (новий аркуш/колонки), оновити фікстуру, прогнати `--local-xlsx` |
-| `subqueues-sync` `guard_failed` / `exit 2` *(план)* | Перевірити, що це реальна реформа черг, а не обрізаний файл; після підтвердження — `--accept-mass-change` |
-| `subqueues-sync` `blocked`/403 *(план)* | Зупинити крон, зафіксувати `blocked`, завантажити XLSX вручну в `tmp/subqueues_audit/` і прогнати `--local-xlsx`; **не** обходити WAF |
-| `state.json` пошкоджено *(план)* | Відновити з `registry.json` (`bootstrap_state_from_registry`); якщо неможливо — зупинити публікацію, не перезаписувати вітрини |
+| `subqueues-sync` `layout_changed` | Перевірити OOXML-структуру XLSX (новий аркуш/колонки), оновити фікстуру, прогнати `--local-xlsx` |
+| `subqueues-sync` `guard_failed` / `exit 2` | Перевірити, що це реальна реформа черг, а не обрізаний файл; після підтвердження — `--accept-mass-change` |
+| `subqueues-sync` `blocked`/403 | Зупинити крон, зафіксувати `blocked`, завантажити XLSX вручну в `tmp/subqueues_audit/` і прогнати `--local-xlsx`; **не** обходити WAF |
+| `state.json` пошкоджено | Відновити з `registry.json` (`bootstrap_state_from_registry`); якщо неможливо — зупинити публікацію, не перезаписувати вітрини |
 | PAT спливає | Ротація токена (див. §10) |
 
 ---
@@ -197,6 +207,7 @@ write rollover status (last_rollover_date = today)
 
 - Fine-grained PAT: лише `Actions: write` для цього репозиторію.
 - Зберігання — у захищених налаштуваннях зовнішнього сервісу кронів.
+- Секрети GitHub Actions для вихідних інтеграцій: `PUBLISHER_DISPATCH_TOKEN`, `SVITLOSK2_INGEST_URL`, `SVITLOSK2_INGEST_SECRET` (див. [`docs/11`](11-security-licensing-ethics.md)).
 - Ротація кожні 90 днів; відкликання при підозрі.
 - Секрети ніколи не комітяться.
 

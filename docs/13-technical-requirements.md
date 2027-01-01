@@ -1,6 +1,6 @@
 # 13. Технічне завдання (ТЗ)
 
-> Актуально · Оновлено: 2026-12-07 · Джерело істини: цей документ для вимог і критеріїв приймання · Зміна скоупу: `ADR-009`
+> Актуально · Оновлено: 2027-01-01 · Джерело істини: цей документ для вимог і критеріїв приймання · Зміна скоупу: `ADR-009`, `ADR-011`
 
 Це технічне завдання описує **що** має бути реалізовано і **за якими критеріями приймається**.
 Порядок виконання — у [`docs/12-implementation-roadmap.md`](12-implementation-roadmap.md).
@@ -42,12 +42,13 @@
 | **FR-11** | Атомарний запис JSON; помилка джерела не перезаписує валідні файли. |
 | **FR-12** | Суверенні статуси контурів + `unrecognized-addresses.json`. |
 | **FR-13** | `manifest.json` із хешами, `generated_at` і версіями для кожного набору. |
-| **FR-14** | Retention: `operational` — 10 днів, `archive` — 30 днів, `reference` — безстроково. |
+| **FR-14** | Retention: `operational` — 10 днів (`operational/telemetry` — 35 днів), `archive` / `archive/stats` / `archive/subqueues` — 35 днів, `archive/stats/weekly` і `ops` — 12 тижнів, `archive/stats/monthly` — 14 місяців, `subqueues/changes.json` — 30 днів із pinning останньої хвилі, `reference` — безстроково. |
 | **FR-15** | Валідація всіх вихідних файлів за JSON Schema (`schemas/`). |
 | **FR-16** | Replay: відтворення доби з `operational/raw` і `operational/revisions`. |
 | **FR-17** | `subqueues`: офіційний XLSX «Черги на відключення» (Старокостянтинівський РЕМ №12) → `data/subqueues/{tree,registry,changes}.json` + `state.json`; лише `.xlsx`, лише 67 н.п. громади, без домислювання підчерг (`ADR-009`). |
 | **FR-18** | `subqueues`-контракт: імутабельний `street_id`, `street_match`, журнал `changes.json` із 30-денним вікном, `state.json`, `subqueues-review.json`/`subqueues-excluded.json`; окремий контур `subqueues-sync` (2 запуски/добу). |
-| **FR-19** | `stats`: добова/тижнева аналітика з наявних архівів, історичних знімків `archive/subqueues/` і телеметрії (включно з `combined` і `by_okruh`), без нових HTTP-запитів; ядро `analytics.py` + `stats_pipeline.py`, єдиний writer — `run_daily_rollover`; специфікація — `docs/21`. |
+| **FR-19** | `stats`: добова, тижнева, місячна (`stats/monthly`, `data_contract 1.1–1.3`) та операційна (`ops-weekly`) аналітика з наявних архівів, історичних знімків `archive/subqueues/` і телеметрії (включно з `combined` і `by_okruh`), без нових HTTP-запитів; ядро `analytics.py` + `stats_pipeline.py`, єдиний writer — `run_daily_rollover`; специфікація — `docs/21`. |
+| **FR-20** | `display`: похідний zero-HTTP канал для табло дисплея (`data/display/{today,tomorrow,summary}.json`, `ADR-011`), що оновлюється in-process перед `refresh_manifest()` без готового UI-форматування (у т.ч. `subqueues.mass_changes` у `display/summary.json`, `data_contract 1.4–1.5`). |
 
 ---
 

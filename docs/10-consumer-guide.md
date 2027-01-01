@@ -1,6 +1,6 @@
 # 10. Посібник споживача даних
 
-> Актуально · Оновлено: 2027-01-01 · Джерело істини: цей документ для інтеграції (SvitloSk) · Скоуп пошуку й дисплея: `ADR-009`, `ADR-010`
+> Актуально · Оновлено: 2027-01-01 · Джерело істини: цей документ для інтеграції (SvitloSk) · Скоуп пошуку й дисплея: `ADR-009`, `ADR-011`
 
 Цей документ — для розробників застосунку SvitloSk та інших сервісів, що читають дані проєкту.
 
@@ -17,7 +17,7 @@
 | Аварійні | `data/emergency/today.json`, `tomorrow.json` | Адреси аварій громади |
 | Планові | `data/planned/today.json`, `tomorrow.json`, `upcoming.json` | Адреси планових робіт |
 | ГПВ | `data/gpv/today.json`, `tomorrow.json` | 12 підчерг × 48 капсул |
-| Канал дисплея | `data/display/today.json`, `tomorrow.json`, `summary.json` | Легкі структуровані зрізи для табло SvitloSk (ADR-010) |
+| Канал дисплея | `data/display/today.json`, `tomorrow.json`, `summary.json` | Легкі структуровані зрізи для табло SvitloSk (ADR-011) |
 | Маніфест | `data/manifest.json` | Хеші, `generated_at`, `data_contract` (`1.5`), версії |
 | Статуси | `data/status/*.json` | Свіжість і стан контурів |
 | Довідник підчерг | `data/subqueues/tree.json`, `registry.json`, `changes.json` | Житлова адреса → підчерги ГПВ |
@@ -160,7 +160,7 @@
 
 ## 11. Канал для табло дисплея (`data/display/`)
 
-Похідний zero-HTTP канал (`ADR-010`, контракти [`display-outages.schema.json`](../schemas/display-outages.schema.json) і [`display-summary.schema.json`](../schemas/display-summary.schema.json)), який оновлюється автоматично перед `refresh_manifest()` у тому самому коміті, що й первинні дані. Файли містять лише структуровані факти без готового UI-форматування:
+Похідний zero-HTTP канал (`ADR-011`, контракти [`display-outages.schema.json`](../schemas/display-outages.schema.json) і [`display-summary.schema.json`](../schemas/display-summary.schema.json)), який оновлюється автоматично перед `refresh_manifest()` у тому самому коміті, що й первинні дані. Файли містять лише структуровані факти без готового UI-форматування:
 
 - **`data/display/today.json`** — аварійні й планові події сьогодні, згруповані за структурою громади (адмінцентр `м. Старокостянтинів` → старостинські округи за порядком профілю, порожні округи опущені). Усередині н.п. події відсортовані: `active → upcoming → restored → completed → canceled`, `emergency → planned`, далі за `starts_at`. Замість номерів будинків кожна подія містить компактний список **`streets: [{name, houses_count}]`** (відсортований за спаданням `houses_count`).
 - **`data/display/tomorrow.json`** — та сама структура на `D+1` плюс блок `upcoming_preview` (`events_count`, `next_date`, `horizon_to`) із `planned/upcoming.json`.

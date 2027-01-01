@@ -1,5 +1,5 @@
 schema_version: "1.0"
-updated_at: "2026-12-21"
+updated_at: "2027-01-01"
 
 # Канонічний реєстр термінології Parser-SvitloSk 2.
 # id — незмінний ASCII-ключ; uk/en — лише відображення.
@@ -1310,7 +1310,7 @@ terms:
     data_branch: true
     status: canonical
     since: "1.0"
-    notes: Схеми display-outages.schema.json і display-summary.schema.json (ADR-010, data_contract 1.4–1.5).
+    notes: Схеми display-outages.schema.json і display-summary.schema.json (ADR-011, data_contract 1.4–1.5).
 
   - id: field.mass_changes
     kind: field

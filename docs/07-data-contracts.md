@@ -1113,7 +1113,7 @@ data/
 
 ## 9.2. Канал для табло дисплея (`display/today.json`, `display/tomorrow.json`, `display/summary.json`)
 
-Похідний zero-HTTP канал (ADR-010), що оновлюється in-process перед `refresh_manifest()`. Схеми: `schemas/display-outages.schema.json` і `schemas/display-summary.schema.json`.
+Похідний zero-HTTP канал (ADR-011), що оновлюється in-process перед `refresh_manifest()`. Схеми: `schemas/display-outages.schema.json` і `schemas/display-summary.schema.json`.
 
 ### `display/today.json` / `display/tomorrow.json`
 

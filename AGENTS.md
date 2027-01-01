@@ -9,7 +9,7 @@
 ## Нормативні джерела істини
 1. Контракти даних: [`schemas/*.schema.json`](schemas/README.md) (JSON Schema Draft 2020-12) мають найвищий пріоритет при розбіжностях.
 2. Термінологія, enum-и, ідентифікатори процесів і полів: [`terminology/terms.yaml`](terminology/terms.yaml) + [`terminology/naming-rules.md`](terminology/naming-rules.md).
-3. Межі проєкту й архітектурні рішення: [`docs/01-charter-and-scope.md`](docs/01-charter-and-scope.md) та [`docs/adr/0001-architecture-and-owner-decisions.md`](docs/adr/0001-architecture-and-owner-decisions.md) (ADR-001…010).
+3. Межі проєкту й архітектурні рішення: [`docs/01-charter-and-scope.md`](docs/01-charter-and-scope.md) та [`docs/adr/0001-architecture-and-owner-decisions.md`](docs/adr/0001-architecture-and-owner-decisions.md) (ADR-001…011).
 4. Будь-яка зміна схеми або enum-а вимагає синхронного оновлення `terminology/terms.yaml`, `docs/07-data-contracts.md` та `docs/14-terminology.md`.
 5. Робочі (не нормативні) документи: [`docs/17-modernization-plan.md`](docs/17-modernization-plan.md) (майстер-план), [`docs/18-subqueues-readiness-review.md`](docs/18-subqueues-readiness-review.md) (ревізія), [`docs/19-core-docs-transformation.md`](docs/19-core-docs-transformation.md) (план трансформації документації), [`docs/20-modernization-analysis-and-optimization.md`](docs/20-modernization-analysis-and-optimization.md) (аналіз і беклог оптимізації), [`docs/22-subqueues-address-quality-and-street-verification.md`](docs/22-subqueues-address-quality-and-street-verification.md) (якість адрес підчерг і проєкт звірки вулиць); індекс — [`docs/README.md`](docs/README.md).
 

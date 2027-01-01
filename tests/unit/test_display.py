@@ -1,4 +1,4 @@
-"""Unit tests for the derived data/display/ channel (ADR-010)."""
+"""Unit tests for the derived data/display/ channel (ADR-011)."""
 
 from __future__ import annotations
 

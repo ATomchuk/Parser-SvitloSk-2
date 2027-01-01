@@ -30,7 +30,7 @@
 | № | Файл | Клас | Статус | Роль / джерело істини |
 |---|---|---|---|---|
 | 00 | [00-glossary-and-concepts.md](00-glossary-and-concepts.md) | нормативний | актуальний | Глосарій і базові поняття |
-| 01 | [01-charter-and-scope.md](01-charter-and-scope.md) | нормативний | актуальний | Межі проєкту (IN/OUT); узгоджено з `ADR-009`, `ADR-010` |
+| 01 | [01-charter-and-scope.md](01-charter-and-scope.md) | нормативний | актуальний | Межі проєкту (IN/OUT); узгоджено з `ADR-009`, `ADR-011` |
 | 02 | [02-source-analysis.md](02-source-analysis.md) | нормативний | актуальний | Дос'є `hoe.com.ua`; XLSX — окреме джерело `subqueues` |
 | 03 | [03-community-profile.md](03-community-profile.md) | похідний | актуальний | Профіль громади (67 н.п.) |
 | 04 | [04-address-editorial-rules.md](04-address-editorial-rules.md) | нормативний | актуальний | Адресні правила й виключення |
@@ -52,7 +52,7 @@
 | 20 | [20-modernization-analysis-and-optimization.md](20-modernization-analysis-and-optimization.md) | робочий | актуальний (P0/P1 + Хвилі 1–3 виконано) | Аналіз модернізації (`subqueues` + `stats`), емпірика кронів, беклог оптимізації |
 | 21 | [21-stats-specification.md](21-stats-specification.md) | нормативний | актуальний | Специфікація модуля аналітики (`stats`: `ST-1`..`ST-13`) |
 | 22 | [22-subqueues-address-quality-and-street-verification.md](22-subqueues-address-quality-and-street-verification.md) | робочий | виконано (`AQ-1..7`, `street-verify`) | Якість адрес довідника підчерг (`AQ-1`..`AQ-7`) і механізм звірки вулиць громади |
-| — | [`adr/0001-architecture-and-owner-decisions.md`](adr/0001-architecture-and-owner-decisions.md) | нормативний | актуальний | Консолідовані ADR-001…010 |
+| — | [`adr/0001-architecture-and-owner-decisions.md`](adr/0001-architecture-and-owner-decisions.md) | нормативний | актуальний | Консолідовані ADR-001…011 |
 | — | [`en/README.md`](en/README.md) | похідний | B1-пілот | Англомовний інформативний шар (`docs/en/00`, `docs/en/01`); uk — джерело |
 
 > **Перехідний статус** означає: документ чинний, але ще фіксує старий скоуп (без `subqueues`/`stats`) і буде узгоджений на **Етапі 0.8** ([docs/17](17-modernization-plan.md)) за планом [docs/19](19-core-docs-transformation.md). Станом на 2026-12-02 таких документів **немає**: W1 виконано.
