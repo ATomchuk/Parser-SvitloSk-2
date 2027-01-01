@@ -3,11 +3,11 @@
   "dataset": "display",
   "slice": "tomorrow",
   "date": "2027-01-02",
-  "generated_at": "2027-01-01T16:32:29+02:00",
+  "generated_at": "2027-01-01T21:20:43+02:00",
   "last_change_at": null,
   "sources_checked_at": {
-    "emergency": "2027-01-01T16:32:29+02:00",
-    "planned": "2027-01-01T16:20:44+02:00"
+    "emergency": "2027-01-01T19:02:38+02:00",
+    "planned": "2027-01-01T21:20:43+02:00"
   },
   "status": "ok",
   "counts": {
@@ -21,7 +21,7 @@
   },
   "sections": [],
   "upcoming_preview": {
-    "events_count": 22,
+    "events_count": 25,
     "next_date": "2027-01-04",
     "horizon_to": "2027-01-08"
   }
