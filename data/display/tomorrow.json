@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "dataset": "display",
   "slice": "tomorrow",
-  "date": "2027-01-02",
-  "generated_at": "2027-01-01T23:24:32+02:00",
+  "date": "2027-01-03",
+  "generated_at": "2027-01-02T00:03:24+02:00",
   "last_change_at": null,
   "sources_checked_at": {
     "emergency": "2027-01-01T21:32:29+02:00",
@@ -23,6 +23,6 @@
   "upcoming_preview": {
     "events_count": 25,
     "next_date": "2027-01-04",
-    "horizon_to": "2027-01-08"
+    "horizon_to": "2027-01-09"
   }
 }

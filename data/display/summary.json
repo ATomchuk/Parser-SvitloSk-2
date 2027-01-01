@@ -2,25 +2,25 @@
   "schema_version": "1.0",
   "dataset": "display",
   "slice": "summary",
-  "date": "2027-01-01",
-  "generated_at": "2027-01-01T23:24:32+02:00",
+  "date": "2027-01-02",
+  "generated_at": "2027-01-02T00:03:24+02:00",
   "status": "ok",
   "outages_today": {
     "emergency_active": 0,
     "planned_active": 0,
     "upcoming": 0,
-    "completed": 5,
-    "settlements": 5,
-    "houses": 308,
+    "completed": 0,
+    "settlements": 0,
+    "houses": 0,
     "has_overdue": false,
-    "last_change_at": "2027-01-01T16:32:29+02:00"
+    "last_change_at": null
   },
   "gpv": {
     "today": {
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "status": "waiting",
       "revision": 0,
-      "updated_at": "2027-01-01T00:03:25+02:00",
+      "updated_at": "2027-01-02T00:03:24+02:00",
       "has_outages": false,
       "intervals": {
         "1.1": [],
@@ -52,28 +52,28 @@
       }
     },
     "tomorrow": {
-      "date": "2027-01-02",
+      "date": "2027-01-03",
       "status": "waiting",
       "revision": 0,
-      "updated_at": "2027-01-01T00:03:25+02:00",
+      "updated_at": "2027-01-02T00:03:24+02:00",
       "has_outages": false,
       "max_hours": 0.0
     }
   },
   "yesterday": {
-    "date": "2026-12-31",
-    "emergency_events": 16,
-    "planned_events": 2,
-    "affected_houses": 1477,
-    "affected_pct": 9.9,
+    "date": "2027-01-01",
+    "emergency_events": 5,
+    "planned_events": 0,
+    "affected_houses": 185,
+    "affected_pct": 1.2,
     "gpv_avg_hours": null,
-    "combined_avg_hours": 1.6,
-    "max_outage_hours": 3.5,
+    "combined_avg_hours": 16.5,
+    "max_outage_hours": 16.5,
     "top_settlement": {
       "name": "с. Великі Мацевичі",
       "events": 1,
       "houses": 204,
-      "max_hours": 3.5
+      "max_hours": 16.5
     }
   },
   "subqueues": {
@@ -84,7 +84,7 @@
   },
   "health": {
     "state": "ok",
-    "checked_at": "2027-01-01T23:24:32+02:00",
+    "checked_at": "2027-01-02T00:03:24+02:00",
     "stale_contours": []
   }
 }
